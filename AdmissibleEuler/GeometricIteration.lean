@@ -94,7 +94,7 @@ theorem exists_limit_of_deficit_contraction
         (3 * Real.sqrt (D 0)) * Real.sqrt r ^ q / (1 - Real.sqrt r)) ∧
       Tendsto D atTop (𝓝 0) := by
   have hsqrt : Real.sqrt r < 1 := by
-    simpa only [one_pow] using (Real.sqrt_lt hr0 zero_le_one).2 hr1
+    exact (Real.sqrt_lt hr0 zero_le_one).2 (by simpa only [one_pow] using hr1)
   have hgeom (q : ℕ) : dist (v q) (v (q + 1)) ≤
       (3 * Real.sqrt (D 0)) * Real.sqrt r ^ q := by
     calc

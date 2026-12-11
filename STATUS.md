@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 11 December 2026, 23:45 UTC / 12 December, 00:45 Berlin.
+Updated: 11 December 2026, 23:55 UTC / 12 December, 00:55 Berlin.
 
 ## Verified checkpoint
 
@@ -47,11 +47,20 @@ corresponding LocalizedStress normalization, are committed; none adds a
 mathematical premise.
 
 The most recently observed job for
-[run 48900299363](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48900299363)
-was queued without assigned steps at 23:45 UTC. This is not compiler evidence.
+[run 48900624923](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48900624923)
+was queued without assigned steps at 23:55 UTC. GitHub has assigned no newer
+job in this repository since the completed 23:02 UTC attempt. This establishes
+a job-assignment blocker, not its cause. The runner terminal status has been
+requested from the author. This is not compiler evidence.
 All Lean/Lake execution remains on the authorized Mac Actions runner. Local
 source/manuscript checks pass. Recheck the current branch head and its run
 before resuming; a newer preservation commit may supersede that queued run.
+
+Static review also found and repaired a square-root inequality elaboration
+issue in GeometricIteration. Its statement and exact source constants are
+unchanged. The concrete pinned-API plan for smooth-solenoidal density and
+the complete Galerkin/measure extraction is now recorded in PLAN.md; proposed
+replacement arguments are explicitly distinguished from implemented proofs.
 
 ## Preserved candidates outside the root build
 
