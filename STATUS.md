@@ -53,6 +53,24 @@ The expanded audit lists 65 declarations: 56 helpers, eight exported theorems,
 and the probability-measure instance. Only the earlier 20 are presently CHECKED.
 The eight Challenge holes remain separate from the proof library.
 
+## Recovery checkpoint
+
+The latest proof/workflow snapshot is
+[`4ab8b84c0ef15372d3a27cc24d5d1fb25fb5148a`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4ab8b84c0ef15372d3a27cc24d5d1fb25fb5148a).
+All source and correspondence changes are preserved in draft PR #1.
+[Replacement run 48822224018](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48822224018)
+is pending behind the previous runner job at this checkpoint.
+
+Run 48816874041 compiled TorusEnergy, PerpendicularDirection, TorusDerivative
+and MatrixPerturbation, then reported one composition-elaboration error in
+AllTimeBound. That error was corrected in commit `5cdbed8e`. The integrated
+65-declaration snapshot has not passed the complete build and audit yet.
+The previous job 150106714331 / run 48819863181 stopped reporting progress in
+dependency preparation and had not acknowledged replacement/cancellation.
+The user's Mac/runner state therefore needs checking if it remains unresponsive.
+See [VERIFICATION.md](docs/VERIFICATION.md) for precise distinctions between
+compiled helpers, the previous completed audit and this pending snapshot.
+
 ## Next mathematical work
 
 1. Compile and audit this candidate, fixing any type or proof errors. The

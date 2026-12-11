@@ -67,3 +67,35 @@ the reuse branch of the bootstrap; it does not exercise a fresh ZIP download.
 Mathlib preparation, both builds, the proof audit and artifact upload all
 subsequently succeeded. Build and audit failures remain fatal; artifact upload
 is best-effort so an upload outage cannot obscure the compiler outcome.
+
+
+# Recovery and continuation checkpoint
+
+Recorded on 11 December 2026 after the chat connection interruption.
+The latest proof/workflow snapshot is
+[`4ab8b84c0ef15372d3a27cc24d5d1fb25fb5148a`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4ab8b84c0ef15372d3a27cc24d5d1fb25fb5148a),
+with 65 requested audit targets: 56 helpers, eight Solution exports and the
+probability-measure instance. There are eight deliberate Challenge holes.
+The original 20-declaration checked result above remains valid. The 45 newer
+declarations are DRAFT until a successful complete build and axiom audit.
+
+| Snapshot/run | Observed result |
+|---|---|
+| `12d3697f`, run 48812472252, attempts 1 and 2 | Dependency Git downloads failed before any project Lean compilation. |
+| `b1b0f6df`, [run 48816874041](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48816874041) | Source integrity and pinned Lean passed. TorusEnergy, PerpendicularDirection, TorusDerivative and MatrixPerturbation compiled. AllTimeBound failed at the final weak-pairing composition simplification; Solution/Challenge/audit did not complete. The run was later superseded while a redundant 2.2 GB Actions cache upload was still running. Its build error is not evidence against the mathematical statement. |
+| `bed9c99b`, run 48819577004 | Added the signed-measure energy and quotient-regularity modules and their correspondence. Superseded during setup by the known proof correction. No new proof verification claimed. |
+| `5cdbed8e`, [run 48819863181](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48819863181) | Corrected the composition elaboration and removed the redundant large Actions cache transfer. The job stopped reporting progress in dependency preparation; no proof-build or audit result is available at this checkpoint. |
+| `4ab8b84c`, [run 48822224018](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48822224018) | Latest candidate. Retains only `.lake/` on the dedicated runner while resetting tracked sources and cleaning other generated files. Git has a 60-second idle-transfer timeout, HTTP/1.1 and three preparation attempts. Pending behind the previous job at the checkpoint. |
+
+The composition correction explicitly expands the unapplied composition under
+`ContinuousOn` before simplifying the weak-space equivalence. No mathematical
+hypothesis or conclusion changed. New mathematical content and its differences
+from the TeX are recorded in the correspondence report, including actual signed
+measures (singular parts allowed), proven density integrability, the trace-energy
+identity, and quotient descent of derivative continuity and compact bounds.
+
+Mathlib's own downloaded cache is already present on the Mac; the successful
+dependency-preparation log reported no cache files needed downloading. Routine
+CI now reuses the runner's local Lake files as well. This is not a claim of a
+fresh independent build. The separate Linux Comparator and independent kernels
+remain unrun. No local ChatGPT Lean/Lake process has been used.
