@@ -73,3 +73,16 @@ theorem AdmissibleEuler.weak_energy_bound_all_times
       (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C) :
     ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C := by
   exact AdmissibleEuler.AllTimeBound.energy_le_of_ae_le_of_weak_continuousOn_Ici hu hae
+
+/-- A torus lift has the same derivative at every representative of a point. -/
+theorem AdmissibleEuler.torus_lift_derivative_independent
+    {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (φ : (Fin d → AddCircle (1 : ℝ)) → F)
+    {x y : EuclideanSpace ℝ (Fin d)}
+    (hxy : (fun i : Fin d => (x i : AddCircle (1 : ℝ))) =
+      (fun i : Fin d => (y i : AddCircle (1 : ℝ)))) :
+    fderiv ℝ (fun z : EuclideanSpace ℝ (Fin d) =>
+      φ (fun i : Fin d => (z i : AddCircle (1 : ℝ)))) x =
+    fderiv ℝ (fun z : EuclideanSpace ℝ (Fin d) =>
+      φ (fun i : Fin d => (z i : AddCircle (1 : ℝ)))) y := by
+  exact AdmissibleEuler.liftedFDeriv_eq_of_projection_eq φ hxy

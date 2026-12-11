@@ -11,7 +11,7 @@ open MeasureTheory Filter
 
 These statements cover the matrix perturbation and perpendicular direction
 in Lemma 4, the actual torus L² energy formula, and the time-extension argument
-used in Lemma 2. They do not assert the full Euler existence theorem.
+used in Lemma 2, together with derivative descent for torus tests. They do not assert the full Euler existence theorem.
 
 Every mathematical object below is a standard mathlib object. No project-specific
 file is imported. Deliberate statement holes are compared with the separate
@@ -80,4 +80,17 @@ theorem AdmissibleEuler.weak_energy_bound_all_times
     (hae : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
       (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C) :
     ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C := by
+  sorry
+
+/-- A torus lift has the same derivative at every representative of a point. -/
+theorem AdmissibleEuler.torus_lift_derivative_independent
+    {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (φ : (Fin d → AddCircle (1 : ℝ)) → F)
+    {x y : EuclideanSpace ℝ (Fin d)}
+    (hxy : (fun i : Fin d => (x i : AddCircle (1 : ℝ))) =
+      (fun i : Fin d => (y i : AddCircle (1 : ℝ)))) :
+    fderiv ℝ (fun z : EuclideanSpace ℝ (Fin d) =>
+      φ (fun i : Fin d => (z i : AddCircle (1 : ℝ)))) x =
+    fderiv ℝ (fun z : EuclideanSpace ℝ (Fin d) =>
+      φ (fun i : Fin d => (z i : AddCircle (1 : ℝ)))) y := by
   sorry

@@ -7,7 +7,8 @@
     "AdmissibleEuler.exists_positive_stress_perturbation",
     "AdmissibleEuler.euclidean_torus_energy_formula",
     "AdmissibleEuler.unit_perpendicular_exists",
-    "AdmissibleEuler.weak_energy_bound_all_times"
+    "AdmissibleEuler.weak_energy_bound_all_times",
+    "AdmissibleEuler.torus_lift_derivative_independent"
   ],
   "definition_names": [],
   "permitted_axioms": [

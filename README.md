@@ -16,7 +16,8 @@ the Euler existence theorem remains open.
 
 The next candidate adds the actual torus and Euclidean L² energy, the passage
 from weak continuity and an almost-everywhere energy bound to a bound at every
-time, and the perpendicular direction/antisymmetric matrix in Lemma 4.
+time, the perpendicular direction/antisymmetric matrix in Lemma 4, and spatial
+derivative descent from periodic Euclidean lifts.
 These additions are DRAFT until the new Actions run and axiom audit pass.
 
 - [Current status](STATUS.md)

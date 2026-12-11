@@ -90,10 +90,11 @@ of isolated algebra exercises that does not reduce a main-theorem dependency.
 ## Current continuation candidate
 
 The next uncompiled snapshot adds `TorusEnergy`, `AllTimeBound`, `EnergyBound`
-and `PerpendicularDirection`. These provide the actual spatial L² energy,
+`PerpendicularDirection` and `TorusDerivative`. These provide the actual spatial L² energy,
 the weak-continuity time-extension argument including time zero, its actual
 L² specialization, and the perpendicular direction/antisymmetric matrix for
-Lemma 4. All new declarations are DRAFT pending Actions. The earlier checked
+Lemma 4, plus representative-independent torus derivatives and the actual
+derivative under smoothness. All new declarations are DRAFT pending Actions. The earlier checked
 matrix snapshot retains the exact verification record above.
 
 The source correspondence records the mathematical scope and differences.

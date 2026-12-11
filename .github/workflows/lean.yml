@@ -43,14 +43,42 @@ jobs:
       - name: Install pinned Lean from the official GitHub release
         shell: bash
         run: bash scripts/bootstrap_lean.sh
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+      - name: Use stable Git transport for dependency downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          admissible_git_slot="${GIT_CONFIG_COUNT:-0}"
+          [[ "$admissible_git_slot" =~ ^[0-9]+$ ]]
+          {
+            printf 'GIT_CONFIG_COUNT=%s\n' "$((admissible_git_slot + 1))"
+            printf 'GIT_CONFIG_KEY_%s=http.version\n' "$admissible_git_slot"
+            printf 'GIT_CONFIG_VALUE_%s=HTTP/1.1\n' "$admissible_git_slot"
+          } >> "$GITHUB_ENV"
+      - name: Restore pinned dependencies
+        id: dependency-cache
+        continue-on-error: true
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-mathlib-cache: true
-          use-github-cache: false
+          path: .lake
+          key: lake-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
+      - name: Prepare mathlib with bounded download retries
+        id: prepare
+        shell: bash
+        env:
+          MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+        run: |
+          set -euo pipefail
+          for admissible_attempt in 1 2 3; do
+            if lake exe cache get; then
+              exit 0
+            fi
+            if [ "$admissible_attempt" -eq 3 ]; then
+              echo 'Dependency preparation failed after three attempts.' >&2
+              exit 1
+            fi
+            echo 'Retrying dependency preparation, retaining completed downloads.'
+            sleep 5
+          done
       - name: Build proved library and Solution
         shell: bash
         run: |
@@ -67,6 +95,13 @@ jobs:
           set -euo pipefail
           lake env lean scripts/Audit.lean 2>&1 | tee verification/axioms.txt
           python3 scripts/check_axioms.py verification/axioms.txt
+      - name: Cache prepared dependencies
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' && steps.dependency-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
       - name: Save verification evidence
         if: always()
         continue-on-error: true

@@ -47,3 +47,12 @@ import Solution
 #print axioms AdmissibleEuler.euclidean_torus_energy_formula
 #print axioms AdmissibleEuler.unit_perpendicular_exists
 #print axioms AdmissibleEuler.weak_energy_bound_all_times
+
+#print axioms AdmissibleEuler.torusProjection_apply
+#print axioms AdmissibleEuler.torusProjection_representative
+#print axioms AdmissibleEuler.torusProjection_surjective
+#print axioms AdmissibleEuler.fderiv_eq_of_translate_eq
+#print axioms AdmissibleEuler.liftedFDeriv_eq_of_projection_eq
+#print axioms AdmissibleEuler.spatialDerivative_projection
+#print axioms AdmissibleEuler.spatialDerivative_hasFDerivAt
+#print axioms AdmissibleEuler.torus_lift_derivative_independent

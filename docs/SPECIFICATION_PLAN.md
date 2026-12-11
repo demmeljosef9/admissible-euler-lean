@@ -1,11 +1,11 @@
 # Spatial foundation and proposed interface for Definition 1
 
 **Spatial foundation implemented as DRAFT; weak-solution interface proposed.**
-`TorusEnergy.lean` now defines the actual torus, Euclidean-valued `L²` and energy,
-with six theorem candidates and a probability instance. These additions have
-not yet passed CI. The solenoidal space, test derivatives/classes and full weak
-Euler predicate remain OPEN. This concerns Definition 1 and Theorem 1 of
-`paper/main.tex` at the recorded baseline and does not change their scope.
+`TorusEnergy.lean` defines the actual torus, Euclidean-valued `L²` and energy;
+`TorusDerivative.lean` adds projection, representatives and spatial derivative
+descent. These additions have not yet passed CI. Descended derivative regularity,
+the solenoidal space, full test class and weak Euler predicate remain OPEN.
+This concerns Definition 1 and Theorem 1 at the recorded `paper/main.tex` baseline.
 
 ## 1. Spaces and energy
 
@@ -19,9 +19,9 @@ VelocityL2 d    := MeasureTheory.Lp (SpatialVector d) 2 (torusVolume d)
 kineticEnergy u := (1/2 : ℝ) * ‖u‖²
 ```
 
-Below, `V`, `μ` and `L²` abbreviate these spatial types and measure. The covering
-map `q x i := (x i : AddCircle 1)` and `Time := {t : ℝ // 0≤t}` remain proposed
-interfaces for subsequent work. The definitions work for all `d`; the existence
+Below, `V`, `μ` and `L²` abbreviate these spatial types and measure. The actual
+map `q := torusProjection d` sends `x` to `fun i => (x i : AddCircle 1)`;
+`Time := {t : ℝ // 0≤t}` remains proposed. The definitions work for all `d`; the existence
 theorem must cover every integer `d>1`. No zero-mean restriction is imposed.
 `torusVolume_univ` and `torusVolume_isProbabilityMeasure` supply normalization
 in the draft. It remains to prove that this measure agrees with integration over a unit
@@ -54,15 +54,20 @@ Use `∞` explicitly for smoothness. The pinned `ContDiff` API has regularity
 index `ℕ∞ω` and distinguishes smooth `∞` from analytic `ω`; blindly using `⊤`
 risks imposing the wrong class and excluding nonzero compactly supported tests.
 
-For `y : Torus`, choose a lift `x : V` with `q x = y` and define
-`Dₓφ(t,y) := fderiv ℝ (fun z : V => φ t (q z)) x`.
-Prove this does not depend on the lift, using lattice-translation invariance of
-the lifted function and its derivative. A measurable canonical lift built from
-`AddCircle.measurableEquivIco` can implement the definition, but its seam
-discontinuity must never be differentiated. Define `∂ₜφ(t,y)` by the ordinary
-derivative of `s ↦ φ s y`, and derive its existence from the smooth lift.
+The DRAFT `spatialDerivative ψ y` is `fderiv ℝ (fun x => ψ(q x))`
+evaluated at `torusRepresentative y`, whose coordinates use `AddCircle.equivIco`.
+The representative is never differentiated. `torusProjection_representative`
+and `torusProjection_surjective` supply genuine lifts.
+`fderiv_eq_of_translate_eq` and `liftedFDeriv_eq_of_projection_eq` establish
+fiber independence by translation through the kernel element `y−x`;
+`spatialDerivative_projection` gives the pullback identity at every lift.
+These are identities for total `fderiv`, with no differentiability conclusion.
+Separately, `spatialDerivative_hasFDerivAt` requires `ContDiff ℝ ∞` of the lift
+and proves that the descended value is its genuine Fréchet derivative.
+For space-time tests use `Dₓφ(t,y) := spatialDerivative (φ t) y`; still define
+`∂ₜφ(t,y)` and derive both the slice smoothness and time derivative existence.
 
-Prove that these descended derivatives are continuous and bounded on compact
+Measurability is still OPEN. Prove these derivatives continuous and bounded on compact
 time intervals times the torus. This uses the quotient topology and periodicity;
 `fderiv` must not be applied directly to `AddCircle`, which is not an `ℝ`-vector
 space. Define divergence by `∑ i, (Dₓφ(t,y) (eᵢ)) i`, using the standard
@@ -142,9 +147,9 @@ two-time monotone energy inequality.
 
 ## 5. Minimal next implementation and bridge sequence
 
-1. Verify the drafted spatial/energy and all-time-bound modules in Actions and
+1. Verify the drafted spatial/energy, derivative and time-bound modules in Actions and
    audit their exact declarations. No full weak-solution predicate is implemented.
-2. Implement scalar/vector tests, derivative descent and the torus integral
+2. Implement scalar/vector tests, derivative regularity descent and the torus integral
    bridge; include a nonzero-at-zero divergence-free test as a useful example.
 3. Construct the test functionals, closed subspace `H` and weak-continuity
    interface; prove the actual integrability/representative lemmas.
@@ -158,8 +163,8 @@ in the correspondence record.
 ## 6. Pinned APIs inspected
 
 All links use mathlib revision `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
-Existence of these APIs is confirmed by source inspection. The spatial-energy
-adapters above are now DRAFT and await CI; the other proposed bridges remain OPEN.
+Existence of these APIs is confirmed by source inspection. The spatial-energy,
+derivative and time-bound adapters are DRAFT; the other proposed bridges remain OPEN.
 
 | Source | Relevant verified names or definitions |
 |---|---|

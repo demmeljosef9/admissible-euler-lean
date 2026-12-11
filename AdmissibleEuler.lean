@@ -3,5 +3,6 @@ module
 public import AdmissibleEuler.MatrixPerturbation
 public import AdmissibleEuler.PerpendicularDirection
 public import AdmissibleEuler.TorusEnergy
+public import AdmissibleEuler.TorusDerivative
 public import AdmissibleEuler.AllTimeBound
 public import AdmissibleEuler.EnergyBound

@@ -32,6 +32,8 @@ The complete mathematical differences are tracked in
 
 The new modules are DRAFT, pending the next Mac build:
 
+- `TorusDerivative.lean`: quotient projection, representative-independent
+  spatial derivative, and its actual derivative under smoothness.
 - `TorusEnergy.lean`: product torus volume, actual Euclidean-valued L² classes,
   squared-norm integrability and the kinetic-energy integral identities.
 - `AllTimeBound.lean`: derive weak lower semicontinuity and extend the energy
@@ -41,13 +43,17 @@ The new modules are DRAFT, pending the next Mac build:
 - `PerpendicularDirection.lean`: construct a perpendicular unit direction for
   d>1 and prove the normalized antisymmetric matrix identities from Lemma 4.
 
-The expanded audit lists 42 declarations: 35 helpers, six exported theorems,
+The expanded audit lists 50 declarations: 42 helpers, seven exported theorems,
 and the probability-measure instance. Only the earlier 20 are presently CHECKED.
-The six Challenge holes remain separate from the proof library.
+The seven Challenge holes remain separate from the proof library.
 
 ## Next mathematical work
 
-1. Compile and audit this candidate, fixing any type or proof errors.
+1. Compile and audit this candidate, fixing any type or proof errors. The
+   first continuation attempt failed during a mathlib Git fetch (HTTP/2 early
+   EOF), before Lean compilation. Its retry also failed connecting to GitHub. The
+   revised workflow uses job-scoped HTTP/1.1, bounded in-job retries and a cache
+   keyed to the exact dependency configuration.
 2. Define smooth tests and their descended derivatives, the solenoidal space,
    and the actual weak Euler equation, with the required equivalence proofs.
 3. Derive the almost-everywhere energy estimate from the measure-valued defect;
