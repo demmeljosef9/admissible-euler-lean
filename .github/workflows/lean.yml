@@ -29,14 +29,20 @@ jobs:
     env:
       LEAN_NUM_THREADS: '2'
       PYTHONDONTWRITEBYTECODE: '1'
+      GIT_HTTP_LOW_SPEED_LIMIT: '1'
+      GIT_HTTP_LOW_SPEED_TIME: '60'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          clean: false
       - name: Record source and check manuscript baseline
         shell: bash
         run: |
           set -euo pipefail
+          # Retain only Lake dependencies/builds in this dedicated runner workspace.
+          git reset --hard HEAD
+          git clean -ffdx -e .lake/
           mkdir -p verification
           git rev-parse HEAD > verification/commit.txt
           python3 scripts/check_project.py
