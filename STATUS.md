@@ -1,120 +1,98 @@
 # Formalization status
 
-Updated: 11 December 2026; latest completed check at 23:18 Berlin / 22:18 UTC.
+Updated: 11 December 2026, 23:43 UTC / 12 December, 00:43 Berlin.
 
-## Checked development
+## Verified checkpoint
 
-**The recovered continuation is checked:** code commit
-[`aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`](https://github.com/demmeljosef9/admissible-euler-lean/tree/aecf9b172c1ec5abd7a02b9c51bda975f17c4da2),
-[Mac ARM64 run 48886599137](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48886599137).
-The proof library and Solution compiled, Challenge compiled separately, and
-all 65 requested transitive axiom reports passed. The audit contains only
-`propext`, `Classical.choice` and `Quot.sound`.
+The latest complete build and axiom audit covers **93 declarations** at
+[`f746560d89fe9e8b33effe05ac411ebe9d5c1401`](https://github.com/demmeljosef9/admissible-euler-lean/tree/f746560d89fe9e8b33effe05ac411ebe9d5c1401),
+[Mac ARM64 run 48887589071](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48887589071).
+The library and Solution compiled, Challenge compiled separately, and the
+transitive axiom reports contain only `propext`, `Classical.choice` and
+`Quot.sound`. Challenge has eight intentional statement holes, excluded from
+all proof-completion claims. Original evidence is retained in
+[VERIFICATION.md](docs/VERIFICATION.md) and
+`docs/verification/2026-12-11-tests`.
 
-Checked modules cover the matrix/eigenpair package, perpendicular direction,
-actual torus and Euclidean L² energy, representative-independent spatial
-derivatives, quotient descent of continuity and compact bounds, and the
-all-time energy bound derived from weak continuity and a positive finite
-matrix-measure defect with the paper's trace bound. Singular moments are allowed.
-The 65 targets are 56 helper theorems, eight exports and one measure instance.
-Challenge has eight intentional statement holes and is separate from all proofs.
+Checked coverage includes the matrix/eigenpair argument, perpendicular
+vectors, the actual torus and Euclidean L² energy, quotient derivatives and
+regularity, smooth tests, genuine spatial integrability, the closed solenoidal
+space H, and the every-time energy bound from weak continuity and the positive
+measure defect. No zero-mean assumption is imposed; singular moments remain
+allowed. The source TeX and PDF are unchanged.
 
-Original logs and axiom reports are preserved in
-[VERIFICATION.md](docs/VERIFICATION.md), together with the earlier matrix milestone.
-The exact source TeX and PDF remain unchanged.
+**No numbered paper result is yet complete. The full existence theorem remains
+open.** All work stays in draft PR #1; no merge, release or registration has
+occurred.
 
-**No numbered lemma or theorem is complete.** The full weak Euler and subsolution
-predicates, the rough-subsolution construction, smoothing and localized
-oscillation analysis remain open. The source comparison and exact outstanding
-bridges are in [TEX_LEAN_CORRESPONDENCE.md](docs/TEX_LEAN_CORRESPONDENCE.md).
+## Integrated candidate and runner
 
-## Latest checked specification batch
+The current root imports and audit request contain **287 targets**. The 194
+additions beyond the fully audited checkpoint remain DRAFT as a package. They
+include actual weak Euler/subsolution definitions, derived time integrability,
+positive signed-matrix-measure bounds, the weighted Hilbert space, zero-deficit
+Euler, conditional geometric iteration, local convergence, preserved a.e.
+constraints and the actual distributional Euler limit. Localized potential
+and stress modules derive the genuine differential identities used in Lemma 4.
 
-The next checkpoint, `f746560d89fe9e8b33effe05ac411ebe9d5c1401`, passed
-[run 48887589071](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48887589071)
-on the same Mac runner: **93 declarations** passed the complete build and axiom
-audit, including all smooth tests, spatial integrals and solenoidal-space
-results described in the correspondence. The eight Challenge holes remain
-separate. Evidence is preserved in `docs/verification/2026-12-11-tests`.
+The last completed attempt,
+[run 48894167228](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48894167228)
+at `a8f1c5e5a1a2f07d7f97509dd76c5bbde6e78776`, reached Lean at 23:02 UTC.
+It compiled TensorContraction, TorusIntegration, TestSupport and LpOperator.
+Earlier attempts also compiled WeakPath, SolenoidalTopology and MeasurePairing.
+The operator-instance diagnostic now succeeds. Four modules still had proof
+elaboration/API errors: QuadraticForm, LocalizedPotential,
+MeasureDensityPairing and MeasurePositivity. Focused repairs, including a
+corresponding LocalizedStress normalization, are committed; none adds a
+mathematical premise.
 
-## Next integrated candidate
+The most recently observed job for
+[run 48897465774](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48897465774)
+was queued without assigned steps at 23:39 UTC. This is not compiler evidence.
+All Lean/Lake execution remains on the authorized Mac Actions runner. Local
+source/manuscript checks pass. Recheck the current branch head and its run
+before resuming; a newer preservation commit may supersede that queued run.
 
-The in-progress analytic batch adds 194 DRAFT targets beyond the checked
-93-target snapshot, taking the requested audit to 287:
+## Preserved candidates outside the root build
 
-- `WeakPath.lean`: derive compact-time norm bounds by Banach–Steinhaus and
-  strong measurability from weak continuity in a second-countable real Hilbert
-  space, using the Borel sigma algebra generated by balls.
-- `SolenoidalTopology.lean`: orthogonal projection proves the converse weak
-  inclusion; actual second-countability instances for L² and H discharge the
-  measurability theorem's space assumptions.
-- `QuadraticForm.lean`: actual L∞×L² multiplication operator, representative
-  identity, continuity and bounds of the quadratic spatial integral, and time
-  integrability on compact intervals and the half-line under a time cutoff.
-- `MeasurePairing.lean`: integrability against finite signed-measure variation,
-  genuine bounded linear test pairings and finite matrix contraction, and the
-  componentwise weak-measurability predicate on nonnegative time.
+Nine files contain **86 further theorem candidates**, not root-imported or
+included in the 287-target audit:
 
-The batch now also includes EulerTimeIntegrals, TestSupport, TensorContraction,
-TorusIntegration, MeasurePositivity, WeakEuler, Subsolution and WeightedEnergy.
-These draft actual Euler/subsolution predicates, the full transparent existence
-target (unproved), all Euler test-integrability bridges, the fundamental-cube
-measure identity, moment variation/zero-trace estimates, and the deficit
-identity and zero-deficit characterization. The source-space energy theorem
-specializes to IsSubsolution, but the full D2 time-integrability proof and the velocity-density pairing identity are also drafted in MomentTimeIntegrals and MeasureDensityPairing, adding 15 targets without new subsolution assumptions.
+| Module | Theorem candidates | Actual partial scope |
+|---|---:|---|
+| FourierTorus | 18 | Genuine Fourier approximation in ambient real Euclidean L², retaining frequency zero. |
+| WaveProfile | 18 | Exact phase, potential and cutoff-wave derivative expansions. |
+| ActivationTime | 3 | Positive activation time with small prefix deficit, and compact-interval mass capture. |
+| SubsolutionBlend | 14 | Convex combinations with actual signed moments and the covariance correction. |
+| DenseWeakContinuity | 4 | Continuity from bounded pairings on a dense set. |
+| WeakRepresentative | 4 | Reconstruction of one bounded weakly continuous representative and its initial value. |
+| TemporalPrimitive | 10 | Continuous scalar primitive derived from the half-line distributional identity. |
+| TimeSeparatedTests | 8 | Actual product tests and exact Euler residual factorization. |
+| FixedTestPairings | 7 | Integrability, primitive identification and the exact scalar Lipschitz estimate for the weighted limit. |
 
-The 123-target attempts compiled WeakPath, SolenoidalTopology and MeasurePairing,
-but the integrated audit has not run because QuadraticForm has a norm/topology
-instance elaboration failure. A narrow Mac diagnostic confirmed the normed
-structures exist; the next candidate selects their seminormed projections
-explicitly. Compiler diagnostics are temporary and will be removed once the
-instance issue is resolved. No mathematical bound or continuity premise was
-weakened. The new dependent modules await this compiler feedback.
+Their precise statement/proof differences and remaining premises are recorded
+in correspondence E30–E35 and G13–G15. Read-only mathematical/API review is not
+compilation. These files remain DRAFT. Additional in-progress work is not
+counted until frozen and preserved with its correspondence entry.
 
-The predicates are now DRAFT, with source-equivalence and well-posedness
-obligations still visible. Every PDE existence construction remains open. The runner is active; all Lean/Lake execution stays on the Mac.
-Development remains in draft PR #1. Comparator, author review and Palomar
-registration remain open.
+## Next mathematical and verification work
 
-The expanded candidate includes actual WeightedSpace (13 targets), ZeroDeficit
-(5), GeometricIteration (6), and LocalizedPotential (14). The zero-deficit
-subsolution implication keeps the same path and initial datum, while the
-geometric convergence theorem explicitly takes the still-open one-step
-estimates as hypotheses. LocalizedPotential proves genuine differential
-identities, including div Q = div z = 0, with the source normalization.
-No compact-support, stress-cancellation or oscillatory estimate is yet claimed.
-The preceding 176-target run 48891639659 was queued without runner pickup when
-this expanded snapshot was prepared; no new successful check is asserted.
+1. Obtain compiler feedback on the repaired 287-target base, repair concrete
+   failures, then run the full build and axiom audit at an exact commit.
+2. Integrate the preserved candidates in coherent batches. Complete the
+   actual torus integration-by-parts and smooth-solenoidal density bridge,
+   then specialize representative reconstruction to the Euler limit.
+3. Complete Lemma 1: solenoidal finite-dimensional approximation, Galerkin
+   evolution, global bounds and genuine signed-moment compactness.
+4. Complete Lemma 3: restart and splice, variable-scale smoothing, positivity,
+   weighted approximation and all seven simultaneous conclusions.
+5. Complete Lemma 4: quantitative cutoff-wave estimates, support and torus
+   gluing, oscillatory averaging and the exact source gain/cross-term bounds.
+6. Assemble Lemma 5 with rate `1−1/(128d)` and increment `3√D`, construct the
+   subsolution sequence, and discharge every input to the final limit proof.
 
-The subsequent limit batch adds WeightedLocal, WeightedConstraints,
-DefectEstimate, WeightedStability, LpOperator, LocalWeakStability and
-WeakLimitEquation. It drafts exact local L² convergence, a.e. solenoidality
-and energy control of the same ambient limit, decay of the actual moment
-error, and passage to the complete distributional Euler equation including
-the initial test term. The supplied subsolution sequence and its contraction
-estimates remain explicit hypotheses. A weakly continuous representative
-with the initial trace is still not constructed. LocalizedStress separately
-derives the exact div Z = −∂t z identity from smooth scalar potentials.
-Run 48892314598 was still queued with no assigned steps when this next
-snapshot was prepared. All additions beyond the 93-target checkpoint are
-DRAFT; this report records no new compiler success.
-
-The Mac resumed and run 48894167228 reached Lean at 23:02 UTC. Four new
-independent modules compiled; the operator-instance blocker is resolved.
-Targeted proof elaboration/API repairs are being compiled next. The latest
-complete audited checkpoint remains the 93-target snapshot above.
-
-The four failing modules now have focused elaboration repairs ready on the
-development branch. The 287-target verification remains pending; no new
-mathematical hypotheses were introduced to repair these compiler failures.
-
-## Preserved construction candidates
-
-Five additional files are frozen but not imported by the library root:
-FourierTorus (18 theorem candidates), WaveProfile (18), ActivationTime (3),
-SubsolutionBlend (14), and DenseWeakContinuity (4). Their 57 declarations are
-not part of the current 287-target audit. They cover genuine Fourier
-approximation, exact cutoff-wave expansions, activation/mass selection,
-measure-valued convex combinations and the dense-pairing continuity argument.
-Their precise partial scope and proof differences are recorded in correspondence
-entries E30–E31 and G13–G15. They await compilation after the current base.
+The final theorem must use one common path with the prescribed initial datum,
+actual weak continuity in H and the energy inequality at every nonnegative
+time. Comparator, remaining manuscript coverage, author review and Palomar
+release checks are still open. See [PLAN.md](docs/PLAN.md) and
+[TEX_LEAN_CORRESPONDENCE.md](docs/TEX_LEAN_CORRESPONDENCE.md).

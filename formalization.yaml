@@ -1,4 +1,4 @@
-version: "v0.10"
+version: "v0.11"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -37,11 +37,14 @@ status:
     and weighted deficit bridges, actual D2 time-integrability and the velocity-density moment pairing identity. The expanded candidate also realizes the weighted Hilbert space, proves the zero-deficit Euler implication, derives convergence from the explicit one-step estimates, and proves local divergence and stress-cancellation identities. The limit batch adds actual local L2 convergence, a.e. closed constraints and passage to the distributional Euler equation for a supplied converging subsolution sequence. Weak continuity of the limit remains open. The target proposition is unproved.
     No numbered source result is complete. The proof environment has no sorry;
     Challenge contains eight separate intentional holes.
-    Five further modules with 57 theorem candidates are preserved but not
+    Nine further modules with 86 theorem candidates are preserved but not
     imported or audited: actual Fourier approximation, cutoff-wave expansions,
     activation-time selection, convex combinations of signed-measure
-    subsolutions, and continuity from bounded dense-test pairings. Their scope
-    and remaining obligations are explicit in correspondence E30–E31/G13–G15.
+    subsolutions, continuity from bounded dense-test pairings, reconstruction
+    of a weakly continuous representative, scalar primitives derived from the
+    half-line weak identity, actual separated Euler tests and continuous
+    primitive representatives of the weighted limit's pairings. Their scope
+    and remaining obligations are explicit in correspondence E30–E35/G13–G15.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
