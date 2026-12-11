@@ -6,19 +6,20 @@ admissible weak solutions for the incompressible Euler equations**,
 
 ## Current scope
 
-The current checked snapshot has **65 audited declarations**, covering the
+The current checked snapshot has **93 audited declarations**, covering the
 matrix/eigenpair arguments, actual torus and Euclidean L² energy, spatial
 quotient derivatives and regularity, perpendicular directions, and the all-time
-energy estimate derived from the positive measure defect and trace bound.
+energy estimate derived from the positive measure defect and trace bound, plus
+smooth tests, genuine spatial integrability and the closed solenoidal space.
 The Mac build, separate Challenge build and transitive axiom audit passed at
-`aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`.
+`f746560d89fe9e8b33effe05ac411ebe9d5c1401`.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 
-The next integrated candidate adds smooth tests with nonzero initial values,
-genuine spatial-integrability results, and the closed solenoidal Hilbert space.
-Those 28 new declarations are DRAFT until their Mac verification completes.
-No numbered lemma or theorem is complete; Euler existence remains open.
+The next candidate adds weak-path bounds and measurability, actual velocity-space
+separability, continuity and time integrability of the quadratic term, and
+signed-measure test pairings. Those 30 additions remain DRAFT pending their
+123-target build and audit. No numbered source result is complete.
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)

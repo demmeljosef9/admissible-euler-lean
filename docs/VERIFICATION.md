@@ -1,3 +1,28 @@
+# Latest checked test and solenoidal batch
+
+Commit [`f746560d89fe9e8b33effe05ac411ebe9d5c1401`](https://github.com/demmeljosef9/admissible-euler-lean/tree/f746560d89fe9e8b33effe05ac411ebe9d5c1401)
+passed [Mac run 48887589071](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48887589071),
+job `150345392414`, at 22:18 UTC / 23:18 Berlin on 11 December 2026.
+The manuscript integrity, full proof build, separate Challenge and all **93**
+axiom reports passed; only the standard three permitted axioms occur.
+
+Five original evidence files are preserved unchanged under
+[`verification/2026-12-11-tests`](verification/2026-12-11-tests):
+`commit.txt`, `build.txt`, `challenge.txt`, `axioms.txt`, `axioms.json`.
+Artifact `16575311361` matched its downloaded SHA-256
+`31e8fdcde8d0cfdbfb1e7a6478d809f342b8ccda9a6903bc15df2857046abaf2`.
+The preceding run compiled SpatialIntegrals and Solenoidal and identified two
+elaboration errors in the SmoothTests cutoff proof. Explicit filter use and
+qualification of the derivative definition repaired them without changing the
+statement. The successful run includes all 28 additions to the 65-target
+checkpoint below.
+
+The new 123-target candidate adds WeakPath, SolenoidalTopology, QuadraticForm
+and MeasurePairing. Its 30 additions remain DRAFT until separately checked.
+No numbered theorem or lemma is complete, and no Comparator run is claimed.
+
+---
+
 # Current checked continuation
 
 Code commit [`aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`](https://github.com/demmeljosef9/admissible-euler-lean/tree/aecf9b172c1ec5abd7a02b9c51bda975f17c4da2)

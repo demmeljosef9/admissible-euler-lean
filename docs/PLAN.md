@@ -89,19 +89,23 @@ of isolated algebra exercises that does not reduce a main-theorem dependency.
 
 ## Current continuation and next obligations
 
-The 65-declaration snapshot at `aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`
-is CHECKED, including the actual signed-measure defect energy estimate.
-The new SmoothTests, SpatialIntegrals and Solenoidal batch adds 28 DRAFT targets:
-test derivatives and cutoffs preserving the initial endpoint, real spatial
-integrability, and the closed solenoidal Hilbert space with weak inclusion.
+The 93-declaration snapshot at `f746560d89fe9e8b33effe05ac411ebe9d5c1401`
+is CHECKED. It includes actual signed-measure defect energy estimates, smooth
+tests preserving the initial endpoint, real spatial integrability and the
+closed solenoidal Hilbert space with weak inclusion.
 
-Next derive local norm bounds and strong measurability from weak continuity,
-then time integrability of both actual Euler terms. Define the weak equation
-only with these well-posedness obligations visible. The full subsolution
-requires finite signed-measure pairings and weakly measurable time families.
-The energy implication then specializes to Definition 2 to close Lemma 2.
-The rough-subsolution, smoothing, localized perturbation and final convergence
-construction remain the main dependencies; none is replaced by an assumption.
+The next 30-target DRAFT batch supplies weak-path bounds and measurability,
+actual velocity-space separability and the reverse weak-topology bridge,
+quadratic-functional continuity and time-integrability machinery, and genuine
+finite signed-measure test pairings. Compile these, then specialize both Euler
+time-integral terms to the real smooth tests. Close the compact-support and
+coordinate-contraction conventions, and implement the full weak predicate.
+
+For D2, prove variation bounds for positive moment measures and derive
+measurability/integrability for time-varying tests from the source hypotheses.
+The checked energy implication then specializes to Definition 2 to close
+Lemma 2. Galerkin construction, smoothing, localized perturbations and final
+convergence remain the main dependencies; none is replaced by an assumption.
 
 ## Analytical dependency audit
 

@@ -11,3 +11,7 @@ public import AdmissibleEuler.MeasureEnergy
 public import AdmissibleEuler.SmoothTests
 public import AdmissibleEuler.SpatialIntegrals
 public import AdmissibleEuler.Solenoidal
+public import AdmissibleEuler.WeakPath
+public import AdmissibleEuler.SolenoidalTopology
+public import AdmissibleEuler.QuadraticForm
+public import AdmissibleEuler.MeasurePairing

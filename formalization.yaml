@@ -1,11 +1,11 @@
-version: "v0.5"
+version: "v0.6"
 project:
   name: "Admissible Euler in Lean"
   description: >-
     In-progress formalization of global existence of admissible weak solutions
     to incompressible Euler on the torus. The current formal target is only
     supporting matrix arguments in Lemma 4, checked torus/L2 and measure-defect
-    energy arguments, and draft smooth tests, spatial integrals and solenoidal space; the main existence theorem remains open.
+    energy arguments, and checked smooth tests, spatial integrals and solenoidal space; the main existence theorem remains open.
   authors:
     - "Josef Demmel"
   license: "LicenseRef-Pending-Release-Decision"
@@ -26,14 +26,14 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The matrix, torus, quotient-derivative, regularity, perpendicular-direction
-    and measure-defect energy modules passed Mac run 48886599137 at commit
-    aecf9b172c1ec5abd7a02b9c51bda975f17c4da2. All 65 audit targets passed:
-    56 helpers, eight exported statements and one measure instance.
-    SmoothTests, SpatialIntegrals and Solenoidal add 28 DRAFT targets
-    (93 total requested). No numbered source result is complete.
-    The proof library and Solution have no sorry; the separate Challenge has
-    eight intentional holes. See docs/VERIFICATION.md and the correspondence.
+    The 93-target snapshot at f746560d89fe9e8b33effe05ac411ebe9d5c1401 passed
+    Mac run 48887589071, including the smooth tests, spatial integrals and
+    closed solenoidal space. The next 30 targets are DRAFT: weak-path bounds
+    and measurability, actual velocity-space separability and weak-topology
+    equivalence, quadratic-functional continuity/time integrability, and
+    genuine finite signed-measure pairings. The requested audit totals 123.
+    No numbered source result is complete. The proof environment has no sorry;
+    Challenge contains eight separate intentional holes.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -54,7 +54,7 @@ fidelity:
   divergences: >-
     The matrix, torus/L2, time-bound, derivative and measure-defect arguments are
     checked. Smooth tests, spatial integrability and the closed solenoidal
-    Hilbert space are drafted. The identities are
+    Hilbert space are checked. The identities are
     stated for arbitrary index types, with finiteness for trace and quadratic forms;
     they specialize to the paper's real d-by-d matrices. The frozen-background
     identity cancels an added/subtracted reference stress. The positivity proof
@@ -74,11 +74,14 @@ fidelity:
     initial values. Derivative bounds and spatial integrability are derived.
     H is the closed intersection of distributional-test kernels, with no
     zero-mean condition. Full test-class and time-integrability bridges,
-    and every PDE construction, remain open. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    and every PDE construction, remain open. The new candidate derives compact
+    norm bounds and strong measurability from weak continuity, proves actual
+    velocity-space separability and weak-topology equivalence, and supplies
+    quadratic time-integral bounds and genuine signed-measure test pairings. See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; 65-declaration continuation compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; 93-declaration continuation compiled and axiom-audited"
   reviewers: []
-  notes: "All 65 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 93 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:

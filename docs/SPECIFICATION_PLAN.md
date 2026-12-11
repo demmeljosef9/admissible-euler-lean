@@ -1,13 +1,13 @@
 # Spatial foundation and proposed interface for Definition 1
 
-**Spatial/measure-energy foundation CHECKED; test and solenoidal continuation DRAFT.**
+**Spatial/measure-energy foundation CHECKED; test and solenoidal continuation CHECKED.**
 `TorusEnergy`, `TorusDerivative` and `TorusRegularity` implement spatial spaces,
 energy and descended spatial derivatives with continuity and compact bounds.
 `MeasureEnergy` derives energy bounds from genuine signed-measure defects.
-The 65-target snapshot passed Mac CI. SmoothTests, SpatialIntegrals and Solenoidal add 28 DRAFT targets; the full weak Euler predicate and time-integrability bridges remain OPEN.
+The 65-target snapshot passed Mac CI. SmoothTests, SpatialIntegrals and Solenoidal passed the 93-target snapshot; the full weak Euler predicate and time-integrability bridges remain OPEN.
 This concerns Definition 1 and Theorem 1 at the recorded `paper/main.tex` baseline.
 
-## Implemented continuation awaiting its own CI
+## Implemented specification continuation
 
 `SmoothTests.lean` now implements the scalar/vector predicates below, actual
 `timeDerivative`, `spatialDivergence`, cutoff inheritance, and a smooth test
@@ -16,7 +16,7 @@ spatial integrability of both Euler terms and independence of a.e.
 representatives. `Solenoidal.lean` implements the Riesz-gradient functional,
 its integrable distributional formula, the kernel-intersection space H,
 closedness/completeness and weak inclusion into ambient L².
-These 28 new declarations are DRAFT; the later proposed steps below remain
+These 28 declarations are CHECKED at `f746560d`; the later proposed steps below remain
 requirements until the corresponding implementation is checked. In particular,
 time integrability, the reverse weak-topology bridge, full test-class
 interpretation and the initial trace argument remain OPEN.
@@ -192,3 +192,14 @@ derivative and time-bound adapters are DRAFT; the other proposed bridges remain 
 | [VectorMeasure/WithDensity.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/VectorMeasure/WithDensity.lean) | `Measure.withDensityᵥ`, `withDensityᵥ_apply`, `WithDensityᵥEq.congr_ae`; integrability is required for the set-integral formula. |
 | [Spaces/WeakDual.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Topology/Algebra/Module/Spaces/WeakDual.lean) | `WeakSpace`, `toWeakSpace`, `toWeakSpaceCLM`; evaluation topology comes from `WeakBilin`. |
 | [ContDiff/Defs.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Analysis/Calculus/ContDiff/Defs.lean) | `ContDiff`/`ContDiffOn` with index `ℕ∞ω`; explicit distinction between smooth `∞` and analytic `ω`. |
+
+## Current time-analysis and moment-pairing candidate
+
+The next 30-target DRAFT batch implements weak-path compact norm bounds and
+strong measurability, actual L²/H second countability, equivalence of the two
+weak topologies via orthogonal projection, and actual quadratic-functional
+continuity and time integrability. MeasurePairing supplies finite signed-entry
+continuous-test integrals and the componentwise a.e. weak-measurability predicate.
+Their detailed source differences are E13–E15 and R8–R9 in the correspondence.
+Time-integrability specialization, the full equation and initial-trace bridge
+remain open; these new sources are not covered by the 93-target verification.
