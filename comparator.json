@@ -1,7 +1,10 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["AdmissibleEuler.stress_cancellation"],
+  "theorem_names": [
+    "AdmissibleEuler.stress_cancellation",
+    "AdmissibleEuler.rank_one_perturbation_posDef"
+  ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

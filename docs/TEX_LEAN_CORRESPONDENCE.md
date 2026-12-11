@@ -60,7 +60,7 @@ claims that a Lean representation or conversion theorem already exists.
 | C6 | `E[v] = (1/2)∫ |v|²`; admissibility is `E[u(t)] ≤ E[u₀]` for every `t ≥ 0`. | Energy must use the Euclidean vector norm and correct spatial measure. This is not the stronger two-time inequality `E[u(t)] ≤ E[u(s)]` for all `s < t`. |
 | C7 | `V_t` is a weakly measurable family of finite symmetric matrix-valued measures; positivity and trace bounds are initially almost everywhere in time. | Component measures or a vector-measure representation must carry the actual pairing, positivity and trace semantics. Replacing `V_t` by a density requires proof and is not an allowed initial simplification. |
 | C8 | `D(v)=∫₀∞ e⁻ᵗ(E[u₀]−E[v(t)])dt`; `‖v‖ₑ²=∫₀∞ e⁻ᵗ‖v(t)‖₂²dt`. | Weighted measure, integrability and norm identifications pending. When generalized energy is `E[u₀]`, `D(v)=E[u₀]−(1/2)‖v‖ₑ²`. |
-| C9 | Matrix positivity is quadratic-form positivity; `(A)_sym=(A+Aᵀ)/2`. | The first helper module defines `symmPart`, `reynoldsStress`, `velocityIncrement` and `momentIncrement` by the displayed source formulas. Its statements have been compared statically; compilation is pending. Positivity and the later matrix-norm inequalities are not implemented by these definitions. |
+| C9 | Matrix positivity is quadratic-form positivity; `(A)_sym=(A+Aᵀ)/2`. | The helper module defines `symmPart`, `reynoldsStress`, `velocityIncrement` and `momentIncrement` by the displayed source formulas. It uses `Matrix.PosSemidef` and `Matrix.PosDef`; over `ℝ`, their Hermitian/quadratic-form conditions have the source's symmetric/positive meaning. The half-bound is stated pointwise on quadratic forms. Static statement comparison is complete; compilation and the later matrix-norm inequalities remain pending. |
 
 ## Principal source inventory
 
@@ -77,7 +77,7 @@ pending; no equivalence with an unspecified future Lean statement is asserted.
 | L1 | `existence-sub`, line 201 | For every `u₀ ∈ H` and `Ē ≥ E[u₀]`, a subsolution with initial datum `u₀` and generalized energy `Ē`. | Galerkin construction and compactness pending. | OPEN |
 | L2 | `properties-sub`, line 230 | Every subsolution of generalized energy `Ē` satisfies `E[v(t)] ≤ Ē` at every time. | Almost-everywhere bound plus weak lower semicontinuity pending. | OPEN |
 | L3 | `deficite-smoothing`, line 248 | From `D(v)>0`, obtain one `a>0`, one compact `I ⊂ (a,∞)` and one subsolution `(w,W)` satisfying all seven conclusions below. | Variable-scale smoothing and its measure formulation pending. | OPEN |
-| L4 | `local-oscillations`, line 343 | From continuous `w,W` and positive definite `R=W−w⊗w` on `[b,c]×Tᵈ`, obtain smooth perturbations compactly supported in `(b,c)×Tᵈ`, satisfying the linear equations, zero integrated trace, strict remaining positivity and both quantitative bounds below. | Step A and frozen-background algebraic identities drafted below; Steps A–D and the full lemma remain open. | OPEN |
+| L4 | `local-oscillations`, line 343 | From continuous `w,W` and positive definite `R=W−w⊗w` on `[b,c]×Tᵈ`, obtain smooth perturbations compactly supported in `(b,c)×Tᵈ`, satisfying the linear equations, zero integrated trace, strict remaining positivity and both quantitative bounds below. | Step A identities and positivity for a supplied unit eigenvector, plus the frozen-background equality, are drafted below. The maximal eigendirection and complete Steps A–D remain open. | OPEN |
 | L5 | `convex-integration-step`, line 448 | One successor subsolution with `D(v_{q+1}) ≤ (1−1/(128d))D(v_q)` and `‖v_{q+1}−v_q‖ₑ ≤ 3√D(v_q)`, with the same datum and generalized energy. | Integration of L3 and L4 pending; the `D=0` case must also be covered. | OPEN |
 
 ### Quantitative conclusions retained verbatim in meaning
@@ -103,7 +103,7 @@ or a literature citation from being mistaken for completion of an analytical ste
 | P3a | L3, continuation and convex combination | Choose `a`; restart L1 at `v(a)`; glue at the common trace; prove the convex-combination defect formula and uniform energy slack. | OPEN |
 | P3b | L3, variable-scale convolution | Interpret convolution of `V_t` as measures; justify derivatives distributionally, continuity at `a`, the symmetric correction and identity-matrix shift. | OPEN |
 | P3c | L3, estimates | Prove positivity, strong weighted convergence and deficit control; make the time-average norm limit explicit using the needed differentiation/integration theorem; choose `θ`, then `h`, then `I`. | OPEN |
-| P4a | L4 Step A, `eq:barzdef`, `reynoldscorr` | Exact rank-one stress identity, eigenvector choice and positive half-bound. The identity alone does not supply the spectral or positivity assertions. | OPEN; algebraic helpers DRAFT |
+| P4a | L4 Step A, `eq:barzdef`, `reynoldscorr` | Exact rank-one identity and half-bound/positive definiteness for a supplied unit eigenvector are drafted. Choosing a maximal eigendirection and the associated trace estimate remain open. | OPEN; algebra and conditional positivity helpers DRAFT |
 | P4b | L4 Step B, `eq:traceest`, `eq:reynoldsboundbelow` | Finite local partition and uniform estimates, with cuboids fixed before frequency. | OPEN; equality-only helper DRAFT |
 | P4c | L4 Step C and start of D | Orthogonal unit direction using `d>1`; cutoffs with the weighted mass bound; localized potential; exact PDE identities; zero trace integral; smooth gluing on the torus. | OPEN |
 | P4d | L4 Step D, `eq:zasympt` | Uniform `O(1/N)` estimates with constants independent of `N`; cosine averaging; simultaneous positivity, energy gain and cross-term estimate. | OPEN |
@@ -114,13 +114,15 @@ or a literature citation from being mistaken for completion of an analytical ste
 | U3 | Introduction, limitations | The constructed solution has `E[u(t)]=E[u₀]` for almost every time. | OPEN; should follow from weighted convergence and vanishing deficit, with the representative bridge |
 | U4 | Introduction, weak–strong uniqueness discussion | A global smooth solution leaves the construction inactive; there is no conflict with uniqueness. | OPEN; requires the relevant uniqueness/zero-deficit argument |
 
-### Actual first helper declarations
+### Actual helper declarations
 
 Module: `AdmissibleEuler/MatrixPerturbation.lean`. Every name in this table has
-namespace prefix `AdmissibleEuler.MatrixPerturbation.`. These are **DRAFT**:
-their definitions and algebraic statements have been compared with the source,
-but Actions compilation and transitive axiom checks are pending. No spectral,
-positivity, normed-space or PDE construction is asserted by this module.
+namespace prefix `AdmissibleEuler.MatrixPerturbation.`. All fifteen declarations
+are **DRAFT**: their definitions, algebraic statements and supplied-eigenvector
+positivity statements have been compared with the source, but Actions compilation
+and transitive axiom checks are pending. The initial workflow checks an earlier
+snapshot; it must not be used as evidence for later additions. The module does
+not choose a maximal eigenvector or construct a localized PDE perturbation.
 
 | Declaration | Exact coverage / source relationship |
 |---|---|
@@ -133,6 +135,20 @@ positivity, normed-space or PDE construction is asserted by this module.
 | `trace_outer_self` | `tr(n⊗n)=∑ᵢ nᵢ²`; an explicit coordinate consequence of the preceding identity. |
 | `trace_reynoldsStress_perturbation` | Added helper consequence of `reynoldscorr`: trace changes by `−r²(n·n)`. |
 | `trace_reynoldsStress_perturbation_unit` | The same trace identity when `n·n=1`, giving exact change `−r²`. This hypothesis does not assert existence of a unit eigenvector. |
+| `outer_self_mulVec` | `(n⊗n)x=(n·x)n`, for a finite index type; identifies the actual rank-one action. |
+| `quadratic_outer_self` | `x·((n⊗n)x)=(n·x)²`; identifies its quadratic form without using a function-space norm. |
+| `eigenvector_quadratic_le` | From `R.PosSemidef`, `n·n=1` and `Rn=λn`, derive `λ(n·x)² ≤ x·Rx` for every `x`. The domination estimate is a conclusion, not an assumed hypothesis. |
+| `rankOne_sub_half_quadratic` | Under the same assumptions and `r² ≤ λ/2`, derive `(1/2)x·Rx ≤ x·((R−r²n⊗n)x)` for every `x`. This is the source's quadratic-form half-bound, generalized to semidefinite `R` and any supplied unit eigenvector. |
+| `rankOne_sub_posDef` | With `R.PosDef`, the supplied unit eigenvector and `r² ≤ λ/2`, prove `(R−r²n⊗n).PosDef`. |
+| `reynoldsStress_perturbation_posDef` | Apply that result to the actual `R=W−w⊗w` and the actual increments from `eq:barzdef`, using `reynoldsStress_perturbation`. |
+
+The corresponding `Solution.lean` exports are
+`AdmissibleEuler.stress_cancellation` and
+`AdmissibleEuler.rank_one_perturbation_posDef`. They respectively expose the
+expanded cancellation formula and the supplied-unit-eigenvector positive-definite
+rank-one update, for separate Challenge/Solution comparison. Their assumptions
+match the actual helpers above. Both wrappers are **DRAFT** and add no further
+mathematical coverage; neither is the main Euler theorem.
 
 ## Difference and proof-expansion record
 
@@ -143,11 +159,13 @@ obligations; their verification must be updated after actual code is reviewed.
 
 | ID | Source / Lean location | Difference and mathematical effect | Justification and verification |
 |---|---|---|---|
-| R1 | P4a / `AdmissibleEuler/MatrixPerturbation.lean` | Coordinate vectors use `ι → ℝ`, outer products use `Matrix.vecMulVec`, symmetry uses transpose, and finite dot products use `dotProduct`. These are the source's coordinate formulas, with no analytic norm claim. | Actual definition bodies and the specialization `ι := Fin d` compared statically. Finiteness is required only for the trace/dot-product lemmas. Actions verification pending. |
+| R1 | P4a / `AdmissibleEuler/MatrixPerturbation.lean` | Coordinate vectors use `ι → ℝ`, outer products use `Matrix.vecMulVec`, symmetry uses transpose, and finite dot products use `dotProduct`. These are the source's coordinate formulas, with no analytic norm claim. | Actual definition bodies and the specialization `ι := Fin d` compared statically. Trace, matrix-vector action and quadratic-form helpers require a finite index type; entrywise identities do not. Actions verification pending. |
 | G1 | Equation `reynoldscorr` / `AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation` | The identity is stated for arbitrary index type and arbitrary `W`, without source positivity/symmetry hypotheses or `d>1`. This is a stronger helper; specialization recovers the source identity (`L ⇒ P`). | Entrywise polynomial expansion agrees with the equality. Static source comparison passed; compilation/axioms pending. Neither the whole Step A nor L4 is thereby proved. |
 | G2 | Equality in `eq:reynoldsboundbelow` / `reynoldsStress_frozen_perturbation` in the same namespace | Cancel the source's separately added/subtracted frozen stress and use `R−r²n⊗n+2r((wBar−w)⊗n)_sym`. Adding/subtracting that same frozen stress recovers the source equality. The source's inequality remains entirely open. | Both directions for the algebraic reformulation follow by matrix addition/cancellation; actual entrywise formula compared statically. No symmetry, positivity or closeness estimate is assumed or proved here. Compilation pending. |
+| G3 | P4a half-bound and strict positivity / `rankOne_sub_half_quadratic`, `rankOne_sub_posDef`, `reynoldsStress_perturbation_posDef` | Make the paper's already chosen unit eigenvector and eigenvalue explicit hypotheses. The half-bound also holds for semidefinite `R` and any eigendirection, not just a maximal one. Specializing to the source's positive definite matrix and maximal pair recovers these source conclusions (`L ⇒ P` for this conditional step). This is not an existence theorem for that pair or the whole Step A. | The assumptions `n·n=1`, `Rn=λn`, `r²≤λ/2` were inspected. The quadratic domination estimate is derived by `eigenvector_quadratic_le`, not assumed. Real Hermitian matrices give the source symmetry; the pointwise quadratic inequality states the source matrix order. Static comparison passed; compilation/axioms pending. |
 | E1 | P4a / the symmetry and trace helpers listed above | Expand implicit symmetry/trace calculations into named lemmas; add the explicit general and unit-direction trace reductions as helper consequences of the same identity. | Same algebraic argument. Finite-index assumptions and the unit hypothesis were inspected. No additional substantive paper theorem is claimed. Compilation/axioms pending. |
 | E2 | P1, P3b, P3c, P6 / no Lean declarations yet | Expand compactness, measure convolution, time differentiation and representative-selection steps compressed in the paper. These are formalization obligations, not findings that the paper is wrong. | Exact theorem choices and any replacement arguments must be recorded when implemented. No unproved analytical premise may close T1. |
+| E3 | P4a's one-sentence positivity argument / `outer_self_mulVec`, `quadratic_outer_self`, `eigenvector_quadratic_le` | Expand the argument by testing positivity on `x−(n·x)n`, using the actual symmetry and eigenvector identity, and then subtracting the rank-one quadratic form. This supplies a direct proof of the half-bound without first constructing a whole eigenbasis. | Mathematical derivation reviewed statically. All finite-index, symmetry, unit and eigenvector assumptions are visible. No new positivity premise equivalent to the desired conclusion is introduced; compiler/axiom checks pending. |
 
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include

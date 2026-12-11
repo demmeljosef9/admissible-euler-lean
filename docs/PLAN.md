@@ -47,15 +47,21 @@ It targets Lemma 4 Step A in namespace `AdmissibleEuler.MatrixPerturbation`:
 
 The draft also supplies the frozen-background equality from Step B, self-outer
 and symmetric-part symmetry, the sum-of-squares trace identity, and general/unit
-direction trace reductions. The full actual declaration inventory is in the
-correspondence record. These helpers have a static source comparison; compiler
-and axiom checks are still pending.
+direction trace reductions. Six further helpers identify the rank-one action
+and quadratic form, derive `λ(n·x)² ≤ x·Rx` from positivity and an actual supplied
+unit eigenvector, and prove the half-bound and strict positivity under
+`r² ≤ λ/2`. The domination estimate is proved rather than supplied as a premise.
 
-The complete Step A additionally needs the spectral choice and the positive
-half-bound. Any half-bound proved under an explicitly supplied unit eigenvector
-must be recorded with those hypotheses; it does not prove that the required
-eigenvector exists. The current module makes no positivity claim. Initial proof
-drafts are awaiting Actions, not already verified.
+These fifteen declarations have a static source comparison; compiler and axiom
+checks are still pending for this snapshot. The complete Step A still needs the
+existence/choice of a maximal unit eigenvector and the maximal-eigenvalue trace
+estimate. The conditional positivity helpers do not establish that choice.
+The full actual declaration inventory and exact hypotheses are in the
+correspondence record. Initial proof drafts are awaiting Actions, not already
+verified, and a run on an earlier snapshot does not check the six additions.
+The two initial comparator exports are `AdmissibleEuler.stress_cancellation`
+and `AdmissibleEuler.rank_one_perturbation_posDef`; these transparent wrappers
+cover the same two helper statements and remain DRAFT as well.
 
 After this helper is checked, develop the specification and analytical
 interfaces alongside the spectral/localization part of L4. Avoid a long chain
@@ -66,8 +72,8 @@ of isolated algebra exercises that does not reduce a main-theorem dependency.
 Audit against the project's pinned mathlib revision. For each item, locate an
 exact declaration and test a small adapter, or record the precise missing
 statement to prove. The table lists required mathematics; **it does not assert
-that any of it is absent from mathlib**. No availability conclusion has yet
-been established by this document.
+that any of it is absent from mathlib**. The two inspected starting points below
+establish concrete library leads, not completion of their project adapters.
 
 | Priority | Needed interface | Where it is needed / what must be verified |
 |---|---|---|
@@ -85,6 +91,26 @@ Start the audit of A0–A2 early: they determine the definitions and expose the
 largest interface risks before extensive downstream proof work. Reuse precise
 mathlib theorems where available; prove adapters once. Do not encode missing
 compactness or PDE constructions as new axioms or assumptions of the final result.
+
+### Two concrete library starting points
+
+At pinned mathlib revision `065356127b1dc0016f66b7283ce0ce2c4055aa55`, source
+inspection confirms these APIs. No local Lean execution or project adapter
+verification has been performed for them.
+
+1. [L2Space.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/Function/L2Space.lean)
+   supplies the inner-product structure on `Lp E 2 μ`, including
+   `MeasureTheory.L2.innerProductSpace`, `MeasureTheory.L2.inner_def` and
+   `MeasureTheory.L2.integrable_inner`. First investigate
+   `E := EuclideanSpace ℝ (Fin d)` with the actual torus measure; then define the
+   solenoidal subspace and identify its kinetic energy with half the squared
+   Hilbert norm.
+2. [Spaces/WeakDual.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Topology/Algebra/Module/Spaces/WeakDual.lean)
+   supplies `WeakSpace ℝ H`, `toWeakSpace`, `toWeakSpaceCLM` and the weak topology
+   through evaluation on continuous linear functionals. Use this to investigate
+   `C_w` and prove the needed equivalence with continuous Hilbert pairings.
+   `WeakDual` itself represents the weak-star topology on the dual, so it must
+   not be substituted for `WeakSpace` without an explicit identification.
 
 ## Main proof assembly
 

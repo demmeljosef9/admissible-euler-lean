@@ -4,9 +4,11 @@ Updated: 11 December 2026.
 
 ## Current milestone
 
-The supplied source is preserved, a first matrix-algebra module is written,
-and the separate Palomar Challenge/Solution target is equation `reynoldscorr`
-from Lemma 4. The initial Actions build and axiom checks are pending.
+The supplied source is preserved. The matrix module now contains the
+cancellation identities and the rank-one positivity argument from Step A,
+assuming a supplied unit eigenvector. The separate Palomar Challenge/Solution
+targets are equation `reynoldscorr` and that positivity conclusion.
+The Actions build and axiom checks are pending.
 
 No complete numbered lemma or theorem of the paper is claimed formalized.
 The main Euler statement and its analytical definitions are not yet encoded
@@ -17,7 +19,7 @@ plan and correspondence report.
 
 1. Run and inspect the first Mac ARM64 Actions build and explicit axiom audit.
 2. Resolve any compiler errors before marking the first matrix results checked.
-3. Prove the rank-one positivity estimate and connect it to the matrix identity.
+3. Check the rank-one positivity proof and supply the maximal eigenvector choice.
 4. Settle the mathematical representations for the torus, Euclidean energy,
    weak continuity, test functions, and matrix-valued measures.
 5. Continue the analysis dependency inventory for Lemmas 1 and 3.

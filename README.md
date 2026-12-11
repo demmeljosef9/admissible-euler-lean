@@ -6,8 +6,9 @@ admissible weak solutions for the incompressible Euler equations**,
 
 ## Current scope
 
-Development has started. The first target is the matrix cancellation and
-associated identities in Lemma 4 of the paper. The initial code is awaiting
+Development has started. The first targets are the matrix cancellation,
+associated identities, and rank-one positivity argument in Lemma 4, assuming
+a supplied unit eigenvector. The initial code is awaiting
 GitHub Actions verification. The Euler existence theorem remains open.
 
 - [Current status](STATUS.md)

@@ -4,7 +4,8 @@ project:
   description: >-
     In-progress formalization of global existence of admissible weak solutions
     to incompressible Euler on the torus. The current formal target is only
-    the matrix cancellation in Lemma 4; the main existence theorem remains open.
+    the matrix cancellation and rank-one positivity in Lemma 4, assuming a
+    supplied unit eigenvector; the main existence theorem remains open.
   authors:
     - "Josef Demmel"
   license: "LicenseRef-Pending-Release-Decision"
@@ -25,9 +26,10 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Initial matrix-algebra module written; compilation and axiom audit pending.
-    No complete numbered result is claimed formalized. Challenge covers one
-    supporting identity only. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    Initial matrix-algebra and rank-one positivity module written;
+    compilation and axiom audit pending.
+    No complete numbered result is claimed formalized. Challenge covers two
+    supporting results only. See docs/TEX_LEAN_CORRESPONDENCE.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -46,11 +48,12 @@ automation:
   notes: "Human project direction by Josef Demmel. No human statement review of the generated Lean has yet been recorded."
 fidelity:
   divergences: >-
-    Only supporting algebra is implemented so far. The matrix identities are
-    stated for arbitrary index types, with finiteness added only for trace;
+    Only supporting matrix arguments are implemented so far. The identities are
+    stated for arbitrary index types, with finiteness for trace and quadratic forms;
     they specialize to the paper's real d-by-d matrices. The frozen-background
-    identity cancels an added/subtracted reference stress. No positivity or PDE
-    conclusion is yet claimed. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    identity cancels an added/subtracted reference stress. The positivity proof
+    uses a supplied unit eigenvector; maximal eigenvector selection and every
+    PDE construction remain open. See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
   status: "AI-reviewed source correspondence; compiler verification pending"
   reviewers: []
@@ -63,4 +66,9 @@ alignment:
       module: "Solution"
       status: "written; awaiting compiler verification"
       note: "Exact algebraic identity with symmetric part and stress expanded; supporting result only."
+    - source: "Lemma 4, Step A, positive-definiteness assertion after reynoldscorr"
+      lean: "AdmissibleEuler.rank_one_perturbation_posDef"
+      module: "Solution"
+      status: "written; awaiting compiler verification"
+      note: "Proved for any supplied unit eigenvector in the half-eigenvalue range; choosing the maximal one remains open."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

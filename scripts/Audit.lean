@@ -5,6 +5,7 @@ import Solution
 /-! Audit the proved environment only. Challenge is intentionally absent. -/
 
 #print axioms AdmissibleEuler.stress_cancellation
+#print axioms AdmissibleEuler.rank_one_perturbation_posDef
 #print axioms AdmissibleEuler.MatrixPerturbation.outer_self_symmetric
 #print axioms AdmissibleEuler.MatrixPerturbation.symmPart_symmetric
 #print axioms AdmissibleEuler.MatrixPerturbation.momentIncrement_symmetric
@@ -14,3 +15,9 @@ import Solution
 #print axioms AdmissibleEuler.MatrixPerturbation.trace_outer_self
 #print axioms AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation
 #print axioms AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation_unit
+#print axioms AdmissibleEuler.MatrixPerturbation.outer_self_mulVec
+#print axioms AdmissibleEuler.MatrixPerturbation.quadratic_outer_self
+#print axioms AdmissibleEuler.MatrixPerturbation.eigenvector_quadratic_le
+#print axioms AdmissibleEuler.MatrixPerturbation.rankOne_sub_half_quadratic
+#print axioms AdmissibleEuler.MatrixPerturbation.rankOne_sub_posDef
+#print axioms AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation_posDef

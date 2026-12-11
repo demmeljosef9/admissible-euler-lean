@@ -16,6 +16,8 @@ These identities do not assert the existence of the localized PDE perturbation.
 
 @[expose] public section
 
+noncomputable section
+
 namespace AdmissibleEuler.MatrixPerturbation
 
 open scoped BigOperators
@@ -122,6 +124,107 @@ theorem trace_reynoldsStress_perturbation_unit
         (reynoldsStress (w + velocityIncrement n r) (W + momentIncrement w n r)) =
       Matrix.trace (reynoldsStress w W) - r ^ 2 := by
   rw [trace_reynoldsStress_perturbation, hn, mul_one]
+
+/-- The action of a self outer product is projection onto its direction,
+scaled by that direction's squared length when the direction is not unit. -/
+theorem outer_self_mulVec (n x : ι → ℝ) :
+    (Matrix.vecMulVec n n).mulVec x = dotProduct n x • n := by
+  ext i
+  change (∑ j, (n i * n j) * x j) = (∑ j, n j * x j) * n i
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+/-- The quadratic form of `n ⊗ n` is `(n · x)²`. -/
+theorem quadratic_outer_self (n x : ι → ℝ) :
+    dotProduct x ((Matrix.vecMulVec n n).mulVec x) = (dotProduct n x) ^ 2 := by
+  simp only [outer_self_mulVec, dotProduct_smul, smul_eq_mul,
+    dotProduct_comm x n, pow_two]
+
+/-- A positive semidefinite matrix controls the squared component in any
+unit eigendirection. The proof tests positivity on `x - (n · x) n`. -/
+theorem eigenvector_quadratic_le
+    {R : Matrix ι ι ℝ} (hR : R.PosSemidef)
+    {n : ι → ℝ} {eigenvalue : ℝ}
+    (hn : dotProduct n n = 1)
+    (heig : R.mulVec n = eigenvalue • n) (x : ι → ℝ) :
+    eigenvalue * (dotProduct n x) ^ 2 ≤ dotProduct x (R.mulVec x) := by
+  have hsym : dotProduct n (R.mulVec x) = dotProduct x (R.mulVec n) := by
+    simpa only [star_trivial] using
+      hR.isHermitian.star_dotProduct_mulVec_comm n x
+  have hcross : dotProduct n (R.mulVec x) = eigenvalue * dotProduct n x := by
+    calc
+      dotProduct n (R.mulVec x) = dotProduct x (R.mulVec n) := hsym
+      _ = eigenvalue * dotProduct x n := by
+        simp only [heig, dotProduct_smul, smul_eq_mul]
+      _ = eigenvalue * dotProduct n x := by rw [dotProduct_comm x n]
+  have hpos : 0 ≤ dotProduct (x - dotProduct n x • n)
+      (R.mulVec (x - dotProduct n x • n)) := by
+    simpa only [star_trivial] using
+      hR.dotProduct_mulVec_nonneg (x - dotProduct n x • n)
+  simp only [Matrix.mulVec_sub, Matrix.mulVec_smul, heig,
+    dotProduct_sub, sub_dotProduct, dotProduct_smul, smul_dotProduct,
+    smul_eq_mul, hcross, hn, dotProduct_comm x n] at hpos
+  nlinarith
+
+/-- The factor `1/2` in Step A of `local-oscillations`, stated as a
+quadratic-form inequality. A largest eigenvalue is not needed for this part. -/
+theorem rankOne_sub_half_quadratic
+    {R : Matrix ι ι ℝ} (hR : R.PosSemidef)
+    {n : ι → ℝ} {eigenvalue r : ℝ}
+    (hn : dotProduct n n = 1)
+    (heig : R.mulVec n = eigenvalue • n)
+    (hr : r ^ 2 ≤ eigenvalue / 2) (x : ι → ℝ) :
+    (1 / 2 : ℝ) * dotProduct x (R.mulVec x) ≤
+      dotProduct x ((R - r ^ 2 • Matrix.vecMulVec n n).mulVec x) := by
+  have hcomp := eigenvector_quadratic_le hR hn heig x
+  have hsize := mul_le_mul_of_nonneg_right hr (sq_nonneg (dotProduct n x))
+  simp only [Matrix.sub_mulVec, Matrix.smul_mulVec, dotProduct_sub,
+    dotProduct_smul, smul_eq_mul, quadratic_outer_self]
+  nlinarith
+
+/-- The constant rank-one perturbation preserves positive definiteness when
+`r² ≤ eigenvalue/2`, as asserted in Step A of `local-oscillations`.
+
+This theorem assumes a supplied unit eigenvector. The existence and choice of
+a maximal eigendirection, and the later PDE localization, are separate tasks.
+-/
+theorem rankOne_sub_posDef
+    {R : Matrix ι ι ℝ} (hR : R.PosDef)
+    {n : ι → ℝ} {eigenvalue r : ℝ}
+    (hn : dotProduct n n = 1)
+    (heig : R.mulVec n = eigenvalue • n)
+    (hr : r ^ 2 ≤ eigenvalue / 2) :
+    (R - r ^ 2 • Matrix.vecMulVec n n).PosDef := by
+  have hOuter : (Matrix.vecMulVec n n).IsHermitian := by
+    apply Matrix.IsHermitian.ext
+    intro i j
+    change star (n j * n i) = n i * n j
+    simp only [star_trivial]
+    ring
+  have hSym := hR.isHermitian.sub (hOuter.smul (IsSelfAdjoint.all (r ^ 2)))
+  apply Matrix.PosDef.of_dotProduct_mulVec_pos hSym
+  intro x hx
+  have hQ : 0 < dotProduct x (R.mulVec x) := by
+    simpa only [star_trivial] using hR.dotProduct_mulVec_pos hx
+  have hLower := rankOne_sub_half_quadratic hR.posSemidef hn heig hr x
+  have hHalf : 0 < (1 / 2 : ℝ) * dotProduct x (R.mulVec x) :=
+    mul_pos (by norm_num) hQ
+  simpa only [star_trivial] using lt_of_lt_of_le hHalf hLower
+
+/-- Positivity of the actual Reynolds stress after the Step A perturbation,
+under the paper's size restriction in a supplied unit eigendirection. -/
+theorem reynoldsStress_perturbation_posDef
+    (w n : ι → ℝ) (W : Matrix ι ι ℝ) (r eigenvalue : ℝ)
+    (hR : (reynoldsStress w W).PosDef)
+    (hn : dotProduct n n = 1)
+    (heig : (reynoldsStress w W).mulVec n = eigenvalue • n)
+    (hr : r ^ 2 ≤ eigenvalue / 2) :
+    (reynoldsStress (w + velocityIncrement n r)
+      (W + momentIncrement w n r)).PosDef := by
+  rw [reynoldsStress_perturbation]
+  exact rankOne_sub_posDef hR hn heig hr
 
 end Finite
 
