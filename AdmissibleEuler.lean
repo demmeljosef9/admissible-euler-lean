@@ -25,3 +25,7 @@ public import AdmissibleEuler.Subsolution
 public import AdmissibleEuler.WeightedEnergy
 public import AdmissibleEuler.MeasureDensityPairing
 public import AdmissibleEuler.MomentTimeIntegrals
+public import AdmissibleEuler.WeightedSpace
+public import AdmissibleEuler.ZeroDeficit
+public import AdmissibleEuler.GeometricIteration
+public import AdmissibleEuler.LocalizedPotential

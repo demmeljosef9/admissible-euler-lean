@@ -24,7 +24,7 @@ of a larger lemma.
 
 | Milestone | Mathematical deliverable | Completion evidence |
 |---|---|---|
-| M0 — Working proof environment | Pinned build, axiom checks, exact source baseline and first genuine helper package from Lemma 4. | CHECKED: Mac run 48804166950 at code commit `c69a176514caa1ef1a8b9d3e77249b2029e0c374`; see [VERIFICATION.md](VERIFICATION.md). No main-theorem completion claim. |
+| M0 — Working proof environment | Pinned build, axiom checks, exact source baseline and first genuine helper package from Lemma 4. | CHECKED: Mac run 48804166950 at code commit `c69a214514caa1ef1a8b9d3e77249b2029e0c374`; see [VERIFICATION.md](VERIFICATION.md). No main-theorem completion claim. |
 | M1 — Faithful specification | Actual torus, Euclidean energy, solenoidal `L²`, test functions, weak continuity, weak Euler equation and admissibility. | Definitions reviewed against D1/C1–C6; an explicit main target with no hidden regularity or zero-mean assumption. |
 | M2 — Subsolution and basic analysis | D2, weighted norm/deficit, L2, trace/positivity estimates and a coherent measure interface. | Actual definitions and checked conversion/energy lemmas. |
 | M3 — Rough subsolution existence | L1 with its Galerkin approximation, global bounds and measure-valued compactness. | Complete construction with every auxiliary analytical input discharged. |
@@ -64,7 +64,7 @@ The proof selects a maximum of mathlib's finite eigenvalue list, while the
 public conclusion exports the numerical bound rather than witness maximality.
 
 All seventeen declarations are **CHECKED** at code commit
-[`c69a176514caa1ef1a8b9d3e77249b2029e0c374`](https://github.com/demmeljosef9/admissible-euler-lean/commit/c69a176514caa1ef1a8b9d3e77249b2029e0c374)
+[`c69a214514caa1ef1a8b9d3e77249b2029e0c374`](https://github.com/demmeljosef9/admissible-euler-lean/commit/c69a214514caa1ef1a8b9d3e77249b2029e0c374)
 by [Mac Actions run 48804166950](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48804166950).
 The run compiled the library and Solution and audited these helpers together
 with the three wrappers: all twenty named declarations depend only on
@@ -203,6 +203,6 @@ actual open torus quotient descends spatial-derivative continuity and compact
 bounds. Neither introduces extra hypotheses into the main theorem. The full
 solenoidal and weak-PDE definitions remain the next specification task.
 
-The current integration requests 176 audit targets; the last completed audit
+The current integration requests 214 audit targets; the last completed audit
 covers 93. The additional predicate and weighted-deficit modules are DRAFT.
 Compiler feedback, not source presence, determines checked coverage.

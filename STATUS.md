@@ -39,8 +39,8 @@ separate. Evidence is preserved in `docs/verification/2026-12-11-tests`.
 
 ## Next integrated candidate
 
-The in-progress analytic batch adds 83 DRAFT targets beyond the checked
-93-target snapshot, taking the requested audit to 176:
+The in-progress analytic batch adds 121 DRAFT targets beyond the checked
+93-target snapshot, taking the requested audit to 214:
 
 - `WeakPath.lean`: derive compact-time norm bounds by Banach–Steinhaus and
   strong measurability from weak continuity in a second-countable real Hilbert
@@ -75,3 +75,13 @@ The predicates are now DRAFT, with source-equivalence and well-posedness
 obligations still visible. Every PDE existence construction remains open. The runner is active; all Lean/Lake execution stays on the Mac.
 Development remains in draft PR #1. Comparator, author review and Palomar
 registration remain open.
+
+The expanded candidate includes actual WeightedSpace (13 targets), ZeroDeficit
+(5), GeometricIteration (6), and LocalizedPotential (14). The zero-deficit
+subsolution implication keeps the same path and initial datum, while the
+geometric convergence theorem explicitly takes the still-open one-step
+estimates as hypotheses. LocalizedPotential proves genuine differential
+identities, including div Q = div z = 0, with the source normalization.
+No compact-support, stress-cancellation or oscillatory estimate is yet claimed.
+The preceding 176-target run 48891639659 was queued without runner pickup when
+this expanded snapshot was prepared; no new successful check is asserted.

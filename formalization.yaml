@@ -1,9 +1,9 @@
-version: "v0.7"
+version: "v0.8"
 project:
   name: "Admissible Euler in Lean"
   description: >-
     In-progress formalization of global existence of admissible weak solutions
-    to incompressible Euler on the torus. The current formal target is only
+    to incompressible Euler on the torus. The full existence theorem remains the target. Current checked coverage includes
     supporting matrix arguments in Lemma 4, checked torus/L2 and measure-defect
     energy arguments, and checked smooth tests, spatial integrals and solenoidal space; the main existence theorem remains open.
   authors:
@@ -28,13 +28,13 @@ status:
   scope: >-
     The 93-target snapshot at f746560d89fe9e8b33effe05ac411ebe9d5c1401 passed
     Mac run 48887589071, including the smooth tests, spatial integrals and
-    closed solenoidal space. The next 83 targets are DRAFT: weak-path bounds
+    closed solenoidal space. The next 121 targets are DRAFT: weak-path bounds
     and measurability, actual velocity-space separability and weak-topology
     equivalence, quadratic-functional continuity/time integrability, and
-    genuine finite signed-measure pairings. The requested audit totals 176. Actual weak/admissible Euler and subsolution
+    genuine finite signed-measure pairings. The requested audit totals 214. Actual weak/admissible Euler and subsolution
     predicates and the complete existence target proposition are drafted,
     together with test support, cube integration, measure positivity/variation
-    and weighted deficit bridges, together with actual D2 time-integrability and the velocity-density moment pairing identity. The target proposition is unproved.
+    and weighted deficit bridges, actual D2 time-integrability and the velocity-density moment pairing identity. The expanded candidate also realizes the weighted Hilbert space, proves the zero-deficit Euler implication, derives convergence from the explicit one-step estimates, and proves local divergence identities. The target proposition is unproved.
     No numbered source result is complete. The proof environment has no sorry;
     Challenge contains eight separate intentional holes.
   sorry_count: 0
@@ -91,17 +91,17 @@ alignment:
     - source: "Lemma 4, Step A, equation reynoldscorr"
       lean: "AdmissibleEuler.stress_cancellation"
       module: "Solution"
-      status: "checked supporting result at c69a176514caa1ef1a8b9d3e77249b2029e0c374"
+      status: "checked supporting result at c69a214514caa1ef1a8b9d3e77249b2029e0c374"
       note: "Exact algebraic identity with symmetric part and stress expanded; supporting result only."
     - source: "Lemma 4, Step A, positive-definiteness assertion after reynoldscorr"
       lean: "AdmissibleEuler.rank_one_perturbation_posDef"
       module: "Solution"
-      status: "checked supporting result at c69a176514caa1ef1a8b9d3e77249b2029e0c374"
+      status: "checked supporting result at c69a214514caa1ef1a8b9d3e77249b2029e0c374"
       note: "Conditional helper for any supplied unit eigenvector in the half-eigenvalue range; the following target also supplies an eigenpair."
     - source: "Lemma 4, Step A, spectral selection and positivity; trace bound used in Step D"
       lean: "AdmissibleEuler.exists_positive_stress_perturbation"
       module: "Solution"
-      status: "checked supporting result at c69a176514caa1ef1a8b9d3e77249b2029e0c374"
+      status: "checked supporting result at c69a214514caa1ef1a8b9d3e77249b2029e0c374"
       note: "Constructs a unit eigenpair from positive definiteness, with positive eigenvalue and trace/card bound, and positivity for every allowed amplitude."
     - source: "Introduction before Definition 1: kinetic energy on the torus"
       lean: "AdmissibleEuler.euclidean_torus_energy_formula"

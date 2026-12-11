@@ -218,5 +218,5 @@ Subsolution now implements every D2 field using real finite signed moments.
 Its source-space energy theorem is drafted. MomentTimeIntegrals derives time-integrability of both actual weak-form terms from the existing fields; MeasureDensityPairing identifies the velocity-density moment pairing with the actual nonlinear Euler integral. These bridges are drafted and await compiler verification.
 TestSupport, TensorContraction and TorusIntegration draft the explicit support,
 coordinate and measure conventions. WeightedEnergy supplies the scalar deficit
-identities; the weighted Hilbert-space/completeness bridge remains open.
-All these additions await the current 176-target integration.
+identities; WeightedSpace now drafts the actual nested L² space, its completeness and norm formulas. The zero-deficit Euler implication and the conditional geometric convergence step are drafted separately; the actual one-step construction remains open.
+All these additions await the current 214-target integration.

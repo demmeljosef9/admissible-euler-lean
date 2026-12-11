@@ -1,6 +1,6 @@
 # Current integration under verification
 
-The candidate now requests 176 axiom reports. The latest complete audit remains
+The candidate now requests 214 axiom reports. The latest complete audit remains
 the 93-target snapshot below. Runs 48888643196, 48889285978 and 48889838596
 reached Lean. MeasurePairing and SolenoidalTopology compiled in the first;
 WeakPath compiled after explicit function-equality and complement-subtype
@@ -81,7 +81,7 @@ success remain separate checks.
 
 ## Exact checked snapshot
 
-- Code commit: [`c69a176514caa1ef1a8b9d3e77249b2029e0c374`](https://github.com/demmeljosef9/admissible-euler-lean/tree/c69a176514caa1ef1a8b9d3e77249b2029e0c374).
+- Code commit: [`c69a214514caa1ef1a8b9d3e77249b2029e0c374`](https://github.com/demmeljosef9/admissible-euler-lean/tree/c69a214514caa1ef1a8b9d3e77249b2029e0c374).
 - Workflow: [Lean proof checks, run 48804166950](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48804166950), job `150049967239`.
 - Date: 11 December 2026. Axiom check completed at 14:41 UTC / 15:41 Berlin.
 - Runner: macOS ARM64. No Lean or Lake execution was performed in the ChatGPT scratch environment.
