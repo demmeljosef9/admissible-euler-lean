@@ -5,6 +5,7 @@ public import AdmissibleEuler
 public section
 
 open MeasureTheory Filter
+open scoped BigOperators
 
 /-!
 # Proofs of the current supporting specifications
@@ -86,3 +87,27 @@ theorem AdmissibleEuler.torus_lift_derivative_independent
     fderiv ℝ (fun z : EuclideanSpace ℝ (Fin d) =>
       φ (fun i : Fin d => (z i : AddCircle (1 : ℝ)))) y := by
   exact AdmissibleEuler.liftedFDeriv_eq_of_projection_eq φ hxy
+
+/-- The actual matrix-measure defect and trace bound imply the energy bound
+at every nonnegative time, through weak continuity of the actual torus L² path. -/
+theorem AdmissibleEuler.measure_defect_energy_bound_all_times
+    {d : ℕ}
+    {u : ℝ → Lp (EuclideanSpace ℝ (Fin d)) 2
+      (Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ)))))}
+    {V : ℝ → Matrix (Fin d) (Fin d)
+      (SignedMeasure (Fin d → AddCircle (1 : ℝ)))} {E : ℝ}
+    (hu : ContinuousOn (fun t => toWeakSpace ℝ
+      (Lp (EuclideanSpace ℝ (Fin d)) 2
+        (Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ))))))
+      (u t)) (Set.Ici 0))
+    (hdefect : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+      ∀ s : Set (Fin d → AddCircle (1 : ℝ)), MeasurableSet s →
+        (fun i j =>
+          (V t i j -
+            (Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ))))).withDensityᵥ
+              (fun x => u t x i * u t x j)) s
+          : Matrix (Fin d) (Fin d) ℝ).PosSemidef)
+    (htrace : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+      (1 / 2 : ℝ) * (∑ i : Fin d, V t i i Set.univ) ≤ E) :
+    ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ E := by
+  exact AdmissibleEuler.kineticEnergy_le_all_times_of_measure_defect hu hdefect htrace

@@ -191,3 +191,9 @@ transitive axioms, reconcile every inventory entry, and record the precise
 public release commit and current supported verification procedure. Passing
 project checks establishes the recorded verification state; it does not by
 itself assert Palomar registration or whole-paper completion.
+
+The recovery continuation adds two DRAFT dependencies: actual signed-measure
+defect positivity and trace control imply the all-time energy bound; and the
+actual open torus quotient descends spatial-derivative continuity and compact
+bounds. Neither introduces extra hypotheses into the main theorem. The full
+solenoidal and weak-PDE definitions remain the next specification task.

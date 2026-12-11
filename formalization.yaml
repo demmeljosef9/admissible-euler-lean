@@ -31,9 +31,10 @@ status:
     Seventeen helper theorems and three exported statements compiled and passed
     the transitive axiom audit. No complete numbered result is formalized.
     The zero sorry count concerns the proof library and Solution; the separate
-    Challenge intentionally contains seven statement holes. The new torus, energy,
-    every-time bound perpendicular-direction and torus-derivative modules are DRAFT; the expanded
-    50-declaration audit has not yet run on this candidate. See docs/VERIFICATION.md
+    Challenge intentionally contains eight statement holes. The new torus, energy,
+    every-time bound, perpendicular-direction, torus-derivative, derivative-regularity
+    and measure-defect modules are DRAFT; the expanded
+    65-declaration audit has not yet run on this candidate. See docs/VERIFICATION.md
     and docs/TEX_LEAN_CORRESPONDENCE.md.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -65,7 +66,12 @@ fidelity:
     uses a relative-neighborhood contradiction instead of a sequence and liminf;
     the initial endpoint is retained. Spatial derivatives are defined through
     Euclidean lifts and their representative independence is proved separately
-    from actual differentiability under smoothness. Every PDE construction remains open. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    from actual differentiability under smoothness. Continuity and compact bounds
+    descend through the actual open quotient map. Matrix-valued moments use actual
+    finite signed measures; full setwise positive semidefiniteness allows singular
+    moments. Integrability of tensor densities and their trace-energy identity
+    are proved before deriving the measure-defect energy bound. This implication
+    omits unused PDE and weak-measurability hypotheses. Every PDE construction remains open. See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
   status: "AI-reviewed source correspondence; first matrix milestone compiled and axiom-audited"
   reviewers: []
@@ -108,4 +114,9 @@ alignment:
       module: "Solution"
       status: "draft; awaiting compiler verification"
       note: "Derivative of a torus lift is invariant across representatives; actual derivative under smoothness is proved separately in TorusDerivative."
+    - source: "Definition 2(ii)-(iii) and Lemma 2: energy bound from the positive measure defect"
+      lean: "AdmissibleEuler.measure_defect_energy_bound_all_times"
+      module: "Solution"
+      status: "draft; awaiting compiler verification"
+      note: "Actual matrix signed measures and integrable velocity tensor; source's separate a.e. measure-positivity and trace hypotheses imply the every-time energy bound through ambient weak L2 continuity. The full solenoidal subsolution definition remains open."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

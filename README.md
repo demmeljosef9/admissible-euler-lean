@@ -57,3 +57,10 @@ The dependency pins and Comparator script are adapted from
 [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406),
 whose reusable material is licensed under Apache-2.0; see
 [third-party notices](THIRD_PARTY_NOTICES.md).
+
+The current continuation also drafts the measure-valued energy argument:
+`MeasureEnergy.lean` uses genuine finite signed measures, allows singular
+moments, proves tensor-density integrability and the trace identity, then
+derives the every-time bound from positive defect and trace control.
+`TorusRegularity.lean` derives derivative continuity and compact bounds from
+smooth Euclidean lifts. These additions remain DRAFT pending Actions.

@@ -56,3 +56,19 @@ import Solution
 #print axioms AdmissibleEuler.spatialDerivative_projection
 #print axioms AdmissibleEuler.spatialDerivative_hasFDerivAt
 #print axioms AdmissibleEuler.torus_lift_derivative_independent
+
+#print axioms AdmissibleEuler.torusProjection_isOpenQuotientMap
+#print axioms AdmissibleEuler.spaceTimeProjection_isOpenQuotientMap
+#print axioms AdmissibleEuler.continuous_of_contDiff_torusLift
+#print axioms AdmissibleEuler.spatialDerivative_continuous
+#print axioms AdmissibleEuler.spatialDerivative_norm_bounded
+#print axioms AdmissibleEuler.spatialDerivative_joint_continuous
+#print axioms AdmissibleEuler.spatialDerivative_norm_bounded_on_Icc
+#print axioms AdmissibleEuler.velocity_component_memLp
+#print axioms AdmissibleEuler.velocity_component_mul_integrable
+#print axioms AdmissibleEuler.velocityMoment_apply
+#print axioms AdmissibleEuler.velocityMoment_eq_withDensity_of_aeEq
+#print axioms AdmissibleEuler.velocityMoment_trace_apply
+#print axioms AdmissibleEuler.kineticEnergy_le_of_posSemidef_defect
+#print axioms AdmissibleEuler.kineticEnergy_le_all_times_of_measure_defect
+#print axioms AdmissibleEuler.measure_defect_energy_bound_all_times

@@ -1,10 +1,10 @@
 # Spatial foundation and proposed interface for Definition 1
 
 **Spatial foundation implemented as DRAFT; weak-solution interface proposed.**
-`TorusEnergy.lean` defines the actual torus, Euclidean-valued `L²` and energy;
-`TorusDerivative.lean` adds projection, representatives and spatial derivative
-descent. These additions have not yet passed CI. Descended derivative regularity,
-the solenoidal space, full test class and weak Euler predicate remain OPEN.
+`TorusEnergy`, `TorusDerivative` and `TorusRegularity` implement spatial spaces,
+energy and descended spatial derivatives with continuity and compact bounds.
+`MeasureEnergy` derives energy bounds from genuine signed-measure defects.
+All additions await CI; the solenoidal space, full test class and Euler predicate remain OPEN.
 This concerns Definition 1 and Theorem 1 at the recorded `paper/main.tex` baseline.
 
 ## 1. Spaces and energy
@@ -33,8 +33,7 @@ derivatives must be well-defined on the quotient itself.
 the Hilbert-norm/integral/coordinate identities as DRAFT. The separate
 `velocity_integrable_norm_sq` derives genuine squared-norm integrability;
 `kineticEnergy_nonneg` and `kineticEnergy_eq_zero_iff` supply the basic bounds.
-Zero means the zero `L²` class. These use the actual Euclidean norm; the ordinary
-norm on `Fin d → ℝ` is not substituted. Verification remains pending.
+Zero means the zero `L²` class. These use the actual Euclidean norm. Verification remains pending.
 
 ## 2. Smooth tests: differentiate lifts, not representatives
 
@@ -67,11 +66,12 @@ and proves that the descended value is its genuine Fréchet derivative.
 For space-time tests use `Dₓφ(t,y) := spatialDerivative (φ t) y`; still define
 `∂ₜφ(t,y)` and derive both the slice smoothness and time derivative existence.
 
-Measurability is still OPEN. Prove these derivatives continuous and bounded on compact
-time intervals times the torus. This uses the quotient topology and periodicity;
-`fderiv` must not be applied directly to `AddCircle`, which is not an `ℝ`-vector
-space. Define divergence by `∑ i, (Dₓφ(t,y) (eᵢ)) i`, using the standard
-Euclidean basis. This is the paper's `div φ`, not an additional restriction.
+`TorusRegularity` drafts open-quotient-map proofs, continuous spatial derivatives,
+joint continuity from a jointly smooth lift, and uniform operator-norm bounds
+on the torus and `[0,T]×Torus`. These use quotient descent and compactness;
+the representative is never required to be continuous. Measurability, time
+derivatives and the full test interface remain OPEN. Still define divergence by
+`∑ i, (Dₓφ(t,y) (eᵢ)) i` in the standard Euclidean basis.
 
 **Open test-class bridge:** justify equivalence with the paper's
 `C_c^∞([0,∞)×Tᵈ)`. Record the usual interpretation as restrictions of smooth
@@ -97,12 +97,15 @@ closed subspace; do not identify the two formulations without a bridge.
 Time integration uses Lebesgue measure restricted to `[0,∞)`; for the `Time`
 subtype, establish its conversion to the usual restricted integral once.
 
-`AllTimeBound.lean` now drafts weak-continuity-to-pairing continuity, energy
-lower semicontinuity and the a.e.-to-every-time implication. `EnergyBound.lean`
-specializes the latter to actual `VelocityL2` and its spatial energy integral.
-These helpers use paths on `ℝ`, constrained only on `Ici 0`; their conversion to
-the proposed subtype interface remains OPEN. They do not construct `H`, prove
-the converse pairing characterization, or derive an a.e. subsolution energy bound.
+`AllTimeBound` and `EnergyBound` draft the weak-continuity time extension and its
+actual `VelocityL2` specialization. `MeasureEnergy` now derives the a.e. bound:
+`V` has genuine signed-measure entries, the defect is PSD on every measurable set,
+and the source half-trace mass bound gives `kineticEnergy≤E`. Coordinate products
+are proved integrable; their density measures and trace integral are identified,
+including independence of the spatial representative. The assembled theorem
+uses a.e. PSD and trace bounds plus actual weak continuity to conclude every-time
+validity, including zero. PDE and time measurability of `V` are unused here.
+The `H`/ambient-weak-topology, `Time` subtype and full-subsolution bridges remain OPEN.
 
 ## 4. Weak equation and admissibility
 
@@ -147,18 +150,17 @@ two-time monotone energy inequality.
 
 ## 5. Minimal next implementation and bridge sequence
 
-1. Verify the drafted spatial/energy, derivative and time-bound modules in Actions and
+1. Verify the drafted spatial, derivative and measure-energy modules in Actions and
    audit their exact declarations. No full weak-solution predicate is implemented.
-2. Implement scalar/vector tests, derivative regularity descent and the torus integral
+2. Implement scalar/vector tests, time derivatives, measurability and the torus integral
    bridge; include a nonzero-at-zero divergence-free test as a useful example.
 3. Construct the test functionals, closed subspace `H` and weak-continuity
    interface; prove the actual integrability/representative lemmas.
 4. State the weak/admissible predicates and the exact main target. Close the
    test-class, nonlinear-pairing, weak-topology and initial-trace equivalences.
 
-These are representation obligations, not assumptions that may be attached to
-the final Euler existence theorem. Until closed, their statuses remain OPEN
-in the correspondence record.
+Close these representation obligations before claiming the final Euler theorem.
+Their statuses remain OPEN in the correspondence record until then.
 
 ## 6. Pinned APIs inspected
 
@@ -171,6 +173,8 @@ derivative and time-bound adapters are DRAFT; the other proposed bridges remain 
 | [IntervalIntegral/Periodic.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean) | `AddCircle.measure_univ`, `AddCircle.measurePreserving_mk`, `AddCircle.measurableEquivIco`, `AddCircle.integral_preimage`. Circle volume has mass equal to its period. |
 | [Constructions/Pi.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/Constructions/Pi.lean) | `Measure.pi`, `Measure.pi_pi`, `Measure.pi.instIsProbabilityMeasure`. |
 | [InnerProductSpace/PiL2.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Analysis/InnerProductSpace/PiL2.lean) | `EuclideanSpace`, `EuclideanSpace.real_norm_sq_eq`, `EuclideanSpace.single`. |
-| [Function/L2Space.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/Function/L2Space.lean) | `MeasureTheory.L2.innerProductSpace`, `L2.inner_def`, `L2.integrable_inner`. |
+| [Function/L2Space.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/Function/L2Space.lean) | `MeasureTheory.L2.innerProductSpace`, `L2.inner_def`, `L2.integrable_inner`, `MemLp.const_inner`. |
+| [Function/L1Space/Integrable.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean) | `MemLp.integrable_mul`, used with exponents two and two. |
+| [VectorMeasure/WithDensity.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/VectorMeasure/WithDensity.lean) | `Measure.withDensityᵥ`, `withDensityᵥ_apply`, `WithDensityᵥEq.congr_ae`; integrability is required for the set-integral formula. |
 | [Spaces/WeakDual.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Topology/Algebra/Module/Spaces/WeakDual.lean) | `WeakSpace`, `toWeakSpace`, `toWeakSpaceCLM`; evaluation topology comes from `WeakBilin`. |
 | [ContDiff/Defs.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Analysis/Calculus/ContDiff/Defs.lean) | `ContDiff`/`ContDiffOn` with index `ℕ∞ω`; explicit distinction between smooth `∞` and analytic `ω`. |

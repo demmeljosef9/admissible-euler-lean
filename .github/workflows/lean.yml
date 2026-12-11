@@ -95,13 +95,6 @@ jobs:
           set -euo pipefail
           lake env lean scripts/Audit.lean 2>&1 | tee verification/axioms.txt
           python3 scripts/check_axioms.py verification/axioms.txt
-      - name: Cache prepared dependencies
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' && steps.dependency-cache.outputs.cache-hit != 'true' }}
-        continue-on-error: true
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: .lake
-          key: lake-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
       - name: Save verification evidence
         if: always()
         continue-on-error: true
@@ -110,3 +103,11 @@ jobs:
           name: lean-verification-${{ github.sha }}
           path: verification/
           if-no-files-found: error
+      - name: Cache prepared dependencies
+        timeout-minutes: 5
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' && steps.dependency-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}

@@ -6,3 +6,5 @@ public import AdmissibleEuler.TorusEnergy
 public import AdmissibleEuler.TorusDerivative
 public import AdmissibleEuler.AllTimeBound
 public import AdmissibleEuler.EnergyBound
+public import AdmissibleEuler.TorusRegularity
+public import AdmissibleEuler.MeasureEnergy

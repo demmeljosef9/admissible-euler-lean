@@ -30,8 +30,14 @@ The complete mathematical differences are tracked in
 
 ## Current continuation candidate
 
-The new modules are DRAFT, pending the next Mac build:
+The continuation modules are DRAFT, pending a successful Mac build and audit:
 
+- `MeasureEnergy.lean`: actual finite matrix-valued signed measures, integrable
+  velocity-tensor densities, their trace integral, and the all-time energy
+  bound from the positive measure defect and trace bound.
+- `TorusRegularity.lean`: continuity of descended spatial derivatives and
+  uniform operator-norm bounds on compact time intervals, derived from smooth
+  lifts through the actual quotient map.
 - `TorusDerivative.lean`: quotient projection, representative-independent
   spatial derivative, and its actual derivative under smoothness.
 - `TorusEnergy.lean`: product torus volume, actual Euclidean-valued L² classes,
@@ -43,21 +49,21 @@ The new modules are DRAFT, pending the next Mac build:
 - `PerpendicularDirection.lean`: construct a perpendicular unit direction for
   d>1 and prove the normalized antisymmetric matrix identities from Lemma 4.
 
-The expanded audit lists 50 declarations: 42 helpers, seven exported theorems,
+The expanded audit lists 65 declarations: 56 helpers, eight exported theorems,
 and the probability-measure instance. Only the earlier 20 are presently CHECKED.
-The seven Challenge holes remain separate from the proof library.
+The eight Challenge holes remain separate from the proof library.
 
 ## Next mathematical work
 
 1. Compile and audit this candidate, fixing any type or proof errors. The
-   first continuation attempt failed during a mathlib Git fetch (HTTP/2 early
-   EOF), before Lean compilation. Its retry also failed connecting to GitHub. The
-   revised workflow uses job-scoped HTTP/1.1, bounded in-job retries and a cache
-   keyed to the exact dependency configuration.
+   connection recovery preserved every file and published commit `b1b0f6d`.
+   Its run 48816874041 passed dependency preparation and reached Lean; the
+   proof build failed, so new results remain DRAFT. The revised workflow uses
+   job-scoped HTTP/1.1, bounded retries and a pinned dependency cache.
 2. Define smooth tests and their descended derivatives, the solenoidal space,
    and the actual weak Euler equation, with the required equivalence proofs.
-3. Derive the almost-everywhere energy estimate from the measure-valued defect;
-   the time-extension argument alone does not complete Lemma 2.
+3. Check the drafted measure-defect estimate and connect it to the actual
+   solenoidal subsolution space once Definition 2 is implemented.
 4. Continue Lemma 4 with localization, differential identities and averaging.
 5. Develop the rough-subsolution and smoothing dependencies.
 
