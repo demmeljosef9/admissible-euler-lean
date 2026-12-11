@@ -31,7 +31,7 @@ is the integral of the square of the corresponding scalar component.
 The products and all finite sums used in this identity are integrable. -/
 theorem velocityMoment_quadratic_apply {d : ℕ} (u : VelocityL2 d)
     (a : Fin d → ℝ) {s : Set (Torus d)} (hs : MeasurableSet s) :
-    dotProduct a ((fun i j => velocityMoment u i j s) *ᵥ a) =
+    dotProduct a (Matrix.mulVec (fun i j => velocityMoment u i j s) a) =
       ∫ x in s, (dotProduct (fun i => u x i) a) ^ 2 ∂torusVolume d := by
   have hterm (i j : Fin d) :
       Integrable (fun x : Torus d => a i * ((u x i * u x j) * a j))
@@ -39,7 +39,7 @@ theorem velocityMoment_quadratic_apply {d : ℕ} (u : VelocityL2 d)
     (((velocity_component_mul_integrable u i j).mul_const (a j)).const_mul
       (a i)).integrableOn
   calc
-    dotProduct a ((fun i j => velocityMoment u i j s) *ᵥ a) =
+    dotProduct a (Matrix.mulVec (fun i j => velocityMoment u i j s) a) =
         ∑ i : Fin d, ∑ j : Fin d,
           ∫ x in s, a i * ((u x i * u x j) * a j) ∂torusVolume d := by
       simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
@@ -78,6 +78,7 @@ theorem velocityMoment_isPosSemidefMeasure {d : ℕ} (u : VelocityL2 d) :
     exact mul_comm _ _
   · intro a
     simp only [star_trivial]
+    change 0 ≤ dotProduct a (Matrix.mulVec (fun i j => velocityMoment u i j s) a)
     rw [velocityMoment_quadratic_apply u a hs]
     exact integral_nonneg fun x => sq_nonneg _
 
@@ -93,8 +94,9 @@ theorem isPosSemidefMeasure_of_defect {d : ℕ} (u : VelocityL2 d)
       (fun i j => velocityMoment u i j s) = (fun i j => V i j s) := by
     funext i j
     exact sub_add_cancel (V i j s) (velocityMoment u i j s)
-  rw [heq] at hadd
-  exact hadd
+  exact Eq.mp
+    (congrArg (fun M : Matrix (Fin d) (Fin d) ℝ => Matrix.PosSemidef M) heq)
+    hadd
 
 /-- Each entry of a real positive semidefinite matrix is bounded in
 absolute value by its trace. The proof uses the two vectors `e_i ± e_j`
@@ -104,21 +106,31 @@ theorem posSemidef_entry_abs_le_trace {d : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
     |A i j| ≤ ∑ k : Fin d, A k k := by
   have hsym : A j i = A i j := by
     simpa only [star_trivial] using hA.isHermitian.apply i j
+  have hquad (x : Fin d → ℝ) : 0 ≤ dotProduct x (Matrix.mulVec A x) := by
+    have hx := hA.dotProduct_mulVec_nonneg x
+    change 0 ≤ dotProduct (star x) (Matrix.mulVec A x) at hx
+    simpa only [star_trivial] using hx
   have hp : 0 ≤ A i i + A i j + (A j i + A j j) := by
-    simpa only [star_trivial, Matrix.mulVec_add, add_dotProduct, dotProduct_add,
-      single_dotProduct, one_mul, Matrix.mulVec, dotProduct_single, mul_one] using
-      hA.dotProduct_mulVec_nonneg (Pi.single i 1 + Pi.single j 1)
+    have hx := hquad (Pi.single i 1 + Pi.single j 1)
+    rw [Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add] at hx
+    simpa only [single_dotProduct, one_mul, Matrix.mulVec,
+      dotProduct_single, mul_one] using hx
   have hm : 0 ≤ A i i - A i j - (A j i - A j j) := by
-    simpa only [star_trivial, Matrix.mulVec_sub, sub_dotProduct, dotProduct_sub,
-      single_dotProduct, one_mul, Matrix.mulVec, dotProduct_single, mul_one] using
-      hA.dotProduct_mulVec_nonneg (Pi.single i 1 - Pi.single j 1)
+    have hx := hquad (Pi.single i 1 - Pi.single j 1)
+    rw [Matrix.mulVec_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub] at hx
+    simpa only [single_dotProduct, one_mul, Matrix.mulVec,
+      dotProduct_single, mul_one] using hx
   have habs : |A i j| ≤ (A i i + A j j) / 2 := by
     apply abs_le.mpr
     constructor <;> linarith
+  have hdiag (k : Fin d) : 0 ≤ A k k := by
+    have hk := hA.diag_nonneg (i := k)
+    change 0 ≤ A k k at hk
+    exact hk
   have hi : A i i ≤ ∑ k : Fin d, A k k :=
-    Finset.single_le_sum (fun k _ => hA.diag_nonneg) (Finset.mem_univ i)
+    Finset.single_le_sum (fun k _ => hdiag k) (Finset.mem_univ i)
   have hj : A j j ≤ ∑ k : Fin d, A k k :=
-    Finset.single_le_sum (fun k _ => hA.diag_nonneg) (Finset.mem_univ j)
+    Finset.single_le_sum (fun k _ => hdiag k) (Finset.mem_univ j)
   linarith
 
 /-- On every measurable set, a positive matrix measure has each signed
@@ -137,8 +149,10 @@ theorem posSemidefMeasure_trace_nonneg {d : ℕ}
   apply VectorMeasure.le_iff.mpr
   intro s hs
   change 0 ≤ (Matrix.trace V) s
+  have hnonneg := (hV s hs).trace_nonneg
+  change 0 ≤ ∑ i : Fin d, V i i s at hnonneg
   simpa only [Matrix.trace, Matrix.diag_apply, _root_.sum_apply] using
-    (hV s hs).trace_nonneg
+    hnonneg
 
 /-- Since the signed trace is positive, its total variation on a
 measurable set is precisely the source's finite-sum trace mass.
@@ -207,7 +221,7 @@ theorem posSemidefMeasure_eq_zero_of_trace_eq_zero {d : ℕ}
         posSemidefMeasure_entry_variation_real_le_trace hV i j MeasurableSet.univ
     · exact measureReal_nonneg
   have hzero : (V i j).variation Set.univ = 0 :=
-    measureReal_eq_zero_iff.mp hreal
+    (measureReal_eq_zero_iff (measure_ne_top _ _)).mp hreal
   ext s hs
   change V i j s = 0
   exact (VectorMeasure.variation_apply_eq_zero MeasurableSet.univ).mp hzero

@@ -103,3 +103,7 @@ The Mac resumed and run 48894167228 reached Lean at 23:02 UTC. Four new
 independent modules compiled; the operator-instance blocker is resolved.
 Targeted proof elaboration/API repairs are being compiled next. The latest
 complete audited checkpoint remains the 93-target snapshot above.
+
+The four failing modules now have focused elaboration repairs ready on the
+development branch. The 287-target verification remains pending; no new
+mathematical hypotheses were introduced to repair these compiler failures.

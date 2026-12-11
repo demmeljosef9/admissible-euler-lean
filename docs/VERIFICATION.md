@@ -13,8 +13,13 @@ The current repair removes the instance diagnostics, splits the quadratic
 measurability proof with explicit types and a theorem-local heartbeat limit,
 normalizes the derivative proof shapes, and fixes the density-pairing
 extensionality/negative-function simplification. Statements are unchanged.
-MeasurePositivity repair is in progress. No complete 287-target audit or new
-checked-snapshot claim is made until the whole dependent build succeeds.
+The MeasurePositivity repair now uses explicit matrix actions, typed positivity
+transport, expanded quadratic forms, normalized real inequalities and the
+finite-measure argument required by the zero-mass API. These are elaboration
+repairs only; no statements or hypotheses change. Run 48895067116 was still
+queued without assigned steps when this follow-up was prepared. No complete
+287-target audit or new checked-snapshot claim is made until the whole dependent
+build succeeds.
 
 ---
 
