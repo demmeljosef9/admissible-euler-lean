@@ -1,6 +1,6 @@
 # Current integration under verification
 
-The candidate now requests 214 axiom reports. The latest complete audit remains
+The candidate now requests 287 axiom reports. The latest complete audit remains
 the 93-target snapshot below. Runs 48888643196, 48889285978 and 48889838596
 reached Lean. MeasurePairing and SolenoidalTopology compiled in the first;
 WeakPath compiled after explicit function-equality and complement-subtype
@@ -10,6 +10,8 @@ confirmed that the normed field structure exists; the current retry explicitly
 selects the seminormed projections, preserving the actual operator/uniform norms.
 
 The newly integrated dependent predicates and analytic bridges are DRAFT.
+The later run 48892314598 has been queued without assigned steps; the expanded
+limit and localized-stress batch has not yet received compiler feedback.
 Source integrity remains unchanged, and no Lean/Lake process ran locally.
 
 ---

@@ -1,4 +1,4 @@
-version: "v0.8"
+version: "v0.9"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -28,13 +28,13 @@ status:
   scope: >-
     The 93-target snapshot at f746560d89fe9e8b33effe05ac411ebe9d5c1401 passed
     Mac run 48887589071, including the smooth tests, spatial integrals and
-    closed solenoidal space. The next 121 targets are DRAFT: weak-path bounds
+    closed solenoidal space. The next 194 targets are DRAFT: weak-path bounds
     and measurability, actual velocity-space separability and weak-topology
     equivalence, quadratic-functional continuity/time integrability, and
-    genuine finite signed-measure pairings. The requested audit totals 214. Actual weak/admissible Euler and subsolution
+    genuine finite signed-measure pairings. The requested audit totals 287. Actual weak/admissible Euler and subsolution
     predicates and the complete existence target proposition are drafted,
     together with test support, cube integration, measure positivity/variation
-    and weighted deficit bridges, actual D2 time-integrability and the velocity-density moment pairing identity. The expanded candidate also realizes the weighted Hilbert space, proves the zero-deficit Euler implication, derives convergence from the explicit one-step estimates, and proves local divergence identities. The target proposition is unproved.
+    and weighted deficit bridges, actual D2 time-integrability and the velocity-density moment pairing identity. The expanded candidate also realizes the weighted Hilbert space, proves the zero-deficit Euler implication, derives convergence from the explicit one-step estimates, and proves local divergence and stress-cancellation identities. The limit batch adds actual local L2 convergence, a.e. closed constraints and passage to the distributional Euler equation for a supplied converging subsolution sequence. Weak continuity of the limit remains open. The target proposition is unproved.
     No numbered source result is complete. The proof environment has no sorry;
     Challenge contains eight separate intentional holes.
   sorry_count: 0

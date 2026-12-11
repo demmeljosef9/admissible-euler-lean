@@ -29,3 +29,11 @@ public import AdmissibleEuler.WeightedSpace
 public import AdmissibleEuler.ZeroDeficit
 public import AdmissibleEuler.GeometricIteration
 public import AdmissibleEuler.LocalizedPotential
+public import AdmissibleEuler.WeightedLocal
+public import AdmissibleEuler.WeightedConstraints
+public import AdmissibleEuler.DefectEstimate
+public import AdmissibleEuler.LocalizedStress
+public import AdmissibleEuler.WeightedStability
+public import AdmissibleEuler.LpOperator
+public import AdmissibleEuler.LocalWeakStability
+public import AdmissibleEuler.WeakLimitEquation

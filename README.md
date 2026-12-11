@@ -18,7 +18,7 @@ The Mac build, separate Challenge build and transitive axiom audit passed at
 
 The next candidate adds weak-path bounds and measurability, actual velocity-space
 separability, continuity and time integrability of the quadratic term, and
-signed-measure test pairings. The growing 214-target candidate also states the actual
+signed-measure test pairings. The growing 287-target candidate also states the actual
 weak Euler/subsolution predicates, supplies their integrability and measure
 bridges, and develops weighted deficit identities. All additions beyond the
 93-target snapshot remain DRAFT pending the integrated build and audit. No numbered source result is complete.

@@ -219,4 +219,4 @@ Its source-space energy theorem is drafted. MomentTimeIntegrals derives time-int
 TestSupport, TensorContraction and TorusIntegration draft the explicit support,
 coordinate and measure conventions. WeightedEnergy supplies the scalar deficit
 identities; WeightedSpace now drafts the actual nested L² space, its completeness and norm formulas. The zero-deficit Euler implication and the conditional geometric convergence step are drafted separately; the actual one-step construction remains open.
-All these additions await the current 214-target integration.
+All these additions await the current 287-target integration.

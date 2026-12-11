@@ -203,6 +203,19 @@ actual open torus quotient descends spatial-derivative continuity and compact
 bounds. Neither introduces extra hypotheses into the main theorem. The full
 solenoidal and weak-PDE definitions remain the next specification task.
 
-The current integration requests 214 audit targets; the last completed audit
+The current integration requests 287 audit targets; the last completed audit
 covers 93. The additional predicate and weighted-deficit modules are DRAFT.
 Compiler feedback, not source presence, determines checked coverage.
+
+
+## Current final-limit implication (DRAFT)
+
+WeightedLocal and WeightedConstraints supply actual local L² convergence and
+both closed constraints on the same ambient limit. DefectEstimate controls the
+true moment error with an explicitly documented coordinate constant.
+LpOperator/LocalWeakStability and WeakLimitEquation then pass to the actual
+weak equation. These modules take a supplied subsolution sequence and its
+convergence estimates; they do not discharge the one-step construction or
+reconstruct a weakly continuous representative. Fourier/Galerkin approximation,
+activation and smoothing, and cutoff-wave estimates are the next construction
+work. The latest complete audit remains the 93-target checkpoint.

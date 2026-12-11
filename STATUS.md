@@ -39,8 +39,8 @@ separate. Evidence is preserved in `docs/verification/2026-12-11-tests`.
 
 ## Next integrated candidate
 
-The in-progress analytic batch adds 121 DRAFT targets beyond the checked
-93-target snapshot, taking the requested audit to 214:
+The in-progress analytic batch adds 194 DRAFT targets beyond the checked
+93-target snapshot, taking the requested audit to 287:
 
 - `WeakPath.lean`: derive compact-time norm bounds by Banach–Steinhaus and
   strong measurability from weak continuity in a second-countable real Hilbert
@@ -85,3 +85,16 @@ identities, including div Q = div z = 0, with the source normalization.
 No compact-support, stress-cancellation or oscillatory estimate is yet claimed.
 The preceding 176-target run 48891639659 was queued without runner pickup when
 this expanded snapshot was prepared; no new successful check is asserted.
+
+The subsequent limit batch adds WeightedLocal, WeightedConstraints,
+DefectEstimate, WeightedStability, LpOperator, LocalWeakStability and
+WeakLimitEquation. It drafts exact local L² convergence, a.e. solenoidality
+and energy control of the same ambient limit, decay of the actual moment
+error, and passage to the complete distributional Euler equation including
+the initial test term. The supplied subsolution sequence and its contraction
+estimates remain explicit hypotheses. A weakly continuous representative
+with the initial trace is still not constructed. LocalizedStress separately
+derives the exact div Z = −∂t z identity from smooth scalar potentials.
+Run 48892314598 was still queued with no assigned steps when this next
+snapshot was prepared. All additions beyond the 93-target checkpoint are
+DRAFT; this report records no new compiler success.
