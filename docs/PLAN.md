@@ -1,0 +1,132 @@
+# Proof plan
+
+## Target and working rules
+
+Prove Theorem 1 of the supplied Demmel–Wiedemann manuscript: every divergence-free
+`L²` datum on `(ℝ/ℤ)^d`, for every integer `d>1`, admits a global weakly continuous
+Euler solution whose kinetic energy never exceeds the initial energy.
+
+The source baseline, full claim inventory, exact constants and every mathematical
+difference belong in [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md).
+All principal results are initially OPEN. The main proof chain has priority;
+background and additional claims remain explicitly tracked.
+
+Use the authorized GitHub Actions runner for Lean compilation. Do not execute
+Lean or Lake locally. Preserve pinned dependencies and use narrow feedback
+targets during proof development; run the complete build and axiom checks when
+integrating. A compiled helper is progress on its source step, not completion
+of a larger lemma.
+
+## Milestones
+
+| Milestone | Mathematical deliverable | Completion evidence |
+|---|---|---|
+| M0 — Working proof environment | Pinned build, axiom checks, exact source baseline and first genuine helper from Lemma 4 Step A. | Real Actions result for named declarations; source comparison. No main-theorem completion claim. |
+| M1 — Faithful specification | Actual torus, Euclidean energy, solenoidal `L²`, test functions, weak continuity, weak Euler equation and admissibility. | Definitions reviewed against D1/C1–C6; an explicit main target with no hidden regularity or zero-mean assumption. |
+| M2 — Subsolution and basic analysis | D2, weighted norm/deficit, L2, trace/positivity estimates and a coherent measure interface. | Actual definitions and checked conversion/energy lemmas. |
+| M3 — Rough subsolution existence | L1 with its Galerkin approximation, global bounds and measure-valued compactness. | Complete construction with every auxiliary analytical input discharged. |
+| M4 — Smoothing | L3, preserving the initial trace and all seven conclusions with one common choice of parameters. | Exact constants, time ranges, measure convolution and weighted convergence checked. |
+| M5 — Oscillations | L4 including the spectral choice, localization, exact PDE identities and quantitative averaging. | Full lemma, not only its algebraic identity, checked with constants `1/(32d)` and `1/8`. |
+| M6 — Iteration and limit | L5 and T1, with contraction `1−1/(128d)`, increment constant `3`, global weak continuity and every-time energy bound. | Complete proof chain and final source/axiom audit. |
+| M7 — Remaining coverage and release | T2 and other inventoried claims reviewed; explicit final scope; Palomar package prepared for that scope. | Ledger reconciled with code and metadata; independent checks on the exact release snapshot. |
+
+These are dependency milestones, not calendar estimates. M3 and M5 can progress
+in parallel once shared definitions stabilize. M4 uses L1; M6 uses L1, L3 and
+L4. Abstract iteration lemmas may be developed earlier, but remain conditional
+helpers until applied to the actual PDE construction.
+
+## First mathematical task
+
+`AdmissibleEuler/MatrixPerturbation.lean` is the first drafted proof module.
+It targets Lemma 4 Step A in namespace `AdmissibleEuler.MatrixPerturbation`:
+
+- `reynoldsStress_perturbation`: the exact identity
+  `W + 2r sym(n⊗w) − (w+rn)⊗(w+rn) = (W−w⊗w) − r²(n⊗n)`.
+- `momentIncrement_symmetric`: symmetry of the chosen moment increment.
+- `trace_outer`: `tr(a⊗b)=a·b`, with the finite-index assumptions made explicit.
+
+The draft also supplies the frozen-background equality from Step B, self-outer
+and symmetric-part symmetry, the sum-of-squares trace identity, and general/unit
+direction trace reductions. The full actual declaration inventory is in the
+correspondence record. These helpers have a static source comparison; compiler
+and axiom checks are still pending.
+
+The complete Step A additionally needs the spectral choice and the positive
+half-bound. Any half-bound proved under an explicitly supplied unit eigenvector
+must be recorded with those hypotheses; it does not prove that the required
+eigenvector exists. The current module makes no positivity claim. Initial proof
+drafts are awaiting Actions, not already verified.
+
+After this helper is checked, develop the specification and analytical
+interfaces alongside the spectral/localization part of L4. Avoid a long chain
+of isolated algebra exercises that does not reduce a main-theorem dependency.
+
+## Analytical dependency audit
+
+Audit against the project's pinned mathlib revision. For each item, locate an
+exact declaration and test a small adapter, or record the precise missing
+statement to prove. The table lists required mathematics; **it does not assert
+that any of it is absent from mathlib**. No availability conclusion has yet
+been established by this document.
+
+| Priority | Needed interface | Where it is needed / what must be verified |
+|---|---|---|
+| A0 | Torus measure, Euclidean-valued `L²`, weak continuity and half-line test functions | D1/D2 and final Challenge. Preserve volume one, unrestricted mean and nonzero tests at time zero. Coordinate sup norms cannot silently replace Euclidean energy. |
+| A1 | Positive symmetric matrix-valued measures and their pairing/trace estimates | D2, L1, L3, final defect limit. Prove scalar/component representations equivalent to the paper's positivity; keep almost-everywhere time quantifiers correct. |
+| A2 | Moment compactness and measurable time slices | L1. Obtain a subsequential space-time measure limit, its disintegration or equivalent family, the timewise energy bound and positive defect on one common full-measure set. |
+| A3 | Fourier truncation, Leray projection, finite-dimensional ODE and global energy continuation | L1. Preserve all dimensions and arbitrary mean. Verify density of smooth solenoidal tests and uniform bounds for their projected gradients. |
+| A4 | Weak Arzelà–Ascoli, separability/density and diagonal extraction on finite intervals | L1 and the final representative. One globally consistent limit/representative must satisfy all pairings and retain the initial datum. |
+| A5 | Variable-scale convolution of functions and measures, distributional derivatives, gluing and one-sided differentiation | L3. Justify the stated correction before using chain-rule notation on rough inputs; obtain weak continuity at the joining time and strong weighted convergence. |
+| A6 | Spectral theorem, positive quadratic forms, smooth compact cutoffs and local-coordinate gluing | L4. Establish the top eigenvalue/trace estimate, choose a perpendicular direction using `d>1`, and keep all constants. Arbitrary local wave directions need no unproved global periodicity assertion. |
+| A7 | Oscillatory averaging and uniform derivative remainders | L4. Cuboids/cutoffs are fixed first; constants are independent of frequency. Choose one large frequency satisfying every conclusion. |
+| A8 | Weighted `L²` completeness, tensor-product convergence, lower semicontinuity and energy representative | L2/L5/T1. Distinguish convergence of almost-everywhere classes from the all-time solution required in D1. |
+
+Start the audit of A0–A2 early: they determine the definitions and expose the
+largest interface risks before extensive downstream proof work. Reuse precise
+mathlib theorems where available; prove adapters once. Do not encode missing
+compactness or PDE constructions as new axioms or assumptions of the final result.
+
+## Main proof assembly
+
+1. **Existence of a rough subsolution:** use Fourier Galerkin solutions, energy
+   conservation and weak compactness to construct the actual pair `(v,V)`.
+2. **All-time energy bound:** extend the almost-everywhere trace bound using
+   weak continuity and lower semicontinuity (L2).
+3. **Positive deficit permits smoothing:** choose a deficit time, restart L1,
+   form the convex mixture, mollify with radius `h(t−a)`, and correct its moment
+   by the stated symmetric and identity terms. Select `θ`, then `h`, then `I`.
+4. **Localized perturbation:** use the largest stress eigenmode, finite spatial
+   and temporal localization, the explicit antisymmetric potential, and one
+   sufficiently large frequency to obtain L4.
+5. **One iteration:** handle `D=0` by keeping the same pair; otherwise combine
+   L3/L4 and the exact deficit identity to prove L5 with the source constants.
+6. **Infinite iteration:** obtain summable weighted velocity increments and
+   strong local `L²` convergence; control the measure defect by its trace;
+   pass to the nonlinear equation; construct the weakly continuous representative
+   with the correct initial trace; extend the energy bound to every time.
+
+The statement that the resulting energy equals the initial energy almost
+everywhere is tracked as U3 and should be discharged from the same weighted
+limit and vanishing-deficit calculation.
+
+## Specification, fidelity and Palomar preparation
+
+Follow the recorded project workflow and recheck registry policy before release.
+The eventual Challenge contains transparent definitions of the advertised
+theorem's mathematical meaning and uses the permitted import closure. It must
+not gain a hidden assumption that already supplies the solution. Challenge
+statement holes and unfinished Solution proofs have different roles; only
+complete Solution results with the accepted axiom dependencies count as proved.
+
+For each coherent change: review the declaration and definitions; obtain
+Actions feedback; update the correspondence entries and actual differences;
+integrate with the required full checks. Routine helper/refactoring work does
+not need a new author-approval ceremony. Proposed changes to the advertised
+mathematics are reported explicitly and never silently substituted.
+
+Before final submission preparation, compare the complete Challenge and its
+definitions with the immutable source, inspect full theorem hypotheses and
+transitive axioms, reconcile every inventory entry, and record the precise
+public release commit and current supported verification procedure. Passing
+project checks establishes the recorded verification state; it does not by
+itself assert Palomar registration or whole-paper completion.

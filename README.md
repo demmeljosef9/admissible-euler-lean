@@ -1,7 +1,46 @@
 # Admissible Euler in Lean
 
-Formalization project for Josef Demmel and Emil Wiedemann, *Global existence of admissible weak solutions for the incompressible Euler equations*, arXiv:2612.15427v1.
+Formalization of Josef Demmel and Emil Wiedemann, **Global existence of
+admissible weak solutions for the incompressible Euler equations**,
+[arXiv:2612.15427v1](https://arxiv.org/abs/2612.15427v1).
 
-The project is being initialized. No complete formalization of the main theorem is claimed.
+## Current scope
 
-The development will keep a continuous TeX–Lean correspondence record and use separate Palomar Challenge and Solution modules. Proof compilation runs through GitHub Actions.
+Development has started. The first target is the matrix cancellation and
+associated identities in Lemma 4 of the paper. The initial code is awaiting
+GitHub Actions verification. The Euler existence theorem remains open.
+
+- [Current status](STATUS.md)
+- [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)
+- [Mathematical dependency plan](docs/PLAN.md)
+- [Agreed development workflow](docs/WORKFLOW.md)
+- [Exact manuscript baseline](paper/BASELINE.json)
+
+## Verification
+
+Lean compilation runs through GitHub Actions on the author's Mac ARM64 runner.
+The project pins Lean and mathlib. The normal workflow builds the completed
+library and Solution, builds Challenge separately, and audits actual proof
+dependencies. The deliberate statement hole in Challenge is not a proof.
+
+Challenge and Solution deliberately repeat the selected theorem name in
+separate compilation environments; neither imports the other. The main library
+does not import Challenge. All custom mathematical content of the current
+Challenge is written directly in the statement using standard mathlib objects.
+
+The manual Linux workflow runs the sandboxed Palomar Comparator with independent
+kernels. It is an additional check, not a registry submission. Eventual
+submission uses <https://submit.palomar-registry.org/> and an exact public commit.
+
+## Attribution and release
+
+The original paper is retained unchanged under `paper/`; its authorship is
+distinct from formalization contributions. Initial Lean development is
+AI-assisted under Josef Demmel's direction. Review and automation details are
+recorded in `formalization.yaml`. No human review of the new Lean code is
+claimed. The release licence will be finalized before public release.
+
+The dependency pins and Comparator script are adapted from
+[PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406),
+whose reusable material is licensed under Apache-2.0; see
+[third-party notices](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,551 @@
+\documentclass[reqno]{amsart}
+\renewcommand{\baselinestretch}{1.5}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amsthm,amssymb,color,comment}
+\usepackage{bbm}
+\usepackage{hyperref}
+\usepackage[TS1,T1]{fontenc}
+\usepackage{inputenc}
+\usepackage{dsfont}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{cite}
+% ----------------------------------------------------------------
+
+%\newcommand{\textgreek}[1]{\begingroup\fontencoding{LGR}\selectfont#1\endgroup}
+%\setcounter{chapter}{4}
+
+
+%\numberwithin{equation}{section}
+%\numberwithin{section}{chapter}
+%\numberwithin{subsection}{section}
+
+% ----------------------------------------------------------------
+\vfuzz2pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz2pt % Don't report over-full h-boxes if over-edge is small
+% THEOREMS -------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}{Corollary}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\newtheorem{satz}[thm]{Satz}
+\newtheorem{defnsatz}[thm]{Definition und Satz}
+\newtheorem{kor}[thm]{Korollar}
+\newtheorem{bem}[thm]{Bemerkung}
+%\newtheorem*{beisp*}{Beispiel}[chapter]
+\newtheorem{beisp}[thm]{Beispiel}
+
+\newcommand{\at}{\makeatletter @\makeatother}
+
+% MATH -----------------------------------------------------------
+%\newcommand*{\spir}[1]{\raisebox{2.5ex}{\scalebox{1}[-1]{`}}#1}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathbb K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\s}{\mathbb S}
+\newcommand{\B}{\mathbb B}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\proofstep}[1]{\textit{#1}}
+\newcommand{\diverg}{\operatorname{div}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\modu}{\operatorname{mod}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\tr}{\operatorname{tr}}
+% ----------------------------------------------------------------
+\newcommand{\T}{\mathbb T}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\Le}{\mathbb P}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\asym}{\operatorname{asym}}
+% ----------------------------------------------------------------
+\textwidth 6 in
+\evensidemargin 0.2 in
+\oddsidemargin 0.2 in
+
+\parskip 3pt
+
+% ----------------------------------------------------------------
+% In the preamble
+\title[Existence of admissible weak solutions of Euler]{Global Existence of Admissible Weak Solutions for the Incompressible Euler Equations}
+
+\author{Josef Demmel}
+\address{Department of Mathematics, Friedrich-Alexander-Universit\"at Erlangen-N\"urnberg, Cauerstr.~11, 91058 Erlangen, Germany}
+\email{josef.demmel@fau.de}
+\author{Emil Wiedemann}
+\address{Department of Mathematics, Friedrich-Alexander-Universit\"at Erlangen-N\"urnberg, Cauerstr.~11, 91058 Erlangen, Germany}
+\email{emil.wiedemann@fau.de}
+\date{\today}
+
+\keywords{Euler equations, existence theory, convex integration}
+\subjclass[2020]{35Q31, 35A01, 35D30, 76B03}
+
+
+
+\begin{document}
+
+\begin{abstract}
+    For the incompressible Euler equations on the $d$-dimensional torus ($d>1$), we show that for every divergence-free $L^2$ initial datum there exists a global-in-time weak solution which is energy-admissible: Its kinetic energy never exceeds the initial one. This is achieved by a convex integration method and improves the non-admissible existence result by Wiedemann (2011). This paper is completely self-contained and, in particular, requires no prior knowledge of convex integration.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+We consider the Cauchy problem for the incompressible Euler equations 
+\begin{equation}\label{euler}
+    \left\{
+	\begin{aligned}
+		&\partial_{t}u + \diverg(u\otimes u)+\nabla p=0,\\
+        &\diverg u =0,\\
+        &u(0)=u_0
+	\end{aligned}\right.
+\end{equation}
+on the torus $\T^d=(\R/\Z)^d$, where the space dimension $d>1$ is arbitrary.
+
+Write $E[v]:=\frac{1}{2}\int_{\T^d}\abs{v}^2dx$ for the kinetic energy associated with a vector field $v$, and $H=\set{v\in L^{2}(\T^d): \diverg v=0}$ for the space of solenoidal vector fields.
+
+We solve here the existence problem for \emph{admissible weak solutions}: 
+\begin{defn}
+    For $u_0\in H$, we call a vector field $u\in C_w([0,\infty);H)$ a \emph{weak solution} to \eqref{euler} with initial datum $u_0$ if 
+    \begin{equation*}
+        \int_0^\infty\int_{\T^d}u\cdot\partial_t\varphi+(u\otimes u):\nabla\varphi\;dx\;dt+\int_{\T^d}u_0\cdot\varphi(0)\;dx=0
+    \end{equation*}
+    for every divergence-free $\varphi\in C^\infty_c([0,\infty)\times \T^d)$. Moreover, $u$ is called \textit{admissible} if
+    \begin{equation*}
+        E[u(t)]\leq E[u_0]\quad \text{for every }t\geq 0.
+    \end{equation*}
+\end{defn}
+Our result reads as follows:
+\begin{thm}\label{main-thm}
+    Let $u_0\in H$. Then there exists an admissible weak solution to \eqref{euler} with initial datum $u_0$.
+\end{thm}
+
+\subsection{State of the art}
+Unlike the Navier-Stokes equations, for which Leray proved global existence of weak solutions in 1934~\cite{leray}, there is no classical existence theory for Euler. Indeed, in the absence of viscosity, there is not enough compactness to pass to the limit in the nonlinearity $u\otimes u$ along an approximating sequence, so that standard approaches are prone to fail.
+
+An alternative route to existence is via a method called \emph{convex integration}, introduced into mathematical fluid dynamics by De Lellis and Sz\'ekelyhidi in the groundbreaking works~\cite{DLS09, DLS10}. Building on these methods, two existence results for weak solutions were obtained: First, for every $u_0\in H$, there exists a weak solution, which however may not be admissible~\cite{EW2011}; and secondly, there exists a \emph{dense} subset of initial data in $H$ for which there exist admissible weak solutions~\cite[Corollary 3]{SzW2012}. Both results come with a high degree of non-uniqueness: In either situation, the construction produces infinitely many weak solutions.
+
+Our result closes this gap and yields admissible solutions to every initial data. They are not necessarily non-unique, see the discussion of weak-strong uniqueness below.
+
+\subsection{Strategy}
+The cited convex integration approaches all rely on the passage from a \emph{subsolution} (see below) to a weak solution of Euler. In order to solve an initial-value problem, therefore, one needs to construct a subsolution that matches the given data. Further constraints are the compatibility of this subsolution with the energy admissibility criterion, and some regularity, for instance (piecewise) continuity. In~\cite{EW2011}, a somewhat artificial subsolution was constructed for given data, which was designed to ensure regularity but violated the energy requirement. In~\cite{SzW2012}, a more natural approximation was used (a weak limit of solutions of Navier-Stokes with vanishing viscosity), which however led to a rough subsolution; the smoothing of this subsolution, however, altered the initial datum.
+
+Here, we refine the approach of~\cite{SzW2012} as follows: We still use a standard approximation (Galerkin, but one can use vanishing viscosity instead) to produce a possibly rough subsolution (Lemma~\ref{existence-sub}), which in general need only be a measure. As soon as this subsolution loses energy (thus becomes `deficient'), we regularise it using a time-dependent mollifier (Lemma~\ref{deficite-smoothing}). The time dependence of the mollification scale introduces an error, which however can be absorbed into the subsolution structure. This is the key novel ingredient. 
+
+With this regularised subsolution, we can then proceed by convex integration by adding highly frequent localised plane waves (Lemma~\ref{local-oscillations}). While this is in a spirit similar to well-established perturbation/oscillatory lemmas in the literature~\cite{DLS10, Feireisl}, we propose a substantially different perturbation that cancels a large part of the maximal eigenmode of the Reynolds stress. This gives a more efficient perturbation and thus substantially simplifies the convergence argument in the final step of the proof of Theorem~\ref{main-thm}. We can use this perturbation as we are not interested in a pointwise control of the energy density, but only in the total energy. Indeed, the latter is the only thing we need for Theorem~\ref{main-thm}. Moreover, this presentation does not rely on any previous convex integration result as a `blackbox' and is therefore completely self-contained.  
+
+\subsection{Weak-strong uniqueness}
+The principle of weak-strong uniqueness states the following:
+\begin{thm}
+Let $U$ be a $C^1$ solution of Euler on the time interval $[0,T]$ and $u$ an admissible weak solution with $u(0)=U(0)$ in $H$, then $u=U$ on $[0,T]$. 
+\end{thm}
+This is a folklore result that has been stated and generalised, for instance, in~\cite{Lions, BDLS, EWsurvey}; in particular, the $C^1$ requirement on the strong solution can be relaxed, but not substantially below one space derivative (see, for example, \cite{czz}).
+
+It has occasionally been argued (in oral communication) that this principle inhibits the application of convex integration to construct admissible weak solutions for every data: If, so the argument goes, $u_0$ is an initial datum that admits a global smooth solution (such as $u_0=0$), then this solution is also the unique admissible weak solution, contradicting the fact that convex integration always produces infinitely many solutions. The shortcoming of this argument is that it ignores that the convex integration machinery may also start at a later time, once the smooth solution has broken down. One may convince oneself that our construction never becomes active when there is a global smooth solution (this corresponds to the case $D(v_q)=0$ in Lemma~\ref{convex-integration-step}). Hence there is no conflict between our result and weak-strong uniqueness.
+
+In fact, with a little more effort it is possible to show that, for given data, non-uniqueness of admissible weak solutions is \emph{equivalent} to the existence of a subsolution with positive deficit.
+
+\subsection{Limitations}
+Our result can be extended, with minor modifications, to the whole space $\R^d$ instead of the torus. However the case of a domain with physical boundaries remains open, as our mollification procedure in Lemma~\ref{deficite-smoothing} breaks down. In particular, there is no obvious way to regularise a measure subsolution that possibly concentrates on the boundary.
+
+Secondly, our solutions satisfy $E[u(t)]\leq E[u_0]$ at \emph{every} time, and, by construction, also $E[u(t)]= E[u_0]$ for \emph{almost every} time, but we cannot exclude that the energy drops at individual positive points in time. In particular, the `strong energy inequality' $E[u(t)]\leq E[u(s)]$ might not hold for \emph{all} $0\leq s<t$. Note that the situation is the same for Leray-Hopf solutions for the Navier-Stokes equations. 
+
+It is also unclear whether our solutions satisfy the local admissibility criterion~\cite{DLS10}. For this, however, one would need $u\in L^3_{loc}((0,\infty)\times\T^d)$, and there seems to be no (mathematical) reason to expect that a solution would gain this extra integrability for generic $L^2$ initial data.
+
+In any case, the weak admissibility that we prove is particularly significant in that it is the weakest requirement on the energy to guarantee weak-strong uniqueness, as discussed above.
+
+\subsection{AI statement and acknowledgment}
+The proof of Theorem \ref{main-thm} was found with the help of OpenAI's ChatGPT Astra 6.2. A link to the initial output and the prompt can be found here \cite{webpage}.\\
+E.~W.~was supported by the DFG Priority Programme 2410 CoScaRa, project no.~525716336.
+
+
+\section{Preliminaries}
+For a matrix $A\in\R^{d\times d}$, we write $A>0$ ($A\geq0$) when $A$ is positive definite (positive semidefinite). We also write $A_{\sym}:=\frac12(A+A^t)$ and $A_{\asym}:=\frac12(A-A^t)$.
+\begin{defn}\label{def-sub}
+    For $u_0\in H$ and a constant $\overline{E}\geq E[u_0]$, we call a pair $(v,V)$ a \textit{subsolution} with initial datum $u_0$ and generalized energy $\overline{E}$ if $v\in C_w([0,\infty);H)$, $v(0)=u_0$, and $V=(V_t)_{t\geq 0}$ is a weakly measurable family of finite symmetric matrix-valued measures on $\T^d$ such that the following holds:
+    \begin{align*}
+        \text{(i) }& \int_0^\infty\int_{\T^d}v\cdot\partial_t\varphi\;dx+\int_{\T^d}\nabla\varphi:\;dV_t\;dt+\int_{\T^d}u_0\cdot\varphi(0)\;dx=0\\&\text{for every divergence-free }\varphi\in C^\infty_c([0,\infty)\times \T^d);\\
+        \text{(ii) }&V_t-v(t)\otimes v(t)\;dx \geq0\quad\text{as a measure for almost every }t\geq0;\\
+        \text{(iii) }&\frac{1}{2}\int_{\T^d}\tr\;dV_t=\frac{1}{2}\sum_{i=1}^dV_t^{i,i}(\T^d)\leq \overline{E}\quad\text{for almost every }t\geq0.
+    \end{align*}
+\end{defn}
+For a subsolution with generalized energy $E[u_0]$, we define its \textit{deficit} as 
+\begin{equation*}
+    D(v):=\int_0^\infty e^{-t}\left(E[u_0]-E[v(t)]\right)\;dt\geq 0,
+\end{equation*}
+and introduce the norm
+\begin{equation*}
+    \norm{v}_e^2:=\int_0^\infty e^{-t}\norm{v(t)}_{L^2(\T^d)}^2\;dt.
+\end{equation*}
+
+
+\section{Proof of Theorem~\ref{main-thm}}
+
+\textit{Step 1: Existence of subsolutions.}
+\begin{lem}\label{existence-sub}
+    For every $u_0\in H$ and generalized energy $\overline{E}\geq E[u_0]$, there exists a subsolution $(v,V)$ with initial datum $u_0$ and generalized energy $\overline{E}$.
+\end{lem}
+\begin{proof}
+    Let $P_N$ be the projection onto the Fourier modes $\abs{k}\leq N$ and $\Le$ be the Leray projector. Following the usual Galerkin construction, we consider the finite-dimensional system
+    \begin{equation*}
+        \partial_t v_N=-\Le P_N\diverg(v_N\otimes v_N),\quad \diverg v_N=0,\quad v_N(0)=P_Nu_0.
+    \end{equation*}
+    Testing with $v_N$ yields
+    \begin{equation*}
+        \frac{d}{dt}\frac{1}{2}\norm{v_N(t)}^2_{L^2(\T^d)}=0,\quad\frac{1}{2}\norm{v_N(t)}^2_{L^2(\T^d)}=\frac{1}{2}\norm{P_Nu_0}^2_{L^2(\T^d)}\leq E[u_0],
+    \end{equation*}
+    and therefore the solution $v_N$ exists globally. For every $g\in C^\infty(\T^d)\cap H$, we have
+    \begin{align*}
+        \abs{\frac{d}{dt}\int_{\T^d}v_N(t)\cdot g\;dx}=\abs{\int_{\T^d}(v_N\otimes v_N): \nabla P_Ng\;dx}\leq 2E[u_0]\sup_{N\geq 1}\norm{\nabla P_Ng}_{L^\infty(\T^d)}<\infty.
+    \end{align*}
+    The Arzel\`{a}--Ascoli theorem and the uniform $L^2$ bound give, along a subsequence,
+    \begin{equation*}
+        v_N\to v \quad\text{in }C([0,\infty);H_w),
+    \end{equation*}
+    with $v(0)=u_0$. The energy bound also yields
+    \begin{equation*}
+        v_N\otimes v_N\;dx\;dt \stackrel{*}{\rightharpoonup} dV_t\;dt\quad\text{with }\frac{1}{2}\tr V_t(\T^d)\leq E[u_0]\text{ for almost every }t\geq0,    \end{equation*}
+        where $V_t$ is a weakly measurable family of finite symmetric matrix-valued measures. To verify Definition \ref{def-sub} (ii), let $\chi\in C_c([0,\infty)\times\T^d) $ be nonnegative and $\xi\in \R^d$. Then lower semicontinuity yields
+        \begin{align*}
+            \int_0^\infty \int_{\T^d}\chi\xi^T\;dV_t\xi\;dt=\lim_{N\to\infty}\int_0^\infty \int_{\T^d}\chi\abs{\xi\cdot v_N}^2\;dx\;dt\geq \int_0^\infty \int_{\T^d}\chi\abs{\xi\cdot v}^2\;dx\;dt.
+        \end{align*}
+        By passing to the limit in the weak Galerkin formulation, we see that $(v,V)$ is a subsolution, which concludes the proof.
+\end{proof}
+\begin{lem}\label{properties-sub}    
+    Let $(v,V)$ be a subsolution with initial datum $u_0$ and generalized energy $\overline{E}$. Then
+    \begin{equation*}
+        E[v(t)]\leq \overline{E},\quad\text{for every }t\geq 0.
+    \end{equation*}
+\end{lem}
+\begin{proof}
+    By Definition \ref{def-sub}, we have
+    \begin{equation}\label{energy-ae}
+        E[v(t)]=\frac{1}{2}\int_{\T^d}\tr (v(t)\otimes v(t))\;dx\leq\frac{1}{2}\int_{\T^d}\tr\;dV_t\leq \overline{E},\quad\text{ for almost every }t\geq0.
+    \end{equation}
+    For arbitrary $t\in[0,\infty)$, pick a sequence $t_n\to t$ such that \eqref{energy-ae} holds for every $t_n$. Then we obtain by weak lower semicontinuity
+    \begin{equation*}
+        E[v(t)]\leq \liminf_{n\to\infty}E[v(t_n)]\leq \overline{E},\quad \text{for every }t\geq 0.
+    \end{equation*}
+    
+\end{proof}
+\textit{Step 2: Prepare smooth fields with room for perturbation.}
+\begin{lem}\label{deficite-smoothing}
+    Let $(v,V)$ be a subsolution with initial datum $u_0$, generalized energy $E[u_0]$, and deficit $D(v)>0$. Then there exist a time $a>0$, a compact interval $I\Subset (a,\infty)$, and a subsolution $(w,W)$ with initial datum $u_0$ and generalized energy $E[u_0]$ with the following properties:
+    \begin{alignat*}{2}
+    &\text{(a) }v=w\quad\text{on }[0,a];
+    &&\quad\text{(b) }(w,W)\in C((a,\infty)\times\T^d);
+    \\
+    &\text{(c) }W(t)-w(t)\otimes w(t)>0\quad\text{for }t>a;
+&&\quad\text{(d) }\frac{1}{2}\int_{\T^d}\tr W(t,x)\;dx
+  =E[u_0]\quad\text{for }t>a;
+\\
+&\text{(e) }\norm{w-v}_e
+  \leq\sqrt{D(v)};
+&&\quad\text{(f) }\abs{D(w)-D(v)}\leq \frac{1}{256d}D(v);\\&\text{(g) }\int_I e^{-t}(E[u_0]-E[w(t)])\;dt
+  \geq\frac{D(v)}{2}.
+\end{alignat*}
+\end{lem}
+\begin{proof}
+    To begin, choose $a>0$ with
+    \begin{equation*}
+        D_a:=E[u_0]-E[v(a)]>0, \quad \int_0^ae^{-t}(E[u_0]-E[v(t)])\;dt\leq \frac{D(v)}{4}.
+    \end{equation*}
+    Such a choice is possible as the integrand is nonnegative and $D(v)>0$. Applying Lemma \ref{existence-sub} at initial time $a$ gives a continuation $(\overline{v},\overline{V})$ from $v(a)$ with generalized energy $E[v(a)]<E[u_0]$. For $t\geq a$ and $\theta\in(0,1)$, we consider the convex combination
+    \begin{equation*}
+        v_\theta:=(1-\theta)v+\theta\overline{v},\quad V_\theta:=(1-\theta)V+\theta\overline{V}.
+    \end{equation*}
+    Due to linearity, $(v_\theta,V_\theta)$ satisfies the weak formulation with initial datum $u_0$. Also,
+    \begin{align*}
+        V_\theta-v_\theta\otimes v_\theta\;dx=(1-\theta)(V-v\otimes v\;dx)+\theta(\overline{V}-\overline{v}\otimes\overline{v}\;dx)+\theta(1-\theta)(v-\overline{v})\otimes(v-\overline{v})\;dx,
+    \end{align*}
+    is a sum of positive semidefinite measures. The generalized energy is strictly below $E[u_0]$,
+    \begin{equation*}
+        \frac{1}{2}\int_{\T^d}\tr\;dV_{\theta,t}\leq (1-\theta)E[u_0]+\theta E[v(a)]=E[u_0]-\theta D_a.
+    \end{equation*}
+    Next, we choose
+    \begin{equation*}
+        \rho \in C^\infty_c((0,1)\times B_1(0)),\quad\rho\geq0,\quad\rho(\tau,z)=\rho(\tau,-z),\quad\int_0^1\int_{B_1(0)}\rho(\tau,z)\;dz\,d\tau=1.
+    \end{equation*}
+    For $t> a$, define the mollified velocity as
+    \begin{equation*}
+        w(t,x)=\int_0^1\int_{B_1(0)}v_\theta(s,y)\rho(\tau,z)\;dz\;d\tau\quad\text{with }s=t+h(t-a)\tau,\quad y=x+h(t-a)z,
+    \end{equation*}
+    where $h>0$ will be chosen sufficiently small below. The choice of $s$ and $y$ is motivated by (a), since $(s,y)\to(a,x)$ as $t\to a$ we can set $w=v$ on $[0,a]$ while preserving weak continuity at $t=a$, which establishes (a). The chain rule gives
+    \begin{align*}
+        \partial_tw=&\int_0^1\int_{B_1(0)}\left[(1+h\tau)\partial_s v_\theta+h(z\cdot\nabla)v_\theta\right](s,y)\rho(\tau,z)\;dz\;d\tau\\
+        =&-\Le\diverg\int_0^1\int_{B_1(0)}V_\theta(s,y)\rho(\tau,z)\;dz\;d\tau\\&+h\int_0^1\int_{B_1(0)}\left[-\tau \Le\diverg V_\theta+(z\cdot\nabla)v_\theta\right](s,y)\rho(\tau,z)\;dz\;d\tau\\
+        =&-\Le\diverg\int_0^1\int_{B_1(0)}V_\theta(s,y)\rho(\tau,z)\;dz\;d\tau\\&+h\Le\diverg\int_0^1\int_{B_1(0)}\left(-\tau V_\theta(s,y)+z\otimes v_\theta(s,y)+v_\theta(s,y)\otimes z\right)\rho(\tau,z)\;dz\;d\tau.
+    \end{align*}
+    Therefore, we define
+    \begin{equation*}
+        \tilde{W}(t,x):=\int_0^1\int_{B_1(0)}((1+h\tau)V_\theta(s,y)-h(z\otimes v_\theta(s,y)+v_\theta(s,y)\otimes z))\rho(\tau,z)\;dz\;d\tau,
+    \end{equation*}
+    to obtain $\partial_tw+\Le\diverg \tilde{W}=0$. Note that we have not called it $W$ because we still need to add a divergence-free shift to guarantee (c) and (d). The discrepancy in fulfilling (d) is
+    \begin{align*}
+        \delta(t):=&E[u_0]-\frac{1}{2}\int_{\T^d}\tr \tilde{W}\;dx\\
+        =&E[u_0]-\int_0^1\int_{B_1(0)}(1+h\tau)\left(\frac{1}{2}\int_{\T^d}\tr \;dV_\theta(s,y)\right)\rho(\tau,z)\;dz\;d\tau\\&+h\int_0^1\left(\int_{\T^d}v_\theta(s,y)\;dx\right)\cdot\left(\int_{B_1(0)}z\rho(\tau,z)\;dz\right)\;d\tau\\     
+        &\geq \theta D_a-hE[u_0]>0.
+    \end{align*}
+ To compensate for the discrepancy, we set
+    \begin{equation*}
+        W(t,x):= \tilde{W}(t,x)+\frac{2\delta(t)}{d}I_d,
+    \end{equation*}
+    which implies (d) by $\tr\left(\frac{2\delta(t)}{d}I_d\right)=2\delta(t)$. Also, the pair $(w,W)$ clearly satisfies (b). For (c), consider
+    \begin{equation*}
+        W(t)-w(t)\otimes w(t)=\left[\tilde{W}(t)+h^2I_d-w(t)\otimes w(t)\right]+\left[\left(\frac{2\delta(t)}{d}-h^2\right)I_d\right].
+    \end{equation*}
+    The first term is positive semidefinite for every $h>0$. Indeed, we have for arbitrary $\xi\in\R^d$,
+    \begin{align*}
+        \xi^T(\tilde{W}+h^2I_d-w\otimes w)\xi&\geq \int_0^1\int_{B_1(0)}(\xi\cdot(v_\theta-hz))^2\rho\;dz\;d\tau-(\xi\cdot w)^2\\
+        &=\int_0^1\int_{B_1(0)}[(\xi\cdot(v_\theta-hz))^2-2(\xi\cdot w)(\xi\cdot(v_\theta-hz))+(\xi\cdot w)^2]\rho\;dz\;d\tau\\
+        &=\int_0^1\int_{B_1(0)}(\xi\cdot(v_\theta-hz-w))^2\rho\;dz\;d\tau\\&\geq0.
+    \end{align*}
+    By choosing $h$ small enough such that $\frac{2\delta(t)}{d}>h^2$, the second term becomes positive definite and hence the sum also. The remaining properties will now follow by picking $h$ and $\theta$ appropriately. To show (e), we first write
+    \begin{equation*}
+        \norm{w-v}_e\leq\norm{w-v_\theta}_e+\norm{v_\theta-v}_e.
+    \end{equation*}
+    For the first term, we show that it converges to $0$ as $h\to0$. By weak continuity, $w(t)\rightharpoonup v_\theta(t)$ in $L^2$ as $h\to0$, which we will upgrade to strong convergence in $L^2$ by showing convergence of norms. With Jensen's inequality, we have, for almost every $t\geq a$,
+    \begin{align*}
+        \norm{v_\theta(t)}_{L^2(\T^d)}^2&\leq\liminf_{h\to 0}\norm{w(t)}_{L^2(\T^d)}^2\leq\limsup_{h\to 0}\norm{w(t)}_{L^2(\T^d)}^2\\
+        &\leq \lim_{h\to 0}\int_0^1\int_{B_1(0)}\norm{v_\theta(t+h(t-a)\tau)}_{L^2(\T^d)}^2\rho(\tau,z)\;dz\;d\tau=\norm{v_\theta(t)}_{L^2(\T^d)}^2.
+    \end{align*}
+    Together with dominated convergence, we therefore get $\norm{w-v_\theta}_e\to 0$ as $h\to0$. For the second term, observe that
+    \begin{equation*}
+        \norm{v_\theta-v}_e=\left(\int_a^\infty e^{-t}\norm{\theta(\overline{v}-v)}_{L^2(\T^d)}^2\;dt\right)^{1/2}\le 2\theta\sqrt{2E[u_0]}.
+    \end{equation*}
+    Thus, we can make $\norm{w-v}_e$ arbitrarily small by picking $\theta$ and $h$ sufficiently small, which establishes (e). For (f), we use the smallness of $\norm{w-v}_e$ and the reverse triangle inequality
+    \begin{equation*}
+        \abs{D(w)-D(v)}=\frac{1}{2}\abs{\norm{w}_e^2-\norm{v}_e^2}\leq\frac{1}{2}(\norm{w}_e+\norm{v}_e)\norm{w-v}_e\leq \sqrt{2E[u_0]}\norm{w-v}_e.
+    \end{equation*}
+    Finally, we have
+    \begin{equation*}
+        \int_a^\infty e^{-t}(E[u_0]-E[w(t)])\;dt\geq D(w)-\frac{D(v)}{4}\geq \left(\frac{3}{4}-\frac{1}{256d}\right)D(v)>\frac{D (v)}{2},
+    \end{equation*}
+    and thus we can pick, by monotone convergence, a compact interval $I\Subset(a,\infty)$ such that (g) holds.
+\end{proof}
+\textit{Step 3: Transfer a fixed amount of moment defect into kinetic energy.}
+\begin{lem}\label{local-oscillations}
+    Let $I=[b,c]$ with $0<b<c<\infty$, and let $w$ be a continuous vector field and $W$ a continuous symmetric matrix field on $I\times\T^d$. Suppose $R:= W-w\otimes w>0$ on $I\times\T^d$. Then there exist smooth vector and symmetric matrix fields $z,Z\in C^\infty_c((b,c)\times\T^d)$ such that:  
+    \begin{align*}
+        &\text{(a) }\partial_tz+\diverg Z=0,\quad \diverg z=0,\quad\int_{\T^d}\tr Z\;dx=0;\\
+        &\text{(b) }R':=W+Z-(w+z)\otimes(w+z)>0 \quad\text{on }I\times\T^d;\\
+        &\text{(c) }\norm{z}_e^2\geq \frac{1}{32d}\int_{I\times\T^d}e^{-t}\tr R\;dx\;dt,\quad \left|\int_{I\times\T^d}e^{-t}w\cdot z\;dx\;dt\right|\leq \frac18\norm{z}_e^2.
+    \end{align*}
+    %Consequently, there exists a constant $\eta\in(0,1)$, depending only on the dimension $d$, such that the new Reynolds error is reduced as
+    %\begin{align}\label{eq:reynoldsred}
+      %  \int_{I\times\T^d}e^{-t}\tr R'\;dx\;dt\leq \eta\int_{I\times\T^d}e^{-t}\tr R\;dx\;dt.
+    %\end{align}
+\end{lem}
+
+\begin{proof}
+    \textit{Step A: The geometry of the perturbations.} Consider first a constant vector $\bar w$ and a constant symmetric matrix $\bar W$ such that $\bar R:=\bar W-\bar w\otimes\bar w >0$. Setting
+    \begin{align}\label{eq:barzdef}
+        \bar z:= r n,\quad \bar Z:= 2r(n\otimes \bar w)_{\sym}
+    \end{align}
+    for some $r\in\R$ and $n\in\R^d$, we find that 
+    \begin{align}\label{reynoldscorr}
+        \bar R':=\bar W+\bar Z-(\bar w+\bar z)\otimes(\bar w+\bar z)=\bar R-r^2n\otimes n,
+    \end{align}
+    so the Reynolds error will be decreased most efficiently when we choose $n$ as the unit eigenvector corresponding to the largest eigenvalue of $\bar R$. As long as $r^2\leq\frac12 \lambda_{max}(\bar R)$, we can thus ensure $\bar R'\geq\frac12\bar R>0$. 
+
+    \textit{Step B: Approximation by piecewise constant fields.} We partition $I\times\T^d$ into finitely many cuboids $C_j$ and set $\bar w_j:=w(\xi_j)$, $\bar W_j:=W(\xi_j)$, $\bar R_j:=R(\xi_j)$ for an arbitrary choice $\xi_j\in C_j$. By continuity, we can select the cuboids small enough so that, writing $\rho_j:=\sqrt{\frac12 \lambda_{max}(\bar R_j)}$, for each $j$ we have the estimates
+    \begin{align}
+        &2\rho_j\norm{w-\bar w_j}_{L^\infty(C_j)}+\norm{R-\bar R_j}_{L^\infty(C_j)}<\frac14 \lambda_{min}(\bar R_j),\\
+        &\tr \bar R_j\geq\frac12\tr R.\label{eq:traceest}
+    \end{align}
+This fixes the choice of the cuboids. Then, choosing $n_j, \bar z_j, \bar Z_j$ for $\bar R_j$ as described in Step A and keeping~\eqref{reynoldscorr} in mind, 
+\begin{equation}\label{eq:reynoldsboundbelow}
+    \begin{aligned}
+        W+&\bar Z_j-(w+\bar z_j)\otimes(w+\bar z_j)\\ 
+&=\bar R_j-r^2n_j\otimes n_j+R-\bar R_j + 2r\left((\bar w_j-w)\otimes n_j\right)_{\sym}\geq \frac14 \bar R_j>0
+    \end{aligned}
+\end{equation}
+  on $C_j$, whenever $|r|\leq \rho_j$.  
+
+  \textit{Step C: The plane waves and their localisation.} Fix cuboid number $j$. For a frequency $N>0$ to be determined later and a unit vector $k_j\in\R^d$, consider the vector field
+  \begin{align*}
+      (t,x)\mapsto\rho_jn_j\cos{\left(Nk_j\cdot(x-\bar w_jt)\right)},
+  \end{align*}
+  which is clearly divergence-free (in space) when we choose $k_j$ perpendicular to $n_j$. We thus fix $k_j$ from now on. Such a vector field is called a \emph{plane wave}. 
+
+  We want to localise this wave by means of a smooth, compactly supported $\chi_j\in C_c^\infty(C_j)$, of which we require $0\leq\chi_j\leq 1$ and
+  \begin{align}\label{eq:chiest}
+   \int_{C_j}\chi_j^2 e^{-t}\;dx\;dt\geq \frac12\int_{C_j}e^{-t}\;dx\;dt.   
+  \end{align}
+Simply multiplying the plane wave with $\chi_j$ would destroy the zero divergence. Instead, we find a differential operator that enforces the divergence-free property and cut off within that operator (cf.~\cite{Kato}, \cite[Lemma 3.4]{DLS09}, \cite[Proposition 4]{DLS10}). We can write this explicitly as
+  \begin{align*}
+      z_j(t,x)=k_j\cdot \nabla \mathcal Q_j(t,x)
+  \end{align*}
+  and 
+  \begin{align*}
+      Z_j(t,x)=2\Big[\bar w_j\otimes z_j-k_j\otimes\mathcal D_j\mathcal Q_j\Big]_{\sym},
+  \end{align*}
+  where $\mathcal D_j:=\partial_t+\bar w_j\cdot\nabla$ denotes the material derivative and 
+  \begin{align*}
+      \mathcal Q_j:=-\frac{2\rho_j}{N^2}\Big([n_j\otimes k_j]_{\asym}\nabla\big(\chi_j\cos(Nk_j\cdot(x-\bar w_jt))\big)\Big).
+  \end{align*}
+
+  Clearly, $z_j$ and $Z_j$ are smooth and compactly supported on $C_j$. We can therefore extend them to the full space and glue them together to arrive at the perturbation $(z,Z)\in C_c^\infty(I\times\T^d)$. 
+  %Similarly, we write $\mathcal Q$ for the glueing of the compactly supported $\mathcal Q_j$'s.
+
+  \textit{Step D. Verification of the desired properties.} First, since the product of an antisymmetric matrix and a gradient is always divergence-free, $\diverg z_j=\diverg \mathcal Q_j=0$ for all $j$. Secondly, using these divergence-free properties, a brief computation gives
+  \begin{align*}
+      \diverg Z_j=(\bar w_j\cdot\nabla)z_j-k_j\cdot\nabla\mathcal D_j\mathcal Q_j=-\partial_tz_j
+  \end{align*}
+  as desired. The property $\int_{\T^d}\tr Z\;dx=0$ follows from the observation that each $\mathcal Q_j$ has mean zero as a space derivative of a compactly supported function. Thus we have verified (a), for any choice of $N$.
+
+  Next, we see that uniformly on each cuboid, 
+  \begin{align}\label{eq:zasympt}
+      z_j(t,x)=\chi_j(t,x)\rho_j\cos(Nk_j\cdot (x-\bar w_j t))n_j+\mathcal O\left(\frac{1}{N}\right)
+  \end{align}
+  as $N\to\infty$, where the $\mathcal O$ implies a constant that only depends on $\rho_j$ and $\norm{\chi_j}_{C^2}$ and thus on the choice of cuboids, which however has been fixed already in Step B (of course independently of $N$). One sees this by computing the two space derivatives in the definition of $z_j$ and $\mathcal Q_j$ and noticing that all terms in which at least one derivative falls on $\chi_j$ come with factors $\frac{1}{N}$ or $\frac{1}{N^2}$. 
+
+  In a similar way, and crucially using $\mathcal{D}_j\cos(Nk_j\cdot (x-\bar w_j t))=0$, we find that $\mathcal D_j\mathcal Q_j=\mathcal{O}\left(\frac1N\right)$ uniformly, and therefore
+  \begin{align*}
+      Z_j(t,x)=2\rho_j\chi_j\cos(Nk_j\cdot (x-\bar w_j t))(n_j\otimes\bar w_j)_{\sym}+\mathcal{O}\left(\frac1N\right)
+  \end{align*}
+  uniformly on $C_j$. Asymptotically as $N\to\infty$, the pair $(z,Z)$ hence has the form~\eqref{eq:barzdef} with $r=\chi_j\rho_j\cos(Nk_j\cdot (x-\bar w_j t))$, so that in particular $|r|\leq\rho_j$. This permits us to use~\eqref{eq:reynoldsboundbelow}, which together with a sufficiently large choice of $N$ gives us, for every $(t,x)\in C_j$,
+  \begin{align*}
+      R'=W+Z-(w+z)\otimes(w+z)\geq \frac{1}{8}\bar R_j>0,
+  \end{align*}
+  so that (b) is proved.
+
+  Next, thanks to~\eqref{eq:zasympt} we have
+  \begin{align*}
+      \int_{I\times\T^d}e^{-t}|z(t,x)|^2\;dxdt&=\sum_j\int_{C_j}e^{-t}\chi_j^2\rho_j^2\cos^2(Nk_j\cdot(x-\bar w_jt))\;dx\;dt+\mathcal O\left(\frac{1}{N}\right)\\
+      &\geq \frac{1}{32d}\int_{I\times\T^d}e^{-t}\tr R\;dx\;dt
+  \end{align*}
+  for sufficiently large $N$, where we picked up various factors $\frac{1}{2}$ from the weak convergence $\cos^2(N\cdot)\rightharpoonup\frac12$,~\eqref{eq:chiest}, the definition of $\rho_j$, \eqref{eq:traceest}, and we also used the inequality $\lambda_{max}(A)\geq \frac{1}{d}\tr A$ for a symmetric matrix $A$.
+
+ In particular, this shows that $\norm{z}_e$ is bounded away from zero for large $N$. On the other hand, as $N\to\infty$, the cosine term and thus $z$ converges weakly to zero, which allows us to make $\left|\int_{I\times\T^d}e^{-t}z\cdot w\;dx\;dt\right|$ arbitrarily small. This shows (c). 
+
+% Finally, for~\eqref{} we use $tr(a\otimes b)=a\cdot b$ and (a)--(c) to estimate
+% \begin{align*}
+   %  \int_{I\times\T^d}e^{-t}\tr R'\;dx\;dt &=  \int_{I\times\T^d}e^{-t}\tr R\;dx\;dt+ \int_{I\times\T^d}e^{-t}\tr Z\;dx\;dt-2\int_{I\times\T^d}e^{-t}w\cdot z\;dx\;dt-\norm{z}^2_e\\
+    % &\leq \int_{I\times\T^d}e^{-t}\tr R\;dx\;dt-\frac34\norm{z}^2_e\\
+     %&\leq \left(1-\frac{3}{128d}\right)\int_{I\times\T^d}e^{-t}\tr R\;dx\;dt,
+ %\end{align*}
+ %which proves~\eqref{eq:reynoldsred} with $\eta=1-\frac{3}{128d}$.
+\end{proof}
+
+\textit{Step 4: Combine Steps 2 and 3 into a convex integration iteration step.}
+\begin{lem}\label{convex-integration-step}
+Let $u_0\in H$, and let $(v_q,V_q)$ be a subsolution with initial datum $u_0$ and generalized energy $E[u_0]$. Then there exists another subsolution $(v_{q+1},V_{q+1})$ with initial datum $u_0$ and generalized energy $E[u_0]$ such that
+\begin{equation*}
+    D(v_{q+1})\leq\left(1-\frac{1}{128d}\right)D(v_{q}),\quad \norm{v_{q+1}-v_q}_e\leq 3\sqrt{D(v_q)}.
+\end{equation*}
+\end{lem}
+\begin{proof}
+    If $D(v_q)=0$, we set $(v_{q+1},V_{q+1})=(v_q,V_q)$. Otherwise, we take $(w,W)$ and $I$ from Lemma \ref{deficite-smoothing} such that
+    \begin{equation*}
+        \norm{w-v_q}_e\leq \sqrt{D(v_q)},\quad D(w)\leq \left(1+\frac{1}{256d}\right)D(v_q).
+    \end{equation*}
+    Next, we use Lemma \ref{local-oscillations} for $(w,W)$ on $I$ to obtain $(z,Z)$, which we will use to define the new subsolution
+    \begin{equation*}
+        v_{q+1}:=w+z,\quad V_{q+1}:=W+Z\;dx.
+    \end{equation*}
+    By construction, $(v_{q+1},V_{q+1})$ is again a subsolution with initial datum $u_0$ and generalized energy $E[u_0]$ (Lemma \ref{deficite-smoothing} (a), (d) and Lemma \ref{local-oscillations} (a), (b)). With Lemma \ref{local-oscillations} (c) and Lemma \ref{deficite-smoothing} (d), (g), we obtain
+    \begin{align*}
+        D(v_{q+1})&=D(w)-\int_{I\times \T^d} e^{-t}w\cdot z\;dx\;dt-\frac{1}{2}\norm{z}_e^2\leq D(w)-\frac{3}{256d}\int_{I\times\T^d}e^{-t}\tr(W-w\otimes w)\;dx\;dt\\
+        &=D(w)-\frac{3}{128d}\int_{I}e^{-t}(E[u_0]-E[w(t)])\;dt\leq \left(1+\frac{1}{256d}-\frac{3}{256d}\right)D(v_q)\\
+        &\leq \left(1-\frac{1}{128d}\right)D(v_q).
+    \end{align*}
+    Lastly, we get with Lemma \ref{deficite-smoothing} (e) and the bound $\frac38\norm{z}_e^2\leq D(w)$, which follows from the previous calculation right above,
+    \begin{align*}
+        \norm{v_{q+1}-v_q}_e&\leq \norm{w-v_q}_e+\norm{z}_e\leq \sqrt{D(v_q)}+\sqrt{\frac83D(w)}\\
+        &\leq \left(1+\sqrt{\frac83\left(1+\frac {1}{256d}\right)}\right)\sqrt{D(v_q)}\leq 3\sqrt{D(v_q)}.
+    \end{align*}
+ \end{proof}
+\begin{proof}[Proof of Theorem \ref{main-thm}]
+    To begin with, we have with Lemma \ref{existence-sub} a subsolution $(v_0,V_0)$ with initial datum $u_0$ and generalized energy $E[u_0]$. By iterating Lemma \ref{convex-integration-step}, we get a sequence of subsolutions $(v_q,V_q)$ with
+    \begin{equation*}
+        D(v_q)\leq \left(1-\frac{1}{128d}\right)^qD(v_0),\quad \norm{v_{q+1}-v_q}_e\leq 3\left(1-\frac{1}{128d}\right)^{q/2}\sqrt{D(v_0)}.
+    \end{equation*}
+    Hence, the velocity increments are summable and therefore there exists a vector field $u$ such that $\norm{v_q-u}_e\to0$. For any $T>0$, this implies strong convergence in $L^2$
+    \begin{equation*}
+        \norm{v_q-u}_{L^2((0,T)\times\T^d)}^2\leq e^T\norm{v_q-u}_e^2\to 0.
+    \end{equation*}
+    Moreover, $D(v_q)\to0$ and by uniqueness of weak limits
+    \begin{equation}\label{limit-energy-ae}
+        E[u(t)]\leq E[u_0]\quad\text{for almost every }t\geq0.
+    \end{equation}
+    Let $\varphi\in C^\infty_c([0,\infty)\times\T^d)$ be divergence free. Then there exists a $T\in(0,\infty)$ such that $\supp \varphi\subset [0,T)\times\T^d$. The moment defect is positive semidefinite and is thus controllable by its trace. Using the generalized energy bound, we obtain
+    \begin{align*}
+        \abs{\int_0^\infty\int_{\T^d}\nabla\varphi:\left(dV_{q,t}-v_q(t)\otimes v_q(t)\;dx\right)\;dt}&\leq 2 \norm{\nabla\varphi}_{L^\infty([0,\infty)\times\T^d)}\int_0^TE[u_0]-E[v_q(t)]\;dt\\&\leq 2e^T\norm{\nabla\varphi}_{L^\infty([0,\infty)\times\T^d)}D(v_q)\to0.
+    \end{align*}
+    Also, $L^2$ convergence gives
+    \begin{equation*}
+        v_q\otimes v_q\to u\otimes u\quad\text{in }L^1((0,T)\times\T^d).
+    \end{equation*}
+    In total, we can pass to the limit in the weak formulation of Definition \ref{def-sub} to see that $u$ is a distributional solution of \eqref{euler}. For divergence-free $g\in C^\infty(\T^d)$ and $\psi\in C^\infty_c([0,\infty))$, testing the distributional formulation of \eqref{euler} with $\varphi(t,x)=\psi(t)g(x)$ gives
+    \begin{equation*}
+        \int_{\T^d}u(t)\cdot g\;dx=\int_{\T^d}u_0\cdot g\;dx+\int_0^t\int_{\T^d}(u(\tau)\otimes u(\tau)):\nabla g\;dx\;d\tau,\quad \text{for almost every }t\geq0.
+    \end{equation*}
+    The right-hand side is Lipschitz in $t$, as
+    \begin{equation*}
+        \abs{\int_s^t\int_{\T^d}(u(\tau)\otimes u(\tau)):\nabla g\;dx\;d\tau}\leq 2E[u_0]\norm{\nabla g}_{L^\infty(\T^d)}\abs{t-s}.
+    \end{equation*}
+    Therefore, the pairing on the left-hand side can be taken continuous. By density and the energy bound, we obtain a representative $u$ satisfying
+    \begin{equation*}
+        u\in C_w([0,\infty);H),\quad u(0)=u_0.
+    \end{equation*}
+    Lastly, weak lower semicontinuity extends the energy bound \eqref{limit-energy-ae} to every $t\geq0$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BDLS}
+Y.~Brenier, C.~De Lellis, and L.~Sz\'ekelyhidi Jr.: Weak-strong uniqueness for measure-valued solutions. \textit{Comm. Math. Phys.} \textbf{305}(2):351--361, 2011.
+
+\bibitem{czz}
+A.~Cheskidov, Z.~Zeng, and D.~Zhang: Admissible solutions of the Euler equations. arXiv preprint arXiv:2610.22491, 2026.
+
+\bibitem{DLS09}
+C.~De Lellis and L.~Sz\'ekelyhidi Jr.: The Euler equations as a differential inclusion. \emph{Ann.~of Math.~(2)} \textbf{170}(3):1417--1436, 2009. 
+
+\bibitem{DLS10}
+C.~De Lellis and L.~Sz\'ekelyhidi Jr.:
+On admissibility criteria for weak solutions of the Euler equations.
+\emph{Arch. Ration. Mech. Anal.} \textbf{195}(1):225--260, 2010.
+
+\bibitem{Feireisl}
+E.~Feireisl: Weak solutions to problems involving inviscid fluids. \textit{Mathematical fluid dynamics, present and future}. Springer Proc. Math. Stat. \textbf{183}:377--399, Springer, Tokyo 2016.
+
+\bibitem{Kato}
+T.~Kato: Remarks on zero viscosity limit for nonstationary Navier-Stokes flows with boundary.
+\textit{Seminar on nonlinear partial differential equations (Berkeley, Calif., 1983)}. Math. Sci. Res. Inst. Publ. \textbf{2}:85--98, Springer, New York 1984.
+
+\bibitem{leray}
+J.~Leray: Sur le mouvement d'un liquide visqueux emplissant l'espace. \emph{Acta Math.} \textbf{63}(1):193--248, 1934.
+
+\bibitem{Lions}
+P.-L.~Lions: Mathematical topics in fluid mechanics. Vol.~1. Incompressible models. \textit{Oxford Lecture Ser. Math. Appl.} \textbf{3}, Oxford Sci. Publ. The Clarendon Press, Oxford University Press, New York 1996.
+
+\bibitem{SzW2012}
+L.~Sz\'ekelyhidi Jr.~and E.~Wiedemann: Young measures generated by ideal incompressible fluid flows. \textit{Arch. Ration. Mech. Anal.} \textbf{206}(1):333--366, 2012.
+
+\bibitem{EW2011}
+E.~Wiedemann: Existence of weak solutions for the incompressible Euler equations. \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} \textbf{28}(5):727--730, 2011.
+
+\bibitem{EWsurvey}
+E.~Wiedemann: Weak-strong uniqueness in fluid dynamics. \textit{Partial differential equations in fluid mechanics}. London Math. Soc. Lecture Note Ser. \textbf{452}:289--326, Cambridge University Press, Cambridge 2018.
+\bibitem{webpage}\href{https://2deuler.github.io/2deuler/sources.html}{https://2deuler.github.io/2deuler/sources.html} Accessed 9 December 2026.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,73 @@
+name: Lean proof checks
+
+on:
+  push:
+    branches: [main, 'codex/**']
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'comparator.json'
+      - 'scripts/**'
+      - 'paper/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Lean on Mac ARM64
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record source and check manuscript baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification
+          git rev-parse HEAD > verification/commit.txt
+          python3 scripts/check_project.py
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: true
+      - name: Build proved library and Solution
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build AdmissibleEuler Solution 2>&1 | tee verification/build.txt
+      - name: Build separate Challenge
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build Challenge 2>&1 | tee verification/challenge.txt
+      - name: Check transitive proof axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean scripts/Audit.lean 2>&1 | tee verification/axioms.txt
+          python3 scripts/check_axioms.py verification/axioms.txt
+      - name: Save verification evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: verification/
+          if-no-files-found: error
