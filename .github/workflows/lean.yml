@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: lean-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -40,6 +40,9 @@ jobs:
           mkdir -p verification
           git rev-parse HEAD > verification/commit.txt
           python3 scripts/check_project.py
+      - name: Install pinned Lean from the official GitHub release
+        shell: bash
+        run: bash scripts/bootstrap_lean.sh
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           auto-config: false
@@ -47,7 +50,7 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-          use-github-cache: true
+          use-github-cache: false
       - name: Build proved library and Solution
         shell: bash
         run: |
@@ -66,6 +69,7 @@ jobs:
           python3 scripts/check_axioms.py verification/axioms.txt
       - name: Save verification evidence
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: lean-verification-${{ github.sha }}

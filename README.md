@@ -7,13 +7,14 @@ admissible weak solutions for the incompressible Euler equations**,
 ## Current scope
 
 Development has started. The first targets are the matrix cancellation,
-associated identities, and rank-one positivity argument in Lemma 4, assuming
-a supplied unit eigenvector. The initial code is awaiting
-GitHub Actions verification. The Euler existence theorem remains open.
+associated identities, eigenvector selection with the trace bound, and rank-one
+positivity in Lemma 4. The code is awaiting GitHub Actions verification; the
+first run encountered a toolchain-download network failure. The Euler existence theorem remains open.
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)
 - [Mathematical dependency plan](docs/PLAN.md)
+- [Proposed faithful Euler definitions](docs/SPECIFICATION_PLAN.md)
 - [Agreed development workflow](docs/WORKFLOW.md)
 - [Exact manuscript baseline](paper/BASELINE.json)
 
@@ -22,9 +23,11 @@ GitHub Actions verification. The Euler existence theorem remains open.
 Lean compilation runs through GitHub Actions on the author's Mac ARM64 runner.
 The project pins Lean and mathlib. The normal workflow builds the completed
 library and Solution, builds Challenge separately, and audits actual proof
-dependencies. The deliberate statement hole in Challenge is not a proof.
+dependencies. Build and axiom failures are fatal; artifact uploads are best-effort
+because the runner initially could not resolve the artifact endpoint. The job
+logs retain the verification output. The deliberate statement holes in Challenge are not proofs.
 
-Challenge and Solution deliberately repeat the selected theorem name in
+Challenge and Solution deliberately repeat the selected theorem names in
 separate compilation environments; neither imports the other. The main library
 does not import Challenge. All custom mathematical content of the current
 Challenge is written directly in the statement using standard mathlib objects.

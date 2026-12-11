@@ -6,6 +6,7 @@ import Solution
 
 #print axioms AdmissibleEuler.stress_cancellation
 #print axioms AdmissibleEuler.rank_one_perturbation_posDef
+#print axioms AdmissibleEuler.exists_positive_stress_perturbation
 #print axioms AdmissibleEuler.MatrixPerturbation.outer_self_symmetric
 #print axioms AdmissibleEuler.MatrixPerturbation.symmPart_symmetric
 #print axioms AdmissibleEuler.MatrixPerturbation.momentIncrement_symmetric
@@ -21,3 +22,5 @@ import Solution
 #print axioms AdmissibleEuler.MatrixPerturbation.rankOne_sub_half_quadratic
 #print axioms AdmissibleEuler.MatrixPerturbation.rankOne_sub_posDef
 #print axioms AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation_posDef
+#print axioms AdmissibleEuler.MatrixPerturbation.exists_unit_eigenvector_trace_le
+#print axioms AdmissibleEuler.MatrixPerturbation.exists_reynoldsStress_perturbation_posDef

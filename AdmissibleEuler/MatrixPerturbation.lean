@@ -5,13 +5,16 @@ public import Mathlib
 /-!
 # Matrix algebra for the local oscillation lemma
 
-This file formalizes the pointwise identities in Step A of the paper's lemma
-`local-oscillations`, and the frozen-background identity in Step B.  Matrices
-and outer products are the ordinary Mathlib matrices and `Matrix.vecMulVec`.
+This file formalizes the pointwise identities and constant matrix positivity
+argument in Step A of the paper's lemma `local-oscillations`, and the
+frozen-background identity in Step B. Matrices and outer products are the
+ordinary Mathlib matrices and `Matrix.vecMulVec`.
 The vector `ι → ℝ` is used only through its coordinates and `dotProduct`;
 its function-space norm is not used as a Euclidean norm.
 
-These identities do not assert the existence of the localized PDE perturbation.
+The finite-dimensional spectral helper supplies a unit eigendirection with
+eigenvalue at least the trace divided by the dimension. These results do not
+assert the existence of the localized PDE perturbation.
 -/
 
 @[expose] public section
@@ -187,8 +190,8 @@ theorem rankOne_sub_half_quadratic
 /-- The constant rank-one perturbation preserves positive definiteness when
 `r² ≤ eigenvalue/2`, as asserted in Step A of `local-oscillations`.
 
-This theorem assumes a supplied unit eigenvector. The existence and choice of
-a maximal eigendirection, and the later PDE localization, are separate tasks.
+This theorem assumes a supplied unit eigenvector. The existence theorem below
+supplies one with the required trace bound. PDE localization remains separate.
 -/
 theorem rankOne_sub_posDef
     {R : Matrix ι ι ℝ} (hR : R.PosDef)
@@ -225,6 +228,62 @@ theorem reynoldsStress_perturbation_posDef
       (W + momentIncrement w n r)).PosDef := by
   rw [reynoldsStress_perturbation]
   exact rankOne_sub_posDef hR hn heig hr
+
+/-- A positive definite real matrix has a unit eigendirection whose positive
+eigenvalue is at least the average eigenvalue `trace R / card ι`.
+
+The proof chooses a largest member of the finite eigenvalue list. The result
+only exposes the numerical bound required by the local oscillation argument.
+-/
+theorem exists_unit_eigenvector_trace_le [Nonempty ι]
+    {R : Matrix ι ι ℝ} (hR : R.PosDef) :
+    ∃ (n : ι → ℝ) (eigenvalue : ℝ),
+      dotProduct n n = 1 ∧
+      R.mulVec n = eigenvalue • n ∧
+      0 < eigenvalue ∧
+      Matrix.trace R / (Fintype.card ι : ℝ) ≤ eigenvalue := by
+  classical
+  let hH : R.IsHermitian := hR.isHermitian
+  obtain ⟨i, hi⟩ := Finite.exists_max hH.eigenvalues
+  have hunit : dotProduct (⇑(hH.eigenvectorBasis i))
+      (⇑(hH.eigenvectorBasis i)) = 1 := by
+    simpa only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial] using
+      hH.eigenvectorBasis.inner_eq_one i
+  have htrace : Matrix.trace R ≤
+      hH.eigenvalues i * (Fintype.card ι : ℝ) := by
+    calc
+      Matrix.trace R = ∑ j, hH.eigenvalues j := by
+        simpa using hH.trace_eq_sum_eigenvalues
+      _ ≤ ∑ _j : ι, hH.eigenvalues i :=
+        Finset.sum_le_sum fun j _ ↦ hi j
+      _ = hH.eigenvalues i * (Fintype.card ι : ℝ) := by
+        simp [mul_comm]
+  have hcard : (0 : ℝ) < (Fintype.card ι : ℝ) := by
+    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card ι)
+  refine ⟨⇑(hH.eigenvectorBasis i), hH.eigenvalues i, hunit,
+    hH.mulVec_eigenvectorBasis i, ?_, (div_le_iff₀ hcard).mpr htrace⟩
+  exact hR.eigenvalues_pos i
+
+/-- A positive definite Reynolds stress supplies a unit eigendirection with
+the trace bound, and every amplitude satisfying `r² ≤ eigenvalue/2` gives a
+positive definite stress after the Step A perturbation.
+-/
+theorem exists_reynoldsStress_perturbation_posDef [Nonempty ι]
+    (w : ι → ℝ) (W : Matrix ι ι ℝ)
+    (hR : (reynoldsStress w W).PosDef) :
+    ∃ (n : ι → ℝ) (eigenvalue : ℝ),
+      dotProduct n n = 1 ∧
+      (reynoldsStress w W).mulVec n = eigenvalue • n ∧
+      0 < eigenvalue ∧
+      Matrix.trace (reynoldsStress w W) / (Fintype.card ι : ℝ) ≤ eigenvalue ∧
+      ∀ r : ℝ, r ^ 2 ≤ eigenvalue / 2 →
+        (reynoldsStress (w + velocityIncrement n r)
+          (W + momentIncrement w n r)).PosDef := by
+  obtain ⟨n, eigenvalue, hn, heig, hpos, htrace⟩ :=
+    exists_unit_eigenvector_trace_le hR
+  refine ⟨n, eigenvalue, hn, heig, hpos, htrace, ?_⟩
+  intro r hr
+  exact reynoldsStress_perturbation_posDef w n W r eigenvalue hR hn heig hr
 
 end Finite
 

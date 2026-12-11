@@ -49,6 +49,9 @@ are assigned only when actual code exists.
 
 These are source requirements. Entries explicitly marked pending are not
 claims that a Lean representation or conversion theorem already exists.
+The concrete candidate interface and its unresolved bridges are described in
+[SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md); that document is a proposal,
+not an implemented weak-solution definition.
 
 | ID | Source meaning | Formal representation and bridge obligation |
 |---|---|---|
@@ -77,7 +80,7 @@ pending; no equivalence with an unspecified future Lean statement is asserted.
 | L1 | `existence-sub`, line 201 | For every `u₀ ∈ H` and `Ē ≥ E[u₀]`, a subsolution with initial datum `u₀` and generalized energy `Ē`. | Galerkin construction and compactness pending. | OPEN |
 | L2 | `properties-sub`, line 230 | Every subsolution of generalized energy `Ē` satisfies `E[v(t)] ≤ Ē` at every time. | Almost-everywhere bound plus weak lower semicontinuity pending. | OPEN |
 | L3 | `deficite-smoothing`, line 248 | From `D(v)>0`, obtain one `a>0`, one compact `I ⊂ (a,∞)` and one subsolution `(w,W)` satisfying all seven conclusions below. | Variable-scale smoothing and its measure formulation pending. | OPEN |
-| L4 | `local-oscillations`, line 343 | From continuous `w,W` and positive definite `R=W−w⊗w` on `[b,c]×Tᵈ`, obtain smooth perturbations compactly supported in `(b,c)×Tᵈ`, satisfying the linear equations, zero integrated trace, strict remaining positivity and both quantitative bounds below. | Step A identities and positivity for a supplied unit eigenvector, plus the frozen-background equality, are drafted below. The maximal eigendirection and complete Steps A–D remain open. | OPEN |
+| L4 | `local-oscillations`, line 343 | From continuous `w,W` and positive definite `R=W−w⊗w` on `[b,c]×Tᵈ`, obtain smooth perturbations compactly supported in `(b,c)×Tᵈ`, satisfying the linear equations, zero integrated trace, strict remaining positivity and both quantitative bounds below. | Identities, conditional positivity, an actual unit-eigenpair/trace-bound choice and positivity for all admissible amplitudes are drafted. The frozen-background equality is drafted. No full Step A or localized perturbation is claimed checked; Steps B–D remain open. | OPEN |
 | L5 | `convex-integration-step`, line 448 | One successor subsolution with `D(v_{q+1}) ≤ (1−1/(128d))D(v_q)` and `‖v_{q+1}−v_q‖ₑ ≤ 3√D(v_q)`, with the same datum and generalized energy. | Integration of L3 and L4 pending; the `D=0` case must also be covered. | OPEN |
 
 ### Quantitative conclusions retained verbatim in meaning
@@ -103,7 +106,7 @@ or a literature citation from being mistaken for completion of an analytical ste
 | P3a | L3, continuation and convex combination | Choose `a`; restart L1 at `v(a)`; glue at the common trace; prove the convex-combination defect formula and uniform energy slack. | OPEN |
 | P3b | L3, variable-scale convolution | Interpret convolution of `V_t` as measures; justify derivatives distributionally, continuity at `a`, the symmetric correction and identity-matrix shift. | OPEN |
 | P3c | L3, estimates | Prove positivity, strong weighted convergence and deficit control; make the time-average norm limit explicit using the needed differentiation/integration theorem; choose `θ`, then `h`, then `I`. | OPEN |
-| P4a | L4 Step A, `eq:barzdef`, `reynoldscorr` | Exact rank-one identity and half-bound/positive definiteness for a supplied unit eigenvector are drafted. Choosing a maximal eigendirection and the associated trace estimate remain open. | OPEN; algebra and conditional positivity helpers DRAFT |
+| P4a | L4 Step A, `eq:barzdef`, `reynoldscorr` | Exact identity and half-bound/positive definiteness are drafted. New code chooses a maximum of the finite eigenvalue list and exports a unit eigenpair with the trace bound, plus positivity for every admissible amplitude. Maximality of the returned witness is not exposed as a conclusion; see G4. | OPEN; algebra, eigenpair choice and positivity package DRAFT |
 | P4b | L4 Step B, `eq:traceest`, `eq:reynoldsboundbelow` | Finite local partition and uniform estimates, with cuboids fixed before frequency. | OPEN; equality-only helper DRAFT |
 | P4c | L4 Step C and start of D | Orthogonal unit direction using `d>1`; cutoffs with the weighted mass bound; localized potential; exact PDE identities; zero trace integral; smooth gluing on the torus. | OPEN |
 | P4d | L4 Step D, `eq:zasympt` | Uniform `O(1/N)` estimates with constants independent of `N`; cosine averaging; simultaneous positivity, energy gain and cross-term estimate. | OPEN |
@@ -117,12 +120,15 @@ or a literature citation from being mistaken for completion of an analytical ste
 ### Actual helper declarations
 
 Module: `AdmissibleEuler/MatrixPerturbation.lean`. Every name in this table has
-namespace prefix `AdmissibleEuler.MatrixPerturbation.`. All fifteen declarations
-are **DRAFT**: their definitions, algebraic statements and supplied-eigenvector
-positivity statements have been compared with the source, but Actions compilation
-and transitive axiom checks are pending. The initial workflow checks an earlier
-snapshot; it must not be used as evidence for later additions. The module does
-not choose a maximal eigenvector or construct a localized PDE perturbation.
+namespace prefix `AdmissibleEuler.MatrixPerturbation.`. All seventeen declarations
+are **DRAFT**: their definitions, algebraic statements, supplied-eigenvector
+positivity results and new existential package have been compared with the
+source, but Actions compilation and transitive axiom checks are pending. This
+local candidate adds the final two declarations to the preceding published
+fifteen-helper snapshot. A workflow on an earlier snapshot is not evidence for
+these additions. The proof chooses a finite maximal eigenvalue internally; the
+exported package records a unit eigenpair and the numerical trace bound, not a
+maximality certificate. No localized PDE perturbation is constructed.
 
 | Declaration | Exact coverage / source relationship |
 |---|---|
@@ -141,14 +147,17 @@ not choose a maximal eigenvector or construct a localized PDE perturbation.
 | `rankOne_sub_half_quadratic` | Under the same assumptions and `r² ≤ λ/2`, derive `(1/2)x·Rx ≤ x·((R−r²n⊗n)x)` for every `x`. This is the source's quadratic-form half-bound, generalized to semidefinite `R` and any supplied unit eigenvector. |
 | `rankOne_sub_posDef` | With `R.PosDef`, the supplied unit eigenvector and `r² ≤ λ/2`, prove `(R−r²n⊗n).PosDef`. |
 | `reynoldsStress_perturbation_posDef` | Apply that result to the actual `R=W−w⊗w` and the actual increments from `eq:barzdef`, using `reynoldsStress_perturbation`. |
+| `exists_unit_eigenvector_trace_le` | For finite nonempty `ι` and `R.PosDef`, obtain one `n,λ` satisfying `n·n=1`, `Rn=λn`, `0<λ` and `tr R / card ι ≤ λ`. No eigendirection or trace bound is assumed. The proof chooses a maximum of the finite eigenvalue list. |
+| `exists_reynoldsStress_perturbation_posDef` | For finite nonempty `ι` and actual `R=W−w⊗w` positive definite, obtain the same unit eigenpair and trace bound, followed by `∀ r, r²≤λ/2 →` positive definiteness of the actual perturbed stress. The witnesses precede the amplitude quantifier. |
 
 The corresponding `Solution.lean` exports are
-`AdmissibleEuler.stress_cancellation` and
-`AdmissibleEuler.rank_one_perturbation_posDef`. They respectively expose the
-expanded cancellation formula and the supplied-unit-eigenvector positive-definite
-rank-one update, for separate Challenge/Solution comparison. Their assumptions
-match the actual helpers above. Both wrappers are **DRAFT** and add no further
-mathematical coverage; neither is the main Euler theorem.
+`AdmissibleEuler.stress_cancellation`,
+`AdmissibleEuler.rank_one_perturbation_posDef`, and
+`AdmissibleEuler.exists_positive_stress_perturbation`. They expose the expanded
+cancellation formula, the conditional rank-one update, and the constructed
+unit eigenpair with its trace bound and all allowed-amplitude positivity.
+Their assumptions match the actual helpers above. All three wrappers are
+**DRAFT** and add no further mathematical coverage; none is the main Euler theorem.
 
 ## Difference and proof-expansion record
 
@@ -163,9 +172,11 @@ obligations; their verification must be updated after actual code is reviewed.
 | G1 | Equation `reynoldscorr` / `AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation` | The identity is stated for arbitrary index type and arbitrary `W`, without source positivity/symmetry hypotheses or `d>1`. This is a stronger helper; specialization recovers the source identity (`L ⇒ P`). | Entrywise polynomial expansion agrees with the equality. Static source comparison passed; compilation/axioms pending. Neither the whole Step A nor L4 is thereby proved. |
 | G2 | Equality in `eq:reynoldsboundbelow` / `reynoldsStress_frozen_perturbation` in the same namespace | Cancel the source's separately added/subtracted frozen stress and use `R−r²n⊗n+2r((wBar−w)⊗n)_sym`. Adding/subtracting that same frozen stress recovers the source equality. The source's inequality remains entirely open. | Both directions for the algebraic reformulation follow by matrix addition/cancellation; actual entrywise formula compared statically. No symmetry, positivity or closeness estimate is assumed or proved here. Compilation pending. |
 | G3 | P4a half-bound and strict positivity / `rankOne_sub_half_quadratic`, `rankOne_sub_posDef`, `reynoldsStress_perturbation_posDef` | Make the paper's already chosen unit eigenvector and eigenvalue explicit hypotheses. The half-bound also holds for semidefinite `R` and any eigendirection, not just a maximal one. Specializing to the source's positive definite matrix and maximal pair recovers these source conclusions (`L ⇒ P` for this conditional step). This is not an existence theorem for that pair or the whole Step A. | The assumptions `n·n=1`, `Rn=λn`, `r²≤λ/2` were inspected. The quadratic domination estimate is derived by `eigenvector_quadratic_le`, not assumed. Real Hermitian matrices give the source symmetry; the pointwise quadratic inequality states the source matrix order. Static comparison passed; compilation/axioms pending. |
+| G4 | P4a's eigenvector choice and L4 Step D's `λmax ≥ tr R/d` / the two `exists_…` helpers above | The implementation chooses a maximal eigenvalue, but the public interface exposes only the resulting unit eigenpair, its positive eigenvalue and `tr R/card ι ≤ λ`. The source's maximal-eigenpair package implies this exposed numerical package; the reverse implication for maximality of the witness is not claimed. This is a reduced helper interface, not a weakening of the target local-oscillation lemma. Finite nonempty `ι` also permits dimension one; specialize to `Fin d` for the paper. | Exact hypotheses are `[Fintype ι]`, `[Nonempty ι]` and `R.PosDef` (or positivity of the actual Reynolds stress). The assembled theorem keeps one pair before `∀ r`; unit length, eigenvector equation, positivity, trace bound and all admissible-amplitude conclusions refer to it. Static source comparison passed; compilation/axioms pending. |
 | E1 | P4a / the symmetry and trace helpers listed above | Expand implicit symmetry/trace calculations into named lemmas; add the explicit general and unit-direction trace reductions as helper consequences of the same identity. | Same algebraic argument. Finite-index assumptions and the unit hypothesis were inspected. No additional substantive paper theorem is claimed. Compilation/axioms pending. |
 | E2 | P1, P3b, P3c, P6 / no Lean declarations yet | Expand compactness, measure convolution, time differentiation and representative-selection steps compressed in the paper. These are formalization obligations, not findings that the paper is wrong. | Exact theorem choices and any replacement arguments must be recorded when implemented. No unproved analytical premise may close T1. |
 | E3 | P4a's one-sentence positivity argument / `outer_self_mulVec`, `quadratic_outer_self`, `eigenvector_quadratic_le` | Expand the argument by testing positivity on `x−(n·x)n`, using the actual symmetry and eigenvector identity, and then subtracting the rank-one quadratic form. This supplies a direct proof of the half-bound without first constructing a whole eigenbasis. | Mathematical derivation reviewed statically. All finite-index, symmetry, unit and eigenvector assumptions are visible. No new positivity premise equivalent to the desired conclusion is introduced; compiler/axiom checks pending. |
+| E4 | P4a's spectral selection and Step D's trace estimate / `exists_unit_eigenvector_trace_le` | Use mathlib's Hermitian orthonormal eigenbasis, `Finite.exists_max` on its eigenvalues, `trace_eq_sum_eigenvalues`, and positivity of the eigenvalues. The finite sum is bounded by `card ι` times the selected value; divide by the positive cardinality. Convert the chosen Euclidean basis vector to coordinates and prove its unit dot product. | This expands the paper's finite-dimensional spectral argument. No maximal-eigenvalue or trace-bound hypothesis is added. The same chosen pair is passed to the existing positivity theorem; all operations were reviewed statically and await compilation. |
 
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include

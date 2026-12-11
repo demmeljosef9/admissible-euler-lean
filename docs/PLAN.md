@@ -10,6 +10,9 @@ The source baseline, full claim inventory, exact constants and every mathematica
 difference belong in [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md).
 All principal results are initially OPEN. The main proof chain has priority;
 background and additional claims remain explicitly tracked.
+The proposed weak-solution interface, exact pinned APIs and outstanding
+representation bridges are in [SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md).
+That plan does not assert that the definitions are already implemented.
 
 Use the authorized GitHub Actions runner for Lean compilation. Do not execute
 Lean or Lake locally. Preserve pinned dependencies and use narrow feedback
@@ -52,19 +55,29 @@ and quadratic form, derive `λ(n·x)² ≤ x·Rx` from positivity and an actual 
 unit eigenvector, and prove the half-bound and strict positivity under
 `r² ≤ λ/2`. The domination estimate is proved rather than supplied as a premise.
 
-These fifteen declarations have a static source comparison; compiler and axiom
-checks are still pending for this snapshot. The complete Step A still needs the
-existence/choice of a maximal unit eigenvector and the maximal-eigenvalue trace
-estimate. The conditional positivity helpers do not establish that choice.
-The full actual declaration inventory and exact hypotheses are in the
-correspondence record. Initial proof drafts are awaiting Actions, not already
-verified, and a run on an earlier snapshot does not check the six additions.
-The two initial comparator exports are `AdmissibleEuler.stress_cancellation`
-and `AdmissibleEuler.rank_one_perturbation_posDef`; these transparent wrappers
-cover the same two helper statements and remain DRAFT as well.
+Two new declarations now derive an actual unit eigenpair from `R.PosDef` on a
+finite nonempty index type: `exists_unit_eigenvector_trace_le` obtains `n,λ`
+with `λ>0` and `trace R/card ι≤λ`; `exists_reynoldsStress_perturbation_posDef`
+uses that same pair to prove positivity of the actual perturbed Reynolds stress
+for every `r` satisfying `r²≤λ/2`. The witnesses precede the amplitude quantifier.
+The proof selects a maximum of mathlib's finite eigenvalue list, while the
+public conclusion exports the numerical bound rather than witness maximality.
 
-After this helper is checked, develop the specification and analytical
-interfaces alongside the spectral/localization part of L4. Avoid a long chain
+All seventeen declarations have a static source comparison; compiler and axiom
+checks remain pending. The last two are additions to the preceding published
+fifteen-helper snapshot, so no earlier run verifies them. No whole Step A or
+numbered lemma is claimed checked. The correspondence report records this
+precise coverage, the public-interface difference and the full hypotheses.
+The three comparator exports are `AdmissibleEuler.stress_cancellation`,
+`AdmissibleEuler.rank_one_perturbation_posDef`, and
+`AdmissibleEuler.exists_positive_stress_perturbation`; these transparent wrappers
+cover the corresponding helper statements and remain DRAFT as well.
+
+After this package is checked, develop the specification and analytical
+interfaces alongside the partition/localization part of L4. The next local
+oscillation obligations are the uniform cuboid estimates, a perpendicular
+direction using `d>1`, cutoffs, exact PDE identities and oscillatory averaging.
+Avoid a long chain
 of isolated algebra exercises that does not reduce a main-theorem dependency.
 
 ## Analytical dependency audit
@@ -83,7 +96,7 @@ establish concrete library leads, not completion of their project adapters.
 | A3 | Fourier truncation, Leray projection, finite-dimensional ODE and global energy continuation | L1. Preserve all dimensions and arbitrary mean. Verify density of smooth solenoidal tests and uniform bounds for their projected gradients. |
 | A4 | Weak Arzelà–Ascoli, separability/density and diagonal extraction on finite intervals | L1 and the final representative. One globally consistent limit/representative must satisfy all pairings and retain the initial datum. |
 | A5 | Variable-scale convolution of functions and measures, distributional derivatives, gluing and one-sided differentiation | L3. Justify the stated correction before using chain-rule notation on rough inputs; obtain weak continuity at the joining time and strong weighted convergence. |
-| A6 | Spectral theorem, positive quadratic forms, smooth compact cutoffs and local-coordinate gluing | L4. Establish the top eigenvalue/trace estimate, choose a perpendicular direction using `d>1`, and keep all constants. Arbitrary local wave directions need no unproved global periodicity assertion. |
+| A6 | Spectral theorem, positive quadratic forms, smooth compact cutoffs and local-coordinate gluing | L4. Eigenpair selection, the numerical trace bound and rank-one positivity are now drafted, awaiting checks. Choose a perpendicular direction using `d>1`, prove the partition/cutoff estimates and keep all constants. Arbitrary local wave directions need no unproved global periodicity assertion. |
 | A7 | Oscillatory averaging and uniform derivative remainders | L4. Cuboids/cutoffs are fixed first; constants are independent of frequency. Choose one large frequency satisfying every conclusion. |
 | A8 | Weighted `L²` completeness, tensor-product convergence, lower semicontinuity and energy representative | L2/L5/T1. Distinguish convergence of almost-everywhere classes from the all-time solution required in D1. |
 

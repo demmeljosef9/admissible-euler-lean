@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "AdmissibleEuler.stress_cancellation",
-    "AdmissibleEuler.rank_one_perturbation_posDef"
+    "AdmissibleEuler.rank_one_perturbation_posDef",
+    "AdmissibleEuler.exists_positive_stress_perturbation"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
