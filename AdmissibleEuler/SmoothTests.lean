@@ -158,8 +158,9 @@ theorem HasUpperTimeCutoff.timeDerivative {φ : ℝ → Torus d → F}
   intro t ht y
   have hTt : T < t := lt_of_lt_of_le (lt_add_one T) ht
   have hlocal : (fun s : ℝ ↦ φ s y) =ᶠ[𝓝 t] (fun _ : ℝ ↦ (0 : F)) := by
-    exact (Ioi_mem_nhds hTt).mono (fun s hs ↦ hzero s (le_of_lt hs) y)
-  simpa only [timeDerivative, deriv_const] using hlocal.deriv_eq
+    filter_upwards [Ioi_mem_nhds hTt] with s hs
+    exact hzero s (le_of_lt hs) y
+  simpa only [AdmissibleEuler.timeDerivative, deriv_const] using hlocal.deriv_eq
 
 end Regularity
 
