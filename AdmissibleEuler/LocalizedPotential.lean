@@ -65,7 +65,8 @@ theorem directionalDerivative_commute {f : E → F}
     (hf : ContDiff ℝ ∞ f) (v w x : E) :
     directionalDerivative v (directionalDerivative w f) x =
       directionalDerivative w (directionalDerivative v f) x := by
-  unfold directionalDerivative
+  change (fderiv ℝ (directionalDerivative w f) x) v =
+    (fderiv ℝ (directionalDerivative v f) x) w
   rw [(directionalDerivative_hasFDerivAt hf w x).fderiv,
     (directionalDerivative_hasFDerivAt hf v x).fderiv]
   exact (hf.contDiffAt.isSymmSndFDerivAt (by simp)).eq v w
@@ -135,9 +136,9 @@ theorem antisymmetricPotential_eq_matrix_gradient (n k : SpatialVector d)
     (ψ : SpatialVector d → ℝ) (x : SpatialVector d) :
     (antisymmetricPotential n k ψ x : Fin d → ℝ) =
       (PerpendicularDirection.antisymmOuter (n : Fin d → ℝ) (k : Fin d → ℝ)).mulVec
-        (gradient ψ x : Fin d → ℝ) := by
+        (gradient (F := SpatialVector d) ψ x : Fin d → ℝ) := by
   have hdir (v : SpatialVector d) :
-      dotProduct (v : Fin d → ℝ) (gradient ψ x : Fin d → ℝ) =
+      dotProduct (v : Fin d → ℝ) (gradient (F := SpatialVector d) ψ x : Fin d → ℝ) =
         directionalDerivative v ψ x := by
     simpa only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial,
       directionalDerivative] using (inner_gradient_left (f := ψ) (x := x) (y := v))
@@ -158,8 +159,11 @@ theorem antisymmetricPotential_divergence (n k : SpatialVector d)
     divergence (antisymmetricPotential n k ψ) x = 0 := by
   have hk := ((directionalDerivative_contDiff hψ k).differentiable (by simp)) x
   have hn := ((directionalDerivative_contDiff hψ n).differentiable (by simp)) x
+  have hsub : DifferentiableAt ℝ
+      (fun y ↦ directionalDerivative k ψ y • n - directionalDerivative n ψ y • k) x :=
+    (hk.smul_const n).sub (hn.smul_const k)
   unfold antisymmetricPotential
-  rw [divergence_const_smul ((hk.smul_const n).sub (hn.smul_const k)),
+  rw [divergence_const_smul hsub,
     divergence_sub (hk.smul_const n) (hn.smul_const k),
     divergence_smul_const hk n, divergence_smul_const hn k]
   change (1 / 2 : ℝ) *
@@ -178,6 +182,8 @@ theorem directionalDerivative_antisymmetricPotential (n k v : SpatialVector d)
   have hn := ((directionalDerivative_contDiff hψ n).differentiable (by simp)) x
   have hderiv := ((hk.hasFDerivAt.smul_const n).sub
     (hn.hasFDerivAt.smul_const k)).const_smul (1 / 2 : ℝ)
+  change HasFDerivAt (fun y ↦ (1 / 2 : ℝ) •
+    (directionalDerivative k ψ y • n - directionalDerivative n ψ y • k)) _ x at hderiv
   change (fderiv ℝ (fun y ↦ (1 / 2 : ℝ) •
     (directionalDerivative k ψ y • n - directionalDerivative n ψ y • k)) x) v = _
   rw [hderiv.fderiv]

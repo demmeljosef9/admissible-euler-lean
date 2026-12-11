@@ -46,7 +46,8 @@ theorem signedMeasurePairing_toSignedMeasure {d : ℕ}
     (μ : Measure (Torus d)) [IsFiniteMeasure μ] (f : C(Torus d, ℝ)) :
     signedMeasurePairing μ.toSignedMeasure f = ∫ x, f x ∂μ := by
   have hflip : (lsmul ℝ ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ).flip = lsmul ℝ ℝ := by
-    ext a b
+    refine ContinuousLinearMap.ext (fun a => ?_)
+    refine ContinuousLinearMap.ext (fun b => ?_)
     change b * a = a * b
     exact mul_comm b a
   calc
@@ -78,11 +79,17 @@ theorem signedMeasurePairing_withDensity {d : ℕ}
         (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)
         (fun x => f x)
   have hineg : (∫ x, f x ∂μneg) = ∫ x, f x * max (-g x) 0 ∂μ := by
-    simpa only [μneg, ENNReal.toReal_ofReal', smul_eq_mul, mul_comm] using
-      integral_withDensity_eq_integral_toReal_smul₀
-        hg.neg.aestronglyMeasurable.aemeasurable.ennreal_ofReal
-        (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)
-        (fun x => f x)
+    calc
+      (∫ x, f x ∂μneg) = ∫ x, max (-g x) 0 * f x ∂μ := by
+        simpa only [μneg, Pi.neg_apply, ENNReal.toReal_ofReal', smul_eq_mul] using
+          integral_withDensity_eq_integral_toReal_smul₀
+            hg.neg.aestronglyMeasurable.aemeasurable.ennreal_ofReal
+            (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)
+            (fun x => f x)
+      _ = ∫ x, f x * max (-g x) 0 ∂μ := by
+        apply integral_congr_ae
+        filter_upwards with x
+        exact mul_comm _ _
   calc
     signedMeasurePairing (μ.withDensityᵥ g) f =
         signedMeasurePairing μpos.toSignedMeasure f -

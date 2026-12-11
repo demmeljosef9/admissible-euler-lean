@@ -130,6 +130,9 @@ theorem directionalDerivative_potential (ρ N : ℝ) (n k : SpatialVector d)
   have hderiv := (((hk.hasFDerivAt.smul_const n).sub
     (hn.hasFDerivAt.smul_const k)).const_smul (1 / 2 : ℝ)).const_smul
       (-(2 * ρ) / N ^ 2)
+  change HasFDerivAt (fun q ↦ (-(2 * ρ) / N ^ 2) • ((1 / 2 : ℝ) •
+    (directionalDerivative ((0 : ℝ), k) ψ q • n -
+      directionalDerivative ((0 : ℝ), n) ψ q • k))) _ p at hderiv
   change (fderiv ℝ (fun q ↦ (-(2 * ρ) / N ^ 2) • ((1 / 2 : ℝ) •
     (directionalDerivative ((0 : ℝ), k) ψ q • n -
       directionalDerivative ((0 : ℝ), n) ψ q • k))) p) v = _

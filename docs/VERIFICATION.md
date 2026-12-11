@@ -1,3 +1,23 @@
+# Current compiler recovery
+
+Run [48894167228](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48894167228),
+job 150368227355 at `a8f1c5e5a1a2f07d7f97509dd76c5bbde6e78776`, reached Lean
+on the Mac at 23:02 UTC (00:02 Berlin, 12 December). TensorContraction,
+TorusIntegration, TestSupport and LpOperator compiled. All four temporary
+QuadraticForm instance probes succeeded, resolving the earlier norm/topology
+failure. The remaining quadratic failure was a single 200000-heartbeat
+elaboration timeout. LocalizedPotential, MeasureDensityPairing and
+MeasurePositivity had localized proof-shape/API failures.
+
+The current repair removes the instance diagnostics, splits the quadratic
+measurability proof with explicit types and a theorem-local heartbeat limit,
+normalizes the derivative proof shapes, and fixes the density-pairing
+extensionality/negative-function simplification. Statements are unchanged.
+MeasurePositivity repair is in progress. No complete 287-target audit or new
+checked-snapshot claim is made until the whole dependent build succeeds.
+
+---
+
 # Current integration under verification
 
 The candidate now requests 287 axiom reports. The latest complete audit remains

@@ -55,17 +55,6 @@ local instance continuousOperatorFieldSeminormedAddCommGroup (d : ℕ) :
   (inferInstance : NormedAddCommGroup
     (ContinuousOperatorField d)).toSeminormedAddCommGroup
 
-section InstanceDiagnostics
-
-variable (d : ℕ)
-
-#synth NormedAddCommGroup (ContinuousOperatorField d)
-#synth NormedSpace ℝ (ContinuousOperatorField d)
-#synth Norm (C(Torus d, ℝ) →L[ℝ] ℝ)
-#synth Norm (ContinuousOperatorField d →L[ℝ] ℝ)
-
-end InstanceDiagnostics
-
 /-- Pointwise application of a continuous operator field, bundled as a
 continuous bilinear map into the actual velocity `L²` space. -/
 def operatorFieldL2 (d : ℕ) :
@@ -162,14 +151,16 @@ theorem quadraticIntegral_norm_le {d : ℕ} (A : ContinuousOperatorField d)
       mul_le_mul_of_nonneg_left (operatorFieldL2_apply_norm_le A u) (norm_nonneg u)
     _ = ‖A‖ * ‖u‖ ^ 2 := by ring
 
+set_option maxHeartbeats 800000 in
 /-- A continuous operator-field path and an a.e. strongly measurable
 velocity path give an a.e. strongly measurable quadratic integral. -/
 theorem quadraticIntegral_aestronglyMeasurable {d : ℕ} {μ : Measure ℝ}
     (A : ℝ → ContinuousOperatorField d) (u : ℝ → VelocityL2 d)
     (hA : Continuous A) (hu : AEStronglyMeasurable u μ) :
-    AEStronglyMeasurable (fun t ↦ quadraticIntegral (A t) (u t)) μ :=
-  (quadraticIntegral_continuous d).comp_aestronglyMeasurable
-    (hA.aestronglyMeasurable.prodMk hu)
+    AEStronglyMeasurable (fun t ↦ quadraticIntegral (A t) (u t)) μ := by
+  have hAmeas : AEStronglyMeasurable A μ := hA.aestronglyMeasurable
+  have hpair : AEStronglyMeasurable (fun t ↦ (A t, u t)) μ := hAmeas.prodMk hu
+  exact (quadraticIntegral_continuous d).comp_aestronglyMeasurable hpair
 
 /-- The quadratic integral is time-integrable on a compact interval when
 the velocity has a measurable `L²` path and a squared-norm bound there.

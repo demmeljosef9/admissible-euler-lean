@@ -98,3 +98,8 @@ derives the exact div Z = −∂t z identity from smooth scalar potentials.
 Run 48892314598 was still queued with no assigned steps when this next
 snapshot was prepared. All additions beyond the 93-target checkpoint are
 DRAFT; this report records no new compiler success.
+
+The Mac resumed and run 48894167228 reached Lean at 23:02 UTC. Four new
+independent modules compiled; the operator-instance blocker is resolved.
+Targeted proof elaboration/API repairs are being compiled next. The latest
+complete audited checkpoint remains the 93-target snapshot above.
