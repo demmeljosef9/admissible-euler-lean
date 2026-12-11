@@ -23,6 +23,10 @@ weak Euler/subsolution predicates, supplies their integrability and measure
 bridges, and develops weighted deficit identities. All additions beyond the
 93-target snapshot remain DRAFT pending the integrated build and audit. No numbered source result is complete.
 
+Five further construction candidates (57 theorem declarations) are preserved
+without root imports while that build is repaired. Their exact scope and
+remaining hypotheses appear in the correspondence report; they are uncompiled.
+
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)
 - [Mathematical dependency plan](docs/PLAN.md)

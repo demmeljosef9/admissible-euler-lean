@@ -107,3 +107,14 @@ complete audited checkpoint remains the 93-target snapshot above.
 The four failing modules now have focused elaboration repairs ready on the
 development branch. The 287-target verification remains pending; no new
 mathematical hypotheses were introduced to repair these compiler failures.
+
+## Preserved construction candidates
+
+Five additional files are frozen but not imported by the library root:
+FourierTorus (18 theorem candidates), WaveProfile (18), ActivationTime (3),
+SubsolutionBlend (14), and DenseWeakContinuity (4). Their 57 declarations are
+not part of the current 287-target audit. They cover genuine Fourier
+approximation, exact cutoff-wave expansions, activation/mass selection,
+measure-valued convex combinations and the dense-pairing continuity argument.
+Their precise partial scope and proof differences are recorded in correspondence
+entries E30–E31 and G13–G15. They await compilation after the current base.
