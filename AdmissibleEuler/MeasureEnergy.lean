@@ -111,7 +111,7 @@ theorem kineticEnergy_le_of_posSemidef_defect {d : ℕ}
   change 0 ≤ ∑ i : Fin d,
     (V i i Set.univ - velocityMoment u i i Set.univ) at hnonneg
   rw [Finset.sum_sub_distrib, velocityMoment_trace_apply u MeasurableSet.univ,
-    integral_univ] at hnonneg
+    Measure.restrict_univ] at hnonneg
   have henergy := kineticEnergy_eq_integral u
   linarith
 
