@@ -3,7 +3,7 @@ module
 public import AdmissibleEuler.SpatialIntegrals
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
-public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Tactic.Ring
 
 /-!
@@ -31,6 +31,12 @@ functional itself is neither needed nor asserted.
 @[expose] public section
 
 noncomputable section
+
+-- The compact-open topology and the topology induced by the uniform norm
+-- are definitionally equal through the compact-domain metric instance.
+-- Permit unfolding those instance definitions when matching normed maps.
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace AdmissibleEuler
 

@@ -72,9 +72,16 @@ theorem measurable_energy_sub_restrict_of_weak_continuousOn
     Measurable (fun t : s => (1 / 2 : ℝ) * ‖u t - y‖ ^ 2) := by
   have hpair : ∀ z : H, ContinuousOn (fun t => inner ℝ z (u t - y)) s := by
     intro z
-    simpa only [inner_sub_right] using
+    have hsub : ContinuousOn
+        ((fun t : ℝ => inner ℝ z (u t)) - (fun _ : ℝ => inner ℝ z y)) s :=
       (AllTimeBound.pairings_continuousOn_of_weak_continuousOn hu z).sub
-        continuousOn_const
+        (continuousOn_const : ContinuousOn (fun _ : ℝ => inner ℝ z y) s)
+    have heq : ((fun t : ℝ => inner ℝ z (u t)) - (fun _ : ℝ => inner ℝ z y)) =
+        (fun t : ℝ => inner ℝ z (u t - y)) := by
+      funext t
+      simp only [Pi.sub_apply, inner_sub_right]
+    rw [heq] at hsub
+    exact hsub
   have hlsc : LowerSemicontinuous (fun t : s => (1 / 2 : ℝ) * ‖u t - y‖ ^ 2) :=
     lowerSemicontinuous_restrict_iff.mpr
       (AllTimeBound.energy_lowerSemicontinuousOn_of_pairings hpair)
@@ -132,13 +139,17 @@ theorem aestronglyMeasurable_restrict_of_weak_continuousOn
     AEStronglyMeasurable u (μ.restrict s) := by
   classical
   have hin : StronglyMeasurable (s.domRestrict (s.indicator u)) := by
-    convert stronglyMeasurable_restrict_of_weak_continuousOn hu using 1
-    funext t
-    exact indicator_of_mem t.property u
+    have heq : s.domRestrict (s.indicator u) = (fun t : s => u t) := by
+      funext t
+      exact indicator_of_mem t.property u
+    rw [heq]
+    exact stronglyMeasurable_restrict_of_weak_continuousOn hu
   have hout : StronglyMeasurable (sᶜ.domRestrict (s.indicator u)) := by
-    convert (stronglyMeasurable_const : StronglyMeasurable (fun _ : sᶜ => (0 : H))) using 1
-    funext t
-    exact indicator_of_notMem t.property u
+    have heq : sᶜ.domRestrict (s.indicator u) = (fun _ : sᶜ => (0 : H)) := by
+      funext t
+      exact indicator_of_notMem t.property u
+    rw [heq]
+    exact stronglyMeasurable_const
   exact (aestronglyMeasurable_indicator_iff hs).mp
     (stronglyMeasurable_of_restrict_of_restrict_compl hs hin hout).aestronglyMeasurable
 
