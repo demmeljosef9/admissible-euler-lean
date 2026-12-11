@@ -39,7 +39,8 @@ separate. Evidence is preserved in `docs/verification/2026-12-11-tests`.
 
 ## Next integrated candidate
 
-The new batch adds 30 DRAFT targets, taking the requested audit to 123:
+The in-progress analytic batch adds 83 DRAFT targets beyond the checked
+93-target snapshot, taking the requested audit to 176:
 
 - `WeakPath.lean`: derive compact-time norm bounds by Banach–Steinhaus and
   strong measurability from weak continuity in a second-countable real Hilbert
@@ -54,11 +55,23 @@ The new batch adds 30 DRAFT targets, taking the requested audit to 123:
   genuine bounded linear test pairings and finite matrix contraction, and the
   componentwise weak-measurability predicate on nonnegative time.
 
-These additions have not passed CI yet. Smooth-test specializations of all
-Euler time integrals and the compact-support/test-matrix equivalences are in
-progress, together with positive moment-measure bounds.
+The batch now also includes EulerTimeIntegrals, TestSupport, TensorContraction,
+TorusIntegration, MeasurePositivity, WeakEuler, Subsolution and WeightedEnergy.
+These draft actual Euler/subsolution predicates, the full transparent existence
+target (unproved), all Euler test-integrability bridges, the fundamental-cube
+measure identity, moment variation/zero-trace estimates, and the deficit
+identity and zero-deficit characterization. The source-space energy theorem
+specializes to IsSubsolution, but the full D2 time-integrability proof and the velocity-density pairing identity are also drafted in MomentTimeIntegrals and MeasureDensityPairing, adding 15 targets without new subsolution assumptions.
 
-The full weak Euler/subsolution predicates and every PDE existence construction
-remain open. The runner is active; all Lean/Lake execution stays on the Mac.
+The 123-target attempts compiled WeakPath, SolenoidalTopology and MeasurePairing,
+but the integrated audit has not run because QuadraticForm has a norm/topology
+instance elaboration failure. A narrow Mac diagnostic confirmed the normed
+structures exist; the next candidate selects their seminormed projections
+explicitly. Compiler diagnostics are temporary and will be removed once the
+instance issue is resolved. No mathematical bound or continuity premise was
+weakened. The new dependent modules await this compiler feedback.
+
+The predicates are now DRAFT, with source-equivalence and well-posedness
+obligations still visible. Every PDE existence construction remains open. The runner is active; all Lean/Lake execution stays on the Mac.
 Development remains in draft PR #1. Comparator, author review and Palomar
 registration remain open.

@@ -32,21 +32,28 @@ functional itself is neither needed nor asserted.
 
 noncomputable section
 
--- The compact-open topology and the topology induced by the uniform norm
--- are definitionally equal through the compact-domain metric instance.
--- Permit unfolding those instance definitions when matching normed maps.
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-
 namespace AdmissibleEuler
 
 open MeasureTheory Filter
 open scoped ENNReal Topology
 
+-- Select the seminormed structures by projection from the existing normed
+-- structures. This keeps the ordinary operator and uniform norms, while
+-- avoiding a nested instance-search diamond for operator-valued maps.
+local instance spatialOperatorSeminormedAddCommGroup (d : ℕ) :
+    SeminormedAddCommGroup (SpatialVector d →L[ℝ] SpatialVector d) :=
+  (inferInstance : NormedAddCommGroup
+    (SpatialVector d →L[ℝ] SpatialVector d)).toSeminormedAddCommGroup
+
 /-- Continuous operator fields with the uniform norm on the compact torus.
 -/
 abbrev ContinuousOperatorField (d : ℕ) :=
   C(Torus d, SpatialVector d →L[ℝ] SpatialVector d)
+
+local instance continuousOperatorFieldSeminormedAddCommGroup (d : ℕ) :
+    SeminormedAddCommGroup (ContinuousOperatorField d) :=
+  (inferInstance : NormedAddCommGroup
+    (ContinuousOperatorField d)).toSeminormedAddCommGroup
 
 section InstanceDiagnostics
 
@@ -55,7 +62,6 @@ variable (d : ℕ)
 #synth NormedAddCommGroup (ContinuousOperatorField d)
 #synth NormedSpace ℝ (ContinuousOperatorField d)
 #synth Norm (C(Torus d, ℝ) →L[ℝ] ℝ)
-set_option trace.Meta.synthInstance true in
 #synth Norm (ContinuousOperatorField d →L[ℝ] ℝ)
 
 end InstanceDiagnostics

@@ -203,3 +203,20 @@ continuous-test integrals and the componentwise a.e. weak-measurability predicat
 Their detailed source differences are E13–E15 and R8–R9 in the correspondence.
 Time-integrability specialization, the full equation and initial-trace bridge
 remain open; these new sources are not covered by the 93-target verification.
+
+## Actual predicates and remaining bridges
+
+WeakEuler now implements `weakEulerResidual`, `IsWeakEulerSolution`,
+`IsAdmissibleWeakEulerSolution`, and the transparent full target proposition
+`GlobalAdmissibleEulerExistence` for every d>1. The target is unproved; it is
+not an axiom or an omitted-proof theorem. The equation carries the initial
+term exactly as in D1, without an additional initial-equality hypothesis.
+All real paths are used only on Ici 0, and congruence under changes at negative
+times is drafted. EulerTimeIntegrals derives all test-term integrability.
+
+Subsolution now implements every D2 field using real finite signed moments.
+Its source-space energy theorem is drafted. MomentTimeIntegrals derives time-integrability of both actual weak-form terms from the existing fields; MeasureDensityPairing identifies the velocity-density moment pairing with the actual nonlinear Euler integral. These bridges are drafted and await compiler verification.
+TestSupport, TensorContraction and TorusIntegration draft the explicit support,
+coordinate and measure conventions. WeightedEnergy supplies the scalar deficit
+identities; the weighted Hilbert-space/completeness bridge remains open.
+All these additions await the current 176-target integration.

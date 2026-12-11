@@ -1,3 +1,19 @@
+# Current integration under verification
+
+The candidate now requests 176 axiom reports. The latest complete audit remains
+the 93-target snapshot below. Runs 48888643196, 48889285978 and 48889838596
+reached Lean. MeasurePairing and SolenoidalTopology compiled in the first;
+WeakPath compiled after explicit function-equality and complement-subtype
+repairs. QuadraticForm still fails norm/topology instance elaboration, so no
+integrated 123-target audit was produced. Its temporary narrow diagnostics
+confirmed that the normed field structure exists; the current retry explicitly
+selects the seminormed projections, preserving the actual operator/uniform norms.
+
+The newly integrated dependent predicates and analytic bridges are DRAFT.
+Source integrity remains unchanged, and no Lean/Lake process ran locally.
+
+---
+
 # Latest checked test and solenoidal batch
 
 Commit [`f746560d89fe9e8b33effe05ac411ebe9d5c1401`](https://github.com/demmeljosef9/admissible-euler-lean/tree/f746560d89fe9e8b33effe05ac411ebe9d5c1401)

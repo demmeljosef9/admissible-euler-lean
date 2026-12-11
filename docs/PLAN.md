@@ -94,12 +94,12 @@ is CHECKED. It includes actual signed-measure defect energy estimates, smooth
 tests preserving the initial endpoint, real spatial integrability and the
 closed solenoidal Hilbert space with weak inclusion.
 
-The next 30-target DRAFT batch supplies weak-path bounds and measurability,
+The current analytic DRAFT batch supplies weak-path bounds and measurability,
 actual velocity-space separability and the reverse weak-topology bridge,
 quadratic-functional continuity and time-integrability machinery, and genuine
 finite signed-measure test pairings. Compile these, then specialize both Euler
 time-integral terms to the real smooth tests. Close the compact-support and
-coordinate-contraction conventions, and implement the full weak predicate.
+coordinate-contraction conventions, and verify the now-drafted full weak predicate and existence target.
 
 For D2, prove variation bounds for positive moment measures and derive
 measurability/integrability for time-varying tests from the source hypotheses.
@@ -202,3 +202,7 @@ defect positivity and trace control imply the all-time energy bound; and the
 actual open torus quotient descends spatial-derivative continuity and compact
 bounds. Neither introduces extra hypotheses into the main theorem. The full
 solenoidal and weak-PDE definitions remain the next specification task.
+
+The current integration requests 176 audit targets; the last completed audit
+covers 93. The additional predicate and weighted-deficit modules are DRAFT.
+Compiler feedback, not source presence, determines checked coverage.

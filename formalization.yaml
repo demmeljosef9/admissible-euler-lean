@@ -1,4 +1,4 @@
-version: "v0.6"
+version: "v0.7"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -28,10 +28,13 @@ status:
   scope: >-
     The 93-target snapshot at f746560d89fe9e8b33effe05ac411ebe9d5c1401 passed
     Mac run 48887589071, including the smooth tests, spatial integrals and
-    closed solenoidal space. The next 30 targets are DRAFT: weak-path bounds
+    closed solenoidal space. The next 83 targets are DRAFT: weak-path bounds
     and measurability, actual velocity-space separability and weak-topology
     equivalence, quadratic-functional continuity/time integrability, and
-    genuine finite signed-measure pairings. The requested audit totals 123.
+    genuine finite signed-measure pairings. The requested audit totals 176. Actual weak/admissible Euler and subsolution
+    predicates and the complete existence target proposition are drafted,
+    together with test support, cube integration, measure positivity/variation
+    and weighted deficit bridges, together with actual D2 time-integrability and the velocity-density moment pairing identity. The target proposition is unproved.
     No numbered source result is complete. The proof environment has no sorry;
     Challenge contains eight separate intentional holes.
   sorry_count: 0
