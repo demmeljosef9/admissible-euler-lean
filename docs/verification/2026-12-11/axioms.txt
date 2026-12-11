@@ -1,0 +1,38 @@
+'AdmissibleEuler.stress_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.rank_one_perturbation_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.exists_positive_stress_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.outer_self_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.symmPart_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.momentIncrement_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.reynoldsStress_frozen_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_outer_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.outer_self_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.quadratic_outer_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.eigenvector_quadratic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.rankOne_sub_half_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.rankOne_sub_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.exists_unit_eigenvector_trace_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.exists_reynoldsStress_perturbation_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

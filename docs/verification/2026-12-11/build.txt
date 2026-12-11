@@ -1,0 +1,4 @@
+✔ [8931/8935] Built AdmissibleEuler.MatrixPerturbation (18s)
+✔ [8932/8935] Built AdmissibleEuler (2.5s)
+✔ [8934/8935] Built Solution (2.5s)
+Build completed successfully (8935 jobs).

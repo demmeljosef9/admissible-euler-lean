@@ -26,10 +26,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Initial matrix-algebra, spectral selection and rank-one positivity module written;
-    compilation and axiom audit pending.
-    No complete numbered result is claimed formalized. Challenge covers three
-    supporting results only. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    Matrix-algebra, spectral selection and rank-one positivity module checked
+    at commit c69a176514caa1ef1a8b9d3e77249b2029e0c374 in Mac Actions run 48804166950.
+    Seventeen helper theorems and three exported statements compiled and passed
+    the transitive axiom audit. No complete numbered result is formalized.
+    The zero sorry count concerns the proof library and Solution; the separate
+    Challenge intentionally contains three statement holes. See docs/VERIFICATION.md
+    and docs/TEX_LEAN_CORRESPONDENCE.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -56,25 +59,25 @@ fidelity:
     public interface exposes positivity and the trace/cardinality bound rather
     than a maximality certificate. Every PDE construction remains open. See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; compiler verification pending"
+  status: "AI-reviewed source correspondence; first matrix milestone compiled and axiom-audited"
   reviewers: []
-  notes: "Author review and the final full manuscript comparison remain open."
+  notes: "All twenty audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
     - source: "Lemma 4, Step A, equation reynoldscorr"
       lean: "AdmissibleEuler.stress_cancellation"
       module: "Solution"
-      status: "written; awaiting compiler verification"
+      status: "checked supporting result at c69a176514caa1ef1a8b9d3e77249b2029e0c374"
       note: "Exact algebraic identity with symmetric part and stress expanded; supporting result only."
     - source: "Lemma 4, Step A, positive-definiteness assertion after reynoldscorr"
       lean: "AdmissibleEuler.rank_one_perturbation_posDef"
       module: "Solution"
-      status: "written; awaiting compiler verification"
+      status: "checked supporting result at c69a176514caa1ef1a8b9d3e77249b2029e0c374"
       note: "Conditional helper for any supplied unit eigenvector in the half-eigenvalue range; the following target also supplies an eigenpair."
     - source: "Lemma 4, Step A, spectral selection and positivity; trace bound used in Step D"
       lean: "AdmissibleEuler.exists_positive_stress_perturbation"
       module: "Solution"
-      status: "written; awaiting compiler verification"
+      status: "checked supporting result at c69a176514caa1ef1a8b9d3e77249b2029e0c374"
       note: "Constructs a unit eigenpair from positive definiteness, with positive eigenvalue and trace/card bound, and positivity for every allowed amplitude."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

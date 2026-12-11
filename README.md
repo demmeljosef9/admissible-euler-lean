@@ -6,10 +6,13 @@ admissible weak solutions for the incompressible Euler equations**,
 
 ## Current scope
 
-Development has started. The first targets are the matrix cancellation,
-associated identities, eigenvector selection with the trace bound, and rank-one
-positivity in Lemma 4. The code is awaiting GitHub Actions verification; the
-first run encountered a toolchain-download network failure. The Euler existence theorem remains open.
+The first matrix results are checked: cancellation, associated trace identities,
+eigenvector selection with the trace bound, and rank-one positivity in Lemma 4.
+The Mac Actions build and transitive axiom audit passed for 17 helper theorems
+and three exported statements. No numbered lemma or theorem is complete;
+the Euler existence theorem remains open.
+
+[Verification record and exact checked commit](docs/VERIFICATION.md).
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)

@@ -8,7 +8,7 @@ Euler solution whose kinetic energy never exceeds the initial energy.
 
 The source baseline, full claim inventory, exact constants and every mathematical
 difference belong in [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md).
-All principal results are initially OPEN. The main proof chain has priority;
+All principal results remain OPEN. The main proof chain has priority;
 background and additional claims remain explicitly tracked.
 The proposed weak-solution interface, exact pinned APIs and outstanding
 representation bridges are in [SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md).
@@ -24,7 +24,7 @@ of a larger lemma.
 
 | Milestone | Mathematical deliverable | Completion evidence |
 |---|---|---|
-| M0 — Working proof environment | Pinned build, axiom checks, exact source baseline and first genuine helper from Lemma 4 Step A. | Real Actions result for named declarations; source comparison. No main-theorem completion claim. |
+| M0 — Working proof environment | Pinned build, axiom checks, exact source baseline and first genuine helper package from Lemma 4. | CHECKED: Mac run 48804166950 at code commit `c69a176514caa1ef1a8b9d3e77249b2029e0c374`; see [VERIFICATION.md](VERIFICATION.md). No main-theorem completion claim. |
 | M1 — Faithful specification | Actual torus, Euclidean energy, solenoidal `L²`, test functions, weak continuity, weak Euler equation and admissibility. | Definitions reviewed against D1/C1–C6; an explicit main target with no hidden regularity or zero-mean assumption. |
 | M2 — Subsolution and basic analysis | D2, weighted norm/deficit, L2, trace/positivity estimates and a coherent measure interface. | Actual definitions and checked conversion/energy lemmas. |
 | M3 — Rough subsolution existence | L1 with its Galerkin approximation, global bounds and measure-valued compactness. | Complete construction with every auxiliary analytical input discharged. |
@@ -38,9 +38,9 @@ in parallel once shared definitions stabilize. M4 uses L1; M6 uses L1, L3 and
 L4. Abstract iteration lemmas may be developed earlier, but remain conditional
 helpers until applied to the actual PDE construction.
 
-## First mathematical task
+## Checked finite-dimensional milestone and next task
 
-`AdmissibleEuler/MatrixPerturbation.lean` is the first drafted proof module.
+`AdmissibleEuler/MatrixPerturbation.lean` is the first checked proof module.
 It targets Lemma 4 Step A in namespace `AdmissibleEuler.MatrixPerturbation`:
 
 - `reynoldsStress_perturbation`: the exact identity
@@ -48,7 +48,7 @@ It targets Lemma 4 Step A in namespace `AdmissibleEuler.MatrixPerturbation`:
 - `momentIncrement_symmetric`: symmetry of the chosen moment increment.
 - `trace_outer`: `tr(a⊗b)=a·b`, with the finite-index assumptions made explicit.
 
-The draft also supplies the frozen-background equality from Step B, self-outer
+The module also supplies the frozen-background equality from Step B, self-outer
 and symmetric-part symmetry, the sum-of-squares trace identity, and general/unit
 direction trace reductions. Six further helpers identify the rank-one action
 and quadratic form, derive `λ(n·x)² ≤ x·Rx` from positivity and an actual supplied
@@ -63,17 +63,24 @@ for every `r` satisfying `r²≤λ/2`. The witnesses precede the amplitude quant
 The proof selects a maximum of mathlib's finite eigenvalue list, while the
 public conclusion exports the numerical bound rather than witness maximality.
 
-All seventeen declarations have a static source comparison; compiler and axiom
-checks remain pending. The last two are additions to the preceding published
-fifteen-helper snapshot, so no earlier run verifies them. No whole Step A or
-numbered lemma is claimed checked. The correspondence report records this
-precise coverage, the public-interface difference and the full hypotheses.
+All seventeen declarations are **CHECKED** at code commit
+[`c69a176514caa1ef1a8b9d3e77249b2029e0c374`](https://github.com/demmeljosef9/admissible-euler-lean/commit/c69a176514caa1ef1a8b9d3e77249b2029e0c374)
+by [Mac Actions run 48804166950](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48804166950).
+The run compiled the library and Solution and audited these helpers together
+with the three wrappers: all twenty named declarations depend only on
+`propext`, `Classical.choice` and `Quot.sound`. Challenge compiled separately
+with three expected statement holes, which are excluded from proof-completion
+claims. See [VERIFICATION.md](VERIFICATION.md) for the runtime evidence.
+No complete numbered result or whole Step A is claimed finished. The source
+comparison records the exact coverage, public-interface difference and hypotheses.
 The three comparator exports are `AdmissibleEuler.stress_cancellation`,
 `AdmissibleEuler.rank_one_perturbation_posDef`, and
 `AdmissibleEuler.exists_positive_stress_perturbation`; these transparent wrappers
-cover the corresponding helper statements and remain DRAFT as well.
+cover the corresponding helper statements and are CHECKED in the same run.
+The separate Linux Comparator/independent-kernel preflight is not certified by
+this Mac build and axiom-audit record.
 
-After this package is checked, develop the specification and analytical
+Next, develop the specification and analytical
 interfaces alongside the partition/localization part of L4. The next local
 oscillation obligations are the uniform cuboid estimates, a perpendicular
 direction using `d>1`, cutoffs, exact PDE identities and oscillatory averaging.
@@ -96,7 +103,7 @@ establish concrete library leads, not completion of their project adapters.
 | A3 | Fourier truncation, Leray projection, finite-dimensional ODE and global energy continuation | L1. Preserve all dimensions and arbitrary mean. Verify density of smooth solenoidal tests and uniform bounds for their projected gradients. |
 | A4 | Weak Arzelà–Ascoli, separability/density and diagonal extraction on finite intervals | L1 and the final representative. One globally consistent limit/representative must satisfy all pairings and retain the initial datum. |
 | A5 | Variable-scale convolution of functions and measures, distributional derivatives, gluing and one-sided differentiation | L3. Justify the stated correction before using chain-rule notation on rough inputs; obtain weak continuity at the joining time and strong weighted convergence. |
-| A6 | Spectral theorem, positive quadratic forms, smooth compact cutoffs and local-coordinate gluing | L4. Eigenpair selection, the numerical trace bound and rank-one positivity are now drafted, awaiting checks. Choose a perpendicular direction using `d>1`, prove the partition/cutoff estimates and keep all constants. Arbitrary local wave directions need no unproved global periodicity assertion. |
+| A6 | Spectral theorem, positive quadratic forms, smooth compact cutoffs and local-coordinate gluing | L4. The named eigenpair-selection, numerical trace-bound and rank-one-positivity helpers are CHECKED. Perpendicular directions using `d>1`, partition/cutoff estimates and gluing remain OPEN. Arbitrary local wave directions need no unproved global periodicity assertion. |
 | A7 | Oscillatory averaging and uniform derivative remainders | L4. Cuboids/cutoffs are fixed first; constants are independent of frequency. Choose one large frequency satisfying every conclusion. |
 | A8 | Weighted `L²` completeness, tensor-product convergence, lower semicontinuity and energy representative | L2/L5/T1. Distinguish convergence of almost-everywhere classes from the all-time solution required in D1. |
 
