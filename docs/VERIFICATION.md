@@ -1,3 +1,41 @@
+# Current checked continuation
+
+Code commit [`aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`](https://github.com/demmeljosef9/admissible-euler-lean/tree/aecf9b172c1ec5abd7a02b9c51bda975f17c4da2)
+passed [Mac run 48886599137](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48886599137),
+job `150341936585`, on 11 December 2026 at 22:13 UTC / 23:13 Berlin.
+Source integrity, the library/Solution build, the separate Challenge build and
+the 65-declaration axiom audit all passed. Challenge had eight expected holes.
+All reported transitive axioms belong to `propext`, `Classical.choice`, `Quot.sound`.
+
+The artifact's five files are preserved unchanged:
+[commit.txt](verification/2026-12-11-continuation/commit.txt),
+[build.txt](verification/2026-12-11-continuation/build.txt),
+[challenge.txt](verification/2026-12-11-continuation/challenge.txt),
+[axioms.txt](verification/2026-12-11-continuation/axioms.txt), and
+[axioms.json](verification/2026-12-11-continuation/axioms.json).
+Downloaded artifact `16574157998` matched SHA-256
+`d81e930896d126e1c44ab6d0a9d63898f6e23e6d4384db08d5ed2bd818514463`.
+
+This completes verification of the 45 additions described as pending in the
+historical recovery record below. The successful build reused the runner's
+pinned Lake build products and rebuilt the changed MeasureEnergy and exports;
+the audit checked every named declaration in the resulting proof environment.
+This is not a fresh independent Linux/Comparator build.
+
+When the Mac returned, run 48822224018 compiled the corrected AllTimeBound and
+TorusRegularity modules but exposed matrix-predicate elaboration and norm-rewrite
+errors in MeasureEnergy. Commit `af9436d8` corrected those and run 48886025643
+identified an unavailable integral lemma name. The successful snapshot uses
+`Measure.restrict_univ` for that final simplification. These compiler repairs
+changed no mathematical premise or conclusion.
+
+The new SmoothTests, SpatialIntegrals and Solenoidal candidate has 28 additional
+audit targets (93 total). Its source exists but is not covered by this 65-target
+verification. No numbered result is closed. Source correspondence and compiler
+success remain separate checks.
+
+---
+
 # First checked matrix milestone
 
 ## Exact checked snapshot

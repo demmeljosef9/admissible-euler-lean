@@ -1,0 +1,105 @@
+'AdmissibleEuler.stress_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.rank_one_perturbation_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.exists_positive_stress_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.outer_self_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.symmPart_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.momentIncrement_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.reynoldsStress_frozen_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_outer_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.outer_self_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.quadratic_outer_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.eigenvector_quadratic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.rankOne_sub_half_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.rankOne_sub_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.exists_unit_eigenvector_trace_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.MatrixPerturbation.exists_reynoldsStress_perturbation_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.torusVolume_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.torusVolume_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.velocity_integrable_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.kineticEnergy_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.kineticEnergy_eq_integral_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.kineticEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.kineticEnergy_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.PerpendicularDirection.exists_unit_perpendicular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.PerpendicularDirection.antisymmOuter_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.PerpendicularDirection.outer_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.AllTimeBound.le_of_ae_le_of_lowerSemicontinuousOn_Ici' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.AllTimeBound.energy_lowerSemicontinuousOn_of_pairings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.AllTimeBound.pairings_continuousOn_of_weak_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.AllTimeBound.energy_le_of_ae_le_of_weak_continuousOn_Ici' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.kineticEnergy_le_of_ae_le_of_weak_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.kineticEnergy_integral_le_of_ae_le_of_weak_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.euclidean_torus_energy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.unit_perpendicular_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.weak_energy_bound_all_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.torusProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.torusProjection_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.torusProjection_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.fderiv_eq_of_translate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.liftedFDeriv_eq_of_projection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.spatialDerivative_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.spatialDerivative_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.torus_lift_derivative_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.torusProjection_isOpenQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.spaceTimeProjection_isOpenQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.continuous_of_contDiff_torusLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.spatialDerivative_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.spatialDerivative_norm_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.spatialDerivative_joint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.spatialDerivative_norm_bounded_on_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.velocity_component_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.velocity_component_mul_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.velocityMoment_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.velocityMoment_eq_withDensity_of_aeEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.velocityMoment_trace_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.kineticEnergy_le_of_posSemidef_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdmissibleEuler.kineticEnergy_le_all_times_of_measure_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdmissibleEuler.measure_defect_energy_bound_all_times' depends on axioms: [propext, Classical.choice, Quot.sound]

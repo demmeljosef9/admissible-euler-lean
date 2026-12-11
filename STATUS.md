@@ -1,97 +1,66 @@
 # Formalization status
 
-Updated: 11 December 2026.
+Updated: 11 December 2026, 23:13 Berlin / 22:13 UTC.
 
-## Checked milestone
+## Checked development
 
-**The first matrix development is checked.** Mac ARM64
-[Actions run 48804166950](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48804166950)
-passed for code commit `c69a176514caa1ef1a8b9d3e77249b2029e0c374`.
+**The recovered continuation is checked:** code commit
+[`aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`](https://github.com/demmeljosef9/admissible-euler-lean/tree/aecf9b172c1ec5abd7a02b9c51bda975f17c4da2),
+[Mac ARM64 run 48886599137](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48886599137).
 The proof library and Solution compiled, Challenge compiled separately, and
-all 20 requested axiom reports passed. See [VERIFICATION.md](docs/VERIFICATION.md)
-for the original build and axiom evidence.
+all 65 requested transitive axiom reports passed. The audit contains only
+`propext`, `Classical.choice` and `Quot.sound`.
 
-The 17 helper theorems cover the cancellation and frozen-background identities,
-trace identities, the half-quadratic bound, positive definiteness of the
-rank-one update, and eigenvector selection with a positive eigenvalue and
-trace bound. One constructed direction works for every allowed amplitude.
-Three exported statements expose the corresponding matrix results.
+Checked modules cover the matrix/eigenpair package, perpendicular direction,
+actual torus and Euclidean L² energy, representative-independent spatial
+derivatives, quotient descent of continuity and compact bounds, and the
+all-time energy bound derived from weak continuity and a positive finite
+matrix-measure defect with the paper's trace bound. Singular moments are allowed.
+The 65 targets are 56 helper theorems, eight exports and one measure instance.
+Challenge has eight intentional statement holes and is separate from all proofs.
 
-The audit found only `propext`, `Classical.choice` and `Quot.sound`.
-There is no `sorryAx` or custom axiom in any audited proof. The three deliberate
-statement holes in the separate Challenge are not proofs and are not imported
-by Solution. The source TeX and PDF passed their exact integrity checks.
+Original logs and axiom reports are preserved in
+[VERIFICATION.md](docs/VERIFICATION.md), together with the earlier matrix milestone.
+The exact source TeX and PDF remain unchanged.
 
-**No numbered lemma or theorem of the paper is complete.** The full Euler
-statement and its analytical definitions are not yet encoded. Their proposed
-faithful interface is in [SPECIFICATION_PLAN.md](docs/SPECIFICATION_PLAN.md).
-The complete mathematical differences are tracked in
-[TEX_LEAN_CORRESPONDENCE.md](docs/TEX_LEAN_CORRESPONDENCE.md).
+**No numbered lemma or theorem is complete.** The full weak Euler and subsolution
+predicates, the rough-subsolution construction, smoothing and localized
+oscillation analysis remain open. The source comparison and exact outstanding
+bridges are in [TEX_LEAN_CORRESPONDENCE.md](docs/TEX_LEAN_CORRESPONDENCE.md).
 
-## Current continuation candidate
+## Next integrated candidate
 
-The continuation modules are DRAFT, pending a successful Mac build and audit:
+The next batch adds three modules, all DRAFT pending their complete Mac build:
 
-- `MeasureEnergy.lean`: actual finite matrix-valued signed measures, integrable
-  velocity-tensor densities, their trace integral, and the all-time energy
-  bound from the positive measure defect and trace bound.
-- `TorusRegularity.lean`: continuity of descended spatial derivatives and
-  uniform operator-norm bounds on compact time intervals, derived from smooth
-  lifts through the actual quotient map.
-- `TorusDerivative.lean`: quotient projection, representative-independent
-  spatial derivative, and its actual derivative under smoothness.
-- `TorusEnergy.lean`: product torus volume, actual Euclidean-valued L² classes,
-  squared-norm integrability and the kinetic-energy integral identities.
-- `AllTimeBound.lean`: derive weak lower semicontinuity and extend the energy
-  bound from almost every nonnegative time to every time, including zero.
-- `EnergyBound.lean`: specialize that argument to the actual torus L² space
-  and its kinetic-energy integral.
-- `PerpendicularDirection.lean`: construct a perpendicular unit direction for
-  d>1 and prove the normalized antisymmetric matrix identities from Lemma 4.
+- `SmoothTests.lean`: actual smooth-lift tests, true time derivatives,
+  derivative continuity and compact bounds, upper-cutoff inheritance, spatial
+  divergence, and a divergence-free bump test equal to any prescribed constant
+  vector at time zero. No vanishing condition near zero is imposed.
+- `SpatialIntegrals.lean`: continuous fields embedded in actual L², integrability
+  and Hilbert identification of the linear spatial term, derived integrability
+  of the quadratic operator term, and independence of a.e. representatives.
+- `Solenoidal.lean`: distributional-divergence functionals, their integral
+  formula, the closed kernel intersection defining H, completeness of its
+  inherited inner product, and continuous inclusion of the actual weak spaces.
+  There is no zero-mean or extra velocity-regularity assumption.
 
-The expanded audit lists 65 declarations: 56 helpers, eight exported theorems,
-and the probability-measure instance. Only the earlier 20 are presently CHECKED.
-The eight Challenge holes remain separate from the proof library.
+The expanded audit requests 93 declarations. The 28 additions remain DRAFT;
+the 65-target snapshot above is the latest completed verification.
 
-## Recovery checkpoint
+## Continuing work
 
-The latest proof/workflow snapshot is
-[`4ab8b84c0ef15372d3a27cc24d5d1fb25fb5148a`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4ab8b84c0ef15372d3a27cc24d5d1fb25fb5148a).
-All source and correspondence changes are preserved in draft PR #1.
-[Replacement run 48822224018](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48822224018)
-is queued for the self-hosted Mac ARM64 runner at this checkpoint. The
-previous stalled run is now marked cancelled.
+1. Compile and audit the test/integral/solenoidal batch, correcting actual errors.
+2. Prove local bounds and strong measurability for weakly continuous paths;
+   establish time integrability of the actual Euler test terms.
+3. Implement Definition 1 and Definition 2 with their real analytical objects,
+   including genuine matrix-measure test pairings and time measurability.
+4. Close the energy lemma's source-space bridge, then continue the Galerkin,
+   smoothing, localization and convergence dependencies of the main theorem.
 
-Run 48816874041 compiled TorusEnergy, PerpendicularDirection, TorusDerivative
-and MatrixPerturbation, then reported one composition-elaboration error in
-AllTimeBound. That error was corrected in commit `5cdbed8e`. The integrated
-65-declaration snapshot has not passed the complete build and audit yet.
-The previous job 150106714331 / run 48819863181 stopped reporting progress in
-dependency preparation and was subsequently marked cancelled without a
-completed proof build or audit. Runner availability is the current blocker;
-the Mac/runner process needs checking if the replacement job remains queued.
-See [VERIFICATION.md](docs/VERIFICATION.md) for precise distinctions between
-compiled helpers, the previous completed audit and this pending snapshot.
+The runner is active. The earlier offline-runner checkpoint is historical;
+its completed successor verification is recorded above. CI retains pinned
+Lake dependencies on the dedicated Mac and does not change the toolchain.
+No Lean or Lake process is run in the ChatGPT workspace.
 
-## Next mathematical work
-
-1. Compile and audit this candidate, fixing any type or proof errors. The
-   connection recovery preserved every file and published commit `b1b0f6d`.
-   Its run 48816874041 passed dependency preparation and reached Lean; the
-   proof build failed, so new results remain DRAFT. The revised workflow uses
-   job-scoped HTTP/1.1, three retries and a 60-second Git idle-transfer
-   timeout. Mathlib reuses its existing
-   downloaded cache on the runner; the additional 2 GB Actions cache upload
-   was removed after it delayed compiler feedback. The next workflow retains
-   only `.lake/` on the dedicated runner while resetting tracked sources and
-   cleaning other generated files; Lake still uses the fixed dependency pins.
-2. Define smooth tests and their descended derivatives, the solenoidal space,
-   and the actual weak Euler equation, with the required equivalence proofs.
-3. Check the drafted measure-defect estimate and connect it to the actual
-   solenoidal subsolution space once Definition 2 is implemented.
-4. Continue Lemma 4 with localization, differential identities and averaging.
-5. Develop the rough-subsolution and smoothing dependencies.
-
-The Linux Comparator and independent kernels have not run. Author review and
-Palomar registration remain open. The release licence is to be finalized before
-public release. Development remains in draft PR #1.
+Development remains in draft PR #1. The Linux Comparator/independent kernels,
+author review, release licence and Palomar registration remain open.

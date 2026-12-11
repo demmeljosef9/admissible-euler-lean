@@ -1,11 +1,11 @@
-version: "v0.4"
+version: "v0.5"
 project:
   name: "Admissible Euler in Lean"
   description: >-
     In-progress formalization of global existence of admissible weak solutions
     to incompressible Euler on the torus. The current formal target is only
-    supporting matrix arguments in Lemma 4, with draft torus/L2 energy and
-    every-time energy-bound arguments; the main existence theorem remains open.
+    supporting matrix arguments in Lemma 4, checked torus/L2 and measure-defect
+    energy arguments, and draft smooth tests, spatial integrals and solenoidal space; the main existence theorem remains open.
   authors:
     - "Josef Demmel"
   license: "LicenseRef-Pending-Release-Decision"
@@ -26,16 +26,14 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Matrix-algebra, spectral selection and rank-one positivity module checked
-    at commit c69a176514caa1ef1a8b9d3e77249b2029e0c374 in Mac Actions run 48804166950.
-    Seventeen helper theorems and three exported statements compiled and passed
-    the transitive axiom audit. No complete numbered result is formalized.
-    The zero sorry count concerns the proof library and Solution; the separate
-    Challenge intentionally contains eight statement holes. The new torus, energy,
-    every-time bound, perpendicular-direction, torus-derivative, derivative-regularity
-    and measure-defect modules are DRAFT; the expanded
-    65-declaration audit has not yet run on this candidate. See docs/VERIFICATION.md
-    and docs/TEX_LEAN_CORRESPONDENCE.md.
+    The matrix, torus, quotient-derivative, regularity, perpendicular-direction
+    and measure-defect energy modules passed Mac run 48886599137 at commit
+    aecf9b172c1ec5abd7a02b9c51bda975f17c4da2. All 65 audit targets passed:
+    56 helpers, eight exported statements and one measure instance.
+    SmoothTests, SpatialIntegrals and Solenoidal add 28 DRAFT targets
+    (93 total requested). No numbered source result is complete.
+    The proof library and Solution have no sorry; the separate Challenge has
+    eight intentional holes. See docs/VERIFICATION.md and the correspondence.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -54,8 +52,9 @@ automation:
   notes: "Human project direction by Josef Demmel. No human statement review of the generated Lean has yet been recorded."
 fidelity:
   divergences: >-
-    Supporting matrix arguments are checked; additional torus/L2, time-bound
-    and perpendicular-direction arguments are drafted. The identities are
+    The matrix, torus/L2, time-bound, derivative and measure-defect arguments are
+    checked. Smooth tests, spatial integrability and the closed solenoidal
+    Hilbert space are drafted. The identities are
     stated for arbitrary index types, with finiteness for trace and quadratic forms;
     they specialize to the paper's real d-by-d matrices. The frozen-background
     identity cancels an added/subtracted reference stress. The positivity proof
@@ -71,11 +70,15 @@ fidelity:
     finite signed measures; full setwise positive semidefiniteness allows singular
     moments. Integrability of tensor densities and their trace-energy identity
     are proved before deriving the measure-defect energy bound. This implication
-    omits unused PDE and weak-measurability hypotheses. Every PDE construction remains open. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    omits unused PDE and weak-measurability hypotheses. Smooth tests use a real-time extension and an upper cutoff allowing nonzero
+    initial values. Derivative bounds and spatial integrability are derived.
+    H is the closed intersection of distributional-test kernels, with no
+    zero-mean condition. Full test-class and time-integrability bridges,
+    and every PDE construction, remain open. See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; first matrix milestone compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; 65-declaration continuation compiled and axiom-audited"
   reviewers: []
-  notes: "All twenty audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 65 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
@@ -97,26 +100,26 @@ alignment:
     - source: "Introduction before Definition 1: kinetic energy on the torus"
       lean: "AdmissibleEuler.euclidean_torus_energy_formula"
       module: "Solution"
-      status: "draft; awaiting compiler verification"
+      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
       note: "Actual product torus measure and Euclidean-valued L2; integrability is derived in the supporting module."
     - source: "Lemma 4, Step C: choice of a perpendicular unit direction"
       lean: "AdmissibleEuler.unit_perpendicular_exists"
       module: "Solution"
-      status: "draft; awaiting compiler verification"
+      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
       note: "Retains d>1 and the unit-length premise for n; no PDE localization conclusion."
     - source: "Lemma 2: extension of the almost-everywhere energy bound to all times"
       lean: "AdmissibleEuler.weak_energy_bound_all_times"
       module: "Solution"
-      status: "draft; awaiting compiler verification"
-      note: "Actual weak continuity on the half-line implies the all-time bound, including zero; deriving the a.e. bound from subsolutions remains open."
+      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
+      note: "Actual weak continuity on the half-line implies the all-time bound, including zero; the separate measure-defect export derives the a.e. bound; the full subsolution interface remains open."
     - source: "Definition 1: interpretation of spatial derivatives on the torus"
       lean: "AdmissibleEuler.torus_lift_derivative_independent"
       module: "Solution"
-      status: "draft; awaiting compiler verification"
+      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
       note: "Derivative of a torus lift is invariant across representatives; actual derivative under smoothness is proved separately in TorusDerivative."
     - source: "Definition 2(ii)-(iii) and Lemma 2: energy bound from the positive measure defect"
       lean: "AdmissibleEuler.measure_defect_energy_bound_all_times"
       module: "Solution"
-      status: "draft; awaiting compiler verification"
+      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
       note: "Actual matrix signed measures and integrable velocity tensor; source's separate a.e. measure-positivity and trace hypotheses imply the every-time energy bound through ambient weak L2 continuity. The full solenoidal subsolution definition remains open."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

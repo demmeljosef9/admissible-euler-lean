@@ -12,7 +12,7 @@ All principal results remain OPEN. The main proof chain has priority;
 background and additional claims remain explicitly tracked.
 The proposed weak-solution interface, exact pinned APIs and outstanding
 representation bridges are in [SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md).
-The torus and energy implementation is now a DRAFT continuation; the full weak-solution predicate and its bridges remain OPEN.
+The torus, energy, derivative and measure-defect implementation passed the 65-target continuation audit; the full weak-solution predicate and its bridges remain OPEN.
 
 Use the authorized GitHub Actions runner for Lean compilation. Do not execute
 Lean or Lake locally. Preserve pinned dependencies and use narrow feedback
@@ -87,20 +87,21 @@ direction using `d>1`, cutoffs, exact PDE identities and oscillatory averaging.
 Avoid a long chain
 of isolated algebra exercises that does not reduce a main-theorem dependency.
 
-## Current continuation candidate
+## Current continuation and next obligations
 
-The next uncompiled snapshot adds `TorusEnergy`, `AllTimeBound`, `EnergyBound`
-`PerpendicularDirection` and `TorusDerivative`. These provide the actual spatial L² energy,
-the weak-continuity time-extension argument including time zero, its actual
-L² specialization, and the perpendicular direction/antisymmetric matrix for
-Lemma 4, plus representative-independent torus derivatives and the actual
-derivative under smoothness. All new declarations are DRAFT pending Actions. The earlier checked
-matrix snapshot retains the exact verification record above.
+The 65-declaration snapshot at `aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`
+is CHECKED, including the actual signed-measure defect energy estimate.
+The new SmoothTests, SpatialIntegrals and Solenoidal batch adds 28 DRAFT targets:
+test derivatives and cutoffs preserving the initial endpoint, real spatial
+integrability, and the closed solenoidal Hilbert space with weak inclusion.
 
-The source correspondence records the mathematical scope and differences.
-In particular, the weak Euler and subsolution definitions are still absent,
-and positivity of a measure-valued stress has not yet supplied the almost-
-everywhere energy hypothesis. No numbered source lemma is thereby completed.
+Next derive local norm bounds and strong measurability from weak continuity,
+then time integrability of both actual Euler terms. Define the weak equation
+only with these well-posedness obligations visible. The full subsolution
+requires finite signed-measure pairings and weakly measurable time families.
+The energy implication then specializes to Definition 2 to close Lemma 2.
+The rough-subsolution, smoothing, localized perturbation and final convergence
+construction remain the main dependencies; none is replaced by an assumption.
 
 ## Analytical dependency audit
 

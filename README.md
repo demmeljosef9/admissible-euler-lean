@@ -6,19 +6,19 @@ admissible weak solutions for the incompressible Euler equations**,
 
 ## Current scope
 
-The first matrix results are checked: cancellation, associated trace identities,
-eigenvector selection with the trace bound, and rank-one positivity in Lemma 4.
-The Mac Actions build and transitive axiom audit passed for 17 helper theorems
-and three exported statements. No numbered lemma or theorem is complete;
-the Euler existence theorem remains open.
+The current checked snapshot has **65 audited declarations**, covering the
+matrix/eigenpair arguments, actual torus and Euclidean L² energy, spatial
+quotient derivatives and regularity, perpendicular directions, and the all-time
+energy estimate derived from the positive measure defect and trace bound.
+The Mac build, separate Challenge build and transitive axiom audit passed at
+`aecf9b172c1ec5abd7a02b9c51bda975f17c4da2`.
 
-[Verification record and exact checked commit](docs/VERIFICATION.md).
+[Verification record and original evidence](docs/VERIFICATION.md).
 
-The next candidate adds the actual torus and Euclidean L² energy, the passage
-from weak continuity and an almost-everywhere energy bound to a bound at every
-time, the perpendicular direction/antisymmetric matrix in Lemma 4, and spatial
-derivative descent from periodic Euclidean lifts.
-These additions are DRAFT until the new Actions run and axiom audit pass.
+The next integrated candidate adds smooth tests with nonzero initial values,
+genuine spatial-integrability results, and the closed solenoidal Hilbert space.
+Those 28 new declarations are DRAFT until their Mac verification completes.
+No numbered lemma or theorem is complete; Euler existence remains open.
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)
@@ -57,10 +57,3 @@ The dependency pins and Comparator script are adapted from
 [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406),
 whose reusable material is licensed under Apache-2.0; see
 [third-party notices](THIRD_PARTY_NOTICES.md).
-
-The current continuation also drafts the measure-valued energy argument:
-`MeasureEnergy.lean` uses genuine finite signed measures, allows singular
-moments, proves tensor-density integrability and the trace identity, then
-derives the every-time bound from positive defect and trace control.
-`TorusRegularity.lean` derives derivative continuity and compact bounds from
-smooth Euclidean lifts. These additions remain DRAFT pending Actions.

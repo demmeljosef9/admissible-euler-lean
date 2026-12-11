@@ -1,15 +1,29 @@
 # Spatial foundation and proposed interface for Definition 1
 
-**Spatial foundation implemented as DRAFT; weak-solution interface proposed.**
+**Spatial/measure-energy foundation CHECKED; test and solenoidal continuation DRAFT.**
 `TorusEnergy`, `TorusDerivative` and `TorusRegularity` implement spatial spaces,
 energy and descended spatial derivatives with continuity and compact bounds.
 `MeasureEnergy` derives energy bounds from genuine signed-measure defects.
-All additions await CI; the solenoidal space, full test class and Euler predicate remain OPEN.
+The 65-target snapshot passed Mac CI. SmoothTests, SpatialIntegrals and Solenoidal add 28 DRAFT targets; the full weak Euler predicate and time-integrability bridges remain OPEN.
 This concerns Definition 1 and Theorem 1 at the recorded `paper/main.tex` baseline.
+
+## Implemented continuation awaiting its own CI
+
+`SmoothTests.lean` now implements the scalar/vector predicates below, actual
+`timeDerivative`, `spatialDivergence`, cutoff inheritance, and a smooth test
+with arbitrary constant initial value. `SpatialIntegrals.lean` proves actual
+spatial integrability of both Euler terms and independence of a.e.
+representatives. `Solenoidal.lean` implements the Riesz-gradient functional,
+its integrable distributional formula, the kernel-intersection space H,
+closedness/completeness and weak inclusion into ambient L².
+These 28 new declarations are DRAFT; the later proposed steps below remain
+requirements until the corresponding implementation is checked. In particular,
+time integrability, the reverse weak-topology bridge, full test-class
+interpretation and the initial trace argument remain OPEN.
 
 ## 1. Spaces and energy
 
-The DRAFT implementation in namespace `AdmissibleEuler` uses:
+The CHECKED implementation in namespace `AdmissibleEuler` uses:
 
 ```text
 SpatialVector d := EuclideanSpace ℝ (Fin d)
@@ -24,16 +38,16 @@ map `q := torusProjection d` sends `x` to `fun i => (x i : AddCircle 1)`;
 `Time := {t : ℝ // 0≤t}` remains proposed. The definitions work for all `d`; the existence
 theorem must cover every integer `d>1`. No zero-mean restriction is imposed.
 `torusVolume_univ` and `torusVolume_isProbabilityMeasure` supply normalization
-in the draft. It remains to prove that this measure agrees with integration over a unit
+in the checked snapshot. It remains to prove that this measure agrees with integration over a unit
 fundamental cube. The half-open face convention is immaterial for Lebesgue
 integration, but later measure-valued stresses can charge seams, so their test
 derivatives must be well-defined on the quotient itself.
 
 `kineticEnergy_eq_integral` and `kineticEnergy_eq_integral_sum_sq` now implement
-the Hilbert-norm/integral/coordinate identities as DRAFT. The separate
+the checked Hilbert-norm/integral/coordinate identities. The separate
 `velocity_integrable_norm_sq` derives genuine squared-norm integrability;
 `kineticEnergy_nonneg` and `kineticEnergy_eq_zero_iff` supply the basic bounds.
-Zero means the zero `L²` class. These use the actual Euclidean norm. Verification remains pending.
+Zero means the zero `L²` class. These use the actual Euclidean norm. These energy identities passed the 65-target audit.
 
 ## 2. Smooth tests: differentiate lifts, not representatives
 
@@ -66,7 +80,7 @@ and proves that the descended value is its genuine Fréchet derivative.
 For space-time tests use `Dₓφ(t,y) := spatialDerivative (φ t) y`; still define
 `∂ₜφ(t,y)` and derive both the slice smoothness and time derivative existence.
 
-`TorusRegularity` drafts open-quotient-map proofs, continuous spatial derivatives,
+`TorusRegularity` proves open-quotient-map proofs, continuous spatial derivatives,
 joint continuity from a jointly smooth lift, and uniform operator-norm bounds
 on the torus and `[0,T]×Torus`. These use quotient descent and compactness;
 the representative is never required to be continuous. Measurability, time
@@ -97,7 +111,7 @@ closed subspace; do not identify the two formulations without a bridge.
 Time integration uses Lebesgue measure restricted to `[0,∞)`; for the `Time`
 subtype, establish its conversion to the usual restricted integral once.
 
-`AllTimeBound` and `EnergyBound` draft the weak-continuity time extension and its
+`AllTimeBound` and `EnergyBound` prove the weak-continuity time extension and its
 actual `VelocityL2` specialization. `MeasureEnergy` now derives the a.e. bound:
 `V` has genuine signed-measure entries, the defect is PSD on every measurable set,
 and the source half-trace mass bound gives `kineticEnergy≤E`. Coordinate products
