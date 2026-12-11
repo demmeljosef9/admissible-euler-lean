@@ -4,8 +4,8 @@ project:
   description: >-
     In-progress formalization of global existence of admissible weak solutions
     to incompressible Euler on the torus. The current formal target is only
-    the matrix cancellation, eigenvector selection, trace bound and rank-one
-    positivity in Lemma 4; the main existence theorem remains open.
+    supporting matrix arguments in Lemma 4, with draft torus/L2 energy and
+    every-time energy-bound arguments; the main existence theorem remains open.
   authors:
     - "Josef Demmel"
   license: "LicenseRef-Pending-Release-Decision"
@@ -31,7 +31,9 @@ status:
     Seventeen helper theorems and three exported statements compiled and passed
     the transitive axiom audit. No complete numbered result is formalized.
     The zero sorry count concerns the proof library and Solution; the separate
-    Challenge intentionally contains three statement holes. See docs/VERIFICATION.md
+    Challenge intentionally contains six statement holes. The new torus, energy,
+    every-time bound and perpendicular-direction modules are DRAFT; the expanded
+    42-declaration audit has not yet run on this candidate. See docs/VERIFICATION.md
     and docs/TEX_LEAN_CORRESPONDENCE.md.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -51,13 +53,17 @@ automation:
   notes: "Human project direction by Josef Demmel. No human statement review of the generated Lean has yet been recorded."
 fidelity:
   divergences: >-
-    Only supporting matrix arguments are implemented so far. The identities are
+    Supporting matrix arguments are checked; additional torus/L2, time-bound
+    and perpendicular-direction arguments are drafted. The identities are
     stated for arbitrary index types, with finiteness for trace and quadratic forms;
     they specialize to the paper's real d-by-d matrices. The frozen-background
     identity cancels an added/subtracted reference stress. The positivity proof
     derives a unit eigenpair by choosing a maximal eigenvalue internally; its
     public interface exposes positivity and the trace/cardinality bound rather
-    than a maximality certificate. Every PDE construction remains open. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    than a maximality certificate. The spatial energy is defined by the Hilbert norm and identified with the
+    integral, with squared-norm integrability derived. The time-bound proof
+    uses a relative-neighborhood contradiction instead of a sequence and liminf;
+    the initial endpoint is retained. Every PDE construction remains open. See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
   status: "AI-reviewed source correspondence; first matrix milestone compiled and axiom-audited"
   reviewers: []
@@ -80,4 +86,19 @@ alignment:
       module: "Solution"
       status: "checked supporting result at c69a176514caa1ef1a8b9d3e77249b2029e0c374"
       note: "Constructs a unit eigenpair from positive definiteness, with positive eigenvalue and trace/card bound, and positivity for every allowed amplitude."
+    - source: "Introduction before Definition 1: kinetic energy on the torus"
+      lean: "AdmissibleEuler.euclidean_torus_energy_formula"
+      module: "Solution"
+      status: "draft; awaiting compiler verification"
+      note: "Actual product torus measure and Euclidean-valued L2; integrability is derived in the supporting module."
+    - source: "Lemma 4, Step C: choice of a perpendicular unit direction"
+      lean: "AdmissibleEuler.unit_perpendicular_exists"
+      module: "Solution"
+      status: "draft; awaiting compiler verification"
+      note: "Retains d>1 and the unit-length premise for n; no PDE localization conclusion."
+    - source: "Lemma 2: extension of the almost-everywhere energy bound to all times"
+      lean: "AdmissibleEuler.weak_energy_bound_all_times"
+      module: "Solution"
+      status: "draft; awaiting compiler verification"
+      note: "Actual weak continuity on the half-line implies the all-time bound, including zero; deriving the a.e. bound from subsolutions remains open."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

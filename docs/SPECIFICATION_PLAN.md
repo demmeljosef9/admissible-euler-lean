@@ -1,36 +1,40 @@
-# Proposed interface for Definition 1
+# Spatial foundation and proposed interface for Definition 1
 
-**Proposal only.** No definition or bridge in this document is claimed compiled.
-It concerns Definition 1 and Theorem 1 of `paper/main.tex` at the recorded
-baseline. It does not change the manuscript or reduce the advertised scope.
+**Spatial foundation implemented as DRAFT; weak-solution interface proposed.**
+`TorusEnergy.lean` now defines the actual torus, Euclidean-valued `L²` and energy,
+with six theorem candidates and a probability instance. These additions have
+not yet passed CI. The solenoidal space, test derivatives/classes and full weak
+Euler predicate remain OPEN. This concerns Definition 1 and Theorem 1 of
+`paper/main.tex` at the recorded baseline and does not change their scope.
 
 ## 1. Spaces and energy
 
-Use the actual quotient torus for measures and velocity classes, and Euclidean
-covering coordinates for derivatives of smooth tests:
+The DRAFT implementation in namespace `AdmissibleEuler` uses:
 
 ```text
-V       := EuclideanSpace ℝ (Fin d)
-Torus   := Fin d → AddCircle (1 : ℝ)
-μ       := Measure.pi (fun _ : Fin d => volume)
-L²      := MeasureTheory.Lp V 2 μ
-q x i   := (x i : AddCircle (1 : ℝ))
-Time    := {t : ℝ // 0 ≤ t}
+SpatialVector d := EuclideanSpace ℝ (Fin d)
+Torus d         := Fin d → AddCircle (1 : ℝ)
+torusVolume d   := Measure.pi (fun _ : Fin d => volume)
+VelocityL2 d    := MeasureTheory.Lp (SpatialVector d) 2 (torusVolume d)
+kineticEnergy u := (1/2 : ℝ) * ‖u‖²
 ```
 
-The definitions need not assume `d>1`; the existence theorem must cover every
-integer `d>1`. Do not impose zero mean. Prove `μ univ = 1`: the circle's standard
-measure has mass equal to its period, and the finite product preserves mass one.
-Prove once that this measure agrees with Lebesgue integration over a unit
+Below, `V`, `μ` and `L²` abbreviate these spatial types and measure. The covering
+map `q x i := (x i : AddCircle 1)` and `Time := {t : ℝ // 0≤t}` remain proposed
+interfaces for subsequent work. The definitions work for all `d`; the existence
+theorem must cover every integer `d>1`. No zero-mean restriction is imposed.
+`torusVolume_univ` and `torusVolume_isProbabilityMeasure` supply normalization
+in the draft. It remains to prove that this measure agrees with integration over a unit
 fundamental cube. The half-open face convention is immaterial for Lebesgue
 integration, but later measure-valued stresses can charge seams, so their test
 derivatives must be well-defined on the quotient itself.
 
-Define `energy v := (1/2 : ℝ) * ‖v‖²` for `v : L²`, then prove
-`energy v = (1/2) * ∫ x, ‖(v : Torus → V) x‖² ∂μ`.
-This uses the Euclidean vector norm. The ordinary norm on `Fin d → ℝ` must not
-replace it. `EuclideanSpace.real_norm_sq_eq` supplies the coordinate connection
-to the existing matrix-algebra module.
+`kineticEnergy_eq_integral` and `kineticEnergy_eq_integral_sum_sq` now implement
+the Hilbert-norm/integral/coordinate identities as DRAFT. The separate
+`velocity_integrable_norm_sq` derives genuine squared-norm integrability;
+`kineticEnergy_nonneg` and `kineticEnergy_eq_zero_iff` supply the basic bounds.
+Zero means the zero `L²` class. These use the actual Euclidean norm; the ordinary
+norm on `Fin d → ℝ` is not substituted. Verification remains pending.
 
 ## 2. Smooth tests: differentiate lifts, not representatives
 
@@ -88,6 +92,13 @@ closed subspace; do not identify the two formulations without a bridge.
 Time integration uses Lebesgue measure restricted to `[0,∞)`; for the `Time`
 subtype, establish its conversion to the usual restricted integral once.
 
+`AllTimeBound.lean` now drafts weak-continuity-to-pairing continuity, energy
+lower semicontinuity and the a.e.-to-every-time implication. `EnergyBound.lean`
+specializes the latter to actual `VelocityL2` and its spatial energy integral.
+These helpers use paths on `ℝ`, constrained only on `Ici 0`; their conversion to
+the proposed subtype interface remains OPEN. They do not construct `H`, prove
+the converse pairing characterization, or derive an a.e. subsolution energy bound.
+
 ## 4. Weak equation and admissibility
 
 After the preceding definitions and well-posedness lemmas, use this interface:
@@ -131,8 +142,8 @@ two-time monotone energy inequality.
 
 ## 5. Minimal next implementation and bridge sequence
 
-1. Define `V`, `Torus`, the measure, `L²` and energy; prove normalization and the
-   energy identity. No weak-solution predicate is needed for this first module.
+1. Verify the drafted spatial/energy and all-time-bound modules in Actions and
+   audit their exact declarations. No full weak-solution predicate is implemented.
 2. Implement scalar/vector tests, derivative descent and the torus integral
    bridge; include a nonzero-at-zero divergence-free test as a useful example.
 3. Construct the test functionals, closed subspace `H` and weak-continuity
@@ -147,7 +158,8 @@ in the correspondence record.
 ## 6. Pinned APIs inspected
 
 All links use mathlib revision `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
-Existence of these APIs is confirmed by source inspection; adapters are untested.
+Existence of these APIs is confirmed by source inspection. The spatial-energy
+adapters above are now DRAFT and await CI; the other proposed bridges remain OPEN.
 
 | Source | Relevant verified names or definitions |
 |---|---|

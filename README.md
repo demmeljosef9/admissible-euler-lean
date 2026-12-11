@@ -14,6 +14,11 @@ the Euler existence theorem remains open.
 
 [Verification record and exact checked commit](docs/VERIFICATION.md).
 
+The next candidate adds the actual torus and Euclidean L² energy, the passage
+from weak continuity and an almost-everywhere energy bound to a bound at every
+time, and the perpendicular direction/antisymmetric matrix in Lemma 4.
+These additions are DRAFT until the new Actions run and axiom audit pass.
+
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)
 - [Mathematical dependency plan](docs/PLAN.md)

@@ -4,8 +4,10 @@ public import AdmissibleEuler
 
 public section
 
+open MeasureTheory Filter
+
 /-!
-# Proof of the first development milestone
+# Proofs of the current supporting specifications
 
 This module is compiled independently of Challenge. Its exported theorems have
 the same names and types as the statements in Challenge.
@@ -45,3 +47,29 @@ theorem AdmissibleEuler.exists_positive_stress_perturbation
           (Matrix.vecMulVec n w + (Matrix.vecMulVec n w).transpose)) -
           Matrix.vecMulVec (w + r • n) (w + r • n)).PosDef := by
   exact AdmissibleEuler.MatrixPerturbation.exists_reynoldsStress_perturbation_posDef w W hR
+
+/-- The spatial L² norm gives exactly the kinetic-energy integral on the torus. -/
+theorem AdmissibleEuler.euclidean_torus_energy_formula
+    {d : ℕ}
+    (u : Lp (EuclideanSpace ℝ (Fin d)) 2
+      (Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ)))))) :
+    (1 / 2 : ℝ) * ‖u‖ ^ 2 =
+      (1 / 2 : ℝ) * ∫ x : Fin d → AddCircle (1 : ℝ), ‖u x‖ ^ 2
+        ∂Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ)))) := by
+  exact AdmissibleEuler.kineticEnergy_eq_integral u
+
+/-- The perpendicular unit direction used in Lemma 4 Step C exists for d>1. -/
+theorem AdmissibleEuler.unit_perpendicular_exists
+    {d : ℕ} (hd : 1 < d) (n : Fin d → ℝ) (hn : dotProduct n n = 1) :
+    ∃ k : Fin d → ℝ, dotProduct k k = 1 ∧ dotProduct n k = 0 := by
+  exact AdmissibleEuler.PerpendicularDirection.exists_unit_perpendicular hd n hn
+
+/-- The weak-continuity step in Lemma 2 includes every time, including zero. -/
+theorem AdmissibleEuler.weak_energy_bound_all_times
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {u : ℝ → H} {C : ℝ}
+    (hu : ContinuousOn (fun t => toWeakSpace ℝ H (u t)) (Set.Ici 0))
+    (hae : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+      (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C) :
+    ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C := by
+  exact AdmissibleEuler.AllTimeBound.energy_le_of_ae_le_of_weak_continuousOn_Ici hu hae

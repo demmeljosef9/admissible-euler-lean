@@ -1,6 +1,6 @@
 # Admissible Euler: Lean formalization workflow
 
-Updated: 11 December 2026. Status: workflow prepared for the requested goal; awaiting the supplied manuscript sources and repository. No theorem is claimed proved by this document.
+Updated: 11 December 2026. Status: active development with the supplied manuscript and repository. Checked results and remaining work are recorded in STATUS.md and the correspondence report.
 
 ## 1. Goal and completion standard
 

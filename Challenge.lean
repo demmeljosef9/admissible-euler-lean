@@ -4,18 +4,18 @@ public import Mathlib
 
 public section
 
+open MeasureTheory Filter
+
 /-!
-# First development milestone: the matrix perturbation in Lemma 4
+# Current supporting specifications for admissible Euler
 
-This specification covers equation `reynoldscorr` in Step A of the manuscript's
-lemma `local-oscillations`, positivity for a unit eigenvector, and the actual
-existence of a direction with the required trace bound.
-These are only matrix components of that lemma.
-It does not assert existence of an Euler solution or of a PDE perturbation.
+These statements cover the matrix perturbation and perpendicular direction
+in Lemma 4, the actual torus L² energy formula, and the time-extension argument
+used in Lemma 2. They do not assert the full Euler existence theorem.
 
-Every mathematical object below is an ordinary Mathlib matrix, vector, scalar,
-transpose, or outer product. No project-specific definition is imported.
-The deliberate statement holes are checked against the separate Solution.
+Every mathematical object below is a standard mathlib object. No project-specific
+file is imported. Deliberate statement holes are compared with the separate
+Solution environment.
 -/
 
 /-- Equation `reynoldscorr`, with the symmetric part and stress expanded. -/
@@ -54,4 +54,30 @@ theorem AdmissibleEuler.exists_positive_stress_perturbation
         (W + (2 * r) • ((1 / 2 : ℝ) •
           (Matrix.vecMulVec n w + (Matrix.vecMulVec n w).transpose)) -
           Matrix.vecMulVec (w + r • n) (w + r • n)).PosDef := by
+  sorry
+
+/-- The spatial L² norm gives exactly the kinetic-energy integral on the torus. -/
+theorem AdmissibleEuler.euclidean_torus_energy_formula
+    {d : ℕ}
+    (u : Lp (EuclideanSpace ℝ (Fin d)) 2
+      (Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ)))))) :
+    (1 / 2 : ℝ) * ‖u‖ ^ 2 =
+      (1 / 2 : ℝ) * ∫ x : Fin d → AddCircle (1 : ℝ), ‖u x‖ ^ 2
+        ∂Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ)))) := by
+  sorry
+
+/-- The perpendicular unit direction used in Lemma 4 Step C exists for d>1. -/
+theorem AdmissibleEuler.unit_perpendicular_exists
+    {d : ℕ} (hd : 1 < d) (n : Fin d → ℝ) (hn : dotProduct n n = 1) :
+    ∃ k : Fin d → ℝ, dotProduct k k = 1 ∧ dotProduct n k = 0 := by
+  sorry
+
+/-- The weak-continuity step in Lemma 2 includes every time, including zero. -/
+theorem AdmissibleEuler.weak_energy_bound_all_times
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {u : ℝ → H} {C : ℝ}
+    (hu : ContinuousOn (fun t => toWeakSpace ℝ H (u t)) (Set.Ici 0))
+    (hae : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+      (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C) :
+    ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ C := by
   sorry

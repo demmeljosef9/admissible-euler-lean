@@ -28,14 +28,32 @@ faithful interface is in [SPECIFICATION_PLAN.md](docs/SPECIFICATION_PLAN.md).
 The complete mathematical differences are tracked in
 [TEX_LEAN_CORRESPONDENCE.md](docs/TEX_LEAN_CORRESPONDENCE.md).
 
+## Current continuation candidate
+
+The new modules are DRAFT, pending the next Mac build:
+
+- `TorusEnergy.lean`: product torus volume, actual Euclidean-valued L² classes,
+  squared-norm integrability and the kinetic-energy integral identities.
+- `AllTimeBound.lean`: derive weak lower semicontinuity and extend the energy
+  bound from almost every nonnegative time to every time, including zero.
+- `EnergyBound.lean`: specialize that argument to the actual torus L² space
+  and its kinetic-energy integral.
+- `PerpendicularDirection.lean`: construct a perpendicular unit direction for
+  d>1 and prove the normalized antisymmetric matrix identities from Lemma 4.
+
+The expanded audit lists 42 declarations: 35 helpers, six exported theorems,
+and the probability-measure instance. Only the earlier 20 are presently CHECKED.
+The six Challenge holes remain separate from the proof library.
+
 ## Next mathematical work
 
-1. Encode the torus, Euclidean-valued L² space and energy, then the actual test
-   functions, solenoidal space, weak continuity and weak Euler equation.
-2. Prove the representation and integrability bridges listed in the specification.
-3. Continue Lemma 4 with finite localization, perpendicular directions,
-   exact differential identities and quantitative averaging.
-4. Develop the analytical dependencies for rough subsolutions and smoothing.
+1. Compile and audit this candidate, fixing any type or proof errors.
+2. Define smooth tests and their descended derivatives, the solenoidal space,
+   and the actual weak Euler equation, with the required equivalence proofs.
+3. Derive the almost-everywhere energy estimate from the measure-valued defect;
+   the time-extension argument alone does not complete Lemma 2.
+4. Continue Lemma 4 with localization, differential identities and averaging.
+5. Develop the rough-subsolution and smoothing dependencies.
 
 The Linux Comparator and independent kernels have not run. Author review and
 Palomar registration remain open. The release licence is to be finalized before

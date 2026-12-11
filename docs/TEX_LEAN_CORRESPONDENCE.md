@@ -49,18 +49,19 @@ are assigned only when actual code exists.
 
 These are source requirements. Entries explicitly marked pending are not
 claims that a Lean representation or conversion theorem already exists.
-The concrete candidate interface and its unresolved bridges are described in
-[SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md); that document is a proposal,
-not an implemented weak-solution definition.
+The spatial foundation now has a DRAFT implementation. Its interface and the
+remaining proposed weak-solution definitions are described in
+[SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md). The full weak-solution predicate
+is not implemented.
 
 | ID | Source meaning | Formal representation and bridge obligation |
 |---|---|---|
-| C1 | `d` is an integer greater than one; the domain is `(ℝ/ℤ)^d`. | Torus representation and probability-normalized spatial measure pending. Preserve all `d ≥ 2`, with no restriction to dimension two or three. |
-| C2 | Vector norms and dot products are Euclidean; `a ⊗ b` has entries `aᵢ bⱼ`. | Coordinate functions are suitable for algebra. Ordinary `Fin d → ℝ` carries a supremum norm, so later analytic code must use a Euclidean normed representation or explicit sums of squares with proved identifications. |
+| C1 | `d` is an integer greater than one; the domain is `(ℝ/ℤ)^d`. | DRAFT `Torus d := Fin d → AddCircle (1 : ℝ)` with actual product `torusVolume`, normalization theorem and probability instance. These foundational definitions work for all `d`; the main theorem still requires every `d≥2`. Identification with a fundamental-cube integral remains OPEN. |
+| C2 | Vector norms and dot products are Euclidean; `a ⊗ b` has entries `aᵢ bⱼ`. | DRAFT `SpatialVector d := EuclideanSpace ℝ (Fin d)` and `VelocityL2 d` use the actual Euclidean norm; the coordinate energy identity is drafted. Existing coordinate matrix helpers use `dotProduct`. The ordinary function-space supremum norm is not used as Euclidean energy. |
 | C3 | `H` consists of divergence-free vector-valued `L²` classes. No zero-mean hypothesis is imposed. | Actual divergence-free predicate and closed-space construction pending. Any quotient/representative conversions must preserve the weak equation and initial datum. |
-| C4 | Time is `[0,∞)`; `u ∈ C_w([0,∞);H)` and `u(0)=u₀`. | Weak continuity means continuity of all Hilbert-space pairings. A space-time almost-everywhere class is insufficient without the representative reconstruction in the final proof. |
+| C4 | Time is `[0,∞)`; `u ∈ C_w([0,∞);H)` and `u(0)=u₀`. | DRAFT time-extension helpers use paths on `ℝ` with continuity into actual `WeakSpace` restricted to `Ici 0`; negative-time values are unconstrained. Weak continuity implies continuous Hilbert pairings in the draft. The actual solenoidal `H`, its relation to ambient `L²`, and initial-trace/representative reconstruction remain OPEN. |
 | C5 | Smooth divergence-free test functions can be nonzero at time zero and have compact support in the time half-line. | Exact smooth-test representation pending. A convention forcing vanishing at zero would lose the initial-data term and is unacceptable. |
-| C6 | `E[v] = (1/2)∫ |v|²`; admissibility is `E[u(t)] ≤ E[u₀]` for every `t ≥ 0`. | Energy must use the Euclidean vector norm and correct spatial measure. This is not the stronger two-time inequality `E[u(t)] ≤ E[u(s)]` for all `s < t`. |
+| C6 | `E[v] = (1/2)∫ |v|²`; admissibility is `E[u(t)] ≤ E[u₀]` for every `t ≥ 0`. | DRAFT `kineticEnergy` is half the actual `L²` norm squared; genuine squared-norm integrability and equality with the source integral are drafted. DRAFT all-time adapters extend an assumed almost-everywhere bound. Admissibility and the source of that bound remain OPEN; no two-time monotonicity is asserted. |
 | C7 | `V_t` is a weakly measurable family of finite symmetric matrix-valued measures; positivity and trace bounds are initially almost everywhere in time. | Component measures or a vector-measure representation must carry the actual pairing, positivity and trace semantics. Replacing `V_t` by a density requires proof and is not an allowed initial simplification. |
 | C8 | `D(v)=∫₀∞ e⁻ᵗ(E[u₀]−E[v(t)])dt`; `‖v‖ₑ²=∫₀∞ e⁻ᵗ‖v(t)‖₂²dt`. | Weighted measure, integrability and norm identifications pending. When generalized energy is `E[u₀]`, `D(v)=E[u₀]−(1/2)‖v‖ₑ²`. |
 | C9 | Matrix positivity is quadratic-form positivity; `(A)_sym=(A+Aᵀ)/2`. | The helper module defines `symmPart`, `reynoldsStress`, `velocityIncrement` and `momentIncrement` by the displayed source formulas. It uses `Matrix.PosSemidef` and `Matrix.PosDef`; over `ℝ`, their Hermitian/quadratic-form conditions have the source's symmetric/positive meaning. The half-bound is stated pointwise on quadratic forms. Source comparison and helper compilation/axiom checks passed in the recorded snapshot below; the later matrix-norm inequalities remain pending. |
@@ -73,12 +74,12 @@ pending; no equivalence with an unspecified future Lean statement is asserted.
 
 | ID | Source location | Required content | Lean coverage | Status |
 |---|---|---|---|---|
-| D1 | Definition 1, line 124 | Weak continuity; solenoidality; the distributional equation with its initial term for every admissible test; energy admissibility at every time. | No completed definition/bridge yet. | OPEN |
+| D1 | Definition 1, line 124 | Weak continuity; solenoidality; the distributional equation with its initial term for every admissible test; energy admissibility at every time. | Torus, Euclidean `L²` and energy bridges DRAFT. The solenoidal space, test derivatives/classes and weak Euler predicate remain unimplemented. | OPEN |
 | T1 | `main-thm`, line 135 | For every `u₀ ∈ H`, one global admissible weak solution with that initial datum. | Full theorem and proof chain pending. | OPEN |
 | T2 | Theorem 2, line 155 | A `C¹` Euler solution `U` and an admissible weak solution with the same initial datum agree on `[0,T]`. | Stated and cited, without proof, in the manuscript. A formal proof or suitable checked library theorem is required. | OPEN |
 | D2 | `def-sub`, line 180 | Actual weak formulation, initial trace, measure-valued symmetric moment, positive semidefinite defect almost everywhere, and generalized-energy bound almost everywhere. | No completed definition/bridge yet. | OPEN |
 | L1 | `existence-sub`, line 201 | For every `u₀ ∈ H` and `Ē ≥ E[u₀]`, a subsolution with initial datum `u₀` and generalized energy `Ē`. | Galerkin construction and compactness pending. | OPEN |
-| L2 | `properties-sub`, line 230 | Every subsolution of generalized energy `Ē` satisfies `E[v(t)] ≤ Ē` at every time. | Almost-everywhere bound plus weak lower semicontinuity pending. | OPEN |
+| L2 | `properties-sub`, line 230 | Every subsolution of generalized energy `Ē` satisfies `E[v(t)] ≤ Ē` at every time. | DRAFT weak-continuity/semicontinuity argument extends an assumed a.e. energy bound, including actual torus `L²` adapters. Deriving that a.e. bound from the positive measure-valued defect, and connecting the actual subsolution space, remain OPEN. | OPEN |
 | L3 | `deficite-smoothing`, line 248 | From `D(v)>0`, obtain one `a>0`, one compact `I ⊂ (a,∞)` and one subsolution `(w,W)` satisfying all seven conclusions below. | Variable-scale smoothing and its measure formulation pending. | OPEN |
 | L4 | `local-oscillations`, line 343 | From continuous `w,W` and positive definite `R=W−w⊗w` on `[b,c]×Tᵈ`, obtain smooth perturbations compactly supported in `(b,c)×Tᵈ`, satisfying the linear equations, zero integrated trace, strict remaining positivity and both quantitative bounds below. | The named identity, positivity, actual eigenpair/trace-bound and all-admissible-amplitude helpers are CHECKED, as is the frozen-background equality. Their precise coverage is below. No full Step A or localized perturbation is claimed complete; Steps B–D remain open. | OPEN |
 | L5 | `convex-integration-step`, line 448 | One successor subsolution with `D(v_{q+1}) ≤ (1−1/(128d))D(v_q)` and `‖v_{q+1}−v_q‖ₑ ≤ 3√D(v_q)`, with the same datum and generalized energy. | Integration of L3 and L4 pending; the `D=0` case must also be covered. | OPEN |
@@ -108,7 +109,7 @@ or a literature citation from being mistaken for completion of an analytical ste
 | P3c | L3, estimates | Prove positivity, strong weighted convergence and deficit control; make the time-average norm limit explicit using the needed differentiation/integration theorem; choose `θ`, then `h`, then `I`. | OPEN |
 | P4a | L4 Step A, `eq:barzdef`, `reynoldscorr` | Exact identity and half-bound/positive definiteness are CHECKED. The checked existential helper chooses a maximum of the finite eigenvalue list and exports a unit eigenpair with the trace bound, plus positivity for every admissible amplitude. Maximality of the returned witness is not exposed as a conclusion; see G4. | OPEN as a complete source step; named algebra, eigenpair choice and positivity package CHECKED |
 | P4b | L4 Step B, `eq:traceest`, `eq:reynoldsboundbelow` | Finite local partition and uniform estimates, with cuboids fixed before frequency. | OPEN; equality-only helper CHECKED |
-| P4c | L4 Step C and start of D | Orthogonal unit direction using `d>1`; cutoffs with the weighted mass bound; localized potential; exact PDE identities; zero trace integral; smooth gluing on the torus. | OPEN |
+| P4c | L4 Step C and start of D | Unit perpendicular direction using `d>1` and the antisymmetric matrix/action identities are DRAFT. Cutoffs with the weighted mass bound, differential potential, PDE identities, zero trace integral and smooth torus gluing remain OPEN. | OPEN; finite-dimensional choice/algebra DRAFT |
 | P4d | L4 Step D, `eq:zasympt` | Uniform `O(1/N)` estimates with constants independent of `N`; cosine averaging; simultaneous positivity, energy gain and cross-term estimate. | OPEN |
 | P5 | L5 proof | Deficit identity, contraction arithmetic, increment bound and preservation of the actual subsolution structure. | OPEN |
 | P6 | Final proof of T1 | Summable increments in weighted `L²`; local strong `L²` convergence; vanishing measure defect via its trace; tensor convergence in `L¹`; weak Euler equation; one weakly continuous representative with initial trace; all-time energy bound. | OPEN |
@@ -168,6 +169,70 @@ Their assumptions match the actual helpers above. All three wrappers are
 **CHECKED** in the same commit and run, including their transitive axiom arrays.
 They add no further mathematical coverage; none is the main Euler theorem.
 
+### New modules awaiting verification
+
+The following additions are **DRAFT**, including every new wrapper. The checked
+commit above does not contain or certify them. They add eighteen helper theorems,
+one probability instance and three Solution exports. No complete numbered result
+is thereby closed.
+
+`AdmissibleEuler/TorusEnergy.lean` defines `AdmissibleEuler.SpatialVector`,
+`Torus`, `torusVolume`, `VelocityL2` and `kineticEnergy`. Its six theorem names
+below and the instance have namespace prefix `AdmissibleEuler.`. They hold for
+all `d : ℕ`, with no solenoidality, zero-mean or extra integrability hypothesis.
+
+| Declaration | Exact DRAFT coverage |
+|---|---|
+| `torusVolume_univ` | The actual product of unit-period circle volumes has mass one. |
+| `torusVolume_isProbabilityMeasure` (instance) | Registers that proved normalization as the probability-measure structure. |
+| `velocity_integrable_norm_sq` | For actual `VelocityL2 d`, the squared Euclidean norm of its representative is integrable. |
+| `kineticEnergy_eq_integral` | Half the Hilbert norm squared equals the paper's spatial energy integral. |
+| `kineticEnergy_eq_integral_sum_sq` | The same integral equals half the integral of `∑ᵢ uᵢ²`. |
+| `kineticEnergy_nonneg` | Nonnegativity of actual torus kinetic energy. |
+| `kineticEnergy_eq_zero_iff` | Energy vanishes exactly for the zero `L²` equivalence class; no claim about every representative pointwise. |
+
+`AdmissibleEuler/PerpendicularDirection.lean` exposes `antisymmOuter n k :=
+(1/2) • (n⊗k−k⊗n)`. Its six theorems have namespace prefix
+`AdmissibleEuler.PerpendicularDirection.`.
+
+| Declaration | Exact DRAFT coverage |
+|---|---|
+| `exists_unit_perpendicular` | For `1<d` and `n·n=1`, obtain one `k` with `k·k=1` and `n·k=0`. |
+| `antisymmOuter_transpose` | `Aᵀ=−A` for the actual matrix above, without a finite-index assumption. |
+| `outer_mulVec` | For finite indices, `(a⊗b)x=(b·x)a`. |
+| `antisymmOuter_mulVec` | `Ax=(1/2)((k·x)n−(n·x)k)` for finite indices. |
+| `antisymmOuter_mulVec_right` | From `k·k=1` and `n·k=0`, derive `Ak=n/2`. |
+| `antisymmOuter_mulVec_left` | From `n·n=1` and `n·k=0`, derive `An=−k/2`. |
+
+`AdmissibleEuler/AllTimeBound.lean` has four theorems in
+`AdmissibleEuler.AllTimeBound.`. Its energy results hold in any real inner
+product space, without a completeness hypothesis.
+
+| Declaration | Exact DRAFT coverage |
+|---|---|
+| `le_of_ae_le_of_lowerSemicontinuousOn_Ici` | For a real function lower semicontinuous on `Ici a`, a bound a.e. for actual `volume.restrict (Ici a)` holds at every point of that half-line, including `a`. |
+| `energy_lowerSemicontinuousOn_of_pairings` | Continuity of all pairings on an arbitrary set implies lower semicontinuity there of half the squared norm. |
+| `pairings_continuousOn_of_weak_continuousOn` | Continuity into actual `WeakSpace` implies continuous Hilbert pairings. No converse or identification of the future solenoidal space is claimed. |
+| `energy_le_of_ae_le_of_weak_continuousOn_Ici` | Weak continuity on `Ici 0` plus an a.e. half-squared-norm bound implies that bound at every `t≥0`, including zero. Lower semicontinuity is derived, not assumed in this final theorem. |
+
+`AdmissibleEuler/EnergyBound.lean` specializes these results to the actual
+`VelocityL2 d`. Both theorems have prefix `AdmissibleEuler.` and assume a path
+`u : ℝ → VelocityL2 d`, continuity into `WeakSpace` on `Ici 0`, and
+`kineticEnergy (u t) ≤ C` a.e. for restricted Lebesgue measure:
+
+| Declaration | Exact DRAFT coverage |
+|---|---|
+| `kineticEnergy_le_of_ae_le_of_weak_continuousOn` | Concludes the actual `kineticEnergy` bound for every nonnegative time. |
+| `kineticEnergy_integral_le_of_ae_le_of_weak_continuousOn` | Expresses the same conclusion as `(1/2)∫Tᵈ |u(t,x)|² dx ≤ C`, using the actual spatial-energy identity. The a.e. bound remains an explicit hypothesis. |
+
+The three new `Solution.lean` exports, all **DRAFT**, are
+`AdmissibleEuler.euclidean_torus_energy_formula`,
+`AdmissibleEuler.unit_perpendicular_exists`, and
+`AdmissibleEuler.weak_energy_bound_all_times`. They respectively expose the
+actual Euclidean-valued torus `L²` energy identity, the perpendicular choice,
+and the generic real-inner-product-space time-extension theorem. The last
+wrapper does not itself define a PDE subsolution or supply its a.e. bound.
+
 ## Difference and proof-expansion record
 
 Record mathematical and representational differences, not routine tactic edits.
@@ -187,6 +252,12 @@ not close analytical obligations or enlarge the stated source coverage.
 | E2 | P1, P3b, P3c, P6 / no Lean declarations yet | Expand compactness, measure convolution, time differentiation and representative-selection steps compressed in the paper. These are formalization obligations, not findings that the paper is wrong. | Exact theorem choices and any replacement arguments must be recorded when implemented. No unproved analytical premise may close T1. |
 | E3 | P4a's one-sentence positivity argument / `outer_self_mulVec`, `quadratic_outer_self`, `eigenvector_quadratic_le` | Expand the argument by testing positivity on `x−(n·x)n`, using the actual symmetry and eigenvector identity, and then subtracting the rank-one quadratic form. This supplies a direct proof of the half-bound without first constructing a whole eigenbasis. | Mathematical derivation reviewed against the source. All finite-index, symmetry, unit and eigenvector assumptions are visible. No positivity premise equivalent to the desired conclusion is introduced. Declarations and axioms CHECKED. |
 | E4 | P4a's spectral selection and Step D's trace estimate / `exists_unit_eigenvector_trace_le` | Use mathlib's Hermitian orthonormal eigenbasis, `Finite.exists_max` on its eigenvalues, `trace_eq_sum_eigenvalues`, and positivity of the eigenvalues. The finite sum is bounded by `card ι` times the selected value; divide by the positive cardinality. Convert the chosen Euclidean basis vector to coordinates and prove its unit dot product. | This expands the paper's finite-dimensional spectral argument. No maximal-eigenvalue or trace-bound hypothesis is added. The same chosen pair is passed to the positivity theorem. Source comparison passed; declarations and axioms CHECKED. |
+| R2 | Domain and energy preceding D1 / `TorusEnergy.lean` | Represent the source torus by the actual product `Fin d → AddCircle 1`, with normalized product volume; velocity classes are `Lp (EuclideanSpace ℝ (Fin d)) 2 μ`. Define energy by half its Hilbert norm squared and supply equality with the integral, including genuine integrability and the coordinate formula. These are representation bridges, not added data assumptions. | Six theorem statements and the probability instance inspected; all DRAFT pending CI. The `L²` class interpretation and absence of a solenoidality assumption are explicit. Fundamental-cube identification and the source space `H` remain OPEN. |
+| R3 | Time domain in L2 / `AllTimeBound.lean`, `EnergyBound.lean` | Helpers use functions on `ℝ` restricted by hypotheses and conclusions to `Ici 0` (or `Ici a`), with actual restricted Lebesgue measure. Negative-time values are unconstrained. Restriction/extension gives the intended half-line interpretation; a future `Time` subtype adapter remains OPEN. | Exact time measures and endpoint quantifiers inspected. Every-time conclusions include zero. Actual torus-energy adapters use the same path and a.e. bound; all DRAFT. |
+| G5 | L2's time-extension step / `AllTimeBound`, actual `EnergyBound` adapters | Generalize the time argument to any real inner product space, without completeness. Applying it with the source space and its energy recovers that step (`L ⇒ P` once the stated space/energy bridges are supplied). The a.e. bound is kept explicit; deriving it from matrix-valued defect positivity is a separate, still-open part of L2. | Lower semicontinuity is proved from weak continuity through actual scalar pairings, not assumed as a substitute for source hypotheses. Generic statements, actual `VelocityL2` specialization and integral conclusion inspected; all DRAFT. |
+| G6 | P4c's antisymmetric matrix / `PerpendicularDirection.lean` | The matrix identities are exposed for arbitrary indices, requiring finiteness for matrix-vector action. The choice theorem retains the source hypotheses `1<d` and `n·n=1`. Specializing the identities to the chosen `n,k` recovers the source normalization (`L ⇒ P` for these identities). | `A=(n⊗k−k⊗n)/2` agrees with the source antisymmetric part, with `Ak=n/2` and `An=−k/2` under the exact listed unit/orthogonality assumptions. No differential or localization assertion is included. All DRAFT. |
+| E5 | P4c's choice of perpendicular direction / `exists_unit_perpendicular` | Expand the source's choice by extending the given unit vector to an orthonormal basis of actual Euclidean space and choosing another basis vector. Convert its inner-product identities to coordinate dot products. | Uses the same dimension range and returns one actual unit perpendicular direction. This is a proof expansion; no additional geometric assumption is introduced. DRAFT pending CI. |
+| E6 | L2's sequence/liminf argument / `AllTimeBound.lean` | Replace the sequence proof with a lower-semicontinuity neighborhood contradiction: any violation forces a violation on a positive-measure interval immediately to its right, including at the initial endpoint. Derive energy lower semicontinuity from continuous pairings by the supporting affine functional and `‖u(t)−u(r)‖²≥0`. | Same all-time conclusion with the source weak-continuity mechanism. The proof does not discard the endpoint or require norm continuity. All four abstract statements and both actual-energy adapters inspected; DRAFT pending CI. |
 
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include

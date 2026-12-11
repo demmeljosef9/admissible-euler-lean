@@ -4,8 +4,15 @@
   "theorem_names": [
     "AdmissibleEuler.stress_cancellation",
     "AdmissibleEuler.rank_one_perturbation_posDef",
-    "AdmissibleEuler.exists_positive_stress_perturbation"
+    "AdmissibleEuler.exists_positive_stress_perturbation",
+    "AdmissibleEuler.euclidean_torus_energy_formula",
+    "AdmissibleEuler.unit_perpendicular_exists",
+    "AdmissibleEuler.weak_energy_bound_all_times"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

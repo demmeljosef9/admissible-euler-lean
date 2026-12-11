@@ -12,7 +12,7 @@ All principal results remain OPEN. The main proof chain has priority;
 background and additional claims remain explicitly tracked.
 The proposed weak-solution interface, exact pinned APIs and outstanding
 representation bridges are in [SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md).
-That plan does not assert that the definitions are already implemented.
+The torus and energy implementation is now a DRAFT continuation; the full weak-solution predicate and its bridges remain OPEN.
 
 Use the authorized GitHub Actions runner for Lean compilation. Do not execute
 Lean or Lake locally. Preserve pinned dependencies and use narrow feedback
@@ -86,6 +86,20 @@ oscillation obligations are the uniform cuboid estimates, a perpendicular
 direction using `d>1`, cutoffs, exact PDE identities and oscillatory averaging.
 Avoid a long chain
 of isolated algebra exercises that does not reduce a main-theorem dependency.
+
+## Current continuation candidate
+
+The next uncompiled snapshot adds `TorusEnergy`, `AllTimeBound`, `EnergyBound`
+and `PerpendicularDirection`. These provide the actual spatial L² energy,
+the weak-continuity time-extension argument including time zero, its actual
+L² specialization, and the perpendicular direction/antisymmetric matrix for
+Lemma 4. All new declarations are DRAFT pending Actions. The earlier checked
+matrix snapshot retains the exact verification record above.
+
+The source correspondence records the mathematical scope and differences.
+In particular, the weak Euler and subsolution definitions are still absent,
+and positivity of a measure-valued stress has not yet supplied the almost-
+everywhere energy hypothesis. No numbered source lemma is thereby completed.
 
 ## Analytical dependency audit
 
