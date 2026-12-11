@@ -48,6 +48,18 @@ open scoped ENNReal Topology
 abbrev ContinuousOperatorField (d : ℕ) :=
   C(Torus d, SpatialVector d →L[ℝ] SpatialVector d)
 
+section InstanceDiagnostics
+
+variable (d : ℕ)
+
+#synth NormedAddCommGroup (ContinuousOperatorField d)
+#synth NormedSpace ℝ (ContinuousOperatorField d)
+#synth Norm (C(Torus d, ℝ) →L[ℝ] ℝ)
+set_option trace.Meta.synthInstance true in
+#synth Norm (ContinuousOperatorField d →L[ℝ] ℝ)
+
+end InstanceDiagnostics
+
 /-- Pointwise application of a continuous operator field, bundled as a
 continuous bilinear map into the actual velocity `L²` space. -/
 def operatorFieldL2 (d : ℕ) :

@@ -145,7 +145,8 @@ theorem aestronglyMeasurable_restrict_of_weak_continuousOn
     rw [heq]
     exact stronglyMeasurable_restrict_of_weak_continuousOn hu
   have hout : StronglyMeasurable (sᶜ.domRestrict (s.indicator u)) := by
-    have heq : sᶜ.domRestrict (s.indicator u) = (fun _ : sᶜ => (0 : H)) := by
+    have heq : sᶜ.domRestrict (s.indicator u) =
+        (fun _ : (sᶜ : Set ℝ) => (0 : H)) := by
       funext t
       exact indicator_of_notMem t.property u
     rw [heq]
