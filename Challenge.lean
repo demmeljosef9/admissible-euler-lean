@@ -110,11 +110,11 @@ theorem AdmissibleEuler.measure_defect_energy_bound_all_times
       (u t)) (Set.Ici 0))
     (hdefect : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
       ∀ s : Set (Fin d → AddCircle (1 : ℝ)), MeasurableSet s →
-        (fun i j =>
+        Matrix.PosSemidef (fun i j =>
           (V t i j -
             (Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ))))).withDensityᵥ
               (fun x => u t x i * u t x j)) s
-          : Matrix (Fin d) (Fin d) ℝ).PosSemidef)
+          : Matrix (Fin d) (Fin d) ℝ))
     (htrace : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
       (1 / 2 : ℝ) * (∑ i : Fin d, V t i i Set.univ) ≤ E) :
     ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ E := by

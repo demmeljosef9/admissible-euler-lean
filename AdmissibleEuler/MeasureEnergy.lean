@@ -43,7 +43,7 @@ abbrev MatrixSignedMeasure (d : ℕ) :=
 is positive semidefinite. No absolute continuity is imposed. -/
 def IsPosSemidefMeasure {d : ℕ} (M : MatrixSignedMeasure d) : Prop :=
   ∀ s : Set (Torus d), MeasurableSet s →
-    (fun i j => M i j s : Matrix (Fin d) (Fin d) ℝ).PosSemidef
+    Matrix.PosSemidef (fun i j => M i j s)
 
 /-- Every coordinate of an actual Euclidean-valued `L²` velocity is in `L²`. -/
 theorem velocity_component_memLp {d : ℕ} (u : VelocityL2 d) (i : Fin d) :
@@ -97,7 +97,8 @@ theorem velocityMoment_trace_apply {d : ℕ} (u : VelocityL2 d)
     _ = ∫ x in s, ‖u x‖ ^ 2 ∂torusVolume d := by
       apply integral_congr_ae
       filter_upwards with x
-      simp only [EuclideanSpace.real_norm_sq_eq, pow_two]
+      rw [EuclideanSpace.real_norm_sq_eq]
+      simp only [pow_two]
 
 /-- The spatial energy estimate from the genuine positive measure defect and
 the literal finite-sum trace bound in Definition 2(iii). -/
