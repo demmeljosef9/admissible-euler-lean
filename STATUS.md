@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 11 December 2026, 23:43 UTC / 12 December, 00:43 Berlin.
+Updated: 11 December 2026, 23:45 UTC / 12 December, 00:45 Berlin.
 
 ## Verified checkpoint
 
@@ -47,15 +47,15 @@ corresponding LocalizedStress normalization, are committed; none adds a
 mathematical premise.
 
 The most recently observed job for
-[run 48897465774](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48897465774)
-was queued without assigned steps at 23:39 UTC. This is not compiler evidence.
+[run 48900299363](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48900299363)
+was queued without assigned steps at 23:45 UTC. This is not compiler evidence.
 All Lean/Lake execution remains on the authorized Mac Actions runner. Local
 source/manuscript checks pass. Recheck the current branch head and its run
 before resuming; a newer preservation commit may supersede that queued run.
 
 ## Preserved candidates outside the root build
 
-Nine files contain **86 further theorem candidates**, not root-imported or
+Eleven files contain **103 further public theorem candidates**, not root-imported or
 included in the 287-target audit:
 
 | Module | Theorem candidates | Actual partial scope |
@@ -69,9 +69,11 @@ included in the 287-target audit:
 | TemporalPrimitive | 10 | Continuous scalar primitive derived from the half-line distributional identity. |
 | TimeSeparatedTests | 8 | Actual product tests and exact Euler residual factorization. |
 | FixedTestPairings | 7 | Integrability, primitive identification and the exact scalar Lipschitz estimate for the weighted limit. |
+| TorusIntegrationByParts | 10 | Genuine periodic integration by parts and smooth divergence-free fields' membership in the existing H. |
+| WaveBounds | 7 | Explicit frequency-independent constants for actual potential and velocity remainders and the material derivative. |
 
 Their precise statement/proof differences and remaining premises are recorded
-in correspondence E30–E35 and G13–G15. Read-only mathematical/API review is not
+in correspondence E30–E36 and G13–G16. Read-only mathematical/API review is not
 compilation. These files remain DRAFT. Additional in-progress work is not
 counted until frozen and preserved with its correspondence entry.
 
