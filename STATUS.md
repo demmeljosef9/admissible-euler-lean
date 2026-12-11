@@ -59,7 +59,9 @@ The eight Challenge holes remain separate from the proof library.
    connection recovery preserved every file and published commit `b1b0f6d`.
    Its run 48816874041 passed dependency preparation and reached Lean; the
    proof build failed, so new results remain DRAFT. The revised workflow uses
-   job-scoped HTTP/1.1, bounded retries and a pinned dependency cache.
+   job-scoped HTTP/1.1 and bounded retries. Mathlib reuses its existing
+   downloaded cache on the runner; the additional 2 GB Actions cache upload
+   was removed after it delayed compiler feedback.
 2. Define smooth tests and their descended derivatives, the solenoidal space,
    and the actual weak Euler equation, with the required equivalence proofs.
 3. Check the drafted measure-defect estimate and connect it to the actual

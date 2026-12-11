@@ -87,8 +87,11 @@ theorem pairings_continuousOn_of_weak_continuousOn
   have heval : Continuous
       (fun z : WeakSpace ℝ H => (innerSL ℝ y) ((toWeakSpace ℝ H).symm z)) :=
     WeakBilin.eval_continuous (topDualPairing ℝ H).flip (innerSL ℝ y)
-  simpa only [Function.comp_apply, LinearEquiv.symm_apply_apply, innerSL_apply_apply]
-    using heval.comp_continuousOn hu
+  have hcomp := heval.comp_continuousOn hu
+  change ContinuousOn
+    (fun t => (innerSL ℝ y) ((toWeakSpace ℝ H).symm ((toWeakSpace ℝ H) (u t)))) s
+    at hcomp
+  simpa only [LinearEquiv.symm_apply_apply, innerSL_apply_apply] using hcomp
 
 /-- The time-extension conclusion needed in Lemma 2: an actual weakly
 continuous inner-product-space-valued path with an almost-everywhere kinetic

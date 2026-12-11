@@ -54,13 +54,6 @@ jobs:
             printf 'GIT_CONFIG_KEY_%s=http.version\n' "$admissible_git_slot"
             printf 'GIT_CONFIG_VALUE_%s=HTTP/1.1\n' "$admissible_git_slot"
           } >> "$GITHUB_ENV"
-      - name: Restore pinned dependencies
-        id: dependency-cache
-        continue-on-error: true
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: .lake
-          key: lake-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
       - name: Prepare mathlib with bounded download retries
         id: prepare
         shell: bash
@@ -103,11 +96,3 @@ jobs:
           name: lean-verification-${{ github.sha }}
           path: verification/
           if-no-files-found: error
-      - name: Cache prepared dependencies
-        timeout-minutes: 5
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' && steps.dependency-cache.outputs.cache-hit != 'true' }}
-        continue-on-error: true
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: .lake
-          key: lake-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
