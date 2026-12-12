@@ -48,6 +48,7 @@ private theorem norm_range_bddAbove {f : LocalizedStress.SpaceTime d → ℝ}
   · have hz : f p = 0 := by
       by_contra hne
       exact hp (subset_tsupport f hne)
+    change ‖f p‖ ≤ max C 0
     rw [hz, norm_zero]
     exact le_max_right C 0
 
@@ -205,7 +206,8 @@ theorem potential_norm_le
     _ ≤ (‖ρ‖ * (uniformNorm (directionalDerivative ((0 : ℝ), k) χ) +
         uniformNorm (directionalDerivative ((0 : ℝ), n) χ))) / N +
         (‖ρ‖ * uniformNorm χ) / N :=
-      add_le_add_right (div_sq_le_div (mul_nonneg (norm_nonneg ρ) (add_nonneg hk0 hn0)) hN) _
+      add_le_add (div_sq_le_div (mul_nonneg (norm_nonneg ρ) (add_nonneg hk0 hn0)) hN)
+        le_rfl
     _ = potentialConstant χ ρ n k / N := by unfold potentialConstant; ring
 
 /-- Uniform `1/N` control of the actual velocity error from the leading
@@ -297,8 +299,8 @@ theorem velocity_remainder_norm_le
           (directionalDerivative ((0 : ℝ), k) χ)) +
           uniformNorm (directionalDerivative ((0 : ℝ), n)
             (directionalDerivative ((0 : ℝ), k) χ)))) / N :=
-      add_le_add_left (div_sq_le_div (mul_nonneg (norm_nonneg ρ)
-        (add_nonneg hkk0 hnk0)) hN) _
+      add_le_add le_rfl (div_sq_le_div (mul_nonneg (norm_nonneg ρ)
+        (add_nonneg hkk0 hnk0)) hN)
     _ = velocityConstant χ ρ n k / N := by unfold velocityConstant; ring
 
 /-- Uniform `1/N` control of the actual material derivative of the

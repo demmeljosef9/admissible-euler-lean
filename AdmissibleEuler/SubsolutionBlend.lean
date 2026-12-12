@@ -126,7 +126,7 @@ theorem halfTrace_convexBlend {d : ℕ} (V W : MatrixSignedMeasure d)
     (1 / 2 : ℝ) * (∑ i : Fin d, ((1 - θ) • V + θ • W) i i s) =
       (1 - θ) * ((1 / 2 : ℝ) * ∑ i : Fin d, V i i s) +
         θ * ((1 / 2 : ℝ) * ∑ i : Fin d, W i i s) := by
-  change (1 / 2 : ℝ) * (∑ i : Fin d, (1 - θ) * V i i s + θ * W i i s) = _
+  change (1 / 2 : ℝ) * (∑ i : Fin d, ((1 - θ) * V i i s + θ * W i i s)) = _
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
   ring
 

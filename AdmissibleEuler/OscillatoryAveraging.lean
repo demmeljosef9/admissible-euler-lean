@@ -130,7 +130,7 @@ private theorem integrable_character_weight {μ : Measure (LocalizedStress.Space
   have hm : AEStronglyMeasurable
       (fun p ↦ Real.fourierChar (-frequency N k w p) • (a p : ℂ)) μ :=
     hc.aestronglyMeasurable.fun_smul haC.aestronglyMeasurable
-  apply (integrable_norm_iff hm).2
+  apply (integrable_norm_iff hm).mp
   simpa only [Circle.norm_smul] using haC.norm
 
 /-- Every cosine-weighted integrand is genuinely integrable. No Haar or
@@ -161,11 +161,15 @@ theorem tendsto_integral_weight_mul_cos
   have heq (N : ℝ) :
       (∫ p, Real.fourierChar (-frequency N k w p) • (a p : ℂ) ∂μ).re =
         ∫ p, a p * Real.cos (WaveProfile.phase N k w p) ∂μ := by
-    rw [← integral_re (integrable_character_weight a ha N k w)]
-    apply integral_congr_ae
-    filter_upwards with p
-    exact character_weight_re a N k w p
-  simpa only [Function.comp_apply, Complex.zero_re, heq] using hreal
+    calc
+      _ = ∫ p, (Real.fourierChar (-frequency N k w p) • (a p : ℂ)).re ∂μ := by
+        simpa only [RCLike.re_eq_complex_re] using
+          (integral_re (integrable_character_weight a ha N k w)).symm
+      _ = _ := by
+        apply integral_congr_ae
+        filter_upwards with p
+        exact character_weight_re a N k w p
+  simpa only [Function.comp_def, Complex.zero_re, heq] using hreal
 
 private theorem cos_sq_phase (N : ℝ) (k w : SpatialVector d)
     (p : LocalizedStress.SpaceTime d) :
@@ -185,6 +189,7 @@ theorem integrable_weight_mul_cos_sq {μ : Measure (LocalizedStress.SpaceTime d)
   apply ((ha.add (integrable_weight_mul_cos a ha (2 * N) k w)).const_mul
     (1 / 2 : ℝ)).congr
   filter_upwards with p
+  simp only [Pi.add_apply]
   rw [cos_sq_phase]
   ring
 
@@ -221,7 +226,7 @@ theorem tendsto_integral_weight_mul_cos_sq
   have hosc := ((tendsto_integral_weight_mul_cos a ha k w hk).comp htwo :)
   have hsum := (tendsto_const_nhds
     (x := (1 / 2 : ℝ) * (∫ p, a p ∂μ))).add (hosc.const_mul (1 / 2 : ℝ))
-  simpa only [Function.comp_apply, mul_zero, add_zero,
+  simpa only [Function.comp_def, mul_zero, add_zero,
     integral_weight_mul_cos_sq_eq a ha] using hsum
 
 -- Product volume is the actual spacetime measure. This instance uses
