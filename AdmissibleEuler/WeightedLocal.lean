@@ -23,7 +23,7 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory Filter Set
-open scoped MeasureTheory Topology
+open scoped ENNReal MeasureTheory Topology
 
 /-- On `[0, T]`, ordinary Lebesgue measure is bounded by `exp T` times
 the exponentially weighted time measure. The statement also covers an
@@ -175,7 +175,7 @@ theorem weightedToLocalL2_sub_norm_sq {d : ℕ} (T : ℝ)
       apply integral_congr_ae
       filter_upwards [Lp.coeFn_sub (weightedToLocalL2 d T v) (weightedToLocalL2 d T w),
         weightedToLocalL2_coeFn_ae T v, weightedToLocalL2_coeFn_ae T w] with t ht hv hw
-      rw [ht, hv, hw]
+      rw [ht, Pi.sub_apply, hv, hw]
 
 /-- Weighted L² convergence implies convergence in the actual ordinary
 L² space on every finite interval. This holds for arbitrary filters. -/
@@ -192,10 +192,12 @@ theorem integral_sub_norm_sq_Icc_tendsto_zero {d : ℕ} {ι : Type*} {l : Filter
     (hv : Tendsto v l (𝓝 w)) (T : ℝ) :
     Tendsto (fun n => ∫ t in Icc (0 : ℝ) T, ‖v n t - w t‖ ^ 2) l (𝓝 0) := by
   have hlocal := weightedToLocalL2_tendsto hv T
+  have hconst : Tendsto (fun _ : ι => weightedToLocalL2 d T w) l
+      (𝓝 (weightedToLocalL2 d T w)) := tendsto_const_nhds
   have hnorm : Tendsto
       (fun n => ‖weightedToLocalL2 d T (v n) - weightedToLocalL2 d T w‖ ^ 2)
       l (𝓝 0) := by
-    simpa using (hlocal.sub tendsto_const_nhds).norm.pow 2
+    simpa using (hlocal.sub hconst).norm.pow 2
   simpa only [weightedToLocalL2_sub_norm_sq] using hnorm
 
 end AdmissibleEuler

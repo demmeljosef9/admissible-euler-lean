@@ -35,7 +35,7 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory ContinuousLinearMap Filter
-open scoped BigOperators
+open scoped BigOperators Topology
 
 /-- A positive matrix measure pairs with a uniformly bounded matrix test
 with the explicit coordinate constant `d²`. Each entry is controlled by

@@ -43,7 +43,7 @@ theorem weightedVelocityL2_integrable_weighted_norm_sq {d : ℕ}
   have h := (integrable_withDensity_iff_integrable_smul' hw
     (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)
     (μ := volume.restrict (Ici (0 : ℝ))) (g := fun t => ‖u t‖ ^ 2)).mp hsq
-  simpa only [hreal, smul_eq_mul] using h
+  simpa only [IntegrableOn, hreal, smul_eq_mul] using h
 
 /-- Weighted kinetic energy is genuinely integrable for every weighted
 velocity class, without an energy ceiling or continuity hypothesis. -/
