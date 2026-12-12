@@ -81,19 +81,24 @@ theorem torusFourierCoefficient_integrable {d : ℕ} (f : ScalarTorusL2 d)
   simp only [RCLike.inner_apply, hx, UnitAddTorus.mFourier_neg, smul_eq_mul]
   exact mul_comm _ _
 
+private theorem hasSum_torusFourier_of_measure_eq {d : ℕ}
+    (μ : Measure (Torus d)) [IsFiniteMeasure μ]
+    (hμ : μ = Measure.pi (fun _ : Fin d =>
+      (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ)))))
+    (f : Lp ℂ 2 μ) :
+    HasSum (fun k : TorusFrequency d =>
+      (∫ x : Torus d, UnitAddTorus.mFourier (-k) x • f x ∂μ) •
+        ContinuousMap.toLp 2 μ ℂ (UnitAddTorus.mFourier k)) f := by
+  subst μ
+  exact UnitAddTorus.hasSum_mFourier_series_L2 f
+
 /-- Mathlib's Hilbert-basis convergence theorem, with its Haar product
 replaced by the proved-equal actual torus volume. -/
 theorem hasSum_torusFourier {d : ℕ} (f : ScalarTorusL2 d) :
     HasSum (fun k : TorusFrequency d =>
       torusFourierCoefficient f k • torusFourierLp k) f := by
-  unfold torusFourierCoefficient torusFourierLp
-  revert f
-  change ∀ f : Lp ℂ 2 (torusVolume d),
-    HasSum (fun k : TorusFrequency d =>
-      (∫ x : Torus d, UnitAddTorus.mFourier (-k) x • f x ∂torusVolume d) •
-        ContinuousMap.toLp 2 (torusVolume d) ℂ (UnitAddTorus.mFourier k)) f
-  rw [torusVolume_eq_fourierProduct d]
-  exact UnitAddTorus.hasSum_mFourier_series_L2 (d := Fin d)
+  exact hasSum_torusFourier_of_measure_eq (torusVolume d)
+    (torusVolume_eq_fourierProduct d) f
 
 /-- A finite scalar Fourier polynomial as an actual continuous torus field.
 -/
