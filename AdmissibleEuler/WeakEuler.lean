@@ -99,6 +99,7 @@ theorem weakEulerResidual_congr_nonnegative {d : ℕ} (u₀ : SolenoidalL2 d)
   congr 1
   apply setIntegral_congr_fun measurableSet_Ici
   intro t ht
+  dsimp only
   rw [huv t ht]
 
 /-- The real-path representation is invariant under arbitrary choices of
@@ -111,6 +112,7 @@ theorem isWeakEulerSolution_congr_nonnegative {d : ℕ} (u₀ : SolenoidalL2 d)
   · intro hu
     refine ⟨hu.weakly_continuous.congr ?_, ?_⟩
     · intro t ht
+      dsimp only
       rw [huv t ht]
     · intro φ hφ
       rw [← weakEulerResidual_congr_nonnegative u₀ huv φ]
@@ -118,6 +120,7 @@ theorem isWeakEulerSolution_congr_nonnegative {d : ℕ} (u₀ : SolenoidalL2 d)
   · intro hv
     refine ⟨hv.weakly_continuous.congr ?_, ?_⟩
     · intro t ht
+      dsimp only
       rw [huv t ht]
     · intro φ hφ
       rw [weakEulerResidual_congr_nonnegative u₀ huv φ]
