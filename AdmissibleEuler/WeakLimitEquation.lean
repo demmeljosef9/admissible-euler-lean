@@ -34,6 +34,7 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory Filter
+open scoped Topology
 
 /-- Every actual weighted L² class has a genuinely integrable weak Euler
 time integrand for each source smooth compact-time test. No pointwise

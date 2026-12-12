@@ -49,7 +49,7 @@ theorem restrict_Icc_le_exp_smul_weightedTimeVolume (T : ℝ) :
       simpa only [ENNReal.ofReal_one, ENNReal.ofReal_mul (Real.exp_pos T).le] using
         ENNReal.ofReal_le_ofReal hreal
     · rw [Set.indicator_of_notMem ht]
-      exact zero_le _
+      exact zero_le
   calc
     (volume : Measure ℝ).restrict (Icc (0 : ℝ) T) =
         (volume.restrict (Ici (0 : ℝ))).withDensity
