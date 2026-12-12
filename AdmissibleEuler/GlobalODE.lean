@@ -37,13 +37,13 @@ theorem exists_solution_Ioo_of_bounded_lipschitz
     (hbound : ∀ x : E, ‖F x‖ ≤ M) (x₀ : E) {T : ℝ} (hT : 0 < T) :
     ∃ α : ℝ → E, α 0 = x₀ ∧
       ∀ t ∈ Ioo (-T) T, HasDerivAt α (F (α t)) t := by
-  let A : ℝ≥0 := M * ⟨T, hT.le⟩
+  let A : ℝ≥0 := ⟨(M : ℝ) * T, mul_nonneg M.property hT.le⟩
   have hzero : (0 : ℝ) ∈ Icc (-T) T := ⟨by linarith, hT.le⟩
   have hpl : IsPicardLindelof (fun _ : ℝ => F)
       (⟨0, hzero⟩ : Icc (-T) T) x₀ A 0 M K := by
     refine ⟨fun _ _ => hF.lipschitzOnWith, fun _ _ => continuousOn_const,
       fun _ _ x _ => hbound x, ?_⟩
-    simp [A, NNReal.coe_mul]
+    simp [A]
   obtain ⟨α, hα₀, hα⟩ := hpl.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   refine ⟨α, hα₀, fun t ht => ?_⟩
   exact (hα t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)

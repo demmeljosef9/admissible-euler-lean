@@ -81,7 +81,12 @@ theorem continuousFieldL2_add {d : ℕ} (f g : Torus d → SpatialVector d)
 -/
 theorem continuousFieldL2_smul {d : ℕ} (c : ℝ) (f : Torus d → SpatialVector d)
     (hf : Continuous f) :
-    continuousFieldL2 (fun x => c • f x) (continuous_const.smul hf) =
+    continuousFieldL2 (fun x => c • f x) (by
+      have h := (continuous_const : Continuous (fun _ : Torus d => c)).smul hf
+      have heq : ((fun _ : Torus d => c) • f) = (fun x => c • f x) := by
+        funext x
+        rfl
+      rwa [heq] at h) =
       c • continuousFieldL2 f hf := by
   exact (ContinuousMap.toLp 2 (torusVolume d) ℝ).map_smul c
     (⟨f, hf⟩ : C(Torus d, SpatialVector d))
@@ -107,14 +112,28 @@ def smoothSolenoidalSubmodule (d : ℕ) : Submodule ℝ (SolenoidalL2 d) where
     refine ⟨fun x => f x + g x, hf.add hg, ?_, ?_⟩
     · intro y
       rw [spatialDivergence_add_smooth f g hf hg, hdf, hdg, add_zero]
-    · rw [continuousFieldL2_add, hfu, hgv]
+    · rw [continuousFieldL2_add f g
+        (continuous_of_contDiff_torusLift f hf)
+        (continuous_of_contDiff_torusLift g hg), hfu, hgv]
+      rfl
   smul_mem' := by
     intro c u hu
     obtain ⟨f, hf, hdf, hfu⟩ := hu
-    refine ⟨fun x => c • f x, contDiff_const.smul hf, ?_, ?_⟩
+    have hcf : ContDiff ℝ ∞
+        (fun x : SpatialVector d => c • f (torusProjection d x)) := by
+      have h := (contDiff_const : ContDiff ℝ ∞
+        (fun _ : SpatialVector d => c)).smul hf
+      have heq : ((fun _ : SpatialVector d => c) •
+          (fun x => f (torusProjection d x))) =
+          (fun x : SpatialVector d => c • f (torusProjection d x)) := by
+        funext x
+        rfl
+      rwa [heq] at h
+    refine ⟨fun x => c • f x, hcf, ?_, ?_⟩
     · intro y
       rw [spatialDivergence_const_smul f hf c, hdf, mul_zero]
-    · rw [continuousFieldL2_smul, hfu]
+    · rw [continuousFieldL2_smul c f (continuous_of_contDiff_torusLift f hf), hfu]
+      rfl
 
 theorem mem_smoothSolenoidalSubmodule_iff {d : ℕ} (u : SolenoidalL2 d) :
     u ∈ smoothSolenoidalSubmodule d ↔ HasSmoothSolenoidalRepresentative u := Iff.rfl

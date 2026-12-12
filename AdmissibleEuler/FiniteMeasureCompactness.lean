@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 public import Mathlib.Topology.Sequences
 
 /-!
@@ -67,7 +68,7 @@ theorem isTightMeasureSet_normalize_of_mass_lowerBound
       (μ n).mass⁻¹ * μ n Kᶜ
           ≤ (μ n).mass⁻¹ * ((μ n).mass * ε.toNNReal) :=
         mul_le_mul_of_nonneg_left
-          (hSmall.trans (mul_le_mul_of_nonneg_right (hMass n) (zero_le _))) (zero_le _)
+          (hSmall.trans (mul_le_mul_of_nonneg_right (hMass n) zero_le)) zero_le
       _ = ε.toNNReal := by
         rw [← mul_assoc, inv_mul_cancel₀ hMassNe, one_mul]
   calc
@@ -91,7 +92,7 @@ theorem exists_subsequence_tendsto_finiteMeasure
   classical
   obtain ⟨m, hm, φ, hφ, hMassLimit⟩ :=
     (isCompact_Icc : IsCompact (Icc (0 : ℝ≥0) C)).tendsto_subseq
-      (x := fun n => (μ n).mass) (fun n => ⟨zero_le _, hMass n⟩)
+      (x := fun n => (μ n).mass) (fun n => ⟨zero_le, hMass n⟩)
   by_cases hmzero : m = 0
   · refine ⟨0, by simp, φ, hφ, ?_⟩
     apply FiniteMeasure.tendsto_zero_of_tendsto_zero_mass
@@ -113,9 +114,11 @@ theorem exists_subsequence_tendsto_finiteMeasure
     hMassLimit.comp hShift.tendsto_atTop
   haveI : Nonempty X := by
     by_contra hX
-    haveI : IsEmpty X := not_nonempty_iff.mp hX
+    have hUniv : (Set.univ : Set X) = ∅ := by
+      ext x
+      exact (hX ⟨x⟩).elim
     have hzero : (μ (τ 0)).mass = 0 := by
-      simp [FiniteMeasure.mass, FiniteMeasure.coeFn_def, Set.univ_eq_empty]
+      simp [FiniteMeasure.mass, FiniteMeasure.coeFn_def, hUniv]
     exact (lt_of_lt_of_le hc (hLower 0)).ne' hzero
   have hTailTight :
       IsTightMeasureSet (range (fun n => (μ (τ n) : Measure X))) := by
