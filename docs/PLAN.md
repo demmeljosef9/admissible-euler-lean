@@ -23,15 +23,14 @@ included in proof-completion claims.
 
 ## Current dependencies
 
-The fully audited checkpoint contains 287 declarations and closes source
-Lemma 2. It includes the actual weak Euler/subsolution definitions, their time
-integrability, the weighted Hilbert space, conditional geometric convergence,
-closed limit constraints and passage to the distributional Euler equation.
-The next 36-target batch brings the requested audit to 323: Fourier approximation,
-periodic integration by parts, dense-test continuity and representative
-reconstruction. Seven further preserved modules contain 67 public theorem
-candidates outside the root build. Each new batch needs compiler and axiom
-verification before its status changes.
+The fully audited checkpoint contains 323 declarations and includes the
+completed source Lemma 2, actual weak Euler/subsolution definitions and their
+integral/measure bridges, weighted convergence, periodic integration by parts,
+Fourier approximation and generic representative reconstruction. The current
+wave/activation/averaging batch requests 377 reports. Eight further preserved
+modules contain 65 public theorem candidates, including the actual smooth-H
+density bridge and the complete final representative implication for a supplied
+subsolution sequence. These remain DRAFT until compiled and audited.
 
 | Milestone | Mathematical obligation | Remaining completion criterion |
 |---|---|---|
@@ -45,11 +44,11 @@ verification before its status changes.
 
 ## Immediate compiler cycle
 
-The 287-target base is verified. Compile and audit the four-module 36-target
-batch next, then integrate the remaining preserved candidates in coherent
-batches. Use concrete compiler feedback for repairs and preserve exact logs
-and axiom reports at successful commits. The PR remains draft while the full
-existence theorem is open.
+The 323-target base is verified. Compile and audit the 54-target wave,
+activation, blending and oscillatory-averaging batch next, then the remaining
+scalar/density/representative/arithmetic/periodization candidates. Use concrete
+compiler feedback and preserve exact successful logs and axiom reports. The
+PR remains draft while the full existence theorem is open.
 
 ## Smooth solenoidal density and the final representative
 
@@ -61,7 +60,8 @@ bounded weakly continuous Hilbert-valued representative from such pairings
 on a dense linear domain, using bounded functional extension and Riesz.
 It handles one common a.e. exceptional set by a countable dense subset.
 
-The missing spatial bridge has a concrete order:
+The spatial bridge is now drafted in FourierSolenoidal and SmoothSolenoidal,
+but remains uncompiled. Its concrete order is:
 
 1. Differentiate each actual multivariate Fourier mode through its Euclidean
    exponential lift. The pinned library has the Fourier basis and L² series

@@ -39,6 +39,7 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory Filter Set
+open scoped Topology
 
 /-- A nonnegative integrable half-line function with positive total mass
 has a positive value at some positive time before one quarter of that

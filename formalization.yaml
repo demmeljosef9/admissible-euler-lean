@@ -1,4 +1,4 @@
-version: "v0.14"
+version: "v0.15"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -27,8 +27,8 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 287-target snapshot at 4d43128631555f00461ff4882d67fe75143d5fd3 passed
-    Mac run 48946400403, including the complete library/Solution, separate
+    The 323-target snapshot at 35a054a25d4131f2ed3050285c3b24d20b600444 passed
+    Mac run 48947780271, including the complete library/Solution, separate
     Challenge and explicit transitive axiom audit. Lemma 2 is complete and
     independently source-reviewed: IsSubsolution.kineticEnergy_le bounds the
     same actual path at every nonnegative time, including zero, retaining
@@ -38,15 +38,18 @@ status:
     zero-deficit Euler solutions, conditional geometric convergence, closed
     a.e. limit constraints and the actual distributional equation for a supplied
     converging subsolution sequence. Lemmas 1, 3, 4 and 5 and the full existence
-    theorem remain open; the sequence and final representative are not yet
-    constructed. The next 36-target batch requests 323 audit reports and remains
-    DRAFT: Fourier approximation, periodic integration by parts, dense-test
-    continuity and representative reconstruction. Seven further preserved
-    modules with 67 public theorem candidates remain outside root imports/audit:
-    WaveProfile, WaveBounds, ActivationTime, SubsolutionBlend, TemporalPrimitive,
-    TimeSeparatedTests and FixedTestPairings. Exact scope and source differences
-    are in correspondence E30–E36/G13–G16. The proof environment has no sorry;
-    Challenge contains eight separate intentional statement holes.
+    theorem remain open; the sequence and source solution are not yet
+    constructed. Actual ambient Fourier approximation, periodic integration
+    by parts and generic dense-pairing representative reconstruction are checked.
+    The next wave/activation/blending/averaging batch requests 377 reports,
+    adding 54 DRAFT targets. Eight further modules contain 65 public theorem
+    candidates outside root imports/audit: TemporalPrimitive, TimeSeparatedTests,
+    FixedTestPairings, FourierSolenoidal, SmoothSolenoidal, EulerRepresentative,
+    PerturbationStep and TorusPeriodization. They draft the actual smooth-H density,
+    same-weighted-class admissible representative, exact one-step arithmetic and
+    spatial gluing, with sequence construction and remaining analytic inputs
+    explicitly open. Correspondence E33–E39/G17–G19 records their exact scope.
+    The proof environment has no sorry; Challenge has eight separate statement holes.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -97,9 +100,9 @@ fidelity:
     elementwise nested-Pi norm; no operator-norm identification is asserted.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemma 2 complete; 287 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemma 2 complete; 323 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 287 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 323 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:

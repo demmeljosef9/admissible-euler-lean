@@ -10,23 +10,24 @@ admissible weak solutions for the incompressible Euler equations**,
 bound at every nonnegative time, including zero. Its formal statement and
 proof differences have been reviewed against the supplied TeX.
 
-The current checked snapshot has **287 audited declarations**. It includes the
+The current checked snapshot has **323 audited declarations**. It includes the
 actual torus, Euclidean L² and solenoidal spaces, weak Euler/subsolution
 predicates, their integral and measure bridges, weighted deficit and convergence
 arguments, and localized differential identities. The library/Solution,
 separate Challenge and transitive axiom audit passed at
-`4d43128631555f00461ff4882d67fe75143d5fd3`,
-[Mac run 48946400403](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48946400403).
+`35a054a25d4131f2ed3050285c3b24d20b600444`,
+[Mac run 48947780271](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48947780271).
 
 **The full existence theorem is still open.** Its Galerkin, smoothing and
 localized oscillation constructions remain necessary. The checked final-limit
 implication takes a converging source subsolution sequence as an explicit input.
 
-The next 36-target batch covers Fourier approximation, periodic integration
-by parts, dense-test continuity and representative reconstruction. It requests
-323 audit reports and remains DRAFT until verified. Seven further preserved
-modules contain 67 public theorem candidates outside the root build. Exact
-coverage, hypotheses and mathematical differences are recorded below.
+Fourier approximation, periodic integration by parts, dense-test continuity and
+general representative reconstruction are checked. The next wave, activation,
+convex-blending and oscillatory-averaging batch requests 377 audit reports and
+remains DRAFT. Eight further modules contain 65 public theorem candidates
+outside root imports/audit. Exact scope, hypotheses and mathematical differences
+are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 

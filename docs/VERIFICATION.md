@@ -1,3 +1,31 @@
+# Checked Fourier and representative batch: 12 December
+
+Code commit [`35a054a25d4131f2ed3050285c3b24d20b600444`](https://github.com/demmeljosef9/admissible-euler-lean/tree/35a054a25d4131f2ed3050285c3b24d20b600444)
+passed [Mac run 48947780271](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48947780271),
+job `150547583030`. The library/Solution and separate Challenge built; at
+07:37:15 UTC / 08:37:15 Berlin all **323** explicit transitive axiom reports
+passed with only `propext`, `Classical.choice` and `Quot.sound`.
+
+The 36 new checked declarations are FourierTorus (18), TorusIntegrationByParts
+(10), DenseWeakContinuity (4), and WeakRepresentative (4). These supply actual
+ambient Fourier approximation, periodic integration by parts and the general
+dense-pairing/representative arguments. Smooth-H density and specialization to
+Euler are separate drafted modules. No further numbered lemma is closed by
+this batch; Lemma 2 remains complete from the preceding checkpoint.
+
+Decoded logs, extracted/parsed axiom reports and checksums are retained in
+[`verification/2026-12-12-fourier`](verification/2026-12-12-fourier).
+Artifact `16605512100` has SHA-256
+`e344d0b5e3257087dfe773d67b939395c662e51af19867acfaff07eb25f909f0`.
+The Fourier normalization proof transports a variable finite-measure instance
+with the measure equality; public statements and normalization are unchanged.
+The torus and representative repairs only expose pointwise function operations.
+
+The next wave/activation/blending/averaging batch requests 377 reports and
+remains DRAFT. This checkpoint certifies only the 323-target code commit above.
+
+---
+
 # Checked 287-target analysis checkpoint: 12 December
 
 Code commit [`4d43128631555f00461ff4882d67fe75143d5fd3`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4d43128631555f00461ff4882d67fe75143d5fd3)

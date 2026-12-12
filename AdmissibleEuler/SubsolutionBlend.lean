@@ -291,8 +291,19 @@ theorem IsSubsolution.convexBlend {d : ℕ}
       _ ≤ (1 - θ) * E + θ * F := add_le_add
         (mul_le_mul_of_nonneg_left hv.initial_energy_le (sub_nonneg.mpr hθ1))
         (mul_le_mul_of_nonneg_left hw.initial_energy_le hθ)
-  · simpa only [map_add, map_smul] using
+  · have hcont : ContinuousOn
+        ((1 - θ) • (fun t : ℝ => toWeakSpace ℝ (SolenoidalL2 d) (v t)) +
+          θ • (fun t : ℝ => toWeakSpace ℝ (SolenoidalL2 d) (w t)))
+        (Set.Ici (0 : ℝ)) :=
       (hv.weakly_continuous.const_smul (1 - θ)).add (hw.weakly_continuous.const_smul θ)
+    have heq :
+        ((1 - θ) • (fun t : ℝ => toWeakSpace ℝ (SolenoidalL2 d) (v t)) +
+          θ • (fun t : ℝ => toWeakSpace ℝ (SolenoidalL2 d) (w t))) =
+        (fun t : ℝ => toWeakSpace ℝ (SolenoidalL2 d) ((1 - θ) • v t + θ • w t)) := by
+      funext t
+      simp only [Pi.add_apply, Pi.smul_apply, map_add, map_smul]
+    rw [heq] at hcont
+    exact hcont
   · rw [hv.initial_eq, hw.initial_eq, ← add_smul, sub_add_cancel, one_smul]
   · intro t ht i j
     change (1 - θ) • V t i j + θ • W t i j = (1 - θ) • V t j i + θ • W t j i

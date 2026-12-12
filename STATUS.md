@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 12 December 2026, following the successful 07:21 UTC / 08:21 Berlin audit.
+Updated: 12 December 2026, following the successful 07:37 UTC / 08:37 Berlin audit.
 
 ## Verified checkpoint
 
@@ -12,14 +12,15 @@ the positive defect and trace ceiling. Weak continuity supplies every-time
 validity. The generalization to all natural dimensions and the replacement
 neighborhood argument are recorded in the correspondence report.
 
-The full library/Solution build, separate Challenge build and all **287
+The full library/Solution build, separate Challenge build and all **323
 transitive axiom checks** passed at
-[`4d43128631555f00461ff4882d67fe75143d5fd3`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4d43128631555f00461ff4882d67fe75143d5fd3),
-[Mac ARM64 run 48946400403](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48946400403),
-job `150543141522`. The reports contain only `propext`, `Classical.choice` and
+[`35a054a25d4131f2ed3050285c3b24d20b600444`](https://github.com/demmeljosef9/admissible-euler-lean/tree/35a054a25d4131f2ed3050285c3b24d20b600444),
+[Mac ARM64 run 48947780271](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48947780271),
+job `150547583030`. The reports contain only `propext`, `Classical.choice` and
 `Quot.sound`. Challenge's eight deliberate statement holes are compiled
 separately and excluded from proof-completion claims. Exact logs, axiom reports
-and checksums are retained in `docs/verification/2026-12-12-analysis`.
+and checksums are retained in `docs/verification/2026-12-12-fourier`; the earlier
+Lemma 2 checkpoint remains in `docs/verification/2026-12-12-analysis`.
 
 The checked foundation includes actual weak Euler/subsolution definitions,
 derived spatial and temporal integrability, signed matrix-measure positivity
@@ -27,7 +28,9 @@ and variation bounds, the actual weighted Hilbert space, deficit stability,
 zero-deficit Euler solutions, conditional geometric convergence, closed a.e.
 limit constraints and passage to the distributional Euler equation for a
 supplied converging subsolution sequence. Localized potential/stress identities
-also compile and pass their axiom checks. No zero-mean hypothesis is imposed.
+also compile and pass their axiom checks. Fourier approximation, periodic
+integration by parts, dense-test continuity and generic representative
+reconstruction are now checked as well. No zero-mean hypothesis is imposed.
 
 **The main existence theorem remains open.** Lemmas 1, 3, 4 and 5 still require
 their analytical constructions. The conditional limit theorem does not supply
@@ -37,22 +40,28 @@ The original TeX and PDF are unchanged.
 
 ## Current integration batch
 
-The root imports and audit now request **323 targets**. The next 36 declarations
-are DRAFT until their own complete build and axiom audit passes:
+The root imports and audit now request **377 targets**. The next 54 reports
+cover WaveProfile (18), WaveBounds (7), ActivationTime (3), SubsolutionBlend
+(14), and OscillatoryAveraging (11 theorems plus its local Haar instance).
+They remain DRAFT until this batch's complete build and audit pass.
 
-| Module | New theorem targets | Scope |
+Eight preserved modules contain **65 further public theorem candidates**
+outside root imports/audit:
+
+| Module | Candidates | Scope |
 |---|---:|---|
-| FourierTorus | 18 | Actual ambient real Euclidean L² Fourier approximation, retaining frequency zero. |
-| TorusIntegrationByParts | 10 | Periodic integration by parts and membership of smooth divergence-free fields in the existing H. |
-| DenseWeakContinuity | 4 | Weak continuity from a uniformly bounded path and continuous dense-test pairings. |
-| WeakRepresentative | 4 | Construction of one weakly continuous representative, with a.e. equality and the initial value. |
+| TemporalPrimitive | 10 | Scalar primitives derived from the genuine half-line weak identity. |
+| TimeSeparatedTests | 8 | Actual product tests and exact residual factorization. |
+| FixedTestPairings | 7 | Continuous scalar pairings and their exact Lipschitz bound. |
+| FourierSolenoidal | 12 | Actual mode derivatives, coefficient transversality and finite-polynomial preservation of H. |
+| SmoothSolenoidal | 7 | Real submodule of actual smooth solenoidal representatives and density in H. |
+| EulerRepresentative | 3 | Same-weighted-class admissible representative with exact initial value; supplied-sequence specialization. |
+| PerturbationStep | 3 | Exact weighted deficit expansion and source contraction/increment constants from supplied smoothing/wave estimates. |
+| TorusPeriodization | 15 | Genuine compact-support-derived smooth periodic gluing and derivative/divergence commutation. |
 
-The next compiler cycle checks this batch. The remaining seven preserved
-modules contain **67** further public theorem candidates outside the root
-imports/audit: WaveProfile (18), WaveBounds (7), ActivationTime (3),
-SubsolutionBlend (14), TemporalPrimitive (10), TimeSeparatedTests (8), and
-FixedTestPairings (7). Their exact claims and remaining inputs are in
-correspondence E30–E36/G13–G16. Source/API review is not compilation.
+Their mathematical differences and unsupplied construction inputs are explicit
+in correspondence E33–E39/G17–G19. Source/API review is not compilation.
+Further work in progress is not included in these counts.
 
 ## Runner recovery
 
@@ -72,7 +81,8 @@ persistent power-setting changes. All Lean/Lake execution stays on the Mac.
 
 ## Next mathematical work
 
-1. Compile and audit the 36-target batch, then the remaining preserved modules.
+1. Compile and audit the wave/activation/averaging batch, then the scalar,
+   density, representative, perturbation arithmetic and periodization modules.
 2. Prove actual Fourier coefficient transversality for H, finite-mode solenoidal
    preservation and density of actual smooth divergence-free representatives.
    Specialize the scalar primitive and representative results to the same

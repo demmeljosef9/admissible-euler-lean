@@ -41,3 +41,8 @@ public import AdmissibleEuler.FourierTorus
 public import AdmissibleEuler.TorusIntegrationByParts
 public import AdmissibleEuler.DenseWeakContinuity
 public import AdmissibleEuler.WeakRepresentative
+public import AdmissibleEuler.WaveProfile
+public import AdmissibleEuler.WaveBounds
+public import AdmissibleEuler.ActivationTime
+public import AdmissibleEuler.SubsolutionBlend
+public import AdmissibleEuler.OscillatoryAveraging
