@@ -1,0 +1,98 @@
+{
+  "status": "DRAFT; compilation blocked pending Mac runner",
+  "parent_commit": "d03c43b29523aca3addce18b438984badb8b2f72",
+  "last_fully_verified_commit": "28f9170dff729651c6ede440aa34d15ee5bb59ff",
+  "last_fully_verified_run": 48950277638,
+  "verified_audit_targets": 448,
+  "requested_audit_targets": 718,
+  "unverified_audit_targets": 270,
+  "added_since_parent": 119,
+  "preceding_recovery_job": {
+    "run_id": 48952994750,
+    "job_id": 150564382132,
+    "last_observed_at": "2026-12-12T08:54:14Z",
+    "status": "queued",
+    "steps": null
+  },
+  "static_checks": {
+    "manuscript_baseline": "passed",
+    "source_structure_and_separate_challenge": "passed",
+    "unique_complete_new_audit_inventory": "passed",
+    "forbidden_proof_tokens_outside_comments": "none found",
+    "yaml_and_json_parsing": "passed",
+    "project_import_paths": "passed"
+  },
+  "lean_or_lake_executed_locally": false,
+  "semantic_reviews": "Independent source/API reviews completed; no concrete blocker identified. These are not compilation or axiom evidence.",
+  "modules": {
+    "AdmissibleEuler/WeakQuadratic.lean": {
+      "sha256": "4cbea92a03d4cf82a046840e069f6a64ccce61db11132cd8f5d01ea75c7e7283",
+      "bytes": 7845,
+      "lines": 173,
+      "audit_targets": 9
+    },
+    "AdmissibleEuler/WeakLpLimit.lean": {
+      "sha256": "ab899be6e98fc2b321d3b53e22aaea074bf12e477db5c9ecfdde8426ff1530f2",
+      "bytes": 6973,
+      "lines": 146,
+      "audit_targets": 5
+    },
+    "AdmissibleEuler/FourierTestApproximation.lean": {
+      "sha256": "93aee2c0451ca872a5ac34ec1cd3f335c51984fcae7c3d9826f8d43d421ba1a2",
+      "bytes": 42279,
+      "lines": 839,
+      "audit_targets": 31
+    },
+    "AdmissibleEuler/WeightedMomentMarginal.lean": {
+      "sha256": "c8e05cd0e83fcdaaee0652b9c9f5dbedf31b0a7134ffd5b0e22146e21000881b",
+      "bytes": 17374,
+      "lines": 331,
+      "audit_targets": 9
+    },
+    "AdmissibleEuler/MomentDisintegration.lean": {
+      "sha256": "45d24aedbf955db03e8dfc9736fee386a11bb58fbcb3145f0378b1fbe09a9502",
+      "bytes": 13090,
+      "lines": 253,
+      "audit_targets": 10
+    },
+    "AdmissibleEuler/MatrixMomentLimit.lean": {
+      "sha256": "754bb799512ddcab8eb5f4c287f83642892d7b5b314d3eff93e234020f565acd",
+      "bytes": 11908,
+      "lines": 237,
+      "audit_targets": 8
+    },
+    "AdmissibleEuler/ChartVolume.lean": {
+      "sha256": "d8d8fb04cac09e2d010278eeaaa29087d605e3388ad7228e37fcf540a9b17b99",
+      "bytes": 15172,
+      "lines": 296,
+      "audit_targets": 12
+    },
+    "AdmissibleEuler/PeriodizedWaveEstimates.lean": {
+      "sha256": "293b1124cce2b9e8701e7575330fb00bd1be609cab1b182081fc92528ad13455",
+      "bytes": 10492,
+      "lines": 205,
+      "audit_targets": 7
+    },
+    "AdmissibleEuler/PeriodizedWaveEnergy.lean": {
+      "sha256": "65382954d29c58ecd28a15cbf793088627527277d807329b078d11de6e5711bf",
+      "bytes": 22446,
+      "lines": 412,
+      "audit_targets": 17
+    },
+    "AdmissibleEuler/GalerkinTestFunctions.lean": {
+      "sha256": "264d096b52fa13bdcb19417bef065a529cba4cc2d60ee31f1e459cec31f7a560",
+      "bytes": 21495,
+      "lines": 413,
+      "audit_targets": 11
+    }
+  },
+  "remaining_major_inputs": [
+    "limiting defect positivity",
+    "integrated finite-mode weak equation and full test limit passage",
+    "Lemma 3 common-witness smoothing",
+    "Lemma 4 stress remainder, cutoff/cuboid assembly, strict positivity and exact constants",
+    "Lemma 5 actual iteration witnesses",
+    "Theorem 1 existence",
+    "remaining Theorem 2 and Palomar review checks"
+  ]
+}

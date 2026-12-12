@@ -115,7 +115,17 @@ jobs:
               AdmissibleEuler.GalerkinVelocityLimit \
               AdmissibleEuler.WeightedMomentTightness \
               AdmissibleEuler.GalerkinCommonLimit \
-              AdmissibleEuler.PeriodizedWave
+              AdmissibleEuler.PeriodizedWave \
+              AdmissibleEuler.WeakQuadratic \
+              AdmissibleEuler.WeakLpLimit \
+              AdmissibleEuler.FourierTestApproximation \
+              AdmissibleEuler.WeightedMomentMarginal \
+              AdmissibleEuler.MomentDisintegration \
+              AdmissibleEuler.MatrixMomentLimit \
+              AdmissibleEuler.ChartVolume \
+              AdmissibleEuler.PeriodizedWaveEstimates \
+              AdmissibleEuler.PeriodizedWaveEnergy \
+              AdmissibleEuler.GalerkinTestFunctions
             do
               if ! /usr/bin/time -l lake build "$admissible_target"; then
                 admissible_build_failed=1

@@ -29,11 +29,18 @@ averaging. The actual smooth-H density, scalar primitives and final admissible
 representative implication for a supplied converging subsolution sequence are
 now checked. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
 ODEs and finite-measure subsequences are checked too. The current integration
-requests 599 reports; its 151 additions remain DRAFT. These include actual
-Galerkin trajectories, one common velocity/moment subsequence, and actual
-localized torus waves with their linear equations and zero integrated trace.
+requests 718 reports; its 270 additions remain DRAFT. These include actual
+Galerkin trajectories and one common velocity/moment subsequence, exact trace
+passage and disintegration into a measurable symmetric signed matrix family,
+smooth finite-Fourier test approximation with actual L² differentiation, and
+localized torus waves with linear equations, zero integrated trace and the
+one-cutoff weighted energy gain. The limiting defect positivity and weak
+equation, complete smoothing and assembled perturbation remain open.
 The latest 532-target attempt was interrupted at the runner while the build
 step was still marked running. Its results are not counted as verified.
+The subsequent recovery job remained queued for the Mac runner. All further
+candidates are preserved here with their exact uncompiled status; the last
+fully checked count remains 448.
 Exact scope and differences are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).

@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 12 December 2026, after the 08:27 UTC / 09:27 Berlin runner interruption.
+Updated: 12 December 2026, recovery checkpoint while Mac verification is blocked.
 
 ## Verified checkpoint
 
@@ -45,7 +45,7 @@ The original TeX and PDF are unchanged.
 
 ## Current integration batch
 
-The root imports and audit now request **599 targets**. The 151 additions
+The root imports and audit now request **718 targets**. The 270 additions
 since the verified checkpoint remain DRAFT until a complete build and audit pass:
 
 | Module | Candidates | Scope |
@@ -64,20 +64,38 @@ since the verified checkpoint remain DRAFT until a complete build and audit pass
 | WeightedMomentTightness | 10 | Product-density moments, exact exponential tails, tightness and actual Galerkin extraction. |
 | GalerkinCommonLimit | 1 | One final subsequence for the same velocity and all polarization measures. |
 | PeriodizedWave | 27 | Actual compactly supported torus waves, linear equations, symmetry and zero integrated stress trace. |
+| WeakQuadratic | 9 | Actual weak lower semicontinuity of localized directional L² energy, with operator and integral identities. |
+| WeakLpLimit | 5 | Weak convergence of the same Galerkin sequence in the genuine weighted path Hilbert space. |
+| FourierTestApproximation | 31 | Finite Fourier test approximation, preserving smoothness, divergence and cutoff, with uniform field/time/spatial derivative convergence. |
+| WeightedMomentMarginal | 9 | Exact summed trace budget, weak-limit order and time-marginal absolute continuity, retaining spatial singularity. |
+| MomentDisintegration | 8 theorems + 2 instances | Actual finite conditional kernels, weighted-time rebasing, exact reconstruction and common a.e. diagonal sum. |
+| MatrixMomentLimit | 8 | Same genuine signed matrix family, symmetry, measurability and exact a.e. half-trace ceiling. |
+| ChartVolume | 12 | Exact coordinate/Euclidean measure normalization and actual one-chart scalar averaging. |
+| PeriodizedWaveEstimates | 7 | Fixed-constant velocity remainder and squared-energy error bounds for the same torus wave. |
+| PeriodizedWaveEnergy | 17 | Actual weighted velocity energy limit and eventual quarter-mass gain, including zero cases and time restriction. |
+| GalerkinTestFunctions | 11 | One finite Galerkin space for all nonnegative slices, actual L² time differentiation and projected-path identification including time zero. |
 
 Their mathematical differences and unsupplied construction inputs are explicit
-in correspondence E42–E53/G20–G21. Source/API review is not compilation.
-Further work in progress is not included in these counts.
+in correspondence E42–E60/G20–G24. Source/API review is not compilation.
+The 119 additions after the previous 599-target batch are coherent, source-reviewed
+candidates. They close no further numbered source result before verification.
 
 Run `48950661373` at `06b5fd152d0eb81cecd1eb5c5d873772d9e3a8ab`
 completed normally with compiler errors. EnergyConservingODE and GalerkinSpaces
 compiled; targeted API/elaboration repairs in ScalarCompactness,
-SpatialAdvection, MatrixMeasurePolarization and SpaceTimePeriodization are
+SpatialAdvection, MatrixMeasurePolarization and SpaceTimePeriodization
 were applied with unchanged statements. The repair run `48951166572` at
 `799f26f4b97f3daf3c69e2c796c9c19467e40f46`, job `150558493183`, was marked
 completed/failure while its build step remained in progress and its later
 steps remained pending. The completed-job log was not yet available. No
 compiler or audit success is inferred from this attempt.
+
+The recovery commit `d03c43b29523aca3addce18b438984badb8b2f72` requested
+599 reports in run `48952994750`, job `150564382132`. It remained queued
+without steps when last observed at 08:54 UTC / 09:54 Berlin. This checkpoint
+supersedes that candidate with the complete 718-target source batch. Follow
+the workflow associated with this commit, rather than treating the old queued
+run as a compiler result. No Lean/Lake process has run in ChatGPT scratch.
 
 ## Runner recovery
 
@@ -102,16 +120,25 @@ plus machine/swap totals, and retains the complete library, separate Challenge
 and explicit axiom-audit gates. This is a diagnostic/recovery change; it makes
 no claim that resource pressure caused the interruption.
 
+The repository connection can queue verification and retrieve server results;
+it cannot restart the Mac's runner process or inspect its local terminal.
+The user has been asked for the latest runner terminal lines. Continue concrete
+compiler repairs when the runner takes the queued job; until then the verified
+count remains 448. Do not accumulate more uncompiled proof modules merely to
+increase the draft count. The current source and its correspondence are the
+recovery checkpoint, not a completed formalization.
+
 ## Next mathematical work
 
-1. Recover the interrupted job output and compile/audit the current 599 targets.
-2. Verify the constructed common velocity/moment limit; preserve the exact
-   summed trace budget, disintegrate the limit and pass the full source test
-   equation, completing Lemma 1.
+1. Recover the interrupted job output and compile/audit the current 718 targets.
+2. Verify the actual common velocity/moment limit, disintegration and signed
+   family; complete defect positivity and the integrated finite-mode equation,
+   then pass to the full smooth test class and assemble every field of Lemma 1.
 3. Complete Lemma 3: restart and splice, variable-scale smoothing, positivity,
    weighted approximation and all seven conclusions for common witnesses.
-4. Verify the actual periodized wave equations and trace, then complete finite
-   cuboid assembly, strict positivity and the exact gain/cross-term constants.
+4. Verify the actual periodized wave, trace and one-cutoff energy candidates;
+   complete the stress remainder, cutoff mass, finite cuboid assembly, strict
+   positivity and exact gain/cross-term constants for the same witnesses.
 5. Assemble Lemma 5 with rate `1−1/(128d)` and increment `3√D`, construct the
    sequence, and apply the checked final representative implication.
 

@@ -70,3 +70,13 @@ public import AdmissibleEuler.GalerkinVelocityLimit
 public import AdmissibleEuler.WeightedMomentTightness
 public import AdmissibleEuler.GalerkinCommonLimit
 public import AdmissibleEuler.PeriodizedWave
+public import AdmissibleEuler.WeakQuadratic
+public import AdmissibleEuler.WeakLpLimit
+public import AdmissibleEuler.FourierTestApproximation
+public import AdmissibleEuler.WeightedMomentMarginal
+public import AdmissibleEuler.MomentDisintegration
+public import AdmissibleEuler.MatrixMomentLimit
+public import AdmissibleEuler.ChartVolume
+public import AdmissibleEuler.PeriodizedWaveEstimates
+public import AdmissibleEuler.PeriodizedWaveEnergy
+public import AdmissibleEuler.GalerkinTestFunctions

@@ -1,4 +1,57 @@
-# Runner interruption and next integration: 12 December
+# Preserved 718-target source checkpoint: 12 December
+
+**The last complete compiler and axiom result remains 448 declarations** at
+`28f9170dff729651c6ede440aa34d15ee5bb59ff`, run `48950277638`. The current
+source checkpoint requests 718 explicit reports, so all 270 additions remain
+DRAFT. No further numbered source result is declared complete.
+
+The preceding recovery commit `d03c43b29523aca3addce18b438984badb8b2f72`
+queued [run 48952994750](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48952994750),
+job `150564382132`. It had no steps and remained queued at 08:54 UTC /
+09:54 Berlin. Completed-job log requests for the interrupted repair job
+`150558493183` still returned BlobNotFound at 08:51:55 UTC. These observations
+supply no compiler result. Follow the workflow for this new source commit
+for the next actual build, rather than treating the old queued run as verified.
+
+The 119 additional candidates since the 599-target source batch are:
+
+| Module | New audit targets |
+|---|---:|
+| WeakQuadratic | 9 |
+| WeakLpLimit | 5 |
+| FourierTestApproximation | 31 |
+| WeightedMomentMarginal | 9 |
+| MomentDisintegration | 8 theorems + 2 instances |
+| MatrixMomentLimit | 8 |
+| ChartVolume | 12 |
+| PeriodizedWaveEstimates | 7 |
+| PeriodizedWaveEnergy | 17 |
+| GalerkinTestFunctions | 11 |
+
+These are complete source candidates without proof placeholders. They have
+received separate mathematical/API review, including common witnesses,
+the exact trace ceiling, singular spatial measures, time zero and zero-energy
+cases. Such reviews are not compilation or kernel evidence. The full audit
+must still report every requested declaration with only the allowed axioms.
+
+All Lean/Lake execution remains on the Mac. The workflow retains sequential
+target builds with resource diagnostics, followed by the full library/Solution,
+separate Challenge and explicit transitive axiom checks. It does not assert
+that resource pressure caused the runner interruption. Mac terminal diagnostics
+have been requested because the repository connection cannot restart the local
+runner process. No additional uncompiled expansion is planned before feedback.
+
+The original paper bytes and dependency pins are unchanged. Static manuscript,
+source-format, import-separation and audit-inventory checks are part of the
+checkpoint, but do not change its proof status. Exact proof differences and
+remaining inputs are recorded in E54–E60/G22–G24; continuation details for
+the defect inequality and integrated Galerkin equation are in PLAN.md.
+
+The records below describe their own historical snapshots.
+
+---
+
+# Runner interruption and 599-target integration: 12 December
 
 The latest fully verified snapshot remains the 448-target commit below. The
 532-target candidate at `06b5fd152d0eb81cecd1eb5c5d873772d9e3a8ab` reached the

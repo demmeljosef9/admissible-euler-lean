@@ -1,4 +1,4 @@
-version: "v0.18"
+version: "v0.19"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -47,18 +47,28 @@ status:
     implication are now checked, including the exact initial value and all-time
     bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
     ODEs and finite-measure subsequences are checked as well. The next batch
-    requests 599 reports, with 151 DRAFT targets from EnergyConservingODE,
+    requests 718 reports, with 270 DRAFT targets from EnergyConservingODE,
     SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
     MatrixMeasureExtraction, SpaceTimePeriodization, ScalarCompactness,
     GalerkinTrajectories, HilbertPathLimit, GalerkinVelocityLimit,
-    WeightedMomentTightness, GalerkinCommonLimit and PeriodizedWave.
-    These construct actual finite evolution, a common velocity/moment
-    subsequence and localized torus waves with derived linear constraints.
+    WeightedMomentTightness, GalerkinCommonLimit, PeriodizedWave,
+    WeakQuadratic, WeakLpLimit, FourierTestApproximation,
+    WeightedMomentMarginal, MomentDisintegration, MatrixMomentLimit,
+    ChartVolume, PeriodizedWaveEstimates, PeriodizedWaveEnergy and
+    GalerkinTestFunctions. These construct actual finite evolution, a common
+    velocity/moment subsequence, exact trace passage, conditional spatial
+    measures and a symmetric measurable signed matrix family; actual smooth
+    finite-Fourier test paths with L2 time differentiation; and localized
+    torus waves with derived linear constraints and one-cutoff energy gain.
     The rough subsolution, smoothing, quantitative localized perturbation and
-    iteration witnesses remain to be completed. Correspondence E42–E53/G20–G21
+    iteration witnesses remain to be completed. Defect positivity and the
+    integrated finite-mode equation/full test passage remain open.
+    Correspondence E42–E60/G20–G24
     records their exact scope, proof changes and assumptions.
     The last 532-target attempt was interrupted with its build still marked
-    running; it supplies no new verification claim. Compilation remains on
+    running; it supplies no new verification claim. The following 599-target
+    recovery job remained queued. This complete source checkpoint preserves
+    all candidates while verification is blocked. Compilation remains on
     the Mac, with new modules now checked sequentially before the full gate.
     The proof environment has no sorry; Challenge has eight separate statement holes.
   sorry_count: 0
@@ -109,6 +119,20 @@ fidelity:
     quadratic time-integral bounds and genuine signed-measure test pairings.
     Matrix-valued smoothness in the localized stress calculus uses the existing
     elementwise nested-Pi norm; no operator-norm identification is asserted.
+    The uncompiled Galerkin candidates use symmetric integer frequency boxes
+    instead of spherical cutoffs, retaining the zero mode. A common weighted
+    product-measure extraction replaces separate finite-time extractions.
+    Actual disintegration is rebased from the trace time marginal through
+    bounded Radon–Nikodym densities, and symmetric polarization retains
+    singular spatial moments and the exact trace ceiling. Smooth test
+    approximation uses normalized positive trigonometric peak powers in place
+    of sharp truncation, with actual derivative convergence and one common
+    finite Galerkin space for all nonnegative slices. L2 time differentiation
+    is derived via a continuous-field primitive, including time zero.
+    The actual periodized one-cutoff wave has explicit frequency-independent
+    remainder constants and a derived weighted energy limit; assembled source
+    positivity and gain constants remain open. These are recorded DRAFT
+    proof constructions, not newly checked manuscript results.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
   status: "AI-reviewed source correspondence; Lemma 2 complete; 448 declarations compiled and axiom-audited"
