@@ -88,6 +88,7 @@ theorem hasSum_torusFourier {d : ℕ} (f : ScalarTorusL2 d) :
       torusFourierCoefficient f k • torusFourierLp k) f := by
   unfold torusFourierCoefficient torusFourierLp
   revert f
+  unfold ScalarTorusL2
   rw [torusVolume_eq_fourierProduct d]
   exact UnitAddTorus.hasSum_mFourier_series_L2 (d := Fin d)
 
@@ -239,6 +240,7 @@ theorem velocityFourierPolynomial_toLp {d : ℕ} (s : Finset (TorusFrequency d))
         (ContinuousMap.toLp 2 (torusVolume d) ℂ (torusFourierPolynomial s (c i)))),
     ae_all_iff.2 heach] with x hx hsum hcoords
   rw [hx, hsum]
+  change (∑ i : Fin d, realFourierCoordinate i (torusFourierPolynomial s (c i) x)) = _
   exact Finset.sum_congr rfl fun i _hi => (hcoords i).symm
 
 /-- The actual Fourier coefficients of each real velocity coordinate. -/

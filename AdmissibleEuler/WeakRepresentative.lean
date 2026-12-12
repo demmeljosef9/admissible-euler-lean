@@ -48,6 +48,7 @@ theorem eq_on_Ici_of_continuousOn_of_ae_eq {f g : ℝ → ℝ} {a : ℝ}
     apply AllTimeBound.le_of_ae_le_of_lowerSemicontinuousOn_Ici
       ((hf.sub hg).norm.lowerSemicontinuousOn)
     filter_upwards [hae] with t ht
+    change ‖f t - g t‖ ≤ (0 : ℝ)
     simp only [ht, sub_self, norm_zero, le_refl]
   intro t ht
   apply sub_eq_zero.mp
@@ -86,6 +87,7 @@ theorem exists_weakly_continuous_representative
   have hadd (g h : S) : ∀ t ∈ Ici (0 : ℝ), F (g + h) t = F g t + F h t := by
     apply eq_on_Ici_of_continuousOn_of_ae_eq (hF (g + h)) ((hF g).add (hF h))
     filter_upwards [hAE (g + h), hAE g, hAE h] with t hsum hg hh
+    change F (g + h) t = F g t + F h t
     rw [hsum, hg, hh]
     exact inner_add_right _ _ _
   have hsmul (c : ℝ) (g : S) :
@@ -93,6 +95,7 @@ theorem exists_weakly_continuous_representative
     apply eq_on_Ici_of_continuousOn_of_ae_eq (hF (c • g))
       (continuousOn_const.mul (hF g))
     filter_upwards [hAE (c • g), hAE g] with t hcg hg
+    change F (c • g) t = c * F g t
     rw [hcg, hg]
     exact real_inner_smul_right _ _ _
   have hbound (g : S) : ∀ t ∈ Ici (0 : ℝ), ‖F g t‖ ≤ M * ‖(g : H)‖ := by

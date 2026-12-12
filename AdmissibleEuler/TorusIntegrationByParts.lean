@@ -68,7 +68,7 @@ theorem torus_translate_hasDerivAt {d : ℕ} (f : Torus d → ℝ)
     HasDerivAt (fun s : ℝ => f (torusProjection d (s • v) + y))
       (spatialDerivative f (torusProjection d (t • v) + y) v) t := by
   have hline : HasDerivAt (fun s : ℝ => s • v + torusRepresentative y) v t := by
-    simpa only [one_smul] using
+    simpa only [one_smul, id_eq] using
       ((hasDerivAt_id t).smul_const v).add_const (torusRepresentative y)
   have hcomp := (spatialDerivative_hasFDerivAt f hf
     (t • v + torusRepresentative y)).comp_hasDerivAt t hline
@@ -89,10 +89,18 @@ theorem integral_spatialDerivative_eq_zero {d : ℕ} (f : Torus d → ℝ)
     spatialDerivative f (torusProjection d (t • v) + y) v
   have hfc : Continuous f := continuous_of_contDiff_torusLift f hf
   have hdc : Continuous (spatialDerivative f) := spatialDerivative_continuous f hf
-  have hF (t : ℝ) : Continuous (F t) :=
-    hfc.comp (continuous_const.add continuous_id)
-  have hF' (t : ℝ) : Continuous (F' t) :=
-    (hdc.comp (continuous_const.add continuous_id)).clm_apply continuous_const
+  have htranslate (t : ℝ) :
+      Continuous (fun y : Torus d => torusProjection d (t • v) + y) := by
+    simpa only [Pi.add_apply, id_eq] using
+      ((continuous_const : Continuous (fun _ : Torus d => torusProjection d (t • v))).add
+        (continuous_id : Continuous (id : Torus d → Torus d)))
+  have hF (t : ℝ) : Continuous (F t) := by
+    have h := (hfc.comp (htranslate t) :)
+    simpa only [F, Function.comp_apply] using h
+  have hF' (t : ℝ) : Continuous (F' t) := by
+    have h := ((hdc.comp (htranslate t)).clm_apply
+      (continuous_const : Continuous (fun _ : Torus d => v)) :)
+    simpa only [F', Function.comp_apply] using h
   obtain ⟨C, hC⟩ := spatialDerivative_norm_bounded f hf
   have hbound : ∀ᵐ y ∂torusVolume d, ∀ t ∈ (Set.univ : Set ℝ),
       ‖F' t y‖ ≤ C * ‖v‖ := by
