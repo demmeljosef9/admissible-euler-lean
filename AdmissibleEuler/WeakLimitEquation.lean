@@ -164,7 +164,7 @@ theorem subsolution_weighted_limit_weakEquation {d : ℕ}
           ((hsub q).weightedVelocity : ℝ → VelocityL2 d) φ +
         momentDefectTimeError (fun t => (v q t : VelocityL2 d)) (V q) φ hφ.1)
       atTop (𝓝 (ambientEulerResidual (u₀ : VelocityL2 d) (u : ℝ → VelocityL2 d) φ)) := by
-    simpa only [add_zero] using hres.add herr
+    simpa only [Function.comp_def, add_zero] using hres.add herr
   have hzero : (fun q : ℕ => ambientEulerResidual (u₀ : VelocityL2 d)
         ((hsub q).weightedVelocity : ℝ → VelocityL2 d) φ +
       momentDefectTimeError (fun t => (v q t : VelocityL2 d)) (V q) φ hφ.1) =
