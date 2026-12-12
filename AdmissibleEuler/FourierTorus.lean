@@ -88,7 +88,10 @@ theorem hasSum_torusFourier {d : ℕ} (f : ScalarTorusL2 d) :
       torusFourierCoefficient f k • torusFourierLp k) f := by
   unfold torusFourierCoefficient torusFourierLp
   revert f
-  unfold ScalarTorusL2
+  change ∀ f : Lp ℂ 2 (torusVolume d),
+    HasSum (fun k : TorusFrequency d =>
+      (∫ x : Torus d, UnitAddTorus.mFourier (-k) x • f x ∂torusVolume d) •
+        ContinuousMap.toLp 2 (torusVolume d) ℂ (UnitAddTorus.mFourier k)) f
   rw [torusVolume_eq_fourierProduct d]
   exact UnitAddTorus.hasSum_mFourier_series_L2 (d := Fin d)
 

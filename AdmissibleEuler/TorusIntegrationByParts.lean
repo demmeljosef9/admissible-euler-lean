@@ -91,16 +91,22 @@ theorem integral_spatialDerivative_eq_zero {d : ℕ} (f : Torus d → ℝ)
   have hdc : Continuous (spatialDerivative f) := spatialDerivative_continuous f hf
   have htranslate (t : ℝ) :
       Continuous (fun y : Torus d => torusProjection d (t • v) + y) := by
-    simpa only [Pi.add_apply, id_eq] using
+    have h :=
       ((continuous_const : Continuous (fun _ : Torus d => torusProjection d (t • v))).add
         (continuous_id : Continuous (id : Torus d → Torus d)))
+    have heq : ((fun _ : Torus d => torusProjection d (t • v)) + id) =
+        fun y : Torus d => torusProjection d (t • v) + y := by
+      funext y
+      rfl
+    rw [heq] at h
+    exact h
   have hF (t : ℝ) : Continuous (F t) := by
     have h := (hfc.comp (htranslate t) :)
-    simpa only [F, Function.comp_apply] using h
+    simpa only [F, Function.comp_def] using h
   have hF' (t : ℝ) : Continuous (F' t) := by
     have h := ((hdc.comp (htranslate t)).clm_apply
       (continuous_const : Continuous (fun _ : Torus d => v)) :)
-    simpa only [F', Function.comp_apply] using h
+    simpa only [F', Function.comp_def] using h
   obtain ⟨C, hC⟩ := spatialDerivative_norm_bounded f hf
   have hbound : ∀ᵐ y ∂torusVolume d, ∀ t ∈ (Set.univ : Set ℝ),
       ‖F' t y‖ ≤ C * ‖v‖ := by
