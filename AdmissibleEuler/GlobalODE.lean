@@ -44,6 +44,8 @@ theorem exists_solution_Ioo_of_bounded_lipschitz
     refine ⟨fun _ _ => hF.lipschitzOnWith, fun _ _ => continuousOn_const,
       fun _ _ x _ => hbound x, ?_⟩
     simp [A]
+    change (M : ℝ) * T ≤ (M : ℝ) * T
+    exact le_rfl
   obtain ⟨α, hα₀, hα⟩ := hpl.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   refine ⟨α, hα₀, fun t ht => ?_⟩
   exact (hα t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
