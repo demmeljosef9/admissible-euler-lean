@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 12 December 2026, following the successful 07:37 UTC / 08:37 Berlin audit.
+Updated: 12 December 2026, following the successful 07:53 UTC / 08:53 Berlin audit.
 
 ## Verified checkpoint
 
@@ -12,14 +12,14 @@ the positive defect and trace ceiling. Weak continuity supplies every-time
 validity. The generalization to all natural dimensions and the replacement
 neighborhood argument are recorded in the correspondence report.
 
-The full library/Solution build, separate Challenge build and all **323
+The full library/Solution build, separate Challenge build and all **377
 transitive axiom checks** passed at
-[`35a054a25d4131f2ed3050285c3b24d20b600444`](https://github.com/demmeljosef9/admissible-euler-lean/tree/35a054a25d4131f2ed3050285c3b24d20b600444),
-[Mac ARM64 run 48947780271](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48947780271),
-job `150547583030`. The reports contain only `propext`, `Classical.choice` and
+[`af8de7b351d0870d8068b8f3b03aeb8acda5e095`](https://github.com/demmeljosef9/admissible-euler-lean/tree/af8de7b351d0870d8068b8f3b03aeb8acda5e095),
+[Mac ARM64 run 48949168075](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48949168075),
+job `150552016877`. The reports contain only `propext`, `Classical.choice` and
 `Quot.sound`. Challenge's eight deliberate statement holes are compiled
 separately and excluded from proof-completion claims. Exact logs, axiom reports
-and checksums are retained in `docs/verification/2026-12-12-fourier`; the earlier
+and checksums are retained in `docs/verification/2026-12-12-waves`; the earlier
 Lemma 2 checkpoint remains in `docs/verification/2026-12-12-analysis`.
 
 The checked foundation includes actual weak Euler/subsolution definitions,
@@ -30,7 +30,9 @@ limit constraints and passage to the distributional Euler equation for a
 supplied converging subsolution sequence. Localized potential/stress identities
 also compile and pass their axiom checks. Fourier approximation, periodic
 integration by parts, dense-test continuity and generic representative
-reconstruction are now checked as well. No zero-mean hypothesis is imposed.
+reconstruction are checked, together with the exact cutoff-wave expansions,
+uniform frequency estimates, activation choice, actual subsolution blending
+and weighted oscillatory averaging. No zero-mean hypothesis is imposed.
 
 **The main existence theorem remains open.** Lemmas 1, 3, 4 and 5 still require
 their analytical constructions. The conditional limit theorem does not supply
@@ -40,27 +42,24 @@ The original TeX and PDF are unchanged.
 
 ## Current integration batch
 
-The root imports and audit now request **377 targets**. The next 54 reports
-cover WaveProfile (18), WaveBounds (7), ActivationTime (3), SubsolutionBlend
-(14), and OscillatoryAveraging (11 theorems plus its local Haar instance).
-They remain DRAFT until this batch's complete build and audit pass.
-
-Eight preserved modules contain **65 further public theorem candidates**
-outside root imports/audit:
+The root imports and audit now request **448 targets**. The next 71 reports
+remain DRAFT until this batch's complete build and audit pass:
 
 | Module | Candidates | Scope |
 |---|---:|---|
 | TemporalPrimitive | 10 | Scalar primitives derived from the genuine half-line weak identity. |
 | TimeSeparatedTests | 8 | Actual product tests and exact residual factorization. |
 | FixedTestPairings | 7 | Continuous scalar pairings and their exact Lipschitz bound. |
-| FourierSolenoidal | 12 | Actual mode derivatives, coefficient transversality and finite-polynomial preservation of H. |
-| SmoothSolenoidal | 7 | Real submodule of actual smooth solenoidal representatives and density in H. |
+| FourierSolenoidal | 13 | Mode derivatives, coefficient transversality, general transverse finite polynomials and actual H approximation. |
+| SmoothSolenoidal | 7 | Actual smooth solenoidal representatives and density in H. |
 | EulerRepresentative | 3 | Same-weighted-class admissible representative with exact initial value; supplied-sequence specialization. |
-| PerturbationStep | 3 | Exact weighted deficit expansion and source contraction/increment constants from supplied smoothing/wave estimates. |
-| TorusPeriodization | 15 | Genuine compact-support-derived smooth periodic gluing and derivative/divergence commutation. |
+| PerturbationStep | 3 | Exact weighted deficit expansion and source contraction/increment constants from supplied estimates. |
+| TorusPeriodization | 15 | Compact-support-derived smooth periodic gluing and derivative/divergence commutation. |
+| GlobalODE | 3 | Actual global trajectories for bounded globally Lipschitz fields, constructed by uniqueness and gluing. |
+| FiniteMeasureCompactness | 2 | Normalized tightness and subsequential convergence of actual bounded tight finite positive measures. |
 
 Their mathematical differences and unsupplied construction inputs are explicit
-in correspondence E33–E39/G17–G19. Source/API review is not compilation.
+in correspondence E33–E41/G18–G19. Source/API review is not compilation.
 Further work in progress is not included in these counts.
 
 ## Runner recovery
@@ -81,8 +80,8 @@ persistent power-setting changes. All Lean/Lake execution stays on the Mac.
 
 ## Next mathematical work
 
-1. Compile and audit the wave/activation/averaging batch, then the scalar,
-   density, representative, perturbation arithmetic and periodization modules.
+1. Compile and audit the scalar, density, representative, perturbation arithmetic,
+   periodization, global ODE and finite-measure compactness modules.
 2. Prove actual Fourier coefficient transversality for H, finite-mode solenoidal
    preservation and density of actual smooth divergence-free representatives.
    Specialize the scalar primitive and representative results to the same

@@ -120,7 +120,7 @@ theorem translated_support_locallyFinite {f : SpatialVector d → F}
     calc
       ‖y‖ = ‖(y - x) + x‖ := by rw [sub_add_cancel]
       _ ≤ ‖y - x‖ + ‖x‖ := norm_add_le _ _
-      _ ≤ 1 + ‖x‖ := add_le_add_right hdist.le _
+      _ ≤ 1 + ‖x‖ := add_le_add hdist.le le_rfl
       _ = ‖x‖ + 1 := add_comm _ _
   calc
     ‖integerShift d n‖ = ‖(y + integerShift d n) - y‖ := by

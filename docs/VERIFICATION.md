@@ -1,3 +1,29 @@
+# Checked wave, activation and averaging batch: 12 December
+
+Code commit [`af8de7b351d0870d8068b8f3b03aeb8acda5e095`](https://github.com/demmeljosef9/admissible-euler-lean/tree/af8de7b351d0870d8068b8f3b03aeb8acda5e095)
+passed [Mac run 48949168075](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48949168075),
+job `150552016877`. The library/Solution and separate Challenge built; at
+07:53:04 UTC / 08:53:04 Berlin all **377** explicit transitive axiom reports
+passed with only `propext`, `Classical.choice` and `Quot.sound`.
+
+The 54 additions are WaveProfile (18), WaveBounds (7), ActivationTime (3),
+SubsolutionBlend (14), and OscillatoryAveraging (11 theorems plus its local Haar
+instance). These prove the actual cutoff-wave expansions, uniform frequency
+bounds, positive-gap activation choice, convex blending of actual subsolutions,
+and weighted cosine/squared-cosine averaging. No further numbered lemma is
+closed; Lemma 2 remains complete. Remaining support, gluing, strict positivity
+and common-witness construction obligations are explicit in the correspondence.
+
+Original logs and extracted/parsed axiom reports are retained in
+[`verification/2026-12-12-waves`](verification/2026-12-12-waves).
+Artifact `16605849011` has SHA-256
+`66ead19ffe70e14fcb059fde4e0c5f85885faf06d1e423afe932897480eebdd3`.
+The compilation repairs normalize actual function applications, integral
+real-part identities and finite-sum scopes; source constants and statements
+are unchanged. The next 448-target batch remains DRAFT.
+
+---
+
 # Checked Fourier and representative batch: 12 December
 
 Code commit [`35a054a25d4131f2ed3050285c3b24d20b600444`](https://github.com/demmeljosef9/admissible-euler-lean/tree/35a054a25d4131f2ed3050285c3b24d20b600444)

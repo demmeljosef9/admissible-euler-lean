@@ -1,0 +1,12 @@
+{
+  "commit": "af8de7b351d0870d8068b8f3b03aeb8acda5e095",
+  "run_id": 48949168075,
+  "job_id": 150552016877,
+  "conclusion": "success",
+  "audit_targets": 377,
+  "artifact_id": 16605849011,
+  "artifact_sha256": "66ead19ffe70e14fcb059fde4e0c5f85885faf06d1e423afe932897480eebdd3",
+  "log_bytes": 99530,
+  "log_sha256": "3056ee0ff8f016113c5b823d378d346aa53782cf6ee337e8ca59729d1e579da7",
+  "scope": "Previous323 plus WaveProfile18, WaveBounds7, ActivationTime3, SubsolutionBlend14, OscillatoryAveraging11 and local Haar instance; no new numbered source lemma closed."
+}

@@ -23,14 +23,14 @@ included in proof-completion claims.
 
 ## Current dependencies
 
-The fully audited checkpoint contains 323 declarations and includes the
+The fully audited checkpoint contains 377 declarations and includes the
 completed source Lemma 2, actual weak Euler/subsolution definitions and their
 integral/measure bridges, weighted convergence, periodic integration by parts,
 Fourier approximation and generic representative reconstruction. The current
-wave/activation/averaging batch requests 377 reports. Eight further preserved
-modules contain 65 public theorem candidates, including the actual smooth-H
-density bridge and the complete final representative implication for a supplied
-subsolution sequence. These remain DRAFT until compiled and audited.
+scalar/density/representative/arithmetic/gluing and ODE/compactness batch
+requests 448 reports. Its 71 additions include the actual smooth-H density
+bridge and final representative implication for a supplied subsolution sequence.
+These remain DRAFT until compiled and audited.
 
 | Milestone | Mathematical obligation | Remaining completion criterion |
 |---|---|---|
@@ -44,9 +44,9 @@ subsolution sequence. These remain DRAFT until compiled and audited.
 
 ## Immediate compiler cycle
 
-The 323-target base is verified. Compile and audit the 54-target wave,
-activation, blending and oscillatory-averaging batch next, then the remaining
-scalar/density/representative/arithmetic/periodization candidates. Use concrete
+The 377-target base is verified. Compile and audit the 71-target scalar,
+density, representative, arithmetic, periodization, global ODE and finite-measure
+compactness batch next. Use concrete
 compiler feedback and preserve exact successful logs and axiom reports. The
 PR remains draft while the full existence theorem is open.
 

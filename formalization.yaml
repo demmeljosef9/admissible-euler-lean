@@ -1,4 +1,4 @@
-version: "v0.15"
+version: "v0.16"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -27,8 +27,8 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 323-target snapshot at 35a054a25d4131f2ed3050285c3b24d20b600444 passed
-    Mac run 48947780271, including the complete library/Solution, separate
+    The 377-target snapshot at af8de7b351d0870d8068b8f3b03aeb8acda5e095 passed
+    Mac run 48949168075, including the complete library/Solution, separate
     Challenge and explicit transitive axiom audit. Lemma 2 is complete and
     independently source-reviewed: IsSubsolution.kineticEnergy_le bounds the
     same actual path at every nonnegative time, including zero, retaining
@@ -41,14 +41,16 @@ status:
     theorem remain open; the sequence and source solution are not yet
     constructed. Actual ambient Fourier approximation, periodic integration
     by parts and generic dense-pairing representative reconstruction are checked.
-    The next wave/activation/blending/averaging batch requests 377 reports,
-    adding 54 DRAFT targets. Eight further modules contain 65 public theorem
-    candidates outside root imports/audit: TemporalPrimitive, TimeSeparatedTests,
+    Wave expansions, frequency bounds, activation choice, actual subsolution
+    blending and oscillatory averaging are checked. The next batch requests
+    448 reports, adding 71 DRAFT targets from TemporalPrimitive, TimeSeparatedTests,
     FixedTestPairings, FourierSolenoidal, SmoothSolenoidal, EulerRepresentative,
-    PerturbationStep and TorusPeriodization. They draft the actual smooth-H density,
-    same-weighted-class admissible representative, exact one-step arithmetic and
-    spatial gluing, with sequence construction and remaining analytic inputs
-    explicitly open. Correspondence E33–E39/G17–G19 records their exact scope.
+    PerturbationStep, TorusPeriodization, GlobalODE and FiniteMeasureCompactness.
+    These supply drafted smooth-H density, final representative construction,
+    exact one-step arithmetic, spatial gluing, bounded-Lipschitz global ODEs and
+    tight finite-measure subsequences, with actual Galerkin and iteration witnesses
+    and remaining analytic inputs explicitly open. Correspondence E33–E41/G18–G19
+    records their exact scope and assumptions.
     The proof environment has no sorry; Challenge has eight separate statement holes.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -100,9 +102,9 @@ fidelity:
     elementwise nested-Pi norm; no operator-norm identification is asserted.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemma 2 complete; 323 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemma 2 complete; 377 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 323 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 377 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:

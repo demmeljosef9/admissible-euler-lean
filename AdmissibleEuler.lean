@@ -46,3 +46,13 @@ public import AdmissibleEuler.WaveBounds
 public import AdmissibleEuler.ActivationTime
 public import AdmissibleEuler.SubsolutionBlend
 public import AdmissibleEuler.OscillatoryAveraging
+public import AdmissibleEuler.TemporalPrimitive
+public import AdmissibleEuler.TimeSeparatedTests
+public import AdmissibleEuler.FixedTestPairings
+public import AdmissibleEuler.FourierSolenoidal
+public import AdmissibleEuler.SmoothSolenoidal
+public import AdmissibleEuler.EulerRepresentative
+public import AdmissibleEuler.PerturbationStep
+public import AdmissibleEuler.TorusPeriodization
+public import AdmissibleEuler.GlobalODE
+public import AdmissibleEuler.FiniteMeasureCompactness

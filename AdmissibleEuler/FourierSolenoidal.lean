@@ -273,49 +273,59 @@ theorem velocityFourierPolynomial_component {d : ℕ} (s : Finset (TorusFrequenc
     (∑ j : Fin d, realFourierCoordinate j (torusFourierPolynomial s (c j) y)) = _
   simp [map_sum, realFourierCoordinate_apply, PiLp.single_apply]
 
+/-- A finite real Fourier polynomial with transverse complex coefficients
+has pointwise zero divergence. No conjugacy or frequency-symmetry premise
+is needed, because the actual field is formed by taking real parts. -/
+theorem velocityFourierPolynomial_divergence_free_of_transverse {d : ℕ}
+    (s : Finset (TorusFrequency d)) (c : Fin d → TorusFrequency d → ℂ)
+    (hc : ∀ k ∈ s, (∑ i : Fin d, (k i : ℂ) * c i k) = 0)
+    (y : Torus d) :
+    spatialDivergence (velocityFourierPolynomial s c) y = 0 := by
+  have hcomponent (i : Fin d) :
+      (spatialDerivative (velocityFourierPolynomial s c) y
+        (EuclideanSpace.single i (1 : ℝ))) i =
+      (∑ k ∈ s, c i k *
+        ((2 * (Real.pi : ℂ) * Complex.I) * UnitAddTorus.mFourier k y * (k i : ℂ))).re := by
+    rw [← spatialDerivative_component_apply _
+      (velocityFourierPolynomial_contDiff_lift s c) i]
+    have heq : (fun x : Torus d => velocityFourierPolynomial s
+        c x i) = fun x => (torusFourierPolynomial s (c i) x).re := by
+      funext x
+      exact velocityFourierPolynomial_component s c x i
+    rw [heq]
+    rw [spatialDerivative_comp_continuousLinearMap Complex.reCLM _
+      (torusFourierPolynomial_contDiff_lift s (c i))]
+    rw [spatialDerivative_torusFourierPolynomial_apply]
+    simp only [spatialDerivative_torusFourierMode_single]
+  have hcomplex :
+      (∑ i : Fin d, ∑ k ∈ s, c i k *
+        ((2 * (Real.pi : ℂ) * Complex.I) * UnitAddTorus.mFourier k y * (k i : ℂ))) = 0 := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_eq_zero
+    intro k hk
+    calc
+      _ = ((2 * (Real.pi : ℂ) * Complex.I) * UnitAddTorus.mFourier k y) *
+          ∑ i : Fin d, (k i : ℂ) * c i k := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _hi
+        ring
+      _ = 0 := by rw [hc k hk, mul_zero]
+  have hre := congrArg Complex.re hcomplex
+  change ∑ i : Fin d, (spatialDerivative
+    (velocityFourierPolynomial s c) y
+      (EuclideanSpace.single i (1 : ℝ))) i = 0
+  simp only [hcomponent]
+  simpa only [Complex.re_sum, Complex.zero_re] using hre
+
 /-- Every finite Fourier approximation of a solenoidal velocity is an
 actual smooth field with pointwise zero spatial divergence. -/
 theorem velocityFourierPolynomial_divergence_free {d : ℕ}
     (u : VelocityL2 d) (hu : u ∈ solenoidalSubspace d)
     (s : Finset (TorusFrequency d)) (y : Torus d) :
-    spatialDivergence (velocityFourierPolynomial s (velocityFourierCoefficient u)) y = 0 := by
-  have hcomponent (i : Fin d) :
-      (spatialDerivative (velocityFourierPolynomial s (velocityFourierCoefficient u)) y
-        (EuclideanSpace.single i (1 : ℝ))) i =
-      (∑ k ∈ s, velocityFourierCoefficient u i k *
-        ((2 * (Real.pi : ℂ) * Complex.I) * UnitAddTorus.mFourier k y * (k i : ℂ))).re := by
-    rw [← spatialDerivative_component_apply _
-      (velocityFourierPolynomial_contDiff_lift s (velocityFourierCoefficient u)) i]
-    have heq : (fun x : Torus d => velocityFourierPolynomial s
-        (velocityFourierCoefficient u) x i) =
-          fun x => (torusFourierPolynomial s (velocityFourierCoefficient u i) x).re := by
-      funext x
-      exact velocityFourierPolynomial_component s (velocityFourierCoefficient u) x i
-    rw [heq]
-    rw [spatialDerivative_comp_continuousLinearMap Complex.reCLM _
-      (torusFourierPolynomial_contDiff_lift s (velocityFourierCoefficient u i))]
-    rw [spatialDerivative_torusFourierPolynomial_apply]
-    simp only [spatialDerivative_torusFourierMode_single]
-  have hcomplex :
-      (∑ i : Fin d, ∑ k ∈ s, velocityFourierCoefficient u i k *
-        ((2 * (Real.pi : ℂ) * Complex.I) * UnitAddTorus.mFourier k y * (k i : ℂ))) = 0 := by
-    rw [Finset.sum_comm]
-    apply Finset.sum_eq_zero
-    intro k _hk
-    calc
-      _ = ((2 * (Real.pi : ℂ) * Complex.I) * UnitAddTorus.mFourier k y) *
-          ∑ i : Fin d, (k i : ℂ) * velocityFourierCoefficient u i k := by
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro i _hi
-        ring
-      _ = 0 := by rw [solenoidal_velocityFourierCoefficient_transverse u hu k, mul_zero]
-  have hre := congrArg Complex.re hcomplex
-  change ∑ i : Fin d, (spatialDerivative
-    (velocityFourierPolynomial s (velocityFourierCoefficient u)) y
-      (EuclideanSpace.single i (1 : ℝ))) i = 0
-  simp only [hcomponent]
-  simpa only [Complex.re_sum, Complex.zero_re] using hre
+    spatialDivergence (velocityFourierPolynomial s (velocityFourierCoefficient u)) y = 0 :=
+  velocityFourierPolynomial_divergence_free_of_transverse s (velocityFourierCoefficient u)
+    (fun k _hk => solenoidal_velocityFourierCoefficient_transverse u hu k) y
 
 /-- The actual L² class of every finite Fourier approximation stays inside
 the previously defined gradient-kernel solenoidal subspace. -/
