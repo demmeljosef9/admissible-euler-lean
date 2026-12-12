@@ -151,9 +151,6 @@ theorem quadraticIntegral_norm_le {d : ℕ} (A : ContinuousOperatorField d)
       mul_le_mul_of_nonneg_left (operatorFieldL2_apply_norm_le A u) (norm_nonneg u)
     _ = ‖A‖ * ‖u‖ ^ 2 := by ring
 
-set_option diagnostics true in
-set_option trace.profiler true in
-set_option trace.profiler.threshold 100 in
 /-- A continuous operator-field path and an a.e. strongly measurable
 velocity path give an a.e. strongly measurable quadratic integral. -/
 theorem quadraticIntegral_aestronglyMeasurable {d : ℕ} {μ : Measure ℝ}
@@ -170,7 +167,7 @@ theorem quadraticIntegral_aestronglyMeasurable {d : ℕ} {μ : Measure ℝ}
   have hid : AEStronglyMeasurable (fun t : ℝ ↦ t) μ :=
     continuous_id.aestronglyMeasurable
   have hpair : AEStronglyMeasurable (fun t ↦ (t, u t)) μ := hid.prodMk hu
-  exact hF.comp_aestronglyMeasurable hpair
+  exact (hF.comp_aestronglyMeasurable hpair :)
 
 /-- The quadratic integral is time-integrable on a compact interval when
 the velocity has a measurable `L²` path and a squared-norm bound there.
