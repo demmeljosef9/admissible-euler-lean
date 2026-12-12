@@ -23,14 +23,14 @@ included in proof-completion claims.
 
 ## Current dependencies
 
-The fully audited checkpoint contains 377 declarations and includes the
+The fully audited checkpoint contains 448 declarations and includes the
 completed source Lemma 2, actual weak Euler/subsolution definitions and their
 integral/measure bridges, weighted convergence, periodic integration by parts,
 Fourier approximation and generic representative reconstruction. The current
-scalar/density/representative/arithmetic/gluing and ODE/compactness batch
-requests 448 reports. Its 71 additions include the actual smooth-H density
-bridge and final representative implication for a supplied subsolution sequence.
-These remain DRAFT until compiled and audited.
+actual Galerkin/common extraction/scalar compactness/joint gluing batch
+requests 532 reports. Its 84 additions remain DRAFT. The actual smooth-H
+density bridge and final admissible representative implication for a supplied
+converging subsolution sequence are now checked.
 
 | Milestone | Mathematical obligation | Remaining completion criterion |
 |---|---|---|
@@ -44,9 +44,9 @@ These remain DRAFT until compiled and audited.
 
 ## Immediate compiler cycle
 
-The 377-target base is verified. Compile and audit the 71-target scalar,
-density, representative, arithmetic, periodization, global ODE and finite-measure
-compactness batch next. Use concrete
+The 448-target base is verified. Compile and audit the 84-target actual
+Galerkin, energy cancellation, common measure extraction, scalar compactness
+and joint periodization batch next. Use concrete
 compiler feedback and preserve exact successful logs and axiom reports. The
 PR remains draft while the full existence theorem is open.
 
@@ -60,8 +60,8 @@ bounded weakly continuous Hilbert-valued representative from such pairings
 on a dense linear domain, using bounded functional extension and Riesz.
 It handles one common a.e. exceptional set by a countable dense subset.
 
-The spatial bridge is now drafted in FourierSolenoidal and SmoothSolenoidal,
-but remains uncompiled. Its concrete order is:
+The spatial bridge in FourierSolenoidal and SmoothSolenoidal and the actual
+EulerRepresentative specialization are now checked. Their proof order is:
 
 1. Differentiate each actual multivariate Fourier mode through its Euclidean
    exponential lift. The pinned library has the Fourier basis and L² series
@@ -86,9 +86,11 @@ sequence has actually been constructed.
 
 ## Lemma 1: concrete construction route
 
-The following routes have been checked against pinned library support but
-are **plans, not implemented claims**. Record any adopted proof change in the
-correspondence ledger together with its code.
+The finite-dimensional evolution, scalar compactness and finite positive
+measure extraction portions below now have concrete candidate implementations
+in the 532-target batch. The remaining velocity reconstruction, weighted moment
+limits, disintegration and full test passage are still plans. None closes L1
+until the same witnesses satisfy every actual subsolution field.
 
 **Finite-dimensional evolution.** Choose an increasing symmetric frequency
 exhaustion and construct its genuine solenoidal finite-dimensional subspaces

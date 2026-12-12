@@ -56,3 +56,11 @@ public import AdmissibleEuler.PerturbationStep
 public import AdmissibleEuler.TorusPeriodization
 public import AdmissibleEuler.GlobalODE
 public import AdmissibleEuler.FiniteMeasureCompactness
+public import AdmissibleEuler.EnergyConservingODE
+public import AdmissibleEuler.SpatialAdvection
+public import AdmissibleEuler.GalerkinSpaces
+public import AdmissibleEuler.GalerkinEvolution
+public import AdmissibleEuler.MatrixMeasurePolarization
+public import AdmissibleEuler.MatrixMeasureExtraction
+public import AdmissibleEuler.SpaceTimePeriodization
+public import AdmissibleEuler.ScalarCompactness

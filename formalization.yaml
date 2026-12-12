@@ -1,4 +1,4 @@
-version: "v0.16"
+version: "v0.17"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -27,8 +27,8 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 377-target snapshot at af8de7b351d0870d8068b8f3b03aeb8acda5e095 passed
-    Mac run 48949168075, including the complete library/Solution, separate
+    The 448-target snapshot at 28f9170dff729651c6ede440aa34d15ee5bb59ff passed
+    Mac run 48950277638, including the complete library/Solution, separate
     Challenge and explicit transitive axiom audit. Lemma 2 is complete and
     independently source-reviewed: IsSubsolution.kineticEnergy_le bounds the
     same actual path at every nonnegative time, including zero, retaining
@@ -42,15 +42,18 @@ status:
     constructed. Actual ambient Fourier approximation, periodic integration
     by parts and generic dense-pairing representative reconstruction are checked.
     Wave expansions, frequency bounds, activation choice, actual subsolution
-    blending and oscillatory averaging are checked. The next batch requests
-    448 reports, adding 71 DRAFT targets from TemporalPrimitive, TimeSeparatedTests,
-    FixedTestPairings, FourierSolenoidal, SmoothSolenoidal, EulerRepresentative,
-    PerturbationStep, TorusPeriodization, GlobalODE and FiniteMeasureCompactness.
-    These supply drafted smooth-H density, final representative construction,
-    exact one-step arithmetic, spatial gluing, bounded-Lipschitz global ODEs and
-    tight finite-measure subsequences, with actual Galerkin and iteration witnesses
-    and remaining analytic inputs explicitly open. Correspondence E33–E41/G18–G19
-    records their exact scope and assumptions.
+    blending and oscillatory averaging are checked. Actual smooth-H density,
+    scalar primitives and the final same-weighted-class admissible representative
+    implication are now checked, including the exact initial value and all-time
+    bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
+    ODEs and finite-measure subsequences are checked as well. The next batch
+    requests 532 reports, adding 84 DRAFT targets from EnergyConservingODE,
+    SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
+    MatrixMeasureExtraction, SpaceTimePeriodization and ScalarCompactness.
+    These construct actual finite spaces/evolution and common extraction/gluing
+    ingredients; the rough subsolution, smoothing, localized perturbation and
+    iteration witnesses remain to be completed. Correspondence E42–E48/G20
+    records their exact scope, proof changes and assumptions.
     The proof environment has no sorry; Challenge has eight separate statement holes.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -102,9 +105,9 @@ fidelity:
     elementwise nested-Pi norm; no operator-norm identification is asserted.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemma 2 complete; 377 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemma 2 complete; 448 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 377 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 448 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:

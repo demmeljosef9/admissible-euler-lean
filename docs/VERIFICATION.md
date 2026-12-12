@@ -1,3 +1,35 @@
+# Checked scalar, density and representative batch: 12 December
+
+Code commit [`28f9170dff729651c6ede440aa34d15ee5bb59ff`](https://github.com/demmeljosef9/admissible-euler-lean/tree/28f9170dff729651c6ede440aa34d15ee5bb59ff)
+passed [Mac run 48950277638](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48950277638),
+job `150555577574`. The library/Solution and separate Challenge built; at
+08:05:46 UTC / 09:05:46 Berlin all **448** explicit transitive axiom reports
+passed with only `propext`, `Classical.choice` and `Quot.sound`.
+
+The 71 additions are TemporalPrimitive (10), TimeSeparatedTests (8),
+FixedTestPairings (7), FourierSolenoidal (13), SmoothSolenoidal (7),
+EulerRepresentative (3), PerturbationStep (3), TorusPeriodization (15),
+GlobalODE (3), and FiniteMeasureCompactness (2).
+
+These supply actual smooth divergence-free density, scalar primitives from the
+weak equation with its initial term, and the same-weighted-class admissible
+representative with exact initial value and every-time energy bound. The final
+implication takes a converging source subsolution sequence as an explicit input;
+constructing that sequence remains open. The exact one-step constants, genuine
+spatial periodization, global bounded-Lipschitz trajectories and finite positive
+measure extraction are also checked. No further numbered lemma is closed.
+
+Original logs and extracted/parsed axiom reports are retained in
+[`verification/2026-12-12-representative`](verification/2026-12-12-representative).
+Artifact `16606511607` has SHA-256
+`1100f616a75a4c806c9a609c87d1a9cd3c94ad376e2937b03a61fadd029fef26`.
+Compiler repairs expose actual pointwise operations, specialize quotient and
+integral APIs, provide the existing probability metrizability import, and make
+the Picard radius coercion explicit. The mathematical statements are unchanged.
+The next 532-target batch remains DRAFT.
+
+---
+
 # Checked wave, activation and averaging batch: 12 December
 
 Code commit [`af8de7b351d0870d8068b8f3b03aeb8acda5e095`](https://github.com/demmeljosef9/admissible-euler-lean/tree/af8de7b351d0870d8068b8f3b03aeb8acda5e095)

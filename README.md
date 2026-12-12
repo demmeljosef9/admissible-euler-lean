@@ -10,13 +10,13 @@ admissible weak solutions for the incompressible Euler equations**,
 bound at every nonnegative time, including zero. Its formal statement and
 proof differences have been reviewed against the supplied TeX.
 
-The current checked snapshot has **377 audited declarations**. It includes the
+The current checked snapshot has **448 audited declarations**. It includes the
 actual torus, Euclidean L² and solenoidal spaces, weak Euler/subsolution
 predicates, their integral and measure bridges, weighted deficit and convergence
 arguments, and localized differential identities. The library/Solution,
 separate Challenge and transitive axiom audit passed at
-`af8de7b351d0870d8068b8f3b03aeb8acda5e095`,
-[Mac run 48949168075](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48949168075).
+`28f9170dff729651c6ede440aa34d15ee5bb59ff`,
+[Mac run 48950277638](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48950277638).
 
 **The full existence theorem is still open.** Its Galerkin, smoothing and
 localized oscillation constructions remain necessary. The checked final-limit
@@ -25,9 +25,12 @@ implication takes a converging source subsolution sequence as an explicit input.
 Fourier approximation, periodic integration by parts, dense-test continuity and
 general representative reconstruction are checked, as are the wave expansions,
 frequency bounds, activation choice, subsolution blending and oscillatory
-averaging. The next scalar/density/representative/arithmetic/gluing and
-ODE/compactness batch requests 448 audit reports; its 71 additions remain
-DRAFT. Exact scope, hypotheses and mathematical differences are recorded below.
+averaging. The actual smooth-H density, scalar primitives and final admissible
+representative implication for a supplied converging subsolution sequence are
+now checked. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
+ODEs and finite-measure subsequences are checked too. The next actual Galerkin,
+common extraction, scalar compactness and joint gluing batch requests 532 reports;
+its 84 additions remain DRAFT. Exact scope and differences are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 
