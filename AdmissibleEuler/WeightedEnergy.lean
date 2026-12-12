@@ -33,7 +33,7 @@ def timeWeight (t : ℝ) : ℝ := Real.exp (-t)
 
 /-- The source exponential weight is integrable over the full half-line. -/
 theorem timeWeight_integrable : IntegrableOn timeWeight (Ici (0 : ℝ)) := by
-  exact integrableOn_Ici_iff_integrableOn_Ioi.mpr (integrableOn_exp_neg_Ioi 0)
+  exact Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi (integrableOn_exp_neg_Ioi 0)
 
 /-- The exponential weight has total mass one, including the initial endpoint.
 -/

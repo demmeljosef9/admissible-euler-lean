@@ -209,7 +209,9 @@ theorem moment_spatialDerivative_time_integrable {d : ℕ}
   funext i j
   apply ContinuousMap.ext
   intro x
-  rw [operatorTestField_apply, hzero t ht x]
+  have hzeroAt : spatialDerivative (φ t) x =
+      (0 : SpatialVector d →L[ℝ] SpatialVector d) := hzero t ht x
+  rw [operatorTestField_apply, hzeroAt]
   simp
 
 /-- The exact positive-defect and trace assumptions of Definition 2 imply
