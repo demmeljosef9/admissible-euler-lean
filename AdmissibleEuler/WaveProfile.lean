@@ -176,6 +176,11 @@ theorem directionalDerivative_scalarSource_twice
         (phase N k w u * phase N k w v) * χ p * Real.cos (phase N k w p) := by
   have hphase := ((phase_contDiff N k w).differentiable (by simp)) p
   have hDχ := directionalDerivative_contDiff hχ v
+  have hright : DifferentiableAt ℝ
+      (fun q ↦ phase N k w v * (χ q * Real.sin (phase N k w q))) p := by
+    simpa only [Pi.smul_apply, smul_eq_mul] using
+      ((((hχ.mul (phase_contDiff N k w).sin).const_smul
+        (phase N k w v)).differentiable (by simp)) p)
   have hfirst : directionalDerivative v (scalarSource χ N k w) =
       fun q ↦ directionalDerivative v χ q * Real.cos (phase N k w q) -
         phase N k w v * (χ q * Real.sin (phase N k w q)) := by
@@ -184,8 +189,7 @@ theorem directionalDerivative_scalarSource_twice
     ring
   rw [hfirst, directionalDerivative_sub
     (((hDχ.mul (phase_contDiff N k w).cos).differentiable (by simp)) p)
-    ((((hχ.mul (phase_contDiff N k w).sin).const_smul (phase N k w v)).differentiable
-      (by simp)) p),
+    hright,
     directionalDerivative_mul ((hDχ.differentiable (by simp)) p) hphase.cos,
     directionalDerivative_const_mul
       (((hχ.mul (phase_contDiff N k w).sin).differentiable (by simp)) p),

@@ -75,7 +75,9 @@ theorem velocityMoment_convexBlend {d : ℕ} (u w : VelocityL2 d) (θ : ℝ) :
     _ = (1 - θ) * (∫ x in s, u x i * u x j ∂torusVolume d) +
         θ * (∫ x in s, w x i * w x j ∂torusVolume d) -
         (θ * (1 - θ)) * (∫ x in s, (u - w) x i * (u - w) x j ∂torusVolume d) := by
-      rw [integral_sub (hu.add hw) hd, integral_add hu hw,
+      have hIntegralSub := integral_sub (hu.add hw) hd
+      simp only [Pi.add_apply] at hIntegralSub
+      rw [hIntegralSub, integral_add hu hw,
         integral_const_mul, integral_const_mul, integral_const_mul]
 
 /-- The exact signed-measure Reynolds-defect identity in Lemma 3. -/
@@ -168,8 +170,9 @@ theorem signedMeasurePairing_smul_measure {d : ℕ}
 theorem matrixMeasurePairing_smul_measure {d : ℕ}
     (V : MatrixSignedMeasure d) (c : ℝ) (A : MatrixTestField d) :
     matrixMeasurePairing (c • V) A = c * matrixMeasurePairing V A := by
-  simp only [matrixMeasurePairing, Pi.smul_apply,
-    signedMeasurePairing_smul_measure, Finset.mul_sum]
+  change (∑ i : Fin d, ∑ j : Fin d, signedMeasurePairing (c • V i j) (A i j)) =
+    c * ∑ i : Fin d, ∑ j : Fin d, signedMeasurePairing (V i j) (A i j)
+  simp only [signedMeasurePairing_smul_measure, Finset.mul_sum]
 
 /-- Scalar continuous-test weak measurability is preserved by the actual
 convex blend; no norm measurability of the measure-valued path is assumed.

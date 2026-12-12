@@ -72,7 +72,7 @@ theorem exists_positive_time_with_small_prefix (f : ℝ → ℝ)
       (tendsto_setIntegral_of_monotone
         (fun b : ℝ => (measurableSet_Icc : MeasurableSet (Icc (0 : ℝ) b))) hmono hfi)
   have hevent : ∀ᶠ b : ℝ in atTop, D / 8 < F b :=
-    hlim.eventually (gt_mem_nhds (show D / 8 < D by linarith))
+    hlim.eventually (lt_mem_nhds (show D / 8 < D by linarith))
   obtain ⟨B, hB, hFB⟩ := ((eventually_ge_atTop (0 : ℝ)).and hevent).exists
   have hF0 : F 0 = 0 := by simp [F]
   have hcont : ContinuousOn F (Icc (0 : ℝ) B) :=
@@ -103,10 +103,12 @@ theorem exists_positive_time_with_small_prefix (f : ℝ → ℝ)
   refine ⟨a, ha.1, hfa, ?_⟩
   have hprefixle : (∫ t in Icc (0 : ℝ) a, f t) ≤
       ∫ t in Icc (0 : ℝ) b, f t := by
+    have hsubset : Icc (0 : ℝ) a ⊆ Icc (0 : ℝ) b := by
+      intro t ht
+      exact ⟨ht.1, ht.2.trans ha.2⟩
     have hrestrict : (volume : Measure ℝ).restrict (Icc (0 : ℝ) a) ≤
         volume.restrict (Icc (0 : ℝ) b) :=
-      Measure.restrict_mono
-        (fun t (ht : t ∈ Icc (0 : ℝ) a) => ⟨ht.1, ht.2.trans ha.2⟩) le_rfl
+      Measure.restrict_mono hsubset le_rfl
     apply integral_mono_measure hrestrict
     · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
       exact hnonneg t ht.1
@@ -151,8 +153,9 @@ theorem exists_compact_interval_integral_gt (f : ℝ → ℝ) {a r : ℝ}
   have hnear : ∀ᶠ b : ℝ in nhdsWithin a (Ioi a),
       r < ∫ t in Ioi b, f t :=
     (hf.continuousWithinAt_Ici_primitive_Ioi.mono Ioi_subset_Ici_self).eventually
-      (gt_mem_nhds hmass)
-  obtain ⟨b, hb, hbmass⟩ := (self_mem_nhdsWithin.and hnear).exists
+      (lt_mem_nhds hmass)
+  have hright : ∀ᶠ b : ℝ in nhdsWithin a (Ioi a), a < b := self_mem_nhdsWithin
+  obtain ⟨b, hb, hbmass⟩ := (hright.and hnear).exists
   have hfi : IntegrableOn f (Ici b) :=
     hf.mono_set (fun t (ht : t ∈ Ici b) => hb.trans_le ht)
   have hUnion : (⋃ c : ℝ, Icc b c) = Ici b := by
@@ -174,7 +177,7 @@ theorem exists_compact_interval_integral_gt (f : ℝ → ℝ) {a r : ℝ}
       (tendsto_setIntegral_of_monotone
         (fun c : ℝ => (measurableSet_Icc : MeasurableSet (Icc b c))) hmono hfi')
   have hlarge : ∀ᶠ c : ℝ in atTop, r < ∫ t in Icc b c, f t :=
-    hlim.eventually (gt_mem_nhds hbmass)
+    hlim.eventually (lt_mem_nhds hbmass)
   obtain ⟨c, hc, hcmass⟩ := ((eventually_ge_atTop (b + 1)).and hlarge).exists
   exact ⟨b, c, hb, by linarith, hcmass⟩
 
