@@ -49,7 +49,7 @@ theorem spatialDerivative_norm_sq_apply {d : ℕ} (v : Torus d → SpatialVector
   unfold spatialDerivative
   rw [hd.fderiv]
   simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
-    torusProjection_representative, innerSL_apply, smul_eq_mul]
+    torusProjection_representative, innerSL_apply_apply, smul_eq_mul]
 
 /-- The derivative of the actual pointwise Euclidean pairing. -/
 theorem spatialDerivative_inner_apply {d : ℕ} (v g : Torus d → SpatialVector d)

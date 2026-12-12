@@ -63,6 +63,12 @@ Their mathematical differences and unsupplied construction inputs are explicit
 in correspondence E42–E48/G20. Source/API review is not compilation.
 Further work in progress is not included in these counts.
 
+Run `48950661373` at `06b5fd152d0eb81cecd1eb5c5d873772d9e3a8ab`
+completed normally with compiler errors. EnergyConservingODE and GalerkinSpaces
+compiled; targeted API/elaboration repairs in ScalarCompactness,
+SpatialAdvection, MatrixMeasurePolarization and SpaceTimePeriodization are
+being rechecked with the same statements and 532 audit targets.
+
 ## Runner recovery
 
 The reported Abandoned job was run `48902007225`, job `150395166787`, at

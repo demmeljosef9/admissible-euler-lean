@@ -143,15 +143,18 @@ theorem matrixMeasure_polarization
         (matrixQuadraticFiniteMeasure V hV (Pi.single j 1) : Measure X).toSignedMeasure) := by
   simp only [matrixQuadraticFiniteMeasure_toSignedMeasure]
   ext s hs
-  change V i j s = (1 / 2 : ℝ) *
+  let A : Matrix (Fin d) (Fin d) ℝ := fun k l => V k l s
+  change A i j = (1 / 2 : ℝ) *
     (matrixQuadraticSignedMeasure V (Pi.single i 1 + Pi.single j 1) s -
       matrixQuadraticSignedMeasure V (Pi.single i 1) s -
       matrixQuadraticSignedMeasure V (Pi.single j 1) s)
-  rw [matrixQuadraticSignedMeasure_apply, matrixQuadraticSignedMeasure_apply,
-    matrixQuadraticSignedMeasure_apply]
+  have hquad (a : Fin d → ℝ) :
+      matrixQuadraticSignedMeasure V a s = dotProduct a (Matrix.mulVec A a) :=
+    matrixQuadraticSignedMeasure_apply V a s
+  rw [hquad, hquad, hquad]
   rw [Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add]
   simp only [single_dotProduct, one_mul, Matrix.mulVec, dotProduct_single, mul_one]
-  have hsym : V j i s = V i j s := by
+  have hsym : A j i = A i j := by
     simpa only [star_trivial] using (hV s hs).isHermitian.apply i j
   rw [hsym]
   ring
@@ -183,12 +186,18 @@ theorem matrixQuadraticFiniteMeasure_pair_mass_le_trace
     ((matrixQuadraticFiniteMeasure V hV
       (Pi.single i 1 + Pi.single j 1)).mass : ℝ) ≤
         4 * ∑ k : Fin d, V k k Set.univ := by
+  let A : Matrix (Fin d) (Fin d) ℝ := fun k l => V k l Set.univ
   change (matrixQuadraticFiniteMeasure V hV
-    (Pi.single i 1 + Pi.single j 1) : Measure X).real Set.univ ≤ _
-  rw [matrixQuadraticFiniteMeasure_real_apply V hV _ MeasurableSet.univ,
-    Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add]
+    (Pi.single i 1 + Pi.single j 1) : Measure X).real Set.univ ≤
+      4 * ∑ k : Fin d, A k k
+  have hquad : (matrixQuadraticFiniteMeasure V hV
+      (Pi.single i 1 + Pi.single j 1) : Measure X).real Set.univ =
+      dotProduct (Pi.single i 1 + Pi.single j 1)
+        (Matrix.mulVec A (Pi.single i 1 + Pi.single j 1)) :=
+    matrixQuadraticFiniteMeasure_real_apply V hV _ MeasurableSet.univ
+  rw [hquad, Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add]
   simp only [single_dotProduct, one_mul, Matrix.mulVec, dotProduct_single, mul_one]
-  have hEntry (k l : Fin d) : V k l Set.univ ≤ ∑ r : Fin d, V r r Set.univ :=
+  have hEntry (k l : Fin d) : A k l ≤ ∑ r : Fin d, A r r :=
     (le_abs_self _).trans
       (posSemidef_entry_abs_le_trace (hV Set.univ MeasurableSet.univ) k l)
   linarith [hEntry i i, hEntry i j, hEntry j i, hEntry j j]
@@ -209,15 +218,21 @@ theorem exists_subsequence_pairDirection_of_compact
       ∃ φ : ℕ → ℕ, StrictMono φ ∧
         Tendsto (fun n => matrixQuadraticFiniteMeasure (V (φ n)) (hV (φ n))
           (Pi.single i 1 + Pi.single j 1)) atTop (𝓝 ν) := by
-  apply exists_subsequence_tendsto_finiteMeasure
-    (fun n => matrixQuadraticFiniteMeasure (V n) (hV n)
-      (Pi.single i 1 + Pi.single j 1)) (4 * C)
-  · intro n
+  let μ : ℕ → FiniteMeasure X := fun n =>
+    matrixQuadraticFiniteMeasure (V n) (hV n) (Pi.single i 1 + Pi.single j 1)
+  have hMass : ∀ n, (μ n).mass ≤ 4 * C := by
+    intro n
     have hreal : ((matrixQuadraticFiniteMeasure (V n) (hV n)
         (Pi.single i 1 + Pi.single j 1)).mass : ℝ) ≤ 4 * (C : ℝ) :=
       (matrixQuadraticFiniteMeasure_pair_mass_le_trace (V n) (hV n) i j).trans
         (mul_le_mul_of_nonneg_left (hTrace n) (by norm_num))
     exact_mod_cast hreal
-  · exact IsTightMeasureSet.of_compactSpace
+  have hTight : IsTightMeasureSet (range (fun n => (μ n : Measure X))) :=
+    IsTightMeasureSet.of_compactSpace
+  obtain ⟨ν, hν, φ, hφ, hlim⟩ :=
+    exists_subsequence_tendsto_finiteMeasure μ (4 * C) hMass hTight
+  refine ⟨ν, hν, φ, hφ, ?_⟩
+  change Tendsto (μ ∘ φ) atTop (𝓝 ν)
+  exact hlim
 
 end AdmissibleEuler

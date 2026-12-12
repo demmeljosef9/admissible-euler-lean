@@ -42,7 +42,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 theorem slice_hasCompactSupport {f : LocalizedStress.SpaceTime d → F}
     (hs : HasCompactSupport f) (t : ℝ) :
     HasCompactSupport (fun x : SpatialVector d ↦ f (t, x)) := by
-  have he : IsClosedEmbedding (fun x : SpatialVector d ↦ (t, x)) := by
+  have he : Topology.IsClosedEmbedding (fun x : SpatialVector d ↦ (t, x)) := by
     refine ⟨isEmbedding_prodMkRight t, ?_⟩
     have hr : Set.range (Prod.mk t : SpatialVector d → LocalizedStress.SpaceTime d) =
         {t} ×ˢ Set.univ := by simp [Set.singleton_prod]
@@ -57,6 +57,7 @@ theorem translated_support_locallyFinite {f : LocalizedStress.SpaceTime d → F}
     LocallyFinite (fun n : Fin d → ℤ ↦ Function.support
       (fun p : LocalizedStress.SpaceTime d ↦
         f (p + ((0 : ℝ), TorusPeriodization.integerShift d n)))) := by
+  classical
   let K : Set (SpatialVector d) := Prod.snd '' tsupport f
   have hK : IsCompact K := hs.isCompact.image continuous_snd
   let g : SpatialVector d → ℝ := fun x ↦ if x ∈ K then 1 else 0
@@ -153,7 +154,7 @@ theorem periodize_tsupport_subset {f : LocalizedStress.SpaceTime d → F}
   apply hp
   change ∑ᶠ n : Fin d → ℤ,
     f ((p.1, torusRepresentative p.2) + ((0 : ℝ), TorusPeriodization.integerShift d n)) = 0
-  apply finsum_eq_zero
+  apply finsum_eq_zero_of_forall_eq_zero
   intro n
   by_contra hn
   apply hpimage
@@ -307,9 +308,11 @@ theorem spatialDivergence_periodize
   have heq : periodize f t = TorusPeriodization.periodize (fun x ↦ f (t, x)) := by
     funext z
     exact periodize_eq_slice f t z
+  have hslice : Differentiable ℝ (fun x : SpatialVector d ↦ f (t, x)) := by
+    simpa only [Function.comp_def, id_eq] using
+      ((hf.comp (contDiff_const.prodMk contDiff_id)).differentiable (by simp))
   rw [heq, periodize_eq_slice, TorusPeriodization.spatialDivergence_periodize
-    ((hf.comp (contDiff_const.prodMk contDiff_id)).differentiable (by simp))
-    (slice_hasCompactSupport hs t)]
+    hslice (slice_hasCompactSupport hs t)]
   apply congrArg (fun g : SpatialVector d → ℝ ↦ TorusPeriodization.periodize g y)
   funext x
   exact (LocalizedStress.spatialDivergence_eq_slice
@@ -396,7 +399,7 @@ theorem integral_norm_sq_periodize_eq_fundamentalCube
   have hc : Continuous (periodize f t) :=
     (periodize_continuous hf hs).comp (continuous_const.prodMk continuous_id)
   have hi : Integrable (fun y : Torus d ↦ ‖periodize f t y‖ ^ 2) (torusVolume d) := by
-    simpa only [integrableOn_univ] using
+    simpa only [integrableOn_univ, Pi.pow_def] using
       (hc.norm.pow 2).continuousOn.integrableOn_compact (μ := torusVolume d) isCompact_univ
   calc
     _ = ∫ x in fundamentalCube d,
@@ -409,7 +412,7 @@ theorem integral_norm_sq_periodize_eq_fundamentalCube
         intro i
         have hi := hx i (Set.mem_univ i)
         change 0 ≤ x i ∧ x i < 0 + 1
-        simpa only [zero_add] using hi
+        simpa only [Set.mem_Ico, zero_add] using hi
       simpa only [torusCoordinateProjection_eq] using
         congrArg (fun v : F ↦ ‖v‖ ^ 2)
           (periodize_projection_eq_of_support_in_chart hchart hxchart t)

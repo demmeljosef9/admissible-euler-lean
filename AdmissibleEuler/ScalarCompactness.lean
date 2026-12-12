@@ -28,7 +28,7 @@ noncomputable section
 namespace AdmissibleEuler.WeakPath
 
 open Set Filter Metric
-open scoped Topology
+open scoped Topology NNReal
 
 variable {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
 
@@ -40,6 +40,10 @@ theorem isCompact_closure_range_of_equicontinuous_bounded
     (hBound : ∀ x : X, ∃ B : ℝ, ∀ n : ℕ, ‖f n x‖ ≤ B) :
     IsCompact (closure (range f)) := by
   classical
+  letI : T2Space (UniformOnFun X ℝ {K : Set X | IsCompact K}) :=
+    UniformOnFun.t2Space_of_covering
+      (eq_univ_iff_forall.mpr fun x =>
+        mem_sUnion_of_mem (mem_singleton x) isCompact_singleton)
   let index : range f → ℕ := fun g => Classical.choose g.property
   have hindex (g : range f) : f (index g) = g.val := Classical.choose_spec g.property
   have hRange : Equicontinuous (fun g : range f => (g.val : X → ℝ)) := by
