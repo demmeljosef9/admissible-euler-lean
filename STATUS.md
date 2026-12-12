@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 11 December 2026, 23:55 UTC / 12 December, 00:55 Berlin.
+Updated: 12 December 2026, 07:00 UTC / 08:00 Berlin.
 
 ## Verified checkpoint
 
@@ -27,40 +27,41 @@ occurred.
 
 ## Integrated candidate and runner
 
-The current root imports and audit request contain **287 targets**. The 194
-additions beyond the fully audited checkpoint remain DRAFT as a package. They
-include actual weak Euler/subsolution definitions, derived time integrability,
-positive signed-matrix-measure bounds, the weighted Hilbert space, zero-deficit
-Euler, conditional geometric iteration, local convergence, preserved a.e.
-constraints and the actual distributional Euler limit. Localized potential
-and stress modules derive the genuine differential identities used in Lemma 4.
+The root imports and audit request contain **287 targets**. The 194 additions
+beyond the fully audited checkpoint remain DRAFT as a package. They include
+actual weak Euler/subsolution definitions, derived time integrability, signed
+matrix-measure bounds, the weighted Hilbert space, conditional iteration,
+local convergence, a.e. limit constraints and the actual distributional Euler
+limit. Localized potential/stress modules address Lemma 4's differential
+identities.
 
-The last completed attempt,
-[run 48894167228](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48894167228)
-at `a8f1c5e5a1a2f07d7f97509dd76c5bbde6e78776`, reached Lean at 23:02 UTC.
-It compiled TensorContraction, TorusIntegration, TestSupport and LpOperator.
-Earlier attempts also compiled WeakPath, SolenoidalTopology and MeasurePairing.
-The operator-instance diagnostic now succeeds. Four modules still had proof
-elaboration/API errors: QuadraticForm, LocalizedPotential,
-MeasureDensityPairing and MeasurePositivity. Focused repairs, including a
-corresponding LocalizedStress normalization, are committed; none adds a
-mathematical premise.
+The previously queued
+[run 48902007225](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48902007225),
+job `150395166787` at `ea4e978ecd0e68249c1360083a0cbfa8bfc40821`, eventually
+started at 00:31 UTC on 12 December. **LocalizedPotential,
+MeasureDensityPairing and MeasurePositivity compiled.** Earlier runs also
+compiled WeakPath, SolenoidalTopology, MeasurePairing, TensorContraction,
+TorusIntegration, TestSupport and LpOperator.
 
-The most recently observed job for
-[run 48900624923](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48900624923)
-was queued without assigned steps at 23:55 UTC. GitHub has assigned no newer
-job in this repository since the completed 23:02 UTC attempt. This establishes
-a job-assignment blocker, not its cause. The runner terminal status has been
-requested from the author. This is not compiler evidence.
-All Lean/Lake execution remains on the authorized Mac Actions runner. Local
-source/manuscript checks pass. Recheck the current branch head and its run
-before resuming; a newer preservation commit may supersede that queued run.
+Two modules still failed: QuadraticForm exhausted 800000 elaboration
+heartbeats, and LocalizedStress lacked the scoped matrix norm and had three
+proof-expression typing issues. The next repair uses a simpler scalar
+continuity/measurability composition without increasing the heartbeat budget,
+and explicitly selects the existing elementwise matrix norm for coordinate
+calculus. Public theorem statements and source constants are preserved.
 
-Static review also found and repaired a square-root inequality elaboration
-issue in GeometricIteration. Its statement and exact source constants are
-unchanged. The concrete pinned-API plan for smooth-solenoidal density and
-the complete Galerkin/measure extraction is now recorded in PLAN.md; proposed
-replacement arguments are explicitly distinguished from implemented proofs.
+The listener reported **Abandoned** after the local worker finished at
+00:54 UTC. GitHub had already marked the job failed by 00:41 UTC, and the
+later artifact upload was rejected because the job was completed. The exact
+runner source identifies Abandoned with renewal ending before worker
+completion; these records do not establish the underlying cause. Recovered
+logs and a checksummed record are in
+`docs/verification/2026-12-12-recovery`.
+
+A fresh build of the repaired commit is the next execution step. Check the
+current branch head's run before resuming; the preceding abandoned run is
+not a successful build or axiom audit. All Lean/Lake execution stays on the
+Mac Actions runner. Local manuscript/source checks pass.
 
 ## Preserved candidates outside the root build
 

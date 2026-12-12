@@ -5,6 +5,7 @@ public import AdmissibleEuler.MatrixPerturbation
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # The time-dependent stress cancellation in Lemma 4
@@ -30,7 +31,7 @@ noncomputable section
 namespace AdmissibleEuler.LocalizedStress
 
 open LocalizedPotential
-open scoped BigOperators ContDiff
+open scoped BigOperators ContDiff Matrix.Norms.Elementwise
 
 abbrev SpaceTime (d : ℕ) := ℝ × SpatialVector d
 
@@ -203,10 +204,12 @@ theorem symmetricTensor_contDiff (a : SpatialVector d)
   intro i
   apply contDiff_pi.mpr
   intro j
-  exact (((EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ).contDiff.comp hQ)
-    .const_smul (a i)).add
-      (((EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).contDiff.comp hQ)
-        .const_smul (a j))
+  have hi : ContDiff ℝ ∞ (fun p ↦ Q p i) :=
+    (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).contDiff.comp hQ
+  have hj : ContDiff ℝ ∞ (fun p ↦ Q p j) :=
+    (EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ).contDiff.comp hQ
+  change ContDiff ℝ ∞ (fun p ↦ a i * Q p j + a j * Q p i)
+  exact (hj.const_smul (a i)).add (hi.const_smul (a j))
 
 /-- The actual product-rule identity
 `div(a⊗Q + Q⊗a) = (a·∇)Q + (div Q)a` for a constant vector `a`. -/
@@ -219,10 +222,14 @@ theorem matrixDivergence_symmetricTensor (a : SpatialVector d)
   have hentry (j : Fin d) : HasFDerivAt (fun q ↦ symmetricTensor a (Q q) i j)
       (a i • ((EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ).comp (fderiv ℝ Q p)) +
         a j • ((EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).comp (fderiv ℝ Q p))) p := by
-    exact (((EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ).hasFDerivAt.comp p hd)
-      .const_smul (a i)).add
-        (((EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).hasFDerivAt.comp p hd)
-          .const_smul (a j))
+    have hi : HasFDerivAt (fun q ↦ Q q i)
+        ((EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).comp (fderiv ℝ Q p)) p :=
+      (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).hasFDerivAt.comp p hd
+    have hj : HasFDerivAt (fun q ↦ Q q j)
+        ((EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ).comp (fderiv ℝ Q p)) p :=
+      (EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ).hasFDerivAt.comp p hd
+    change HasFDerivAt (fun q ↦ a i * Q q j + a j * Q q i) _ p
+    exact (hj.const_smul (a i)).add (hi.const_smul (a j))
   have hsum : (∑ j : Fin d, a j *
       (directionalDerivative ((0 : ℝ), EuclideanSpace.single j (1 : ℝ)) Q p) i) =
         (directionalDerivative ((0 : ℝ), a) Q p) i := by
@@ -272,12 +279,16 @@ theorem matrixDivergence_sub
           (fun q ↦ B q i j) p) := by
       apply Finset.sum_congr rfl
       intro j _
+      have hAij : ContDiff ℝ ∞ (fun q ↦ A q i j) :=
+        contDiff_pi.mp (contDiff_pi.mp hA i) j
+      have hBij : ContDiff ℝ ∞ (fun q ↦ B q i j) :=
+        contDiff_pi.mp (contDiff_pi.mp hB i) j
       unfold directionalDerivative
       rw [fderiv_fun_sub
-        (((contDiff_pi.mp (contDiff_pi.mp hA i) j).differentiable (by simp)) p)
-        (((contDiff_pi.mp (contDiff_pi.mp hB i) j).differentiable (by simp)) p)]
+        ((hAij.differentiable (by simp)) p)
+        ((hBij.differentiable (by simp)) p)]
       rfl
-    _ = _ := Finset.sum_sub_distrib
+    _ = _ := by rw [Finset.sum_sub_distrib]
 
 /-- The exact symmetric stress `2 [w⊗z - k⊗D_wQ]_sym` from the paper. -/
 def stress (w k : SpatialVector d) (Q : SpaceTime d → SpatialVector d)

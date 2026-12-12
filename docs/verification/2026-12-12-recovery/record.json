@@ -1,0 +1,19 @@
+{
+  "commit": "ea4e978ecd0e68249c1360083a0cbfa8bfc40821",
+  "run_id": 48902007225,
+  "job_id": 150395166787,
+  "result": "incomplete: compiler errors and abandoned runner job",
+  "compiled_modules": [
+    "AdmissibleEuler.LocalizedPotential",
+    "AdmissibleEuler.MeasureDensityPairing",
+    "AdmissibleEuler.MeasurePositivity"
+  ],
+  "failing_modules": [
+    "AdmissibleEuler.LocalizedStress",
+    "AdmissibleEuler.QuadraticForm"
+  ],
+  "complete_build": false,
+  "axiom_audit_completed": false,
+  "log_sha256": "0389dbb1137dea86d7b4cc6656d92944a11083059e515986d7df9339c9a24571",
+  "log_bytes": 40570
+}

@@ -1,4 +1,4 @@
-version: "v0.12"
+version: "v0.13"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -90,7 +90,10 @@ fidelity:
     and every PDE construction, remain open. The new candidate derives compact
     norm bounds and strong measurability from weak continuity, proves actual
     velocity-space separability and weak-topology equivalence, and supplies
-    quadratic time-integral bounds and genuine signed-measure test pairings. See docs/TEX_LEAN_CORRESPONDENCE.md.
+    quadratic time-integral bounds and genuine signed-measure test pairings.
+    Matrix-valued smoothness in the localized stress calculus uses the existing
+    elementwise nested-Pi norm; no operator-norm identification is asserted.
+    See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
   status: "AI-reviewed source correspondence; 93-declaration continuation compiled and axiom-audited"
   reviewers: []

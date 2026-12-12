@@ -1,4 +1,49 @@
-# Current compiler recovery
+# Recovery from the abandoned Mac job: 12 December
+
+Run [48902007225](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48902007225),
+job `150395166787`, checked code commit
+`ea4e978ecd0e68249c1360083a0cbfa8bfc40821`. It started at 00:31:25 UTC
+(01:31:25 Berlin). The exact toolchain, manuscript check and dependency
+preparation passed. LocalizedPotential, MeasureDensityPairing and
+MeasurePositivity compiled successfully. The complete library build failed:
+
+- QuadraticForm's measurability proof exhausted its 800000-heartbeat limit.
+- LocalizedStress needed the existing scoped elementwise matrix norm and
+  focused derivative/sum expression repairs.
+
+The next source revision replaces the expensive measurability elaboration
+with composition of a continuous scalar function of `(time, velocity)` and
+the given measurable path. It removes the heartbeat override. Matrix
+smoothness uses the existing nested-Pi norm; no operator-norm equality is
+asserted. These repairs await fresh compiler feedback.
+
+The GitHub run was already terminal at 00:41:26 UTC. Local logs continued to
+00:54:41 UTC, ending with cancellation and an artifact rejection saying the
+job was completed. The author's terminal reported Abandoned at 00:54:45 UTC.
+In the exact
+[runner v2.338.2 dispatcher](https://github.com/actions/runner/blob/v2.338.2/src/Runner.Listener/JobDispatcher.cs),
+Abandoned is selected when job renewal ends before the worker. The listener
+then cancels the worker and prints the final status after handling its exit.
+This distinguishes the runner's job-ownership problem from the independent
+Lean errors; it does not identify Mac sleep, connectivity or resource pressure
+as the actual cause.
+
+The next workflow creates a temporary macOS idle-sleep assertion tied to the
+verified Runner.Worker parent PID. It releases when that worker exits and
+changes no persistent power setting. This is a precaution during the requested
+compilation, not a diagnosis of the abandoned job. Both output streams are
+redirected so the background assertion does not hold a step's pipes open.
+The behavior of `caffeinate -i -w` is specified in Apple's
+[manual](https://github.com/apple-oss-distributions/PowerManagement/blob/d415e45501842834a280930c3eed9186544a67f0/caffeinate/caffeinate.8).
+
+The recovered decoded job log and its byte-count/SHA-256 record are preserved
+in [`verification/2026-12-12-recovery`](verification/2026-12-12-recovery).
+The separate Challenge and axiom-audit steps did not run. The latest complete
+audited checkpoint remains the 93-target snapshot below.
+
+---
+
+# Earlier compiler recovery: 11 December
 
 Run [48894167228](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48894167228),
 job 150368227355 at `a8f1c5e5a1a2f07d7f97509dd76c5bbde6e78776`, reached Lean
@@ -23,7 +68,7 @@ build succeeds.
 
 ---
 
-# Current integration under verification
+# Earlier integration attempts
 
 The candidate now requests 287 axiom reports. The latest complete audit remains
 the 93-target snapshot below. Runs 48888643196, 48889285978 and 48889838596

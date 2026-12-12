@@ -32,6 +32,19 @@ jobs:
       GIT_HTTP_LOW_SPEED_LIMIT: '1'
       GIT_HTTP_LOW_SPEED_TIME: '60'
     steps:
+      - name: Keep the Mac awake during this job
+        shell: bash
+        run: |
+          set -euo pipefail
+          admissible_worker_pid="$PPID"
+          admissible_worker_command="$(ps -p "$admissible_worker_pid" -o comm=)"
+          case "$admissible_worker_command" in
+            *Runner.Worker*) ;;
+            *) echo 'Skipping the temporary sleep assertion: shell parent is not Runner.Worker.'; exit 0 ;;
+          esac
+          # This assertion ends with the job worker; it changes no power settings.
+          /usr/bin/caffeinate -i -w "$admissible_worker_pid" </dev/null >/dev/null 2>&1 &
+          echo 'Temporary idle-sleep assertion started for this job.'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
