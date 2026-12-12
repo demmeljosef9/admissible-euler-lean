@@ -276,8 +276,10 @@ theorem ambientEulerResidual_weighted_continuous {d : ℕ} (u₀ : VelocityL2 d)
     rw [integral_Ici_eq_Icc_of_upper_cutoff _ hT (fun t ht => by
       apply integral_eq_zero_of_ae
       filter_upwards with x
-      rw [hzeroT t ((le_max_left Tt Tx).trans ht) x,
-        hzeroX t ((le_max_right Tt Tx).trans ht) x]
+      have hxzero : spatialDerivative (φ t) x =
+          (0 : SpatialVector d →L[ℝ] SpatialVector d) :=
+        hzeroX t ((le_max_right Tt Tx).trans ht) x
+      rw [hzeroT t ((le_max_left Tt Tx).trans ht) x, hxzero]
       simp)]
     congr 1
     rw [← integral_add
