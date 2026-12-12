@@ -99,7 +99,14 @@ theorem spatialDerivative_torusFourierMode_single {d : ℕ} (k : TorusFrequency 
       (2 * (Real.pi : ℂ) * Complex.I) * UnitAddTorus.mFourier k y * (k i : ℂ) := by
   classical
   rw [spatialDerivative_torusFourierMode_apply]
-  simp [PiLp.single_apply]
+  have hsum : (∑ j : Fin d, (k j : ℂ) *
+      ((EuclideanSpace.single i (1 : ℝ)) j : ℂ)) = (k i : ℂ) := by
+    rw [Finset.sum_eq_single i]
+    · simp [PiLp.single_apply]
+    · intro j _hj hji
+      simp [PiLp.single_apply, hji]
+    · simp
+  rw [hsum]
 
 /-- Applying a continuous real-linear map commutes with the derivative of
 an actual smooth torus lift. This also covers real and imaginary parts. -/
@@ -153,15 +160,17 @@ theorem integral_spatialDerivative_complex_eq_zero_of_solenoidal {d : ℕ}
   have htests := (mem_solenoidalSubspace_iff u).mp hu
   apply Complex.ext
   · change (∫ y : Torus d, spatialDerivative f y (u y) ∂torusVolume d).re = 0
-    rw [← integral_re hint]
     calc
+      _ = ∫ y : Torus d, (spatialDerivative f y (u y)).re ∂torusVolume d := by
+        simpa only [RCLike.re_eq_complex_re] using (integral_re hint).symm
       _ = ∫ y : Torus d, spatialDerivative (fun x => (f x).re) y (u y)
           ∂torusVolume d :=
         integral_congr_ae (Eventually.of_forall fun y => (hRe y).symm)
       _ = 0 := htests _ hre
   · change (∫ y : Torus d, spatialDerivative f y (u y) ∂torusVolume d).im = 0
-    rw [← integral_im hint]
     calc
+      _ = ∫ y : Torus d, (spatialDerivative f y (u y)).im ∂torusVolume d := by
+        simpa only [RCLike.im_eq_complex_im] using (integral_im hint).symm
       _ = ∫ y : Torus d, spatialDerivative (fun x => (f x).im) y (u y)
           ∂torusVolume d :=
         integral_congr_ae (Eventually.of_forall fun y => (hIm y).symm)
@@ -293,8 +302,14 @@ theorem velocityFourierPolynomial_divergence_free_of_transverse {d : ℕ}
       funext x
       exact velocityFourierPolynomial_component s c x i
     rw [heq]
-    rw [spatialDerivative_comp_continuousLinearMap Complex.reCLM _
-      (torusFourierPolynomial_contDiff_lift s (c i))]
+    have hreal : spatialDerivative (fun x : Torus d =>
+        (torusFourierPolynomial s (c i) x).re) y (EuclideanSpace.single i (1 : ℝ)) =
+        (spatialDerivative (torusFourierPolynomial s (c i)) y
+          (EuclideanSpace.single i (1 : ℝ))).re :=
+      spatialDerivative_comp_continuousLinearMap Complex.reCLM
+        (torusFourierPolynomial s (c i))
+        (torusFourierPolynomial_contDiff_lift s (c i)) y (EuclideanSpace.single i (1 : ℝ))
+    rw [hreal]
     rw [spatialDerivative_torusFourierPolynomial_apply]
     simp only [spatialDerivative_torusFourierMode_single]
   have hcomplex :

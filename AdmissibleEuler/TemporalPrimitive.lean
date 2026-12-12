@@ -54,6 +54,7 @@ theorem primitive_continuousOn_Ici (f₀ : ℝ) {h : ℝ → ℝ}
     (hh : ∀ T : ℝ, 0 ≤ T → IntervalIntegrable h volume 0 T) :
     ContinuousOn (primitive f₀ h) (Ici (0 : ℝ)) := by
   intro t ht
+  change 0 ≤ t at ht
   have hT : 0 ≤ t + 1 := by linarith
   have hc : ContinuousOn (primitive f₀ h) (Icc (0 : ℝ) (t + 1)) := by
     simpa only [uIcc_of_le hT] using
@@ -70,6 +71,7 @@ theorem locallyIntegrableOn_Ioi_of_intervalIntegrable {f : ℝ → ℝ}
     (hf : ∀ T : ℝ, 0 ≤ T → IntervalIntegrable f volume 0 T) :
     LocallyIntegrableOn f (Ioi (0 : ℝ)) := by
   intro t ht
+  change 0 < t at ht
   have hT : 0 ≤ t + 1 := by linarith
   refine ⟨Icc (0 : ℝ) (t + 1),
     mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds ht (lt_add_one t)), ?_⟩
@@ -214,14 +216,13 @@ theorem ae_eq_primitive_of_halfLineWeak {f h : ℝ → ℝ} (f₀ : ℝ)
   have hP : ContinuousOn (primitive f₀ h) (Ici (0 : ℝ)) :=
     primitive_continuousOn_Ici f₀ hh
   have hPI : ∀ T : ℝ, 0 ≤ T → IntervalIntegrable (primitive f₀ h) volume 0 T :=
-    fun T hT => (primitive_absolutelyContinuousOnInterval f₀ (hh T hT)).
-      continuousOn.intervalIntegrable
+    fun T hT =>
+      (primitive_absolutelyContinuousOnInterval f₀ (hh T hT)).continuousOn.intervalIntegrable
   have hloc : LocallyIntegrableOn (fun t => f t - primitive f₀ h t) (Ioi (0 : ℝ)) :=
     (locallyIntegrableOn_Ioi_of_intervalIntegrable hf).sub
       ((hP.mono Ioi_subset_Ici_self).locallyIntegrableOn measurableSet_Ioi)
   have hzero : ∀ᵐ t ∂volume, t ∈ Ioi (0 : ℝ) → f t - primitive f₀ h t = 0 := by
-    apply (isOpen_Ioi : IsOpen (Ioi (0 : ℝ))).
-      ae_eq_zero_of_integral_contDiff_smul_eq_zero hloc
+    apply (isOpen_Ioi : IsOpen (Ioi (0 : ℝ))).ae_eq_zero_of_integral_contDiff_smul_eq_zero hloc
     intro η hη hηsupport hηsubset
     obtain ⟨ψ, hψ, hcut, hder⟩ := exists_smooth_upperCutoff_antiderivative hη hηsupport
     have hfw := hweak ψ hψ hcut

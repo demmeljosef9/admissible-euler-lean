@@ -43,7 +43,7 @@ theorem exists_solution_Ioo_of_bounded_lipschitz
       (⟨0, hzero⟩ : Icc (-T) T) x₀ A 0 M K := by
     refine ⟨fun _ _ => hF.lipschitzOnWith, fun _ _ => continuousOn_const,
       fun _ _ x _ => hbound x, ?_⟩
-    simp [A]
+    simp [A, NNReal.coe_mul]
   obtain ⟨α, hα₀, hα⟩ := hpl.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   refine ⟨α, hα₀, fun t ht => ?_⟩
   exact (hα t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
@@ -77,8 +77,9 @@ theorem solutions_agree_on_overlap
       (fun q hq => ⟨hβ q (hright hq), mem_univ _⟩) hzero
   apply heq
   constructor
-  · rw [neg_min, max_lt_iff]
-    exact ⟨htα.1, htβ.1⟩
+  · by_cases hrs : r ≤ s
+    · simpa only [min_eq_left hrs] using htα.1
+    · simpa only [min_eq_right (le_of_not_ge hrs)] using htβ.1
   · exact lt_min htα.2 htβ.2
 
 /-- Genuine global existence is derived by gluing finite-interval solutions

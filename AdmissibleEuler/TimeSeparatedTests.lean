@@ -33,6 +33,11 @@ theorem spatialDerivative_const_smul {d : ℕ}
     spatialDerivative (fun x => c • g x) y = c • spatialDerivative g y := by
   have hderiv :=
     (spatialDerivative_hasFDerivAt g hg (torusRepresentative y)).const_smul c
+  have heq : c • (fun z : SpatialVector d => g (torusProjection d z)) =
+      (fun z : SpatialVector d => c • g (torusProjection d z)) := by
+    funext z
+    rfl
+  rw [heq] at hderiv
   change fderiv ℝ (fun x : SpatialVector d => c • g (torusProjection d x))
     (torusRepresentative y) = _
   simpa only [torusProjection_representative] using hderiv.fderiv
@@ -67,6 +72,7 @@ theorem timeSeparated_hasUpperTimeCutoff {d : ℕ} (ψ : ℝ → ℝ)
   obtain ⟨T, hT, hzero⟩ := hcut
   refine ⟨T, hT, ?_⟩
   intro t ht x
+  change ψ t • g x = 0
   rw [hzero t ht, zero_smul]
 
 /-- The scalar derivative of the temporal factor gives the genuine

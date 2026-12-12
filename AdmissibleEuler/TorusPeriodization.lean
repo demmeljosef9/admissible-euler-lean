@@ -60,7 +60,7 @@ theorem torusProjection_integerShift (n : Fin d → ℤ) :
     torusProjection d (integerShift d n) = 0 := by
   funext i
   change ((n i : ℝ) : AddCircle (1 : ℝ)) = 0
-  apply AddCircle.coe_eq_zero_iff.mpr
+  apply (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr
   exact ⟨n i, by simp [zsmul_eq_mul]⟩
 
 /-- Equality in the actual product quotient is exactly an integer-coordinate
@@ -74,7 +74,7 @@ theorem torusProjection_eq_iff_exists_integerShift (x y : SpatialVector d) :
       have hzero : ((y i - x i : ℝ) : AddCircle (1 : ℝ)) = 0 := by
         change (y i : AddCircle (1 : ℝ)) - (x i : AddCircle (1 : ℝ)) = 0
         exact sub_eq_zero.mpr (congrFun hxy i).symm
-      obtain ⟨n, hn⟩ := AddCircle.coe_eq_zero_iff.mp hzero
+      obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mp hzero
       exact ⟨n, by simpa only [zsmul_eq_mul, mul_one] using hn⟩
     choose n hn using hex
     refine ⟨n, ?_⟩

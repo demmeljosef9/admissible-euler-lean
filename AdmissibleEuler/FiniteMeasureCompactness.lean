@@ -66,7 +66,8 @@ theorem isTightMeasureSet_normalize_of_mass_lowerBound
     calc
       (μ n).mass⁻¹ * μ n Kᶜ
           ≤ (μ n).mass⁻¹ * ((μ n).mass * ε.toNNReal) :=
-        mul_le_mul_left' (hSmall.trans (mul_le_mul_right' (hMass n) _)) _
+        mul_le_mul_of_nonneg_left
+          (hSmall.trans (mul_le_mul_of_nonneg_right (hMass n) (zero_le _))) (zero_le _)
       _ = ε.toNNReal := by
         rw [← mul_assoc, inv_mul_cancel₀ hMassNe, one_mul]
   calc
@@ -82,7 +83,7 @@ increasing map. No convergent subsequence or limiting measure is assumed.
 -/
 theorem exists_subsequence_tendsto_finiteMeasure
     {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
-    [SeparableSpace X] (μ : ℕ → FiniteMeasure X) (C : ℝ≥0)
+    [TopologicalSpace.SeparableSpace X] (μ : ℕ → FiniteMeasure X) (C : ℝ≥0)
     (hMass : ∀ n, (μ n).mass ≤ C)
     (hTight : IsTightMeasureSet (range (fun n => (μ n : Measure X)))) :
     ∃ ν : FiniteMeasure X, ν.mass ≤ C ∧
