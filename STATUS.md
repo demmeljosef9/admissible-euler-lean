@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 12 December 2026, following the successful 08:05 UTC / 09:05 Berlin audit.
+Updated: 12 December 2026, after the 08:27 UTC / 09:27 Berlin runner interruption.
 
 ## Verified checkpoint
 
@@ -45,8 +45,8 @@ The original TeX and PDF are unchanged.
 
 ## Current integration batch
 
-The root imports and audit now request **532 targets**. The next 84 reports
-remain DRAFT until this batch's complete build and audit pass:
+The root imports and audit now request **599 targets**. The 151 additions
+since the verified checkpoint remain DRAFT until a complete build and audit pass:
 
 | Module | Candidates | Scope |
 |---|---:|---|
@@ -58,16 +58,26 @@ remain DRAFT until this batch's complete build and audit pass:
 | MatrixMeasureExtraction | 3 | One common subsequence for all positive polarization measures. |
 | SpaceTimePeriodization | 22 | Joint smoothness, support, genuine derivative commutation and single-chart norm/integral transfer. |
 | ScalarCompactness | 3 | One subsequence for countably many scalar trajectories, uniformly on every compact set. |
+| GalerkinTrajectories | 22 | The same chosen evolution, joint continuous field, dense finite-mode tests and uniform pairing bounds. |
+| HilbertPathLimit | 6 | Actual vector reconstruction, weak continuity, common-sequence convergence and initial-value transfer. |
+| GalerkinVelocityLimit | 1 | Actual Galerkin velocity limit with prescribed datum and every-time energy ceiling. |
+| WeightedMomentTightness | 10 | Product-density moments, exact exponential tails, tightness and actual Galerkin extraction. |
+| GalerkinCommonLimit | 1 | One final subsequence for the same velocity and all polarization measures. |
+| PeriodizedWave | 27 | Actual compactly supported torus waves, linear equations, symmetry and zero integrated stress trace. |
 
 Their mathematical differences and unsupplied construction inputs are explicit
-in correspondence E42–E48/G20. Source/API review is not compilation.
+in correspondence E42–E53/G20–G21. Source/API review is not compilation.
 Further work in progress is not included in these counts.
 
 Run `48950661373` at `06b5fd152d0eb81cecd1eb5c5d873772d9e3a8ab`
 completed normally with compiler errors. EnergyConservingODE and GalerkinSpaces
 compiled; targeted API/elaboration repairs in ScalarCompactness,
 SpatialAdvection, MatrixMeasurePolarization and SpaceTimePeriodization are
-being rechecked with the same statements and 532 audit targets.
+were applied with unchanged statements. The repair run `48951166572` at
+`799f26f4b97f3daf3c69e2c796c9c19467e40f46`, job `150558493183`, was marked
+completed/failure while its build step remained in progress and its later
+steps remained pending. The completed-job log was not yet available. No
+compiler or audit success is inferred from this attempt.
 
 ## Runner recovery
 
@@ -85,17 +95,23 @@ were localized notation/API/elaboration repairs. The workflow now has a
 verified temporary idle-sleep assertion tied to the job worker, without
 persistent power-setting changes. All Lean/Lake execution stays on the Mac.
 
+The same terminal-job/running-step pattern recurred on run `48951166572`.
+The underlying cause remains unestablished. The next check compiles the new
+modules in separate sequential invocations, records per-target time and memory
+plus machine/swap totals, and retains the complete library, separate Challenge
+and explicit axiom-audit gates. This is a diagnostic/recovery change; it makes
+no claim that resource pressure caused the interruption.
+
 ## Next mathematical work
 
-1. Compile and audit the actual Galerkin evolution, energy cancellation,
-   common measure extraction, scalar compactness and joint gluing batch.
-2. Reconstruct the same weakly continuous velocity limit from the scalar
-   subsequence; obtain weighted moment tightness, common limits, disintegration
-   and the full source test equation, completing Lemma 1.
+1. Recover the interrupted job output and compile/audit the current 599 targets.
+2. Verify the constructed common velocity/moment limit; preserve the exact
+   summed trace budget, disintegrate the limit and pass the full source test
+   equation, completing Lemma 1.
 3. Complete Lemma 3: restart and splice, variable-scale smoothing, positivity,
    weighted approximation and all seven conclusions for common witnesses.
-4. Complete Lemma 4: actual periodized wave equations and trace, finite cuboid
-   assembly, strict positivity and the exact gain/cross-term constants.
+4. Verify the actual periodized wave equations and trace, then complete finite
+   cuboid assembly, strict positivity and the exact gain/cross-term constants.
 5. Assemble Lemma 5 with rate `1−1/(128d)` and increment `3√D`, construct the
    sequence, and apply the checked final representative implication.
 

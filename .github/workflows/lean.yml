@@ -95,7 +95,38 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          lake build AdmissibleEuler Solution 2>&1 | tee verification/build.txt
+          {
+            /usr/sbin/sysctl -n hw.memsize
+            /usr/sbin/sysctl vm.swapusage
+            # Keep the new large proof modules in separate compiler invocations.
+            # The full library build below remains the integration gate.
+            admissible_build_failed=0
+            for admissible_target in \
+              AdmissibleEuler.ScalarCompactness \
+              AdmissibleEuler.SpatialAdvection \
+              AdmissibleEuler.EnergyConservingODE \
+              AdmissibleEuler.GalerkinSpaces \
+              AdmissibleEuler.GalerkinEvolution \
+              AdmissibleEuler.MatrixMeasurePolarization \
+              AdmissibleEuler.MatrixMeasureExtraction \
+              AdmissibleEuler.SpaceTimePeriodization \
+              AdmissibleEuler.GalerkinTrajectories \
+              AdmissibleEuler.HilbertPathLimit \
+              AdmissibleEuler.GalerkinVelocityLimit \
+              AdmissibleEuler.WeightedMomentTightness \
+              AdmissibleEuler.GalerkinCommonLimit \
+              AdmissibleEuler.PeriodizedWave
+            do
+              if ! /usr/bin/time -l lake build "$admissible_target"; then
+                admissible_build_failed=1
+              fi
+            done
+            /usr/sbin/sysctl vm.swapusage
+            if [ "$admissible_build_failed" -ne 0 ]; then
+              exit 1
+            fi
+            lake build AdmissibleEuler Solution
+          } 2>&1 | tee verification/build.txt
       - name: Build separate Challenge
         shell: bash
         run: |

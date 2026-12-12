@@ -28,7 +28,7 @@ completed source Lemma 2, actual weak Euler/subsolution definitions and their
 integral/measure bridges, weighted convergence, periodic integration by parts,
 Fourier approximation and generic representative reconstruction. The current
 actual Galerkin/common extraction/scalar compactness/joint gluing batch
-requests 532 reports. Its 84 additions remain DRAFT. The actual smooth-H
+requests 599 reports. Its 151 additions remain DRAFT. The actual smooth-H
 density bridge and final admissible representative implication for a supplied
 converging subsolution sequence are now checked.
 
@@ -44,11 +44,13 @@ converging subsolution sequence are now checked.
 
 ## Immediate compiler cycle
 
-The 448-target base is verified. Compile and audit the 84-target actual
-Galerkin, energy cancellation, common measure extraction, scalar compactness
-and joint periodization batch next. Use concrete
-compiler feedback and preserve exact successful logs and axiom reports. The
-PR remains draft while the full existence theorem is open.
+The 448-target base is verified. The 532-target repair attempt was interrupted
+at the runner, without a completed compiler/audit result. Compile and audit the
+current 599-target integration next. It includes the actual common Galerkin
+velocity/moment limit and torus wave equations. New modules run sequentially
+with timing/memory diagnostics before the full library and separate audit gates.
+Preserve exact successful logs and distinguish interruptions from compiler
+errors. The PR remains draft while the full existence theorem is open.
 
 ## Smooth solenoidal density and the final representative
 
@@ -88,8 +90,10 @@ sequence has actually been constructed.
 
 The finite-dimensional evolution, scalar compactness and finite positive
 measure extraction portions below now have concrete candidate implementations
-in the 532-target batch. The remaining velocity reconstruction, weighted moment
-limits, disintegration and full test passage are still plans. None closes L1
+in the current candidate batch. Actual velocity reconstruction, weighted moment
+tightness and a common velocity/moment subsequence are now implemented as
+candidates. Exact trace-budget passage, disintegration and full test passage
+remain to be integrated and verified. None closes L1
 until the same witnesses satisfy every actual subsolution field.
 
 **Finite-dimensional evolution.** Choose an increasing symmetric frequency
@@ -109,9 +113,12 @@ the cutoff inactive. No global-solution hypothesis is permitted.
 After the truncation contains a test's support, its projected test is exactly
 itself, giving a uniform pairing Lipschitz estimate without first proving the
 source's full smooth-test Fourier bound. Extract one subsequence on a countable
-dense family and all compact time intervals. Extend the resulting bounded
-linear functionals and use Riesz to obtain the actual weakly continuous path,
-carrying the projected initial values to the same initial datum.
+dense family and all compact time intervals. The actual candidate uses
+sequential Banach–Alaoglu and Riesz at each time to identify one bounded
+vector. A uniform dense-test estimate proves that the original common
+subsequence converges against every H test, uniformly on compact time sets.
+Thus the auxiliary pointwise subsequences do not replace the common sequence.
+Weak continuity and the prescribed initial value follow for that same path.
 
 **Moment compactness.** A possible replacement for separate finite-time
 extractions is to use the existing strictly positive exponential time weight.

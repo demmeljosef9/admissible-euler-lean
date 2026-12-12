@@ -28,9 +28,13 @@ frequency bounds, activation choice, subsolution blending and oscillatory
 averaging. The actual smooth-H density, scalar primitives and final admissible
 representative implication for a supplied converging subsolution sequence are
 now checked. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
-ODEs and finite-measure subsequences are checked too. The next actual Galerkin,
-common extraction, scalar compactness and joint gluing batch requests 532 reports;
-its 84 additions remain DRAFT. Exact scope and differences are recorded below.
+ODEs and finite-measure subsequences are checked too. The current integration
+requests 599 reports; its 151 additions remain DRAFT. These include actual
+Galerkin trajectories, one common velocity/moment subsequence, and actual
+localized torus waves with their linear equations and zero integrated trace.
+The latest 532-target attempt was interrupted at the runner while the build
+step was still marked running. Its results are not counted as verified.
+Exact scope and differences are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 

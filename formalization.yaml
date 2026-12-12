@@ -1,4 +1,4 @@
-version: "v0.17"
+version: "v0.18"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -47,13 +47,19 @@ status:
     implication are now checked, including the exact initial value and all-time
     bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
     ODEs and finite-measure subsequences are checked as well. The next batch
-    requests 532 reports, adding 84 DRAFT targets from EnergyConservingODE,
+    requests 599 reports, with 151 DRAFT targets from EnergyConservingODE,
     SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
-    MatrixMeasureExtraction, SpaceTimePeriodization and ScalarCompactness.
-    These construct actual finite spaces/evolution and common extraction/gluing
-    ingredients; the rough subsolution, smoothing, localized perturbation and
-    iteration witnesses remain to be completed. Correspondence E42–E48/G20
+    MatrixMeasureExtraction, SpaceTimePeriodization, ScalarCompactness,
+    GalerkinTrajectories, HilbertPathLimit, GalerkinVelocityLimit,
+    WeightedMomentTightness, GalerkinCommonLimit and PeriodizedWave.
+    These construct actual finite evolution, a common velocity/moment
+    subsequence and localized torus waves with derived linear constraints.
+    The rough subsolution, smoothing, quantitative localized perturbation and
+    iteration witnesses remain to be completed. Correspondence E42–E53/G20–G21
     records their exact scope, proof changes and assumptions.
+    The last 532-target attempt was interrupted with its build still marked
+    running; it supplies no new verification claim. Compilation remains on
+    the Mac, with new modules now checked sequentially before the full gate.
     The proof environment has no sorry; Challenge has eight separate statement holes.
   sorry_count: 0
   sorry_in_definitions: 0

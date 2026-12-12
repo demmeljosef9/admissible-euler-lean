@@ -1,3 +1,34 @@
+# Runner interruption and next integration: 12 December
+
+The latest fully verified snapshot remains the 448-target commit below. The
+532-target candidate at `06b5fd152d0eb81cecd1eb5c5d873772d9e3a8ab` reached the
+compiler in [run 48950661373](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48950661373).
+EnergyConservingODE and GalerkinSpaces compiled; errors in four other modules
+were repaired without changing their statements.
+
+The repair at `799f26f4b97f3daf3c69e2c796c9c19467e40f46` started
+[run 48951166572](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48951166572),
+job `150558493183`. At 08:27 UTC / 09:27 Berlin GitHub marked the job
+completed/failure while the build step still appeared in progress and the
+remaining steps were pending. Completed-job log requests returned BlobNotFound.
+The observed job snapshot is retained in
+[`verification/2026-12-12-runner-retry/record.json`](verification/2026-12-12-runner-retry/record.json).
+The cause is unestablished; no build or axiom success is inferred.
+
+The current integration requests **599** explicit reports. All **151** additions
+after the checked 448-target snapshot remain DRAFT. The extra 67 candidates
+construct the actual Galerkin common velocity/moment limit and localized torus
+waves with their linear constraints. Source correspondence and common-witness
+reviews are recorded separately from compilation.
+
+For diagnosis and recovery, the next workflow compiles the new large modules
+sequentially and records target timing/memory and machine/swap totals. The full
+library/Solution build, separate Challenge and complete explicit axiom audit
+remain required. Pins and mathematical statements are unchanged. This does not
+assert that resource pressure caused the interruption.
+
+---
+
 # Checked scalar, density and representative batch: 12 December
 
 Code commit [`28f9170dff729651c6ede440aa34d15ee5bb59ff`](https://github.com/demmeljosef9/admissible-euler-lean/tree/28f9170dff729651c6ede440aa34d15ee5bb59ff)
@@ -26,7 +57,7 @@ Artifact `16606511607` has SHA-256
 Compiler repairs expose actual pointwise operations, specialize quotient and
 integral APIs, provide the existing probability metrizability import, and make
 the Picard radius coercion explicit. The mathematical statements are unchanged.
-The next 532-target batch remains DRAFT.
+The subsequent integration remains DRAFT as explained above.
 
 ---
 

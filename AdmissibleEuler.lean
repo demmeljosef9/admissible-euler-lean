@@ -64,3 +64,9 @@ public import AdmissibleEuler.MatrixMeasurePolarization
 public import AdmissibleEuler.MatrixMeasureExtraction
 public import AdmissibleEuler.SpaceTimePeriodization
 public import AdmissibleEuler.ScalarCompactness
+public import AdmissibleEuler.GalerkinTrajectories
+public import AdmissibleEuler.HilbertPathLimit
+public import AdmissibleEuler.GalerkinVelocityLimit
+public import AdmissibleEuler.WeightedMomentTightness
+public import AdmissibleEuler.GalerkinCommonLimit
+public import AdmissibleEuler.PeriodizedWave
