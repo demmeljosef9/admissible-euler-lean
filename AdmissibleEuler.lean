@@ -37,3 +37,7 @@ public import AdmissibleEuler.WeightedStability
 public import AdmissibleEuler.LpOperator
 public import AdmissibleEuler.LocalWeakStability
 public import AdmissibleEuler.WeakLimitEquation
+public import AdmissibleEuler.FourierTorus
+public import AdmissibleEuler.TorusIntegrationByParts
+public import AdmissibleEuler.DenseWeakContinuity
+public import AdmissibleEuler.WeakRepresentative

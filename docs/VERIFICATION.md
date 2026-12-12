@@ -1,3 +1,46 @@
+# Checked 287-target analysis checkpoint: 12 December
+
+Code commit [`4d43128631555f00461ff4882d67fe75143d5fd3`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4d43128631555f00461ff4882d67fe75143d5fd3)
+passed [Mac run 48946400403](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48946400403),
+job `150543141522`, on 12 December 2026. The complete library/Solution and
+separate Challenge built successfully. At 07:21:46 UTC / 08:21:46 Berlin the
+explicit transitive audit passed for **287 declarations**, containing only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+This checkpoint includes the actual source theorem
+`AdmissibleEuler.IsSubsolution.kineticEnergy_le`. Independent source comparison
+confirmed the same subsolution path, generalized energy ceiling, singular
+moments and all nonnegative times including zero. The integral-energy and
+weak-H-inclusion bridges are supplied. **Lemma 2 is complete**, with its
+all-dimension generalization and alternative neighborhood proof recorded in
+the correspondence report. The main theorem and the analytical construction
+lemmas remain open. Conditional sequence-limit theorems are not existence
+proofs for those sequences.
+
+Original decoded job output, extracted axiom output, parsed axiom reports and
+an exact record are retained in
+[`verification/2026-12-12-analysis`](verification/2026-12-12-analysis).
+Artifact `16604613501` has SHA-256
+`77eade3ebb976bcfe32796836d732f115a031ff308ec604e893aa179fa6046d3`.
+The source baseline check passed. The separate Challenge still contains eight
+intentional statement holes; no Challenge hole is included in this proof audit.
+
+The abandoned-job recovery is complete. Subsequent jobs terminated normally.
+QuadraticForm's timeout was expected-type propagation through its composition;
+`exact (hF.comp_aestronglyMeasurable hpair :)` made Lean infer the argument first.
+It compiled without a heartbeat override. LocalizedStress and the remaining
+weighted/limit modules passed after notation, API and beta-reduction repairs.
+No mathematical statement was weakened. The temporary Mac idle-sleep assertion
+was observed active in the actual workflow logs.
+
+The next four-module batch requests 323 audit reports and remains unverified.
+It adds Fourier approximation, periodic integration by parts, dense-test weak
+continuity and representative reconstruction. This record certifies only the
+287-target code commit above. Linux Comparator/independent-kernel preflight,
+author review and a complete paper formalization remain separate requirements.
+
+---
+
 # Recovery from the abandoned Mac job: 12 December
 
 Run [48902007225](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48902007225),
@@ -15,7 +58,7 @@ The next source revision replaces the expensive measurability elaboration
 with composition of a continuous scalar function of `(time, velocity)` and
 the given measurable path. It removes the heartbeat override. Matrix
 smoothness uses the existing nested-Pi norm; no operator-norm equality is
-asserted. These repairs await fresh compiler feedback.
+asserted. These repairs were subsequently checked in the successful 287-target snapshot above.
 
 The GitHub run was already terminal at 00:41:26 UTC. Local logs continued to
 00:54:41 UTC, ending with cancellation and an artifact rejection saying the
@@ -38,8 +81,8 @@ The behavior of `caffeinate -i -w` is specified in Apple's
 
 The recovered decoded job log and its byte-count/SHA-256 record are preserved
 in [`verification/2026-12-12-recovery`](verification/2026-12-12-recovery).
-The separate Challenge and axiom-audit steps did not run. The latest complete
-audited checkpoint remains the 93-target snapshot below.
+The separate Challenge and axiom-audit steps did not run in that abandoned job.
+The later successful 287-target snapshot above supersedes this recovery status.
 
 ---
 

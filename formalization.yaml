@@ -1,11 +1,12 @@
-version: "v0.13"
+version: "v0.14"
 project:
   name: "Admissible Euler in Lean"
   description: >-
     In-progress formalization of global existence of admissible weak solutions
     to incompressible Euler on the torus. The full existence theorem remains the target. Current checked coverage includes
-    supporting matrix arguments in Lemma 4, checked torus/L2 and measure-defect
-    energy arguments, and checked smooth tests, spatial integrals and solenoidal space; the main existence theorem remains open.
+    Lemma 2 with its actual subsolution and all-time energy conclusion, supporting
+    matrix and differential arguments in Lemma 4, genuine measure and integral
+    bridges, and conditional weighted convergence arguments. The main existence theorem remains open.
   authors:
     - "Josef Demmel"
   license: "LicenseRef-Pending-Release-Decision"
@@ -26,27 +27,26 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 93-target snapshot at f746560d89fe9e8b33effe05ac411ebe9d5c1401 passed
-    Mac run 48887589071, including the smooth tests, spatial integrals and
-    closed solenoidal space. The next 194 targets are DRAFT: weak-path bounds
-    and measurability, actual velocity-space separability and weak-topology
-    equivalence, quadratic-functional continuity/time integrability, and
-    genuine finite signed-measure pairings. The requested audit totals 287. Actual weak/admissible Euler and subsolution
-    predicates and the complete existence target proposition are drafted,
-    together with test support, cube integration, measure positivity/variation
-    and weighted deficit bridges, actual D2 time-integrability and the velocity-density moment pairing identity. The expanded candidate also realizes the weighted Hilbert space, proves the zero-deficit Euler implication, derives convergence from the explicit one-step estimates, and proves local divergence and stress-cancellation identities. The limit batch adds actual local L2 convergence, a.e. closed constraints and passage to the distributional Euler equation for a supplied converging subsolution sequence. Weak continuity of the limit remains open. The target proposition is unproved.
-    No numbered source result is complete. The proof environment has no sorry;
-    Challenge contains eight separate intentional holes.
-    Eleven further modules with 103 public theorem candidates are preserved but not
-    imported or audited: actual Fourier approximation, cutoff-wave expansions,
-    activation-time selection, convex combinations of signed-measure
-    subsolutions, continuity from bounded dense-test pairings, reconstruction
-    of a weakly continuous representative, scalar primitives derived from the
-    half-line weak identity, actual separated Euler tests and continuous
-    primitive representatives of the weighted limit's pairings, genuine torus
-    integration by parts, and explicit frequency-independent wave bounds.
-    Their scope and remaining obligations are explicit in correspondence
-    E30–E36/G13–G16.
+    The 287-target snapshot at 4d43128631555f00461ff4882d67fe75143d5fd3 passed
+    Mac run 48946400403, including the complete library/Solution, separate
+    Challenge and explicit transitive axiom audit. Lemma 2 is complete and
+    independently source-reviewed: IsSubsolution.kineticEnergy_le bounds the
+    same actual path at every nonnegative time, including zero, retaining
+    singular moments and the source generalized-energy ceiling. The checked
+    development includes actual weak Euler/subsolution definitions, derived
+    temporal integrability and measure pairings, the weighted Hilbert space,
+    zero-deficit Euler solutions, conditional geometric convergence, closed
+    a.e. limit constraints and the actual distributional equation for a supplied
+    converging subsolution sequence. Lemmas 1, 3, 4 and 5 and the full existence
+    theorem remain open; the sequence and final representative are not yet
+    constructed. The next 36-target batch requests 323 audit reports and remains
+    DRAFT: Fourier approximation, periodic integration by parts, dense-test
+    continuity and representative reconstruction. Seven further preserved
+    modules with 67 public theorem candidates remain outside root imports/audit:
+    WaveProfile, WaveBounds, ActivationTime, SubsolutionBlend, TemporalPrimitive,
+    TimeSeparatedTests and FixedTestPairings. Exact scope and source differences
+    are in correspondence E30–E36/G13–G16. The proof environment has no sorry;
+    Challenge contains eight separate intentional statement holes.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -82,12 +82,14 @@ fidelity:
     descend through the actual open quotient map. Matrix-valued moments use actual
     finite signed measures; full setwise positive semidefiniteness allows singular
     moments. Integrability of tensor densities and their trace-energy identity
-    are proved before deriving the measure-defect energy bound. This implication
-    omits unused PDE and weak-measurability hypotheses. Smooth tests use a real-time extension and an upper cutoff allowing nonzero
+    are proved before deriving the measure-defect energy bound. This helper
+    omits unused PDE and weak-measurability hypotheses; its actual D2/H
+    specialization is now checked and closes Lemma 2, including time zero. Smooth tests use a real-time extension and an upper cutoff allowing nonzero
     initial values. Derivative bounds and spatial integrability are derived.
     H is the closed intersection of distributional-test kernels, with no
-    zero-mean condition. Full test-class and time-integrability bridges,
-    and every PDE construction, remain open. The new candidate derives compact
+    zero-mean condition. Time-integrability and compact-support bridges are checked; remaining
+    test-class conventions and the major PDE constructions remain open.
+    The checked development derives compact
     norm bounds and strong measurability from weak continuity, proves actual
     velocity-space separability and weak-topology equivalence, and supplies
     quadratic time-integral bounds and genuine signed-measure test pairings.
@@ -95,9 +97,9 @@ fidelity:
     elementwise nested-Pi norm; no operator-norm identification is asserted.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; 93-declaration continuation compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemma 2 complete; 287 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 93 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 287 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
@@ -130,7 +132,7 @@ alignment:
       lean: "AdmissibleEuler.weak_energy_bound_all_times"
       module: "Solution"
       status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
-      note: "Actual weak continuity on the half-line implies the all-time bound, including zero; the separate measure-defect export derives the a.e. bound; the full subsolution interface remains open."
+      note: "Actual weak continuity on the half-line implies the all-time bound, including zero; the separate measure-defect export derives the a.e. bound; the actual subsolution specialization is now checked at 4d43128631555f00461ff4882d67fe75143d5fd3."
     - source: "Definition 1: interpretation of spatial derivatives on the torus"
       lean: "AdmissibleEuler.torus_lift_derivative_independent"
       module: "Solution"
@@ -140,5 +142,10 @@ alignment:
       lean: "AdmissibleEuler.measure_defect_energy_bound_all_times"
       module: "Solution"
       status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
-      note: "Actual matrix signed measures and integrable velocity tensor; source's separate a.e. measure-positivity and trace hypotheses imply the every-time energy bound through ambient weak L2 continuity. The full solenoidal subsolution definition remains open."
+      note: "Actual matrix signed measures and integrable velocity tensor; source's separate a.e. measure-positivity and trace hypotheses imply the every-time energy bound through ambient weak L2 continuity. The actual solenoidal subsolution specialization is now checked and closes Lemma 2."
+    - source: "Lemma 2, properties-sub: every-time energy bound for every subsolution"
+      lean: "AdmissibleEuler.IsSubsolution.kineticEnergy_le"
+      module: "AdmissibleEuler.Subsolution"
+      status: "complete and source-reviewed at 4d43128631555f00461ff4882d67fe75143d5fd3, run 48946400403"
+      note: "Same actual path and source energy ceiling, singular moments allowed, all t≥0 including zero. Generalizes to every natural dimension. A relative-neighborhood argument replaces the source sequence/liminf step; actual energy-integral and weak-H-inclusion bridges are proved."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

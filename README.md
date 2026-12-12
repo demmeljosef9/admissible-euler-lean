@@ -6,26 +6,29 @@ admissible weak solutions for the incompressible Euler equations**,
 
 ## Current scope
 
-The current checked snapshot has **93 audited declarations**, covering the
-matrix/eigenpair arguments, actual torus and Euclidean L² energy, spatial
-quotient derivatives and regularity, perpendicular directions, and the all-time
-energy estimate derived from the positive measure defect and trace bound, plus
-smooth tests, genuine spatial integrability and the closed solenoidal space.
-The Mac build, separate Challenge build and transitive axiom audit passed at
-`f746560d89fe9e8b33effe05ac411ebe9d5c1401`.
+**Lemma 2 is complete:** every actual subsolution satisfies the kinetic-energy
+bound at every nonnegative time, including zero. Its formal statement and
+proof differences have been reviewed against the supplied TeX.
+
+The current checked snapshot has **287 audited declarations**. It includes the
+actual torus, Euclidean L² and solenoidal spaces, weak Euler/subsolution
+predicates, their integral and measure bridges, weighted deficit and convergence
+arguments, and localized differential identities. The library/Solution,
+separate Challenge and transitive axiom audit passed at
+`4d43128631555f00461ff4882d67fe75143d5fd3`,
+[Mac run 48946400403](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48946400403).
+
+**The full existence theorem is still open.** Its Galerkin, smoothing and
+localized oscillation constructions remain necessary. The checked final-limit
+implication takes a converging source subsolution sequence as an explicit input.
+
+The next 36-target batch covers Fourier approximation, periodic integration
+by parts, dense-test continuity and representative reconstruction. It requests
+323 audit reports and remains DRAFT until verified. Seven further preserved
+modules contain 67 public theorem candidates outside the root build. Exact
+coverage, hypotheses and mathematical differences are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
-
-The next candidate adds weak-path bounds and measurability, actual velocity-space
-separability, continuity and time integrability of the quadratic term, and
-signed-measure test pairings. The growing 287-target candidate also states the actual
-weak Euler/subsolution predicates, supplies their integrability and measure
-bridges, and develops weighted deficit identities. All additions beyond the
-93-target snapshot remain DRAFT pending the integrated build and audit. No numbered source result is complete.
-
-Eleven further construction candidates (103 public theorem declarations) are preserved
-without root imports while that build is repaired. Their exact scope and
-remaining hypotheses appear in the correspondence report; they are uncompiled.
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)

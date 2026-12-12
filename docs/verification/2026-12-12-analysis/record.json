@@ -1,0 +1,12 @@
+{
+  "commit": "4d43128631555f00461ff4882d67fe75143d5fd3",
+  "run_id": 48946400403,
+  "job_id": 150543141522,
+  "conclusion": "success",
+  "audit_targets": 287,
+  "artifact_id": 16604613501,
+  "artifact_sha256": "77eade3ebb976bcfe32796836d732f115a031ff308ec604e893aa179fa6046d3",
+  "log_bytes": 79985,
+  "log_sha256": "87c97211b14e7d0ab9400376c45381185704564732066e1e355c8f132b87502b",
+  "source_comparison": "Lemma 2 checked against paper/main.tex label properties-sub, same actual path including zero; all dimensions generalization and neighborhood proof recorded in correspondence."
+}

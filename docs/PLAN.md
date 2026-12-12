@@ -11,7 +11,8 @@ Retain the zero Fourier mode. Singular matrix-valued moments are allowed.
 The immutable source, full inventory and exact mathematical differences are
 recorded in [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md).
 [STATUS.md](../STATUS.md) is authoritative for tested commits and runs.
-All principal numbered results remain OPEN. The full theorem cannot be
+Lemma 2 is complete at the recorded 287-target checkpoint. The other numbered
+results remain OPEN. The full theorem cannot be
 replaced by a statement conditional on its missing analytical constructions.
 
 All Lean/Lake execution uses the authorized GitHub Actions runner. Keep the
@@ -22,20 +23,20 @@ included in proof-completion claims.
 
 ## Current dependencies
 
-The fully audited checkpoint contains 93 declarations. The integrated
-287-target candidate includes actual weak Euler and subsolution definitions,
-time-integrability bridges, the weighted Hilbert space, conditional geometric
-convergence, closed limit constraints and passage to the distributional Euler
-equation. Eleven preserved modules contain a further 103 public theorem
-candidates outside the root build. They include actual Fourier approximation,
-periodic integration by parts, wave expansions and bounds, activation and
-convex blending, and the scalar/representative part of the final limit proof.
-These additions must be compiled and audited before they become checked work.
+The fully audited checkpoint contains 287 declarations and closes source
+Lemma 2. It includes the actual weak Euler/subsolution definitions, their time
+integrability, the weighted Hilbert space, conditional geometric convergence,
+closed limit constraints and passage to the distributional Euler equation.
+The next 36-target batch brings the requested audit to 323: Fourier approximation,
+periodic integration by parts, dense-test continuity and representative
+reconstruction. Seven further preserved modules contain 67 public theorem
+candidates outside the root build. Each new batch needs compiler and axiom
+verification before its status changes.
 
 | Milestone | Mathematical obligation | Remaining completion criterion |
 |---|---|---|
 | M1 — Specification | Actual torus, Euclidean energy, H, tests, weak Euler and subsolution meanings. | Complete source bridges and check the actual definitions, without hidden regularity or mean restrictions. |
-| M2 — Basic analysis | Source all-time energy estimate, measure positivity/variation and weighted deficit. | Compile and audit the integrated candidates; reconcile the full D2 well-posedness and source convention. |
+| M2 — Basic analysis | Source all-time energy estimate, measure positivity/variation and weighted deficit. | Lemma 2 and its actual D2 energy specialization are checked; remaining definition conventions are tracked under M1. |
 | M3 — Rough existence | Lemma 1 Galerkin solutions and the common velocity/moment limit. | Construct the witnesses and prove every field of IsSubsolution. |
 | M4 — Smoothing | Lemma 3 and its seven simultaneous conclusions. | Restart/splice, variable-scale convolution, positivity and quantitative weighted convergence for one common construction. |
 | M5 — Oscillations | Lemma 4 localized perturbation. | Support, torus gluing, positivity, moment trace, averaging and exact gain/cross-term constants. |
@@ -44,12 +45,11 @@ These additions must be compiled and audited before they become checked work.
 
 ## Immediate compiler cycle
 
-Repair the integrated 287-target build first. Its latest attempted execution
-compiled several independent new modules but stopped on four proof/API errors;
-targeted repairs are committed. Integrate preserved candidates in coherent
-batches once the base is sound. Use compiler failures to guide repairs rather
-than adding more uncompiled layers indefinitely. Preserve exact logs and axiom
-reports at a successful commit. Keep the PR draft while the theorem is open.
+The 287-target base is verified. Compile and audit the four-module 36-target
+batch next, then integrate the remaining preserved candidates in coherent
+batches. Use concrete compiler feedback for repairs and preserve exact logs
+and axiom reports at successful commits. The PR remains draft while the full
+existence theorem is open.
 
 ## Smooth solenoidal density and the final representative
 
