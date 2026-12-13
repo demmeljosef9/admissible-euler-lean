@@ -17,11 +17,11 @@ together. Challenge's intentional holes are never proof completions.
 
 ## Verified mathematical checkpoint
 
-The complete 789-target checkpoint at
-`4be9ecb3b3822e7f391ea4286946027804856093`, run `49134301770`, passed
+The complete 836-target checkpoint at
+`3471cf75db895b3ce11aa695e022190d1941b3fa`, run `49139788747`, passed
 the library/Solution build, separate Challenge and every transitive axiom
 check. Downloaded evidence is independently hashed and parsed in
-`verification/2026-12-13-subsolution-existence`.
+`verification/2026-12-13-restart-and-localization`.
 
 **Lemmas 1 and 2 are complete and source-reviewed.** The same actual
 Galerkin limit witnesses give arbitrary initial solenoidal L² data,
@@ -48,20 +48,20 @@ constants are fixed before frequency. Finite assembly remains open.
 
 ## Immediate compilation checkpoint
 
-The next gate requests **836 reports**, adding 47 DRAFT targets:
-TimeTranslationTests (11), SubsolutionRestart (5), FrozenStressMargin (2),
-CutoffMass (2), SmoothingKernel (9), SubsolutionSlack (4),
-AffineTimeChange (9), AdaptiveCuboids (3) and PeriodizationIntegral (2).
-These construct actual restart/splicing and trace slack, a normalized kernel,
-the exact affine Jacobian, local stress margins, half-mass cutoffs, a finite
-adapted coordinate partition and general torus periodization integrals.
-All 47 remain outside the verified count until the complete gate passes.
-Correspondence E78–E83/G27–G29 records their exact statements and differences.
-The second compiler pass (run 49138039108 at e70763fe) compiled the time
-translations, cutoffs, normalized kernel and general periodization integral;
-the adapted partition remained compiled. Restart, frozen-margin continuity
-and the affine derivative still need local elaboration repairs, with Slack
-waiting behind Restart. The complete 836-report gate has not yet passed.
+The 47 continuation targets are now checked, including the actual finite-time
+restart/splice, positive trace-slack blend, normalized smoothing kernel,
+affine time substitution, general periodization integral, frozen stress
+margins, half-mass cutoff construction and finite adapted coordinate cuboids.
+Source correspondence E78–E83/G27–G29 records the precise scope.
+
+The next gate requests **863 reports**, adding 27 DRAFT targets:
+TorusL2Translation (18) and SpaceTimeCoordinates (9). They implement the actual
+jointly continuous isometric translation action on solenoidal torus L² and
+transport the same adapted partition to Euclidean space-time with exact volume
+normalization. The concrete outer chart is identified with the source cylinder.
+These 27 are outside the verified count until the complete gate passes.
+The actual Bochner smoothing average and background cross-term limit are
+being developed separately and are not imported or included in this count.
 
 Read exact diagnostics before changing a pending proof. Keep the statements,
 source constants and witnesses fixed during elaboration repairs. After the
@@ -70,7 +70,7 @@ targets. Partial module compilation does not increase the complete count.
 
 ## Lemma 3: actual variable-scale smoothing
 
-The restart/blend candidates implement the first source construction. A
+The checked restart/blend construction implements the first source construction. A
 positive deficit supplies one a>0, the positive gap E−E[v(a)] and the D/4
 prefix bound. Lemma 1 supplies an actual continuation from v(a), whose initial
 trace cancels in the proved finite-prefix equation. One continuation is

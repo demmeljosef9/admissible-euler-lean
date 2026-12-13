@@ -1,0 +1,32 @@
+{
+  "commit": "3471cf75db895b3ce11aa695e022190d1941b3fa",
+  "tree": "5fffc3e6f127587831eaf84072df5ec997392c1f",
+  "run_id": 49139788747,
+  "job_id": 151161795714,
+  "conclusion": "success",
+  "audit_targets": 836,
+  "audit_completed_utc": "2026-12-13T17:23:10Z",
+  "audit_completed_berlin": "2026-12-13T18:23:10+01:00",
+  "artifact_id": 16686169456,
+  "artifact_sha256": "fdc1890774d5efe099a91ce025ce3f654a17c8de88702cd4505f84ea0cceffeb",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemma1 and Lemma2 complete under recorded source conventions. E78-E83/G27-G29 verified: actual restart, trace-slack blend, test/time/measure substitutions, normalized smoothing kernel, general periodization integral, uniform local frozen margins, half-mass cutoff construction, and finite adapted coordinate cuboids. Variable-scale smoothing and finite torus wave assembly remain open; Lemmas3/4/5 and Theorem1 are not complete.",
+  "files": {
+    "axioms.json": {
+      "bytes": 111457,
+      "sha256": "18e23e5a35fa904184cb909daacf60d0f48c9625557e4b2fde7127f3c2999d4a"
+    },
+    "axioms.txt": {
+      "bytes": 97630,
+      "sha256": "ff0d9b5d726592f1ff012581fc177d8a70783d1fb2204247330f771cd25a0e35"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "c29f259b8799a4a642a07f2449d9e39e9432dc5649aec180c0a3525f6198e41b"
+    },
+    "job.log": {
+      "bytes": 389011,
+      "sha256": "55ef19ef51df0cad33b1ee8e14ff26bdb24e64e4ff4a526ac2f7bb1351506fa4"
+    }
+  }
+}

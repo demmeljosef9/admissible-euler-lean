@@ -108,3 +108,5 @@ public import AdmissibleEuler.SubsolutionSlack
 public import AdmissibleEuler.AffineTimeChange
 public import AdmissibleEuler.AdaptiveCuboids
 public import AdmissibleEuler.PeriodizationIntegral
+public import AdmissibleEuler.TorusL2Translation
+public import AdmissibleEuler.SpaceTimeCoordinates

@@ -1,3 +1,37 @@
+# Complete restart and localization verification: 13 December
+
+The full library/Solution build, separate Challenge build and all **836
+transitive axiom checks** passed at
+[`3471cf75db895b3ce11aa695e022190d1941b3fa`](https://github.com/demmeljosef9/admissible-euler-lean/tree/3471cf75db895b3ce11aa695e022190d1941b3fa),
+[Mac ARM64 run 49139788747](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49139788747),
+job `151161795714`, at 17:23:10 UTC / 18:23:10 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 836-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-restart-and-localization`.
+
+Artifact `16686169456` has verified SHA-256
+`fdc1890774d5efe099a91ce025ce3f654a17c8de88702cd4505f84ea0cceffeb`.
+The downloaded commit and all 836 unique transitive reports exactly match
+an independent parser run against the unchanged audit list. Evidence includes
+the raw job log, axiom reports, tested commit and per-file checksums.
+
+The 47 continuation targets E78–E83/G27–G29 are CHECKED. This proves the
+actual restart and trace-slack preparation of Lemma 3 and the specified
+analytic/geometric helpers for Lemmas 3–4. It does not complete their
+variable-scale smoothing or finite wave assembly. Lemmas 1 and 2 remain
+complete; Lemmas 3–5 and Theorem 1 remain open.
+
+Passes 49137236393, 49138039108 and 49139225524 localized elaboration errors.
+The final one-line continuity repair preserved all mathematical statements.
+No source bytes, dependency pins, heartbeat or transparency options changed.
+
+The next 27 DRAFT targets (18 torus translations, nine actual space-time
+coordinate/cuboid bridges) request a complete 863-target gate. The audit was
+expanded only after saving and independently verifying the 836-target evidence.
+
+---
+
 # Complete recovery and Lemma 1 verification: 13 December
 
 The full library/Solution build, separate Challenge build and all **789

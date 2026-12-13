@@ -101,15 +101,8 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.TimeTranslationTests \
-              AdmissibleEuler.SubsolutionRestart \
-              AdmissibleEuler.FrozenStressMargin \
-              AdmissibleEuler.CutoffMass \
-              AdmissibleEuler.SmoothingKernel \
-              AdmissibleEuler.SubsolutionSlack \
-              AdmissibleEuler.AffineTimeChange \
-              AdmissibleEuler.AdaptiveCuboids \
-              AdmissibleEuler.PeriodizationIntegral
+              AdmissibleEuler.TorusL2Translation \
+              AdmissibleEuler.SpaceTimeCoordinates
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

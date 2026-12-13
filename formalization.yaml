@@ -27,27 +27,24 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 789-target snapshot at 4be9ecb3b3822e7f391ea4286946027804856093 passed
-    Mac run 49134301770: full library/Solution, separate Challenge and every
+    The 836-target snapshot at 3471cf75db895b3ce11aa695e022190d1941b3fa passed
+    Mac run 49139788747: full library/Solution, separate Challenge and every
     explicit transitive axiom check. Only propext, Classical.choice and
     Quot.sound occur. Artifact SHA-256 and saved reports were independently
     verified before expansion; evidence is in
-    docs/verification/2026-12-13-subsolution-existence. Lemmas 1 and 2 are
-    complete and source-reviewed under the recorded conventions. The actual
-    existence witness retains arbitrary initial solenoidal L2 data, nonzero
-    mean, exact initial trace, original tests, singular symmetric moments,
-    genuine Borel moment pairings, positive defect and exact trace ceiling
-    for every permitted generalized energy. Source differences are E42-E77.
-    G26 proves actual-wave positivity after the leading margin. The next 47
-    DRAFT targets request an 836-report gate for translation, restart/splicing,
-    trace slack, the smoothing kernel, its affine Jacobian and general
-    periodization integral, local frozen margins, weighted cutoffs and finite
-    adapted coordinate cuboids. The second 836 pass compiled translations, cutoffs, the kernel,
-    general periodization and the finite partition. Restart, frozen-margin
-    continuity and the affine derivative still need elaboration repairs;
-    Slack is blocked behind Restart. None of these 47 is yet included in 789. Lemmas 3-5 and Theorem 1 remain open. Source bytes and pins are
-    unchanged. All Lean/Lake execution uses the Mac Actions runner. No merge,
-    public release, registration or human code review is claimed.
+    docs/verification/2026-12-13-restart-and-localization. Lemmas 1 and 2 are
+    complete and source-reviewed under the recorded conventions. The same
+    arbitrary-data existence witness retains nonzero mean, exact initial trace,
+    original tests, singular symmetric moments, Borel moment pairings,
+    positive defect and exact trace ceiling. E78-E83/G27-G29 add checked
+    actual restart/splicing, positive trace slack, normalized smoothing kernel,
+    exact affine Jacobian, unrestricted-support periodization integral,
+    local frozen margins, half-mass cutoffs and finite adapted coordinate cells.
+    The next 27 DRAFT targets request an 863-report gate for actual solenoidal
+    torus L2 translations and the volume-preserving space-time coordinate bridge.
+    Lemmas 3-5 and Theorem 1 remain open. Source bytes and pins are unchanged.
+    All Lean/Lake execution uses the Mac Actions runner. No merge, public
+    release, registration or human code review is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
