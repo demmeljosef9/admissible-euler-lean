@@ -122,17 +122,17 @@ theorem exists_adapted_spectral_partition
         dotProduct v v = 1 ∧ (R p).mulVec v = eigenvalue • v ∧
           0 < eigenvalue ∧ Matrix.trace (R p) / (d : ℝ) ≤ eigenvalue := by
     simpa only [Fintype.card_fin] using exists_unit_eigenvector_trace_le (hR' p)
-  choose n₀ eigenvalue₀ hn₀ heig₀ hλ₀ htrace₀ using hspec
+  choose n₀ eigenvalue₀ hn₀ heig₀ hEigenPos₀ htrace₀ using hspec
   have hperp (p : LocalizedStress.SpaceTime d) :
       ∃ k : Fin d → ℝ, dotProduct k k = 1 ∧ dotProduct (n₀ p) k = 0 :=
     PerpendicularDirection.exists_unit_perpendicular hd (n₀ p) (hn₀ p)
   choose k₀ hk₀ hnk₀ using hperp
   let radius (p : LocalizedStress.SpaceTime d) := Real.sqrt (eigenvalue₀ p / 2)
   have hradius (p : LocalizedStress.SpaceTime d) : 0 < radius p :=
-    Real.sqrt_pos.mpr (half_pos (hλ₀ p))
+    Real.sqrt_pos.mpr (half_pos (hEigenPos₀ p))
   have hradiusSq (p : LocalizedStress.SpaceTime d) :
       (radius p) ^ 2 = eigenvalue₀ p / 2 :=
-    Real.sq_sqrt (half_pos (hλ₀ p)).le
+    Real.sq_sqrt (half_pos (hEigenPos₀ p)).le
   let U (q : LocalizedStress.SpaceTime d) : Set (LocalizedStress.SpaceTime d) :=
     {p | (∀ r : ℝ, |r| ≤ radius q → ∀ ξ : SpatialVector d,
       (1 / 4 : ℝ) * dotProduct ξ ((R q).mulVec ξ) ≤
@@ -173,7 +173,7 @@ theorem exists_adapted_spectral_partition
     have hBtag := hB_eq (tag J) (htagTime J)
     have hAtag := hA_eq (tag J) (htagTime J)
     refine ⟨hBtag, ?_, hR' (tag J), euclidean_norm_one _ (hn₀ (tag J)),
-      euclidean_norm_one _ (hk₀ (tag J)), ?_, heig₀ (tag J), hλ₀ (tag J),
+      euclidean_norm_one _ (hk₀ (tag J)), ?_, heig₀ (tag J), hEigenPos₀ (tag J),
       htrace₀ (tag J), hradius (tag J), hradiusSq (tag J)⟩
     · change reynoldsStress (B (tag J) : Fin d → ℝ) (A (tag J)) = _
       rw [hBtag, hAtag]

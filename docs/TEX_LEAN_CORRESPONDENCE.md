@@ -773,6 +773,13 @@ following 42-target expansion. E84/G30 are CHECKED. Exact evidence is in
 
 ## Averaging/finite-wave verification and source-family continuation
 
+Run `49144422027` at `c81b1130` compiled the repaired velocity-continuity
+module and the other five previously compiled modules. The spectral
+partition reached a reserved-token parser error in one local eigenvalue
+proof name; renaming that local binder and its uses changes no statement
+or mathematical step. The checked count remains 905 pending the complete
+953-target gate.
+
 Run `49143871307` at `4d2f650b` compiled ScaledSpatialKernel,
 FiniteWavePositivity, TorusCylinderIntegral, PartitionCutoffs and
 WaveNormBridge. The continuity module had two folded-expression/rewrite
