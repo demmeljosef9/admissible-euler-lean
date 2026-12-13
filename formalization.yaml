@@ -1,4 +1,4 @@
-version: "v0.26"
+version: "v0.27"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -56,7 +56,13 @@ status:
     The original manuscript bytes and dependency pins are unchanged. All
     Lean/Lake execution used the self-hosted Mac through GitHub Actions.
     The proof development has no sorry; Challenge has eight separate statement
-    holes. Follow-on modules in preparation are outside the verified count.
+    holes. The next batch requests 757 reports, with 13 DRAFT additions in
+    GalerkinMomentLowerBound, RationalMeasurePositivity, PolarizationCombination
+    and GalerkinFullTestEquation. These expand the localized Fatou step, the
+    countable rational-direction positivity bridge, the exact finite positive
+    polarization combinations and the full-test Galerkin residual convergence.
+    They have source/API review but remain outside the verified 744 count until
+    the complete expanded build and audit pass. E64–E67 record their scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -129,6 +135,13 @@ fidelity:
     The checked auxiliary moment signatures explicitly retain the intended
     measurability, representative, energy and common-limit hypotheses used
     in their proofs; these inputs are supplied by the actual construction.
+    The next DRAFT lower-bound proof integrates spatial weak lower
+    semicontinuity using Fatou on the same velocity kernel; only approximants
+    use joint fields. Positive/negative coefficients recover arbitrary
+    directional squares from the same finite family. Rational whole-measure
+    inequalities are intersected before introducing arbitrary spatial sets.
+    The DRAFT full-test residual is approximated before taking the moment
+    limit, with one time cutoff and exact projected initial data.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
   status: "AI-reviewed source correspondence; Lemma 2 complete; 744 declarations compiled and axiom-audited"

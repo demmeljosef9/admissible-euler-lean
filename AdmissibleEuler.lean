@@ -84,3 +84,7 @@ public import AdmissibleEuler.VelocityMomentKernel
 public import AdmissibleEuler.KernelOrder
 public import AdmissibleEuler.GalerkinWeakEquation
 public import AdmissibleEuler.PeriodizedStressEstimates
+public import AdmissibleEuler.GalerkinMomentLowerBound
+public import AdmissibleEuler.RationalMeasurePositivity
+public import AdmissibleEuler.PolarizationCombination
+public import AdmissibleEuler.GalerkinFullTestEquation

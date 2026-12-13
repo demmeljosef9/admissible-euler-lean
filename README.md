@@ -35,8 +35,10 @@ numbered paper lemma is declared complete by the larger audit count.
 
 The original TeX/PDF and all pins are unchanged. The exact mathematical
 statement differences, replacement arguments and remaining inputs are recorded
-in the correspondence report. Follow-on proof modules in preparation are
-separate from the verified 744-target snapshot.
+in the correspondence report. The next batch requests 757 reports. Its 13 DRAFT additions cover the localized
+Fatou inequality, rational-direction positivity, finite polarization combinations
+and full-test Galerkin residual convergence; they remain separate from the
+verified 744-target snapshot until their full build and audit pass.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 

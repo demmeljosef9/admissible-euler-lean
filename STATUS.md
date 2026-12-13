@@ -104,6 +104,25 @@ TeX/PDF bytes and all pins are unchanged. Compiler repairs and historical
 runner observations are retained in the verification record, without an
 inferred cause for the Abandoned job. No Lean/Lake process ran locally.
 
+## Current follow-on batch
+
+The next build requests **757 reports**, adding 13 DRAFT theorems to the
+verified 744-target base. Four new modules preserve the existing constructions:
+
+| Module | New reports | Exact scope |
+|---|---:|---|
+| GalerkinMomentLowerBound | 2 | Actual velocity-kernel localized Fatou inequality along the same Galerkin sequence. |
+| RationalMeasurePositivity | 2 | Rational whole-measure inequalities imply matrix positivity outside one common time-null set. |
+| PolarizationCombination | 7 | Exact finite positive/negative quadratic combinations and their convergence along the same common moment limits. |
+| GalerkinFullTestEquation | 2 | Uniform test-residual error and vanishing full smooth-test Galerkin residual, retaining projected initial data. |
+
+These candidates have source/API review, with the rational-direction bridge
+independently reviewed. They have not yet run through Lean. Correspondence
+E64–E67 records their exact statements, replacement arguments and remaining
+inputs. In particular, they do not yet combine the Fatou inequality with the
+polarization limits, prove actual defect positivity, or pass the nonlinear
+residual to the signed limiting family. Lemma 1 remains OPEN.
+
 ## Next mathematical work
 
 1. Prove localized Fatou lower semicontinuity for the actual velocity kernel;
@@ -111,8 +130,8 @@ inferred cause for the Abandoned job. No Lean/Lake process ran locally.
    on one common time-null set.
 2. Prove the full smooth-test Galerkin residual tends to zero, pass that same
    residual to the common velocity/moment limit, then assemble every field
-   of Lemma 1. Three small follow-on modules are in preparation; they are
-   outside the verified 744-count until separately compiled and audited.
+   of Lemma 1. The four follow-on modules are DRAFT and remain outside the verified
+   744-count until the complete 757-target gate passes.
 3. Complete Lemma 3: restart and splice, variable-scale smoothing, positivity,
    weighted approximation and all seven conclusions for common witnesses.
 4. Use the checked wave estimates to prove strict Reynolds positivity, cutoff

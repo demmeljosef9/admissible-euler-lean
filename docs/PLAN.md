@@ -45,6 +45,12 @@ perturbation constructions remain open.
 
 ## Next mathematical cycle
 
+Four candidates now implement the first parts of this cycle:
+GalerkinMomentLowerBound (2 reports), RationalMeasurePositivity (2),
+PolarizationCombination (7) and GalerkinFullTestEquation (2). The next audit
+requests 757 reports. The 13 additions remain DRAFT until full verification;
+the exact 744-target evidence is already saved independently.
+
 The full 744-target library/Solution, separate Challenge and axiom audit passed.
 Its exact reports are preserved before expanding the target list. Develop small
 coherent continuations from this checked base:

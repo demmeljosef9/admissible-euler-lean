@@ -1,3 +1,22 @@
+# Thirteen follow-on candidates prepared: 13 December
+
+The exact successful 744-target evidence was saved and independently parsed
+before expanding the audit list. The next build requests 757 reports, adding
+GalerkinMomentLowerBound (2), RationalMeasurePositivity (2),
+PolarizationCombination (7) and GalerkinFullTestEquation (2). All 13 additions
+are DRAFT and have not yet compiled. Source/API review checked the common
+witnesses, exact polarization coefficients, uniform residual constants,
+time-zero term and countable exceptional-set argument.
+
+Only new proof modules, their root imports and audit targets are added. The
+focused CI list now checks these four modules before the unchanged full
+library/Solution, separate Challenge and complete axiom gates. The original
+TeX/PDF and dependency pins are unchanged. No local Lean/Lake process ran.
+The current fully verified count is 744; no numbered source result is newly
+closed by these drafts.
+
+---
+
 # Complete 744-target verification: 13 December
 
 [Run 49125820106](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49125820106)
