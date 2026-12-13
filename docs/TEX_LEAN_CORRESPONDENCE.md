@@ -610,6 +610,23 @@ constant or witness choice is changed. All 47 remain outside the checked 789
 count until the full gate passes. The native finite-partition theorem's
 successful compilation is partial evidence only.
 
+**Continuation compiler pass 2.** Run `49138039108` at
+`e70763fe91b03b540394c3bbb73e80dce318611e`, job `151156248874`,
+compiled TimeTranslationTests, CutoffMass, SmoothingKernel and
+PeriodizationIntegral; AdaptiveCuboids remained compiled. The new restart
+proof was reached and had twelve local elaboration diagnostics, including
+cascading ones. Slack remained skipped behind it. FrozenStressMargin had
+one continuity-composition inference error, and AffineTimeChange had one
+real additive-group instance mismatch at derivative specialization.
+
+The next repair makes the continuity intermediate types explicit, proves
+the affine derivative from its exactly zero linear remainder in the existing
+TVS derivative definition, and aligns the original restart expressions with
+their actual integral/derivative interfaces. No source-level premise,
+quantifier, defining field, constant or endpoint changes. The compiled
+modules are partial evidence; all 47 additions remain outside the verified 789
+count until the full gate passes.
+
 All construction rows E42–E63/G20–G25 now have complete compiler and
 transitive axiom evidence at the 744-target checkpoint. Their conditional
 hypotheses and remaining source obligations remain exactly as stated in each

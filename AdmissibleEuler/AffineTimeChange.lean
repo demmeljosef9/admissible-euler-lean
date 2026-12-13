@@ -37,15 +37,16 @@ private theorem measurable_affineTimeChange (a c : ℝ) :
     Measurable (affineTimeChange a c) :=
   measurable_const.add (measurable_const.mul (measurable_id.sub_const a))
 
-private theorem hasDerivAt_affine_generic {K : Type*} [NontriviallyNormedField K]
-    (a c t : K) : HasDerivAt (fun x : K => a + c * (x - a)) c t := by
-  simpa only [id_eq, mul_one] using
-    (((hasDerivAt_id t).sub_const a).const_mul c).const_add a
-
 /-- The genuine derivative of the source time is the scale itself. -/
 theorem hasDerivAt_affineTimeChange (a c t : ℝ) :
     HasDerivAt (affineTimeChange a c) c t := by
-  simpa only [affineTimeChange] using (hasDerivAt_affine_generic a c t :)
+  unfold HasDerivAt HasDerivAtFilter
+  refine HasFDerivAtFilter.of_isLittleOTVS ?_
+  refine (Asymptotics.IsLittleOTVS.zero _ _).congr_left ?_
+  intro p
+  simp only [Pi.zero_apply, affineTimeChange, ContinuousLinearMap.toSpanSingleton_apply,
+    smul_eq_mul]
+  ring
 
 /-- Reciprocal scales give the exact inverse, retaining the activation
 endpoint rather than deleting it as a null set. -/

@@ -57,10 +57,11 @@ the exact affine Jacobian, local stress margins, half-mass cutoffs, a finite
 adapted coordinate partition and general torus periodization integrals.
 All 47 remain outside the verified count until the complete gate passes.
 Correspondence E78–E83/G27–G29 records their exact statements and differences.
-The first consolidated compiler pass (run 49137236393 at a4bd0ec) compiled
-the finite adapted partition and reported import, notation and rewriting
-issues in other new modules. The corresponding repairs are being checked;
-the complete 836-report gate has not yet passed.
+The second compiler pass (run 49138039108 at e70763fe) compiled the time
+translations, cutoffs, normalized kernel and general periodization integral;
+the adapted partition remained compiled. Restart, frozen-margin continuity
+and the affine derivative still need local elaboration repairs, with Slack
+waiting behind Restart. The complete 836-report gate has not yet passed.
 
 Read exact diagnostics before changing a pending proof. Keep the statements,
 source constants and witnesses fixed during elaboration repairs. After the
@@ -85,7 +86,7 @@ representations:
    preserve the gradient-kernel solenoidal subspace by translating smooth
    scalar tests. Pinned mathlib's continuity of Lp composition by
    measure-preserving maps supplies the translation continuity.
-2. For classical regularity and singular moments, periodize the scaled compact
+2. For continuity and singular moments, periodize the scaled compact
    spatial bump and pair each actual signed moment coefficient against its
    continuous kernel. Use the existing moment-pairing measurability and
    variation bounds. Do not Bochner-integrate arbitrary signed measures in
@@ -97,10 +98,15 @@ representations:
    torus translation. Its exact Jacobian and chain rule give the symmetric
    corrected moment (1+hτ)V−h(z⊗v+v⊗z); the extra symmetric part cancels by
    the original divergence condition. Establish integrability before Fubini.
-5. Prove regularity away from a using the source-time kernel representation,
-   local uniform support and derivative bounds for the scalar signed-measure
-   pairings. Weak continuity and translation continuity preserve the trace at a;
-   then use the exact splice argument.
+5. Prove continuity away from a using the source-time kernel representation,
+   a common compact time support on each parameter neighborhood, the existing
+   variation bound and dominated convergence of the scalar moment pairings.
+   Source Lemma 3(b) requires C continuity, and Lemma 4 consumes only that;
+   full C∞ parameter regularity is unnecessary. Derive the weak equation by
+   transformed tests, not by differentiating the singular moment family.
+   Weak continuity and translation continuity preserve the trace at a; then
+   use the exact splice argument. For a pointwise Borel-family convention,
+   expose the inherited Borel prefix and continuous-density tail explicitly.
 6. Establish the averaged covariance inequality without evaluating an arbitrary
    L² class at a point. One route tests the matrix-measure inequality against
    nonnegative continuous torus weights, then uses the continuous density to

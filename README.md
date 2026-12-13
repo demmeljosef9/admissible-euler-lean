@@ -51,10 +51,11 @@ the exact affine Jacobian, local stress margins, half-mass cutoffs, a finite
 adapted coordinate partition and general torus periodization integrals.
 All 47 remain outside the verified count until the complete gate passes.
 Correspondence E78–E83/G27–G29 records their exact statements and differences.
-The first consolidated compiler pass (run 49137236393 at a4bd0ec) compiled
-the finite adapted partition and reported import, notation and rewriting
-issues in other new modules. The corresponding repairs are being checked;
-the complete 836-report gate has not yet passed.
+The second compiler pass (run 49138039108 at e70763fe) compiled the time
+translations, cutoffs, normalized kernel and general periodization integral;
+the adapted partition remained compiled. Restart, frozen-margin continuity
+and the affine derivative still need local elaboration repairs, with Slack
+waiting behind Restart. The complete 836-report gate has not yet passed.
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence](docs/TEX_LEAN_CORRESPONDENCE.md)

@@ -129,9 +129,17 @@ theorem eventually_quarter_margin
       change (1 / 2 : ℝ) * dotProduct q.2 (Rbar.mulVec q.2) ≤ _ at hhalf
       nlinarith
     have harg : ContinuousAt
-        (fun z : X × (ℝ × SpatialVector d) => ((b z.1, W z.1), z.2)) (p₀, q) :=
-      ((hb.prodMk hW).comp continuous_fst.continuousAt).prodMk
-        continuous_snd.continuousAt
+        (fun z : X × (ℝ × SpatialVector d) => ((b z.1, W z.1), z.2)) (p₀, q) := by
+      have hfst : ContinuousAt
+          (fun z : X × (ℝ × SpatialVector d) => z.1) (p₀, q) :=
+        continuous_fst.continuousAt
+      have hb' : ContinuousAt
+          (fun z : X × (ℝ × SpatialVector d) => b z.1) (p₀, q) :=
+        hb.comp hfst
+      have hW' : ContinuousAt
+          (fun z : X × (ℝ × SpatialVector d) => W z.1) (p₀, q) :=
+        hW.comp hfst
+      exact (hb'.prodMk hW').prodMk continuous_snd.continuousAt
     have hevent : ∀ᶠ z : X × (ℝ × SpatialVector d) in 𝓝 (p₀, q),
         0 < G ((b z.1, W z.1), z.2) :=
       (hG.continuousAt.comp harg).eventually (lt_mem_nhds hGpos)

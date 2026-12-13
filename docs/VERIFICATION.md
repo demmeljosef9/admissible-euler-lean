@@ -976,6 +976,24 @@ success remain separate checks.
 
 # First checked matrix milestone
 
+## Second continuation compiler pass
+
+Run `49138039108` at `e70763fe91b03b540394c3bbb73e80dce318611e`,
+job `151156248874`, compiled the translation, cutoff, smoothing-kernel and
+general-periodization modules; the finite adapted partition remained
+compiled. Restart was reached for the first time and produced twelve
+elaboration diagnostics (some cascading). Slack was explicitly skipped
+behind Restart. FrozenStressMargin had one continuity-composition inference
+error; AffineTimeChange had one real additive-group instance mismatch in
+the derivative specialization. The full gate therefore did not pass.
+
+The next snapshot fixes only these concrete proof interfaces. In particular,
+the affine derivative is proved directly by its identically zero linear
+remainder in the generalized TVS definition, so no alternate real instances
+or transparency options are introduced. All 47 additions remain outside
+the verified 789 count. Source bytes, pins, public mathematical statements,
+and the required full/Challenge/axiom gate are unchanged.
+
 ## First continuation compiler pass and repairs
 
 The Mac resumed after the last queued-state check below. The superseded

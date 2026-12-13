@@ -61,10 +61,14 @@ private theorem inner_continuousOn_of_weak_and_strong
     (hb : ContinuousOn b s) (hbound : ∀ t ∈ s, ‖u t‖ ≤ C) :
     ContinuousOn (fun t => inner ℝ (u t) (b t)) s := by
   intro t ht
+  change Tendsto (fun r => inner ℝ (u r) (b r)) (𝓝[s] t)
+    (𝓝 (inner ℝ (u t) (b t)))
   have hfixed : Tendsto (fun r => inner ℝ (u r) (b t)) (𝓝[s] t)
       (𝓝 (inner ℝ (u t) (b t))) := by
-    simpa only [real_inner_comm] using
-      ((AllTimeBound.pairings_continuousOn_of_weak_continuousOn hu (b t)) t ht)
+    have h := (AllTimeBound.pairings_continuousOn_of_weak_continuousOn hu (b t)) t ht
+    change Tendsto (fun r => inner ℝ (b t) (u r)) (𝓝[s] t)
+      (𝓝 (inner ℝ (b t) (u t))) at h
+    simpa only [real_inner_comm] using h
   have hsmall : Tendsto (fun r => inner ℝ (u r) (b r - b t)) (𝓝[s] t) (𝓝 0) := by
     apply squeeze_zero_norm' (a := fun r => C * ‖b r - b t‖)
     · filter_upwards [self_mem_nhdsWithin] with r hr
@@ -72,12 +76,13 @@ private theorem inner_continuousOn_of_weak_and_strong
         (mul_le_mul_of_nonneg_right (hbound r hr) (norm_nonneg _))
     · simpa only [sub_self, norm_zero, mul_zero] using
         (((hb t ht).sub_const (b t)).norm.const_mul C)
-  have hsum := hfixed.add hsmall
-  convert hsum using 1
-  · funext r
+  have heq : (fun r => inner ℝ (u r) (b t) + inner ℝ (u r) (b r - b t)) =
+      (fun r => inner ℝ (u r) (b r)) := by
+    funext r
     rw [inner_sub_right]
     ring
-  · simp only [add_zero]
+  have hsum := hfixed.add hsmall
+  simpa only [heq, add_zero] using hsum
 
 /-- The original weak continuity and energy bound make the actual
 pairing with a time-dependent smooth test continuous on the closed half-line.
@@ -114,7 +119,10 @@ private theorem timeSmul_isSmoothVectorTest {d : ℕ}
     IsSmoothVectorTest (fun t x => ψ t • φ t x) := by
   refine ⟨(hψ.comp contDiff_fst).smul hφ.1, ?_⟩
   obtain ⟨T, hT, hzero⟩ := hφ.2
-  exact ⟨T, hT, fun t ht x => by rw [hzero t ht x, smul_zero]⟩
+  refine ⟨T, hT, ?_⟩
+  intro t ht x
+  change ψ t • φ t x = 0
+  rw [hzero t ht x, smul_zero]
 
 private theorem timeSmul_isDivergenceFreeTest {d : ℕ}
     (ψ : ℝ → ℝ) (hψ : ContDiff ℝ ∞ ψ)
@@ -131,8 +139,13 @@ private theorem timeDerivative_timeSmul {d : ℕ}
     (t : ℝ) (x : Torus d) :
     timeDerivative (fun s y => ψ s • φ s y) t x =
       deriv ψ t • φ t x + ψ t • timeDerivative φ t x := by
-  exact ((((hψ.differentiable (by simp)) t).hasDerivAt).smul
+  have h := ((((hψ.differentiable (by simp)) t).hasDerivAt).smul
     (timeDerivative_hasDerivAt φ hφ t x)).deriv
+  change deriv (fun s : ℝ => ψ s • φ s x) t =
+    ψ t • timeDerivative φ t x + deriv ψ t • φ t x at h
+  change deriv (fun s : ℝ => ψ s • φ s x) t =
+    deriv ψ t • φ t x + ψ t • timeDerivative φ t x
+  exact h.trans (add_comm _ _)
 
 private theorem operatorTestField_const_smul {d : ℕ}
     (A : Torus d → SpatialVector d →L[ℝ] SpatialVector d)
@@ -141,7 +154,11 @@ private theorem operatorTestField_const_smul {d : ℕ}
       c • operatorTestField A hA := by
   funext i j
   ext x
-  simp only [operatorTestField_apply, _root_.smul_apply, Pi.smul_apply, smul_eq_mul]
+  change inner ℝ (EuclideanSpace.single i (1 : ℝ))
+      ((c • A x) (EuclideanSpace.single j (1 : ℝ))) =
+    c * inner ℝ (EuclideanSpace.single i (1 : ℝ))
+      (A x (EuclideanSpace.single j (1 : ℝ)))
+  rw [ContinuousLinearMap.smul_apply, real_inner_smul_right]
 
 /-- Multiplying an original source test by a scalar smooth time function
 gives the exact scalar distributional identity for its time-dependent
@@ -180,11 +197,14 @@ theorem IsSubsolution.testPairing_weakForm {d : ℕ}
         (spatialDerivative_continuous _ (htest.1.1.contDiff_space t)) =
         ψ t • operatorTestField (spatialDerivative (φ t))
           (spatialDerivative_continuous (φ t) (hφ.1.1.contDiff_space t)) := by
-    have hder : spatialDerivative (fun x => ψ t • φ t x) =
-        fun x => ψ t • spatialDerivative (φ t) x := by
-      funext x
-      exact spatialDerivative_const_smul (φ t) (hφ.1.1.contDiff_space t) (ψ t) x
-    simp only [hder, operatorTestField_const_smul]
+    funext i j
+    ext x
+    change inner ℝ (EuclideanSpace.single i (1 : ℝ))
+        (spatialDerivative (fun y => ψ t • φ t y) x (EuclideanSpace.single j (1 : ℝ))) =
+      ψ t * inner ℝ (EuclideanSpace.single i (1 : ℝ))
+        (spatialDerivative (φ t) x (EuclideanSpace.single j (1 : ℝ)))
+    rw [spatialDerivative_const_smul (φ t) (hφ.1.1.contDiff_space t) (ψ t) x,
+      ContinuousLinearMap.smul_apply, real_inner_smul_right]
   have hres : subsolutionResidual u₀ v V (fun t x => ψ t • φ t x) htest.1 =
       (∫ t in Ici (0 : ℝ), subsolutionTestPairing v φ t * deriv ψ t +
         subsolutionTestIntegrand v V φ hφ.1 t * ψ t) +
@@ -247,12 +267,16 @@ private theorem continuousOn_timeSplice {A : Type*} [TopologicalSpace A]
   apply ContinuousOn.if
   · intro t ht
     have hta : t = a := by
-      simpa only [frontier_Iic, mem_singleton_iff] using ht.2
+      have hfront := ht.2
+      change t ∈ frontier (Iic a) at hfront
+      simpa only [frontier_Iic, mem_singleton_iff] using hfront
     subst t
     simpa only [sub_self] using hzero.symm
   · exact hv.mono inter_subset_left
-  · change ContinuousOn (fun t => w (t - a)) (Ici (0 : ℝ) ∩ closure (Ioi a))
-    rw [closure_Ioi]
+  · have hset : {t : ℝ | ¬t ≤ a} = Ioi a := by
+      ext t
+      simp only [mem_setOf_eq, mem_Ioi, not_le]
+    rw [hset, closure_Ioi]
     exact hw.comp (continuous_id.sub_const a).continuousOn
       (fun t ht => sub_nonneg.mpr ht.2)
 
@@ -347,6 +371,17 @@ private theorem splice_subsolution_equation {d : ℕ}
     · simp only [subsolutionTestIntegrand, timeSplice, if_pos ht, f]
     · simp only [subsolutionTestIntegrand, timeSplice, if_neg ht, g, φa,
         timeDerivative_timeTranslate φ hφ.1.1, sub_add_cancel]
+      apply congrArg (fun A : MatrixTestField d =>
+        (∫ x : Torus d, inner ℝ ((w (t - a) : VelocityL2 d) x)
+          (timeDerivative φ t x) ∂torusVolume d) + matrixMeasurePairing (W (t - a)) A)
+      funext i j
+      ext x
+      change inner ℝ (EuclideanSpace.single i (1 : ℝ))
+          (spatialDerivative (φ t) x (EuclideanSpace.single j (1 : ℝ))) =
+        inner ℝ (EuclideanSpace.single i (1 : ℝ))
+          (spatialDerivative (fun y => φ (t - a + a) y) x
+            (EuclideanSpace.single j (1 : ℝ)))
+      rw [sub_add_cancel]
   have hsplit :
       (∫ t in Ici (0 : ℝ),
         subsolutionTestIntegrand (timeSplice a v w) (timeSplice a V W) φ hφ.1 t) =
@@ -394,6 +429,8 @@ theorem IsSubsolution.splice {d : ℕ}
       (fun t => toWeakSpace ℝ (SolenoidalL2 d) (w t))
       hv.weakly_continuous hw.weakly_continuous
       (congrArg (toWeakSpace ℝ (SolenoidalL2 d)) hw.initial_eq)
+    change ContinuousOn (fun t => if t ≤ a then toWeakSpace ℝ (SolenoidalL2 d) (v t)
+      else toWeakSpace ℝ (SolenoidalL2 d) (w (t - a))) (Ici (0 : ℝ)) at hc
     simpa only [timeSplice, apply_ite] using hc
   · simp only [timeSplice, if_pos ha, hv.initial_eq]
   · intro t ht i j
@@ -437,7 +474,7 @@ theorem IsSubsolution.exists_spliced_restart {d : ℕ}
     by_cases hta : t ≤ a
     · have htaeq : t = a := le_antisymm hta ht
       subst t
-      simp only [timeSplice, if_pos le_rfl, le_refl]
+      simp [timeSplice]
     · simpa only [timeSplice, if_neg hta] using
         hw.kineticEnergy_le (t - a) (sub_nonneg.mpr ht)
   · have htail : ∀ᵐ t ∂volume.restrict (Ici a),
