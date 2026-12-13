@@ -125,8 +125,11 @@ theorem spatialKernelVelocity_continuous_of_weak_bounded
   apply (PiLp.continuous_toLp 2 (fun _ : Fin d => ℝ)).comp
   apply continuous_pi
   intro i
-  have ht : Continuous (fun p : X => spatialKernelVelocityTestL2 (r p) (x p) i) :=
-    (spatialKernelVelocityTestL2_continuous (d := d) i).comp (hr.prodMk hx)
+  change Continuous (fun p : X => inner ℝ (u p)
+    (spatialKernelVelocityTestL2 (r p) (x p) i))
+  have hcomp := (spatialKernelVelocityTestL2_continuous (d := d) i).comp (hr.prodMk hx)
+  have ht : Continuous (fun p : X => spatialKernelVelocityTestL2 (r p) (x p) i) := by
+    simpa only [Function.comp_def] using hcomp
   exact inner_continuous_weak_bounded_strong (H := VelocityL2 d) (u := u)
     (b := fun p => spatialKernelVelocityTestL2 (r p) (x p) i) hu ht hC
 
@@ -134,7 +137,8 @@ private theorem spatialKernelVelocity_continuous (r : Ioi (0 : ℝ)) (u : Veloci
     Continuous (spatialKernelVelocity u r) := by
   have hp : Continuous (fun x : Torus d => (u, (r, x))) :=
     continuous_const.prodMk (continuous_const.prodMk continuous_id)
-  exact (spatialKernelVelocity_joint_continuous (d := d)).comp hp
+  have hc := (spatialKernelVelocity_joint_continuous (d := d)).comp hp
+  simpa only [Function.comp_def] using hc
 
 /-- The same pointwise field as a continuous spatial function. -/
 def spatialKernelVelocityMap (r : Ioi (0 : ℝ)) (u : VelocityL2 d) :
@@ -147,8 +151,11 @@ the uniform norm of continuous representatives. -/
 theorem spatialKernelVelocityMap_continuous (r : Ioi (0 : ℝ)) :
     Continuous (spatialKernelVelocityMap (d := d) r) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact (spatialKernelVelocity_joint_continuous (d := d)).comp
-    (continuous_fst.prodMk (continuous_const.prodMk continuous_snd))
+  change Continuous (fun p : VelocityL2 d × Torus d => spatialKernelVelocity p.1 r p.2)
+  have hp : Continuous (fun p : VelocityL2 d × Torus d => (p.1, (r, p.2))) :=
+    continuous_fst.prodMk (continuous_const.prodMk continuous_snd)
+  have hc := (spatialKernelVelocity_joint_continuous (d := d)).comp hp
+  simpa only [Function.comp_def] using hc
 
 /-- The actual `L²` class represented by the continuous kernel field. -/
 def spatialKernelVelocityL2 (r : Ioi (0 : ℝ)) (u : VelocityL2 d) : VelocityL2 d :=
@@ -297,8 +304,11 @@ private theorem spatialKernelVelocityL2_eq_torusAverage_continuousField
     rw [hEval]
     change _ = (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ)
       (∫ y : Torus d, G y x ∂torusVolume d)
-    rw [← hCoord]
-    exact spatialKernelVelocity_continuousField_coordinate r f x i
+    calc
+      _ = ∫ y : Torus d, G y x i ∂torusVolume d :=
+        spatialKernelVelocity_continuousField_coordinate r f x i
+      _ = (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ)
+          (∫ y : Torus d, G y x ∂torusVolume d) := hCoord
   unfold spatialKernelVelocityL2 torusSpatialVelocityAverage
   rw [hField, ← (ContinuousMap.toLp (E := SpatialVector d) 2 (torusVolume d) ℝ).integral_comp_comm hI]
   apply integral_congr_ae
@@ -336,9 +346,10 @@ private theorem spatialTranslationIntegrand_continuous (r : ℝ) (u : VelocityL2
       (volume : Measure (SpatialVector d))) := (smoothingSpatialBump d).contDiff_normed
   have hp : Continuous (fun z : SpatialVector d => (r • z, u)) :=
     (continuous_id.const_smul r).prodMk continuous_const
+  have hcomp := (torusVelocityTranslation_spatial_joint_continuous (d := d)).comp hp
   have ht : Continuous (fun z : SpatialVector d =>
-      torusVelocityTranslation (torusProjection d (r • z)) u) :=
-    (torusVelocityTranslation_spatial_joint_continuous (d := d)).comp hp
+      torusVelocityTranslation (torusProjection d (r • z)) u) := by
+    simpa only [Function.comp_def] using hcomp
   unfold spatialTranslationIntegrand
   exact hb.continuous.smul ht
 

@@ -7,7 +7,8 @@ public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-!+# The actual weighted energy bound for variable-scale smoothing
+/-!
+# The actual weighted energy bound for variable-scale smoothing
 
 The source path is only weakly continuous on nonnegative time and has an
 every-time kinetic energy ceiling. Joint strong measurability of its
@@ -142,7 +143,9 @@ private theorem sample_time_integral_le
     have htime : t + h * (t - a) * p.1 = affineTimeChange a (1 + h * p.1) t := by
       unfold affineTimeChange
       ring
-    simp only [weightedSampleEnergy, max_eq_right hs, htime]
+    change Real.exp (-t) * ‖v (max 0 (t + h * (t - a) * p.1))‖ ^ 2 =
+      Real.exp (-t) * ‖v (affineTimeChange a (1 + h * p.1) t)‖ ^ 2
+    rw [max_eq_right hs, htime]
   have hcoef : (1 + h * p.1) - 1 ≤ h := by
     have hm := mul_le_mul_of_nonneg_left hp.2.le hh
     linarith
@@ -153,8 +156,11 @@ private theorem sample_time_integral_le
         (2 * E) * ((1 + h * p.1) - 1) * Real.exp (-a) :=
       BoundedEnergyTimeAverage.integral_le_error (fun s => ‖v s‖ ^ 2)
         a (1 + h * p.1) (2 * E) hc hq hbound
-    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hcoef hB) (Real.exp_pos (-a)).le) _
+    _ ≤ _ := by
+      have herror : (2 * E) * ((1 + h * p.1) - 1) * Real.exp (-a) ≤
+          (2 * E) * h * Real.exp (-a) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hcoef hB) (Real.exp_pos (-a)).le
+      linarith
 
 /-- The actual averaged velocity has a genuinely integrable weighted
 squared norm on every nonnegative source tail, for any real scale. -/
@@ -256,6 +262,8 @@ theorem variableScaleVelocity_splice_weightedNormSq_le
         subst t
         rw [if_pos le_rfl, variableScaleVelocity_at_activation v ha h]
       · rw [if_neg hta]
+    change timeWeight t * ‖(w t : VelocityL2 d)‖ ^ 2 =
+      Real.exp (-t) * ‖variableScaleVelocity v a h t‖ ^ 2
     rw [hw]
     rfl
   change weightedNormSq (fun t => (w t : VelocityL2 d)) ≤ _

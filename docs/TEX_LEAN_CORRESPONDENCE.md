@@ -909,3 +909,16 @@ The localized perturbation proof now keeps its zero initial term at the
 actual VelocityL2 level rather than unfolding the a.e. representative.
 Every public mathematical statement, source constant and common witness is
 unchanged. The full checked count remains 991 pending the complete 1067 gate.
+
+Run `49149133264`, job `151191716015`, at `f67f71a2e803f1895c1fa509b05b75042e89e5fb`
+compiled the bounded-energy time estimate, actual weighted cross limit,
+continuous principal signed moment, full smooth-perturbation subsolution
+closure, and singular spatial-moment regularization. WeightedPairing and
+continuous periodization were already compiled. The new weighted bound
+needed exact clamp/affine and endpoint expression normalization. The moving
+test had one pointwise-function subtraction conversion. Remaining spatial
+continuity timeouts were addressed by constructing each composition before
+conversion to its displayed lambda and by explicitly exposing the Euclidean
+coordinate goal. Its coordinate-integral proof uses a typed equality step.
+No mathematical type or proof option changes; the full gate remains 1067,
+and the complete checked checkpoint remains 991.

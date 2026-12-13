@@ -88,8 +88,13 @@ theorem spatialDerivative_movingAffineTest
 private theorem hasDerivAt_const_sub_smul
     (f : ℝ → ℝ) {s f' : ℝ} (hf : HasDerivAt f f' s) (a : ℝ) (x b : F) :
     HasDerivAt (fun r : ℝ => x - (f r - a) • b) (-(f' • b)) s := by
-  simpa only [Pi.sub_apply, zero_sub] using
-    (hasDerivAt_const s x).sub ((hf.sub_const a).smul_const b)
+  have h := (hasDerivAt_const s x).sub ((hf.sub_const a).smul_const b)
+  have hfun : ((fun _ : ℝ => x) - fun r : ℝ => (f r - a) • b) =
+      (fun r : ℝ => x - (f r - a) • b) := by
+    funext r
+    rfl
+  rw [hfun] at h
+  simpa only [zero_sub] using h
 
 /-- The genuine chain rule for the same inverse moving test. The full
 descended space-time derivative is evaluated on the actual affine tangent
