@@ -592,6 +592,11 @@ alone did not close the equalities. These conversion proofs preserve the
 same signed matrix, exact trace ceiling and public statements. No new
 mathematical difference or audit target is introduced.
 
+Run 49125397273 checks E59's scalar-action identities; only its final
+real trace-mass cast remains. The next proof separates the existing order
+estimate from the explicit scalar equality, retaining exactly the same bound.
+No mathematical statement, hypothesis, witness or audit name changes.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and

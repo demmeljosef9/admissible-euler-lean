@@ -231,9 +231,12 @@ theorem limitMatrixMoment_trace_bound :
       (limitPolarizationKernel ν E (Sum.inl i) t) Set.univ)] at hreal
     exact hreal
   have hmassreal : (limitTraceKernel ν E t).real Set.univ ≤ 2 * (E : ℝ) := by
-    simpa [Measure.real, E, NNReal.coe_mul, NNReal.coe_ofNat] using ENNReal.toReal_mono
-      (ENNReal.coe_ne_top : ((2 * E : ℝ≥0) : ℝ≥0∞) ≠ ∞)
-      (hmass t)
+    change (limitTraceKernel ν E t Set.univ).toReal ≤ 2 * (E : ℝ)
+    calc
+      _ ≤ ((2 * E : ℝ≥0) : ℝ≥0∞).toReal :=
+        ENNReal.toReal_mono ENNReal.coe_ne_top (hmass t)
+      _ = 2 * (E : ℝ) := by
+        rw [ENNReal.coe_toReal, NNReal.coe_mul, NNReal.coe_ofNat]
   rw [htrace]
   change (1 / 2 : ℝ) * (limitTraceKernel ν E t).real Set.univ ≤ (E : ℝ)
   linarith
