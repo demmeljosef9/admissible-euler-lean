@@ -28,7 +28,7 @@ completed source Lemma 2, actual weak Euler/subsolution definitions and their
 integral/measure bridges, weighted convergence, periodic integration by parts,
 Fourier approximation and generic representative reconstruction. The current
 actual Galerkin, disintegration, smooth-test and localized-wave batch
-requests 729 reports. Its 281 additions remain DRAFT. The actual smooth-H
+requests 744 reports. Its 296 additions remain DRAFT. The actual smooth-H
 density bridge and final admissible representative implication for a supplied
 converging subsolution sequence are now checked.
 
@@ -44,7 +44,7 @@ converging subsolution sequence are now checked.
 
 ## Immediate compiler cycle
 
-The 448-target base is verified. Compile and audit the current 729-target
+The 448-target base is verified. Compile and audit the current 744-target
 integration next. Ten further modules have compiled individually, most recently
 GalerkinTrajectories in run 49101841679. The next layer exposed concrete
 errors in GalerkinVelocityLimit, WeightedMomentTightness, WeakLpLimit and
@@ -53,15 +53,17 @@ subsequence, measures, constants and endpoint-zero conclusions. The moment
 interfaces now explicitly retain their intended section hypotheses, including
 the same common weak-limit hypothesis in WeightedMomentMarginal and
 MatrixMomentLimit; E52/E57/E59 document those DRAFT signature corrections.
-The next focused sequence contains the eight unresolved targets; the complete
-library/Solution gate still covers every module.
+The focused sequence contains the eight unresolved targets plus four small
+follow-on modules: VelocityMomentKernel, KernelOrder, GalerkinWeakEquation and
+PeriodizedStressEstimates. Their 15 new reports are DRAFT. They were prepared
+while run 49103517568 remained unassigned; no new compiler evidence was inferred.
+The complete library/Solution gate still covers every module.
 
 The sequential driver skips only descendants of known failed targets,
 preserving independent diagnostics and failing the full gate whenever any
 target remains unchecked. Full library/Solution, separate Challenge and every
 explicit audit report remain required. Preserve exact successful evidence and
-hold further module expansion until the concrete errors in this batch are
-resolved. The PR remains draft while the full existence theorem is open.
+hold further module expansion while this concrete batch awaits compiler feedback. The PR remains draft while the full existence theorem is open.
 
 ## Smooth solenoidal density and the final representative
 
@@ -105,8 +107,8 @@ in the current candidate batch. Actual velocity reconstruction, weighted moment
 tightness and a common velocity/moment subsequence are now implemented as
 candidates. Exact trace-budget passage, disintegration, symmetric signed
 reconstruction, full smooth-test approximation and finite-mode test paths now
-have source-complete candidates too. Defect positivity and the actual
-integrated weak equation remain open. None closes L1
+have source-complete candidates too. Defect positivity and passage of the equation to the limiting
+velocity/moment family remain open; the finite-mode identity is DRAFT in E63. None closes L1
 until the same witnesses satisfy every actual subsolution field.
 
 **Finite-dimensional evolution.** Choose an increasing symmetric frequency
@@ -180,6 +182,16 @@ corresponding bounded operator on that path space, and compare the resulting
 product measures before transferring their order to kernels. Do not assume a
 joint representative or an unproved L² Fubini identification.
 
+VelocityMomentKernel now drafts the genuine kernel `(a · v(t))² dx` for
+that same limit. Each measurable-set mass is the squared norm of an actual
+bounded indicator-direction operator on L²; weak lower semicontinuity gives
+measurability without a joint representative. KernelOrder drafts the two order
+bridges: nonnegative continuous tests determine finite-measure order, and
+product-measure domination gives full kernel domination on one time-null set.
+The next missing argument is the localized time-integrated lower bound, then
+the rational-direction intersection and real-direction extension. Neither
+new module itself proves positive defect.
+
 **Full test class.** Polynomial tests are useful for extraction but do not
 replace Definition 2's tests. FourierTestApproximation constructs a positive
 finite trigonometric approximate identity from normalized peak powers. Actual
@@ -191,13 +203,13 @@ Galerkin space. A continuous-field primitive and its genuine L² embedding
 prove time differentiation. Global projection is only an auxiliary negative-time
 extension; equality of fields and derivatives on the half-line includes t=0.
 
-**Next equation bridge, not implemented.** Pair the actual trajectory α with
-the projected test path β. The derivative of `⟨α,β⟩` splits into the actual
+**Finite-mode equation candidate (E63).** GalerkinWeakEquation pairs the actual
+trajectory α with the projected test path β. The derivative of `⟨α,β⟩` splits into the actual
 time-derivative test pairing and the actual quadratic integral by the existing
 Galerkin vector-field identity. Integrate on `[0,T]`, use the upper cutoff,
-and identify the residual with projected initial datum `P_N u₀`. Only after
-this step pass N to the common velocity/moment limit, using strong convergence
-of `P_N u₀`. Then pass the finite test approximation to each original smooth
+and identify the residual with projected initial datum `P_N u₀`. This integrated finite-mode identity is drafted, including the endpoint zero
+and one cutoff before the datum and test. After it is checked, pass N to the
+common velocity/moment limit, using strong convergence of `P_N u₀`. Then pass the finite test approximation to each original smooth
 test. Compact time support permits the explicit `exp(t)` conversion from
 weighted moment convergence to the unweighted source equation. Preserve the
 same limiting velocity, moment family and initial datum throughout.
@@ -219,8 +231,12 @@ equations, support and trace cancellation. ChartVolume identifies the exact
 Euclidean/product normalization. PeriodizedWaveEstimates and
 PeriodizedWaveEnergy control the actual same wave and prove its one-cutoff
 weighted energy limit and eventual quarter-mass gain, including zero cases.
-Remaining work is the actual stress remainder, cutoffs with the required mass,
-finite cuboid assembly and absorption into the strict Reynolds-matrix margin.
+PeriodizedStressEstimates now drafts the actual material-potential bound and
+stress remainder `(2 * ‖w̄‖ * C_v + 2 * C_m) / N` in the elementwise matrix norm.
+The same-wave identity retains the structured tensors for a later quadratic-form
+bound. Remaining work includes verification of those candidates, cutoffs with
+the required mass, finite cuboid assembly and absorption into the strict
+Reynolds-matrix margin.
 The source constants `1/(32d)` and `1/8` must come from the same perturbation.
 
 Lemma 5 combines these constructions with the weighted energy identity.

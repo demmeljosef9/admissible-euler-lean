@@ -80,3 +80,7 @@ public import AdmissibleEuler.ChartVolume
 public import AdmissibleEuler.PeriodizedWaveEstimates
 public import AdmissibleEuler.PeriodizedWaveEnergy
 public import AdmissibleEuler.GalerkinTestFunctions
+public import AdmissibleEuler.VelocityMomentKernel
+public import AdmissibleEuler.KernelOrder
+public import AdmissibleEuler.GalerkinWeakEquation
+public import AdmissibleEuler.PeriodizedStressEstimates

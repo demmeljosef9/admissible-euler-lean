@@ -29,21 +29,26 @@ averaging. The actual smooth-H density, scalar primitives and final admissible
 representative implication for a supplied converging subsolution sequence are
 now checked. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
 ODEs and finite-measure subsequences are checked too. The current integration
-requests 729 reports; its 281 additions remain DRAFT. These include actual
+requests 744 reports; its 296 additions remain DRAFT. These include actual
 Galerkin trajectories and one common velocity/moment subsequence, exact trace
 passage and disintegration into a measurable symmetric signed matrix family,
 smooth finite-Fourier test approximation with actual L² differentiation, and
 localized torus waves with linear equations, zero integrated trace and the
 one-cutoff weighted energy gain. The limiting defect positivity and weak
-equation, complete smoothing and assembled perturbation remain open.
+equation, complete smoothing and assembled perturbation remain open. The next
+15 DRAFT reports add the actual velocity-density kernel, a common-null-set
+kernel order bridge, the finite-mode weak identity with projected initial
+datum, and the same-wave stress remainder estimate.
 Recovered logs led to focused compiler repairs. Ten further modules have
 now compiled individually, most recently GalerkinTrajectories in run 49101841679.
 The build reached the actual velocity-limit, moment-tightness, weighted-L² and
 test-function modules. Focused repairs are ready, including explicit intended
 hypotheses in three DRAFT moment interfaces. Their exact signature changes are
 recorded in E52/E57/E59; the actual Galerkin fields supply those inputs.
-The complete build and audit are pending, and the last fully checked count
-remains 448.
+The successor Mac job remained queued without assigned steps for over twelve
+minutes on 13 December. The 15 follow-on candidates were prepared during that
+wait and still require compiler feedback. The complete build and audit are
+pending, and the last fully checked count remains 448.
 Exact scope and differences are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).

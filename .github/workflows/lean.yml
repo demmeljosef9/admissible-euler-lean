@@ -108,7 +108,11 @@ jobs:
               AdmissibleEuler.WeightedMomentMarginal \
               AdmissibleEuler.MomentDisintegration \
               AdmissibleEuler.MatrixMomentLimit \
-              AdmissibleEuler.GalerkinTestFunctions
+              AdmissibleEuler.GalerkinTestFunctions \
+              AdmissibleEuler.VelocityMomentKernel \
+              AdmissibleEuler.KernelOrder \
+              AdmissibleEuler.GalerkinWeakEquation \
+              AdmissibleEuler.PeriodizedStressEstimates
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

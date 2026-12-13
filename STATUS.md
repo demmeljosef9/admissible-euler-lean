@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the seventh completed compiler-repair cycle.
+Updated: 13 December 2026, with the next build queued and a small follow-on proof batch prepared.
 
 ## Verified checkpoint
 
@@ -45,7 +45,7 @@ The original TeX and PDF are unchanged.
 
 ## Current integration batch
 
-The root imports and audit now request **729 targets**. The 281 additions
+The root imports and audit now request **744 targets**. The 296 additions
 since the verified checkpoint remain DRAFT until a complete build and audit pass:
 
 | Module | Candidates | Scope |
@@ -74,9 +74,13 @@ since the verified checkpoint remain DRAFT until a complete build and audit pass
 | PeriodizedWaveEstimates | 7 | Fixed-constant velocity remainder and squared-energy error bounds for the same torus wave. |
 | PeriodizedWaveEnergy | 17 | Actual weighted velocity energy limit and eventual quarter-mass gain, including zero cases and time restriction. |
 | GalerkinTestFunctions | 11 | One finite Galerkin space for all nonnegative slices, actual L² time differentiation and projected-path identification including time zero. |
+| VelocityMomentKernel | 6 | Actual directional velocity-density kernel, measurable set-mass identities and exact uniform mass bound. |
+| KernelOrder | 2 | Continuous-test measure order and one common a.e. kernel order from product-measure domination. |
+| GalerkinWeakEquation | 3 | Actual finite-mode weak equation, time-zero boundary term with projected datum and one cutoff for all regularized tests. |
+| PeriodizedStressEstimates / PeriodizedWave | 4 | Same-wave stress decomposition, actual material-potential bound and explicit elementwise stress remainder. |
 
 Their mathematical differences and unsupplied construction inputs are explicit
-in correspondence E42–E60/G20–G24. Source/API review is not compilation.
+in correspondence E42–E63/G20–G25. Source/API review is not compilation.
 The 119 additions after the previous 599-target batch are coherent, source-reviewed
 candidates. This repair also adds explicit reports for nine exposed supporting
 proofs, one existing matrix norm structure and one inherited continuity property.
@@ -85,7 +89,7 @@ reflect visibility/instance repairs, not additional manuscript results.
 
 ## Current compiler repair
 
-The Mac runner is processing and completing builds normally. Run
+The earlier repair jobs were processed and completed normally. Run
 [`49100085054`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49100085054)
 at `9083fd5ebf4ff836a1249593e473f231e283b068`, job `151035962156`,
 compiled FourierTestApproximation and PeriodizedWaveEnergy. Previous repair
@@ -110,33 +114,44 @@ trace bound. The test-function repair uses typed derivative helpers and actual
 integrability; its one index for all nonnegative slices and its endpoint-zero
 conclusion are unchanged. Focused peer reviews found no concrete blocker.
 
-The next sequential diagnostic list contains the eight unresolved targets.
-Previously built targets remain dependencies of the full library/Solution gate.
+The next sequential diagnostic list contains the eight unresolved targets and
+four small follow-on modules. Previously built targets remain dependencies of
+the full library/Solution gate. No result from those follow-on modules has
+been compiled or axiom-audited.
 The temporary instance diagnostic is retired; its original raw failures remain
 preserved. No successful full audit is inferred from individual module builds.
 
 No heartbeat or transparency override is introduced. Descendants of actual
 failures remain NOT CHECKED. Full library/Solution, separate Challenge and every
 requested axiom report are required. No Lean/Lake process has run in ChatGPT
-scratch. All 281 reports beyond the fully verified 448 remain DRAFT.
+scratch. All 296 reports beyond the fully verified 448 remain DRAFT.
 
 The previously interrupted 718-target job's complete log was recovered on
 13 December and is preserved in `docs/verification/2026-12-13-recovery`.
 The older Abandoned-job evidence is in `docs/verification/2026-12-12-recovery`;
 its cause was not established. These historical interruptions do not describe
-the now functioning runner. Further proof-module expansion is held until the
-current batch's concrete compilation errors are resolved.
+those successfully assigned repair jobs. The 729-target successor run
+49103517568 at `cc866f34caa2ee160e5bc26197e9c36cd05906dd`, job
+`151046797284`, remained queued with no job steps through 11:37 UTC / 12:37
+Berlin. That is a lack of compiler feedback, not a new Lean failure; the
+runner's underlying state has not been established. A runner-status question
+was sent to the author. During that wait, the four coherent follow-on modules
+above were prepared and source-reviewed. They add 15 DRAFT reports; the
+complete verification gates and fixed pins remain unchanged. Further expansion
+is held while this concrete batch awaits compiler feedback.
 
 ## Next mathematical work
 
-1. Compile and audit the current 729 targets; repair the newly reached descendants.
-2. Verify the actual common velocity/moment limit, disintegration and signed
-   family; complete defect positivity and the integrated finite-mode equation,
-   then pass to the full smooth test class and assemble every field of Lemma 1.
+1. Compile and audit the current 744 targets; repair the newly reached descendants.
+2. Verify the actual common velocity/moment limit, disintegration, signed
+   family, velocity-density kernel, order bridge and finite-mode equation.
+   Prove the localized limiting inequality and defect positivity; pass the
+   equation to the same limits and full smooth test class, then assemble
+   every field of Lemma 1.
 3. Complete Lemma 3: restart and splice, variable-scale smoothing, positivity,
    weighted approximation and all seven conclusions for common witnesses.
 4. Verify the actual periodized wave, trace and one-cutoff energy candidates;
-   complete the stress remainder, cutoff mass, finite cuboid assembly, strict
+   verify the stress remainder, then complete cutoff mass, finite cuboid assembly, strict
    positivity and exact gain/cross-term constants for the same witnesses.
 5. Assemble Lemma 5 with rate `1−1/(128d)` and increment `3√D`, construct the
    sequence, and apply the checked final representative implication.

@@ -606,6 +606,35 @@ private theorem periodize_stress_eq (w k : SpatialVector d)
     periodize_map (symmetricTensorHom w) hsz, periodize_map (symmetricTensorHom k) hsm]
   rfl
 
+/-- Subtracting any leading velocity tensor from the actual stress leaves
+the corresponding actual velocity error and the actual material potential.
+Only compact support is needed for this finite-periodization identity. -/
+theorem stress_sub_symmetricTensor_eq
+    {χ : LocalizedStress.SpaceTime d → ℝ} (hs : HasCompactSupport χ)
+    (ρ N : ℝ) (n k w L : SpatialVector d) (t : ℝ) (y : Torus d) :
+    stress χ ρ N n k w t y - LocalizedStress.symmetricTensor w L =
+      LocalizedStress.symmetricTensor w (velocity χ ρ N n k w t y - L) -
+      LocalizedStress.symmetricTensor k
+        (SpaceTimePeriodization.periodize
+          (LocalizedStress.materialDerivative w (euclideanPotential χ ρ N n k w)) t y) := by
+  let z : SpatialVector d := velocity χ ρ N n k w t y
+  let m : SpatialVector d := SpaceTimePeriodization.periodize
+    (LocalizedStress.materialDerivative w (euclideanPotential χ ρ N n k w)) t y
+  have hQ : HasCompactSupport (euclideanPotential χ ρ N n k w) :=
+    potential_hasCompactSupport ρ N n k (source_hasCompactSupport hs N k w)
+  have hZ : stress χ ρ N n k w t y =
+      LocalizedStress.symmetricTensor w z - LocalizedStress.symmetricTensor k m :=
+    periodize_stress_eq w k hQ t y
+  rw [hZ]
+  change (LocalizedStress.symmetricTensor w z - LocalizedStress.symmetricTensor k m) -
+      LocalizedStress.symmetricTensor w L =
+    LocalizedStress.symmetricTensor w (z - L) - LocalizedStress.symmetricTensor k m
+  ext i j
+  change ((w i * z j + w j * z i) - (k i * m j + k j * m i)) -
+      (w i * L j + w j * L i) =
+    (w i * (z j - L j) + w j * (z i - L i)) - (k i * m j + k j * m i)
+  ring
+
 private theorem integral_periodize_stress_entry_eq_zero
     (ρ N : ℝ) (n k w : SpatialVector d)
     {ψ : LocalizedStress.SpaceTime d → ℝ} (hψ : ContDiff ℝ ∞ ψ)

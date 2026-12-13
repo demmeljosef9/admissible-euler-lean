@@ -225,7 +225,7 @@ theorem polarizationLimit_disintegration {d : ℕ}
     let E : ℝ≥0 := ⟨kineticEnergy (u₀ : VelocityL2 d), kineticEnergy_nonneg _⟩
     (weightedTimeVolume ⊗ₘ limitTraceKernel ν E =
       (polarizationTraceMoment ν : Measure (ℝ × Torus d))) ∧
-    (∀ t, limitTraceKernel ν E t Set.univ ≤ (↑(2 * E) : ℝ≥0∞)) ∧
+    (∀ t, limitTraceKernel ν E t Set.univ ≤ ((2 * E : ℝ≥0) : ℝ≥0∞)) ∧
     (∀ i, weightedTimeVolume ⊗ₘ limitPolarizationKernel ν E i =
       (ν i : Measure (ℝ × Torus d))) ∧
     (∀ i t, limitPolarizationKernel ν E i t ≤ (4 : ℝ≥0) • limitTraceKernel ν E t) ∧

@@ -1,4 +1,4 @@
-version: "v0.24"
+version: "v0.25"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -47,7 +47,7 @@ status:
     implication are now checked, including the exact initial value and all-time
     bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
     ODEs and finite-measure subsequences are checked as well. The next batch
-    requests 729 reports, with 281 DRAFT targets from EnergyConservingODE,
+    requests 744 reports, with 296 DRAFT targets from EnergyConservingODE,
     SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
     MatrixMeasureExtraction, SpaceTimePeriodization, ScalarCompactness,
     GalerkinTrajectories, HilbertPathLimit, GalerkinVelocityLimit,
@@ -55,15 +55,20 @@ status:
     WeakQuadratic, WeakLpLimit, FourierTestApproximation,
     WeightedMomentMarginal, MomentDisintegration, MatrixMomentLimit,
     ChartVolume, PeriodizedWaveEstimates, PeriodizedWaveEnergy and
-    GalerkinTestFunctions. These construct actual finite evolution, a common
+    GalerkinTestFunctions, VelocityMomentKernel, KernelOrder,
+    GalerkinWeakEquation and PeriodizedStressEstimates. These construct actual finite evolution, a common
     velocity/moment subsequence, exact trace passage, conditional spatial
     measures and a symmetric measurable signed matrix family; actual smooth
     finite-Fourier test paths with L2 time differentiation; and localized
     torus waves with derived linear constraints and one-cutoff energy gain.
     The rough subsolution, smoothing, quantitative localized perturbation and
     iteration witnesses remain to be completed. Defect positivity and the
-    integrated finite-mode equation/full test passage remain open.
-    Correspondence E42–E60/G20–G24
+    limiting full-test equation remain open. The finite-mode weak identity
+    with projected initial datum is now drafted, as are the genuine velocity
+    density kernel, one-common-null-set kernel order bridge and same-wave
+    stress remainder estimate. These 15 follow-on reports were prepared while
+    run 49103517568 remained unassigned and have no compiler evidence yet.
+    Correspondence E42–E63/G20–G25
     records their exact scope, proof changes and assumptions.
     The last 532-target attempt was interrupted with its build still marked
     running; it supplies no new verification claim. The 718-target recovery
@@ -149,7 +154,14 @@ fidelity:
     The actual periodized one-cutoff wave has explicit frequency-independent
     remainder constants and a derived weighted energy limit; assembled source
     positivity and gain constants remain open. These are recorded DRAFT
-    proof constructions, not newly checked manuscript results.
+    proof constructions, not newly checked manuscript results. The directional
+    velocity kernel is measured through actual indicator-direction L2 maps
+    and weak lower semicontinuity, avoiding a joint representative. Product
+    measure order is transferred to kernels using a capped RN density and
+    uniqueness on one common time-null set. The finite-mode weak equation
+    retains the projected initial datum; its spectral cutoff precedes all
+    source tests and times. The stress remainder uses the existing elementwise
+    matrix norm and genuine Euclidean vector norms.
     Draft auxiliary moment signatures now explicitly retain the intended
     measurability, representative, energy and common-limit hypotheses used
     in their proofs; these inputs are supplied by the actual construction.
