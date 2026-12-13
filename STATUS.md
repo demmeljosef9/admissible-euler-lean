@@ -121,7 +121,11 @@ compiled RationalMeasurePositivity. The other three modules failed on scalar
 coercions, finite-sum syntax, finite-measure coercions and elaboration; the
 complete gate and axiom audit therefore remain pending. The next repair keeps
 all 13 public statements unchanged. Correspondence E64–E67 records their exact
-statements, replacement arguments and remaining inputs. In particular, they do not yet combine the Fatou inequality with the
+statements, replacement arguments and remaining inputs. The second run,
+`49128994504` at `95249447b56130c814831049fb728eb96919b23d`, also compiled
+GalerkinMomentLowerBound. PolarizationCombination and GalerkinFullTestEquation
+still need small scalar/bundle and tolerance coercion repairs; the earlier
+full-test timeout is resolved. The 757-report audit remains pending. In particular, they do not yet combine the Fatou inequality with the
 polarization limits, prove actual defect positivity, or pass the nonlinear
 residual to the signed limiting family. Lemma 1 remains OPEN.
 

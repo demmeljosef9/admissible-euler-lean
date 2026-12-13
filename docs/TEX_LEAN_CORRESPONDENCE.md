@@ -489,6 +489,12 @@ commutativity step. No public statement, defining formula, coefficient,
 constant, hypothesis, witness or source endpoint is changed. All 13 additions
 remain outside the verified 744-target count pending the complete audit.
 
+**E64–E67 second compiler pass.** Run `49128994504` also compiled E64.
+E66's remaining scalar/constructor conversions and E67's three local tolerance
+coercions are proof elaboration repairs only. The earlier full-test timeout is
+resolved. All 13 public statements and the three coefficient-combination
+formulas remain unchanged; the complete 757-target audit is still pending.
+
 All construction rows E42–E63/G20–G25 now have complete compiler and
 transitive axiom evidence at the 744-target checkpoint. Their conditional
 hypotheses and remaining source obligations remain exactly as stated in each

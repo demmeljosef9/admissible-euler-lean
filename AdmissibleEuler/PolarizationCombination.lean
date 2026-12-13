@@ -132,6 +132,10 @@ private theorem polarization_density_balance {d : ℕ} (a z : SpatialVector d) :
       ∑ k : MatrixPolarizationIndex d,
         (Real.toNNReal (polarizationCoefficient a k) : ℝ≥0∞) *
           ENNReal.ofReal ((inner ℝ (spatialPolarizationDirection k) z) ^ 2) := by
+  have hmul (c : ℝ≥0) (r : ℝ) :
+      ENNReal.ofReal ((c : ℝ) * r) = (c : ℝ≥0∞) * ENNReal.ofReal r := by
+    simpa only [ENNReal.ofReal_coe_nnreal] using
+      (ENNReal.ofReal_mul (p := (c : ℝ)) (q := r) c.property)
   have hconvert (w : MatrixPolarizationIndex d → ℝ≥0) :
       ENNReal.ofReal (∑ k, (w k : ℝ) *
         (inner ℝ (spatialPolarizationDirection k) z) ^ 2) =
@@ -145,7 +149,7 @@ private theorem polarization_density_balance {d : ℕ} (a z : SpatialVector d) :
       _ = _ := by
         apply Finset.sum_congr rfl
         intro k _
-        rw [ENNReal.ofReal_mul (w k).property, ENNReal.ofReal_coe_nnreal]
+        exact hmul (w k) _
   have hnonneg : 0 ≤ ∑ k : MatrixPolarizationIndex d,
       (Real.toNNReal (-polarizationCoefficient a k) : ℝ) *
         (inner ℝ (spatialPolarizationDirection k) z) ^ 2 :=
@@ -220,8 +224,7 @@ theorem galerkinDirectionalMoment_polarization_balance (d N : ℕ)
   have hto (b : SpatialVector d) :
       (galerkinDirectionalMoment d N u₀ b : Measure (ℝ × Torus d)) =
         weightedDirectionalMeasure f b := by
-    rw [galerkinDirectionalMoment, weightedDirectionalFiniteMeasure,
-      FiniteMeasure.toMeasure_mk]
+    rfl
   have hcomb (w : MatrixPolarizationIndex d → ℝ≥0) :
       (↑(∑ k, w k • ρ k) : Measure (ℝ × Torus d)) =
         ∑ k, w k • weightedDirectionalMeasure f (spatialPolarizationDirection k) := by

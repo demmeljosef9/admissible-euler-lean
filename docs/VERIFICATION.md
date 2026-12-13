@@ -1,3 +1,23 @@
+# Second 757-target pass: 13 December
+
+[Run 49128994504](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49128994504)
+at `95249447b56130c814831049fb728eb96919b23d`, job `151127381448`, compiled
+GalerkinMomentLowerBound and retained the successful RationalMeasurePositivity
+build. The full gate still failed before the Challenge and axiom steps.
+
+Only two modules report errors. PolarizationCombination needs the same typed
+scalar conversion that now compiles in the lower-bound module, and a direct
+reduction of the actual finite-measure constructor. GalerkinFullTestEquation
+needs its three local NNReal tolerance coercions made explicit. Its previous
+notation, operator-norm and simplifier-timeout errors are resolved.
+
+The next repair keeps all public statements, definition bodies, witnesses,
+coefficients, constants and endpoint conditions fixed. No options or pins are
+changed. The complete checked count remains 744 until all 757 reports pass.
+The raw compiler log is saved in the working record; no local Lean/Lake ran.
+
+---
+
 # First 757-target run and statement-preserving repairs: 13 December
 
 [Run 49128071338](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49128071338)

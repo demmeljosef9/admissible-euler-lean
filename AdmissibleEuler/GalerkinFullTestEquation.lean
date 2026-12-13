@@ -290,20 +290,26 @@ theorem galerkin_weakEulerResidual_tendsto_zero {d : ℕ}
     (hnearZero.and (hnearTime.and hnearSpace)).exists
   have hz : ∀ x, ‖φ 0 x - regularizedTest r φ 0 x‖ ≤ (e : ℝ) := by
     intro x
+    change ‖φ 0 x - regularizedTest r φ 0 x‖ ≤ δ
+    apply le_of_lt
     simpa only [dist_eq_norm, norm_sub_rev] using
-      (hrZero (0, x) ⟨⟨le_rfl, hB⟩, mem_univ x⟩).le
+      hrZero (0, x) ⟨⟨le_rfl, hB⟩, mem_univ x⟩
   have ht : ∀ t ∈ Icc (0 : ℝ) B, ∀ x,
       ‖timeDerivative φ t x - timeDerivative (regularizedTest r φ) t x‖ ≤
         (e : ℝ) := by
     intro t ht x
+    change ‖timeDerivative φ t x - timeDerivative (regularizedTest r φ) t x‖ ≤ δ
+    apply le_of_lt
     simpa only [dist_eq_norm, norm_sub_rev] using
-      (hrTime (t, x) ⟨ht, mem_univ x⟩).le
+      hrTime (t, x) ⟨ht, mem_univ x⟩
   have hx : ∀ t ∈ Icc (0 : ℝ) B, ∀ x,
       ‖spatialDerivative (φ t) x - spatialDerivative (regularizedTest r φ t) x‖ ≤
         (e : ℝ) := by
     intro t ht x
+    change ‖spatialDerivative (φ t) x - spatialDerivative (regularizedTest r φ t) x‖ ≤ δ
+    apply le_of_lt
     simpa only [dist_eq_norm, norm_sub_rev] using
-      (hrSpace (t, x) ⟨ht, mem_univ x⟩).le
+      hrSpace (t, x) ⟨ht, mem_univ x⟩
   obtain ⟨M, hM⟩ := exists_galerkin_cutoff_regularized_weakEquation d r
   refine ⟨M, fun N hMN => ?_⟩
   have herr := galerkin_weakEulerResidual_sub_norm_le u₀ φ (regularizedTest r φ)
