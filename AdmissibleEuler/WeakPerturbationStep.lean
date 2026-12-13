@@ -238,7 +238,10 @@ theorem exists_successor_of_smoothing_pairing
     rw [hsplit, inner_add_right]
     calc
       _ ≤ |inner ℝ G (hW.weightedVelocity - hV.weightedVelocity)| +
-          |inner ℝ G zWeighted| := abs_add _ _
+          |inner ℝ G zWeighted| := by
+            simpa only [Real.norm_eq_abs] using
+              norm_add (inner ℝ G (hW.weightedVelocity - hV.weightedVelocity))
+                (inner ℝ G zWeighted)
       _ ≤ δ / 2 + δ / 2 := add_le_add hsmoothingSmall htestSmall
       _ = δ := by ring
 

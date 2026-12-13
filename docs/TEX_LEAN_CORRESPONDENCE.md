@@ -1344,3 +1344,15 @@ source time domain and energy ceiling. A.e. equality of weighted classes
 cannot hide an exclusively negative-time difference. T2/U2/U4 remain open.
 Manuscript bytes, pins, original source definitions and primary existence
 statements are unchanged. No custom axiom or proof placeholder is introduced.
+
+### Converse compiler pass 1231a
+
+Candidate `c2e7aaf937d7348e4a9cb79f6a6d776c7a02be19`, Mac run 49168721682,
+compiled WeakSmoothing, WeakLocalOscillation, PairingIteration and
+SubsolutionSeparation. WeakPerturbationStep had one obsolete triangle-inequality
+identifier (`abs_add`); using the real norm triangle inequality leaves the
+proof, statements, witnesses and constants unchanged. The final Nonuniqueness
+module and full audit were blocked by that compile failure. The converse
+remains DRAFT pending the complete gate. An independent AI source review of
+the final wrapper found no leaked successor premise or initial-energy/time
+mismatch.
