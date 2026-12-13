@@ -575,6 +575,11 @@ The generic R9 equivalence is unnecessary for these Borel measurable witnesses.
 The alternative one-sided/manifold test convention in R6 is not claimed proved.
 
 The next 47 targets are DRAFT until the complete requested 836-target gate.
+Continuation pass 3, run `49139225524` at `004a4494081a6a7db277ca2acd116e925c0c6e25`,
+compiled the frozen-margin and affine-time modules. Restart had one remaining
+API error: continuity of subtraction is now expressed by
+`continuous_id.sub continuous_const`. This repair changes no statement;
+Slack and the complete 836-target gate remain unchecked.
 The original 33-target continuation was queued in run 49135410704 at
 3d50129aeb30957f9249f542fa615b15f490ec34; it had produced no compiler
 result when the following fourteen source dependencies were added:

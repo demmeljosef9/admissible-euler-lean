@@ -277,7 +277,7 @@ private theorem continuousOn_timeSplice {A : Type*} [TopologicalSpace A]
       ext t
       simp only [mem_setOf_eq, mem_Ioi, not_le]
     rw [hset, closure_Ioi]
-    exact hw.comp (continuous_id.sub_const a).continuousOn
+    exact hw.comp (continuous_id.sub continuous_const).continuousOn
       (fun t ht => sub_nonneg.mpr ht.2)
 
 private theorem ae_timeSplice (a : ℝ) {p q : ℝ → Prop}
