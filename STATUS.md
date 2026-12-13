@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, with the next build queued and a small follow-on proof batch prepared.
+Updated: 13 December 2026, after recovering the first 744-target compiler result.
 
 ## Verified checkpoint
 
@@ -89,56 +89,37 @@ reflect visibility/instance repairs, not additional manuscript results.
 
 ## Current compiler repair
 
-The earlier repair jobs were processed and completed normally. Run
-[`49100085054`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49100085054)
-at `9083fd5ebf4ff836a1249593e473f231e283b068`, job `151035962156`,
-compiled FourierTestApproximation and PeriodizedWaveEnergy. Previous repair
-runs compiled SpatialAdvection, HilbertPathLimit, WeakQuadratic, ChartVolume,
-PeriodizedWave and PeriodizedWaveEstimates.
+The Mac accepted the saved checkpoint and completed
+[run 49105069855](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49105069855)
+at `d51d826fdeb4ab1319e1e0f7095e7cf20efa3bbf`, job `151051698633`.
+The build ran on 13 December at 11:47–11:50 UTC / 12:47–12:50 Berlin;
+its log was recovered when work resumed at 14:25 UTC / 15:25 Berlin.
 
-Run [`49101841679`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49101841679)
-at `f2137249333e6007d9f57a67fc6811fa8c151c50`, job `151041518482`,
-compiled GalerkinTrajectories in 20 seconds. Ten new modules have now compiled
-individually during recovery. Four newly reached modules reported errors:
-GalerkinVelocityLimit, WeightedMomentTightness, WeakLpLimit and
-GalerkinTestFunctions. Their focused repairs are ready for compilation.
+GalerkinVelocityLimit, WeakLpLimit and PeriodizedStressEstimates compiled.
+PeriodizedWave rebuilt with the actual stress-decomposition wrapper, and
+PeriodizedWaveEstimates rebuilt successfully too. Thirteen new modules have
+now compiled individually during recovery. The complete build remains blocked
+by exactly two reported errors at this dependency layer:
 
-The velocity and weighted-L² repairs expose the actual composed functions and
-continuous inclusion. The moment repair makes previously omitted section
-hypotheses explicit: measurability, equality to the actual slice L² class and
-the energy ceiling. The identical common-limit hypothesis omission is repaired
-in WeightedMomentMarginal and MatrixMomentLimit. These are corrections to
-DRAFT auxiliary signatures, recorded precisely in E52/E57/E59; the Galerkin
-construction already supplies the hypotheses, with the same measures and exact
-trace bound. The test-function repair uses typed derivative helpers and actual
-integrability; its one index for all nonnegative slices and its endpoint-zero
-conclusion are unchanged. Focused peer reviews found no concrete blocker.
+- WeightedMomentTightness: its bundled finite-measure mass proof needs an
+  explicit unfolding of the same underlying measure.
+- GalerkinTestFunctions: the last derivative-identification proof has an
+  elaboration timeout when composing the Galerkin-valued derivative. The next
+  proof composes the same projection/inclusions directly on the ambient L² path.
 
-The next sequential diagnostic list contains the eight unresolved targets and
-four small follow-on modules. Previously built targets remain dependencies of
-the full library/Solution gate. No result from those follow-on modules has
-been compiled or axiom-audited.
-The temporary instance diagnostic is retired; its original raw failures remain
-preserved. No successful full audit is inferred from individual module builds.
+These repairs preserve the public statements, actual witnesses, energy
+constants and endpoint zero. No new audit target, hypothesis, norm instance
+or heartbeat/transparency override is introduced. Descendants of those failed
+targets remain NOT CHECKED. Full library/Solution, separate Challenge and every
+one of the 744 requested axiom reports still must pass; all 296 additions beyond
+the fully checked 448 remain DRAFT. The unchanged manuscript passed its hash
+check, and no Lean/Lake process has run in ChatGPT scratch.
 
-No heartbeat or transparency override is introduced. Descendants of actual
-failures remain NOT CHECKED. Full library/Solution, separate Challenge and every
-requested axiom report are required. No Lean/Lake process has run in ChatGPT
-scratch. All 296 reports beyond the fully verified 448 remain DRAFT.
-
-The previously interrupted 718-target job's complete log was recovered on
-13 December and is preserved in `docs/verification/2026-12-13-recovery`.
-The older Abandoned-job evidence is in `docs/verification/2026-12-12-recovery`;
-its cause was not established. These historical interruptions do not describe
-those successfully assigned repair jobs. The 729-target successor run
-49103517568 at `cc866f34caa2ee160e5bc26197e9c36cd05906dd`, job
-`151046797284`, remained queued with no job steps through 11:37 UTC / 12:37
-Berlin. That is a lack of compiler feedback, not a new Lean failure; the
-runner's underlying state has not been established. A runner-status question
-was sent to the author. During that wait, the four coherent follow-on modules
-above were prepared and source-reviewed. They add 15 DRAFT reports; the
-complete verification gates and fixed pins remain unchanged. Further expansion
-is held while this concrete batch awaits compiler feedback.
+The earlier queued job was superseded normally by the saved checkpoint; the
+subsequent Mac run supplies actual compiler feedback. Historical queue and
+Abandoned-job observations remain in the verification record, with no claimed
+cause. Further module expansion is held until the concrete errors in the
+current batch are resolved.
 
 ## Next mathematical work
 

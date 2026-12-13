@@ -1,3 +1,32 @@
+# First 744-target compiler result recovered: 13 December
+
+[Run 49105069855](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49105069855)
+at `d51d826fdeb4ab1319e1e0f7095e7cf20efa3bbf`, job `151051698633`,
+was accepted by the Mac and completed normally with failure. Compilation ran
+at 11:47–11:50 UTC / 12:47–12:50 Berlin. The full raw job log was recovered on
+resumption at 14:25 UTC / 15:25 Berlin.
+
+GalerkinVelocityLimit built in 19 seconds, WeakLpLimit in 16 seconds and
+PeriodizedStressEstimates in 2.4 seconds. PeriodizedWave rebuilt successfully
+with its actual stress-decomposition wrapper, followed by PeriodizedWaveEstimates.
+The only reported failing modules are WeightedMomentTightness, with one bundled
+finite-measure normalization mismatch, and GalerkinTestFunctions, with one
+200000-heartbeat elaboration timeout in the last derivative identification.
+
+The next repairs expose the exact existing measure bundle and compose the
+same projection/inclusions on the ambient L² test path. Public theorem headers,
+field definitions, common witnesses, source constants and endpoint zero remain
+unchanged. No heartbeat/transparency override or new axiom target is added.
+Descendants skipped by the dependency-aware driver remain NOT CHECKED. The
+full library/Solution, separate Challenge and 744-report audit did not complete;
+the last fully verified count is still 448. The manuscript baseline check passed.
+
+The former queue delay is resolved as a lack of compiler feedback: this run
+did execute. No cause of the earlier wait or historical Abandoned event is
+inferred from the later successful runner assignment.
+
+---
+
 # Queued successor and prepared proof bridges: 13 December
 
 The 729-target repair commit

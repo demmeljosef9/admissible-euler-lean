@@ -170,7 +170,8 @@ theorem weightedDirectionalFiniteMeasure_mass_le (a : SpatialVector d) :
   rw [FiniteMeasure.ennreal_mass]
   have hbound := weightedDirectionalMeasure_cylinder_le u f E hf hrep hE a
     MeasurableSet.univ
-  simpa only [Set.univ_prod_univ, weightedTimeVolume_univ, mul_one] using hbound
+  simpa only [weightedDirectionalFiniteMeasure, Set.univ_prod_univ,
+    weightedTimeVolume_univ, mul_one] using hbound
 
 end EnergyCeiling
 

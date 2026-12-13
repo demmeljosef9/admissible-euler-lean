@@ -45,19 +45,19 @@ converging subsolution sequence are now checked.
 ## Immediate compiler cycle
 
 The 448-target base is verified. Compile and audit the current 744-target
-integration next. Ten further modules have compiled individually, most recently
-GalerkinTrajectories in run 49101841679. The next layer exposed concrete
-errors in GalerkinVelocityLimit, WeightedMomentTightness, WeakLpLimit and
-GalerkinTestFunctions. Focused repairs preserve the actual paths, common
-subsequence, measures, constants and endpoint-zero conclusions. The moment
-interfaces now explicitly retain their intended section hypotheses, including
-the same common weak-limit hypothesis in WeightedMomentMarginal and
-MatrixMomentLimit; E52/E57/E59 document those DRAFT signature corrections.
-The focused sequence contains the eight unresolved targets plus four small
-follow-on modules: VelocityMomentKernel, KernelOrder, GalerkinWeakEquation and
-PeriodizedStressEstimates. Their 15 new reports are DRAFT. They were prepared
-while run 49103517568 remained unassigned; no new compiler evidence was inferred.
-The complete library/Solution gate still covers every module.
+integration next. Thirteen new modules have compiled individually, most
+recently GalerkinVelocityLimit, WeakLpLimit and PeriodizedStressEstimates in
+run 49105069855. The only reported failures at the next dependency layer are
+WeightedMomentTightness and GalerkinTestFunctions. Repair their explicit
+finite-measure coercion and ambient L² derivative composition, preserving the
+same paths, measures, constants and endpoint-zero conclusion. The current
+section-hypothesis interfaces in E52/E57/E59 remain unchanged.
+
+The focused sequence retains the unresolved targets and the full
+library/Solution gate covers every module. The 15 follow-on reports remain
+DRAFT even though the four stress-remainder theorems now compile; the axiom
+audit has not been reached. No new proof-module expansion is needed before
+this concrete batch has compiler and axiom evidence.
 
 The sequential driver skips only descendants of known failed targets,
 preserving independent diagnostics and failing the full gate whenever any

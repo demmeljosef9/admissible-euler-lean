@@ -436,10 +436,13 @@ theorem projectedSmoothTest_derivative_coe {d N : ℕ}
     (t : ℝ) (ht : 0 ≤ t) :
     ((galerkinAmbientProjection d N (smoothTestDerivativeL2 φ hφ.1.1 t) :
       SolenoidalL2 d) : VelocityL2 d) = smoothTestDerivativeL2 φ hφ.1.1 t := by
-  let L : GalerkinSpace d N →L[ℝ] VelocityL2 d :=
-    (solenoidalSubspace d).subtypeL.comp (galerkinSubspace d N).subtypeL
-  have h := (hasDerivAt_clm_comp_real (E := GalerkinSpace d N) (F := VelocityL2 d)
-    L (projectedSmoothTest_hasDerivAt N φ hφ.1.1 t) :)
+  let L : VelocityL2 d →L[ℝ] VelocityL2 d :=
+    (solenoidalSubspace d).subtypeL.comp
+      ((galerkinSubspace d N).subtypeL.comp (galerkinAmbientProjection d N))
+  have h := (hasDerivAt_clm_comp_real (E := VelocityL2 d) (F := VelocityL2 d)
+    L (f := smoothTestL2 φ hφ.1.1)
+    (f' := smoothTestDerivativeL2 φ hφ.1.1 t) (t := t)
+    (smoothTestL2_hasDerivAt φ hφ.1.1 t :) :)
   have hpath : HasDerivAt
       (fun s : ℝ => ((projectedSmoothTest N φ hφ.1.1 s : SolenoidalL2 d) : VelocityL2 d))
       (((galerkinAmbientProjection d N (smoothTestDerivativeL2 φ hφ.1.1 t) :

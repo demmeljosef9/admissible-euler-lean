@@ -538,6 +538,17 @@ moment family, regularized tests and localized wave. They add no source
 initial-data assumption and close no numbered lemma before the required build,
 axiom audit and source comparison. The full checked count remains 448.
 
+**Follow-up compilation, 13 December.** Run 49105069855 compiled E51, E55
+and the four G25 stress-remainder theorems individually. The full 744-report
+build/audit is still pending, so these rows retain DRAFT status. E52's remaining
+mass-proof mismatch is repaired by explicitly unfolding the already defined
+finite-measure bundle; the same underlying measure and exact `2E‖a‖²` bound
+are retained. E60's final derivative identification is refactored to compose
+the same ambient projection and subtype inclusions directly with the actual
+L² test path. The whole half-line, including zero, uses the same derivative
+uniqueness argument. Neither repair changes a public statement, defining
+formula, hypothesis, common witness, constant or audit declaration.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and
