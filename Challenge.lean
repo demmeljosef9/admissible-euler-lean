@@ -2,21 +2,22 @@ module
 
 public import Mathlib
 
-public section
+@[expose] public section
 
 open MeasureTheory Filter
-open scoped BigOperators
+open scoped BigOperators ContDiff
 
 /-!
-# Current supporting specifications for admissible Euler
+# Explicit admissible Euler specification
 
-These statements cover the matrix perturbation and perpendicular direction
-in Lemma 4, the actual torus L² energy formula, and the time-extension argument
-used in Lemma 2, together with derivative descent for torus tests. They do not assert the full Euler existence theorem.
+The final statement specifies the full main existence conclusion together
+with the construction's almost-everywhere energy equality. The earlier
+statements specify supporting matrix, energy, derivative and measure facts.
 
-Every mathematical object below is a standard mathlib object. No project-specific
-file is imported. Deliberate statement holes are compared with the separate
-Solution environment.
+Only mathlib is imported. The thirteen transparent definitions below give
+the complete meanings of the PDE objects in the main statement, and their
+bodies are included in the separate definition comparison. Deliberate theorem
+holes are compared with the independently compiled Solution environment.
 -/
 
 /-- Equation `reynoldscorr`, with the symmetric part and stress expanded. -/
@@ -118,4 +119,124 @@ theorem AdmissibleEuler.measure_defect_energy_bound_all_times
     (htrace : ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
       (1 / 2 : ℝ) * (∑ i : Fin d, V t i i Set.univ) ≤ E) :
     ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ E := by
+  sorry
+
+/-!
+# Explicit canonical meanings for the main existence specification
+
+The half-line test convention is the recorded smooth real-time extension of
+periodic Euclidean lifts. Tests may be nonzero at time zero. Negative-time
+path values are unconstrained. Alternative manifold/one-sided conventions
+are not identified by an unproved equivalence assertion.
+-/
+
+noncomputable section
+
+namespace AdmissibleEuler
+
+open MeasureTheory
+open scoped BigOperators ContDiff
+
+abbrev SpatialVector (d : ℕ) := EuclideanSpace ℝ (Fin d)
+
+abbrev Torus (d : ℕ) := Fin d → AddCircle (1 : ℝ)
+
+def torusVolume (d : ℕ) : Measure (Torus d) :=
+  Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ))))
+
+abbrev VelocityL2 (d : ℕ) := Lp (SpatialVector d) 2 (torusVolume d)
+
+def torusProjection (d : ℕ) : SpatialVector d →+ Torus d where
+  toFun x := fun i ↦ (x i : AddCircle (1 : ℝ))
+  map_zero' := by
+    funext i
+    rfl
+  map_add' x y := by
+    funext i
+    rfl
+
+def torusRepresentative {d : ℕ} (y : Torus d) : SpatialVector d :=
+  WithLp.toLp 2 (fun i ↦ (AddCircle.equivIco (1 : ℝ) 0 (y i)).val)
+
+section SpatialDerivativeDefinition
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+def spatialDerivative {d : ℕ} (φ : Torus d → F) (y : Torus d) :
+    SpatialVector d →L[ℝ] F :=
+  fderiv ℝ (fun x : SpatialVector d ↦ φ (torusProjection d x))
+    (torusRepresentative y)
+
+end SpatialDerivativeDefinition
+
+def HasUpperTimeCutoff {d : ℕ} {F : Type*} [Zero F]
+    (φ : ℝ → Torus d → F) : Prop :=
+  ∃ T : ℝ, 0 < T ∧ ∀ t, T ≤ t → ∀ y, φ t y = 0
+
+section TimeDerivativeDefinitions
+
+variable {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+def IsSmoothSpaceTime (φ : ℝ → Torus d → F) : Prop :=
+  ContDiff ℝ ∞
+    (fun p : ℝ × SpatialVector d ↦ φ p.1 (torusProjection d p.2))
+
+def timeDerivative (φ : ℝ → Torus d → F) (t : ℝ) (y : Torus d) : F :=
+  deriv (fun s : ℝ ↦ φ s y) t
+
+end TimeDerivativeDefinitions
+
+def IsSmoothVectorTest {d : ℕ} (φ : ℝ → Torus d → SpatialVector d) : Prop :=
+  IsSmoothSpaceTime φ ∧ HasUpperTimeCutoff φ
+
+def spatialDivergence {d : ℕ} (v : Torus d → SpatialVector d) (y : Torus d) : ℝ :=
+  ∑ i : Fin d, (spatialDerivative v y (EuclideanSpace.single i (1 : ℝ))) i
+
+def IsDivergenceFreeTest {d : ℕ} (φ : ℝ → Torus d → SpatialVector d) : Prop :=
+  IsSmoothVectorTest φ ∧
+    ∀ t : ℝ, 0 ≤ t → ∀ y : Torus d, spatialDivergence (φ t) y = 0
+
+end AdmissibleEuler
+
+
+/-- The source main theorem and the construction's a.e. energy equality,
+with all PDE meanings explicit and genuine time integrability displayed.
+The datum may have arbitrary mean. Tests use the recorded smooth-extension
+convention and may be nonzero at time zero. -/
+theorem AdmissibleEuler.main_existence_specification
+    {d : ℕ} (hd : 1 < d)
+    (u₀ : AdmissibleEuler.VelocityL2 d)
+    (hdiv₀ : ∀ (ψ : AdmissibleEuler.Torus d → ℝ),
+      ContDiff ℝ ∞ (fun x : AdmissibleEuler.SpatialVector d =>
+        ψ (AdmissibleEuler.torusProjection d x)) →
+      (∫ x : AdmissibleEuler.Torus d,
+        AdmissibleEuler.spatialDerivative ψ x (u₀ x)
+          ∂AdmissibleEuler.torusVolume d) = 0) :
+    ∃ u : ℝ → AdmissibleEuler.VelocityL2 d,
+      u 0 = u₀ ∧
+      ContinuousOn
+        (fun t => toWeakSpace ℝ (AdmissibleEuler.VelocityL2 d) (u t))
+        (Set.Ici (0 : ℝ)) ∧
+      (∀ t : ℝ, 0 ≤ t → ∀ (ψ : AdmissibleEuler.Torus d → ℝ),
+        ContDiff ℝ ∞ (fun x : AdmissibleEuler.SpatialVector d =>
+          ψ (AdmissibleEuler.torusProjection d x)) →
+        (∫ x : AdmissibleEuler.Torus d,
+          AdmissibleEuler.spatialDerivative ψ x (u t x)
+            ∂AdmissibleEuler.torusVolume d) = 0) ∧
+      (∀ (φ : ℝ → AdmissibleEuler.Torus d → AdmissibleEuler.SpatialVector d),
+        AdmissibleEuler.IsDivergenceFreeTest φ →
+        let F : ℝ → ℝ := fun t =>
+          ∫ x : AdmissibleEuler.Torus d,
+            inner ℝ (u t x) (AdmissibleEuler.timeDerivative φ t x) +
+              inner ℝ (u t x)
+                (AdmissibleEuler.spatialDerivative (φ t) x (u t x))
+            ∂AdmissibleEuler.torusVolume d
+        IntegrableOn F (Set.Ici (0 : ℝ)) ∧
+          (∫ t in Set.Ici (0 : ℝ), F t) +
+            (∫ x : AdmissibleEuler.Torus d, inner ℝ (u₀ x) (φ 0 x)
+              ∂AdmissibleEuler.torusVolume d) = 0) ∧
+      (∀ t : ℝ, 0 ≤ t →
+        (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ (1 / 2 : ℝ) * ‖u₀‖ ^ 2) ∧
+      (∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+        (1 / 2 : ℝ) * ‖u t‖ ^ 2 = (1 / 2 : ℝ) * ‖u₀‖ ^ 2) := by
   sorry

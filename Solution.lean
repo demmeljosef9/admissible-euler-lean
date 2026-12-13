@@ -5,10 +5,10 @@ public import AdmissibleEuler
 public section
 
 open MeasureTheory Filter
-open scoped BigOperators
+open scoped BigOperators ContDiff
 
 /-!
-# Proofs of the current supporting specifications
+# Main existence theorem and supporting specifications
 
 This module is compiled independently of Challenge. Its exported theorems have
 the same names and types as the statements in Challenge.
@@ -111,3 +111,61 @@ theorem AdmissibleEuler.measure_defect_energy_bound_all_times
       (1 / 2 : ℝ) * (∑ i : Fin d, V t i i Set.univ) ≤ E) :
     ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ E := by
   exact AdmissibleEuler.kineticEnergy_le_all_times_of_measure_defect hu hdefect htrace
+
+/-- The source main theorem and the construction's a.e. energy equality,
+with all PDE meanings explicit and genuine time integrability displayed.
+The datum may have arbitrary mean. Tests use the recorded smooth-extension
+convention and may be nonzero at time zero. -/
+theorem AdmissibleEuler.main_existence_specification
+    {d : ℕ} (hd : 1 < d)
+    (u₀ : AdmissibleEuler.VelocityL2 d)
+    (hdiv₀ : ∀ (ψ : AdmissibleEuler.Torus d → ℝ),
+      ContDiff ℝ ∞ (fun x : AdmissibleEuler.SpatialVector d =>
+        ψ (AdmissibleEuler.torusProjection d x)) →
+      (∫ x : AdmissibleEuler.Torus d,
+        AdmissibleEuler.spatialDerivative ψ x (u₀ x)
+          ∂AdmissibleEuler.torusVolume d) = 0) :
+    ∃ u : ℝ → AdmissibleEuler.VelocityL2 d,
+      u 0 = u₀ ∧
+      ContinuousOn
+        (fun t => toWeakSpace ℝ (AdmissibleEuler.VelocityL2 d) (u t))
+        (Set.Ici (0 : ℝ)) ∧
+      (∀ t : ℝ, 0 ≤ t → ∀ (ψ : AdmissibleEuler.Torus d → ℝ),
+        ContDiff ℝ ∞ (fun x : AdmissibleEuler.SpatialVector d =>
+          ψ (AdmissibleEuler.torusProjection d x)) →
+        (∫ x : AdmissibleEuler.Torus d,
+          AdmissibleEuler.spatialDerivative ψ x (u t x)
+            ∂AdmissibleEuler.torusVolume d) = 0) ∧
+      (∀ (φ : ℝ → AdmissibleEuler.Torus d → AdmissibleEuler.SpatialVector d),
+        AdmissibleEuler.IsDivergenceFreeTest φ →
+        let F : ℝ → ℝ := fun t =>
+          ∫ x : AdmissibleEuler.Torus d,
+            inner ℝ (u t x) (AdmissibleEuler.timeDerivative φ t x) +
+              inner ℝ (u t x)
+                (AdmissibleEuler.spatialDerivative (φ t) x (u t x))
+            ∂AdmissibleEuler.torusVolume d
+        IntegrableOn F (Set.Ici (0 : ℝ)) ∧
+          (∫ t in Set.Ici (0 : ℝ), F t) +
+            (∫ x : AdmissibleEuler.Torus d, inner ℝ (u₀ x) (φ 0 x)
+              ∂AdmissibleEuler.torusVolume d) = 0) ∧
+      (∀ t : ℝ, 0 ≤ t →
+        (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ (1 / 2 : ℝ) * ‖u₀‖ ^ 2) ∧
+      (∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+        (1 / 2 : ℝ) * ‖u t‖ ^ 2 = (1 / 2 : ℝ) * ‖u₀‖ ^ 2) := by
+  let u₀H : AdmissibleEuler.SolenoidalL2 d :=
+    ⟨u₀, (AdmissibleEuler.mem_solenoidalSubspace_iff u₀).mpr hdiv₀⟩
+  obtain ⟨U, hU, hU₀, hEae⟩ :=
+    AdmissibleEuler.exists_admissible_weak_euler_solution_energy_eq_ae hd u₀H
+  refine ⟨fun t => (U t : AdmissibleEuler.VelocityL2 d), ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact congrArg
+      (fun z : AdmissibleEuler.SolenoidalL2 d => (z : AdmissibleEuler.VelocityL2 d)) hU₀
+  · exact AdmissibleEuler.solenoidal_weak_continuousOn_inclusion hU.weakly_continuous
+  · intro t _ht ψ hψ
+    exact (AdmissibleEuler.mem_solenoidalSubspace_iff
+      (U t : AdmissibleEuler.VelocityL2 d)).mp (U t).property ψ hψ
+  · intro φ hφ
+    exact ⟨AdmissibleEuler.weakEuler_time_integrable U φ hU.weakly_continuous hφ.1,
+      hU.equation φ hφ⟩
+  · intro t ht
+    exact hU.energy_le t ht
+  · exact hEae

@@ -9,9 +9,24 @@
     "AdmissibleEuler.unit_perpendicular_exists",
     "AdmissibleEuler.weak_energy_bound_all_times",
     "AdmissibleEuler.torus_lift_derivative_independent",
-    "AdmissibleEuler.measure_defect_energy_bound_all_times"
+    "AdmissibleEuler.measure_defect_energy_bound_all_times",
+    "AdmissibleEuler.main_existence_specification"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "AdmissibleEuler.SpatialVector",
+    "AdmissibleEuler.Torus",
+    "AdmissibleEuler.torusVolume",
+    "AdmissibleEuler.VelocityL2",
+    "AdmissibleEuler.torusProjection",
+    "AdmissibleEuler.torusRepresentative",
+    "AdmissibleEuler.spatialDerivative",
+    "AdmissibleEuler.HasUpperTimeCutoff",
+    "AdmissibleEuler.IsSmoothSpaceTime",
+    "AdmissibleEuler.timeDerivative",
+    "AdmissibleEuler.IsSmoothVectorTest",
+    "AdmissibleEuler.spatialDivergence",
+    "AdmissibleEuler.IsDivergenceFreeTest"
+  ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",

@@ -1,0 +1,32 @@
+{
+  "commit": "d3b38cb2fd1dbfb9e74428916f9ec3685174f1a2",
+  "tree": "eefab77ffc2c52e63d116d68bb0a980d33640845",
+  "run_id": 49157385467,
+  "job_id": 151217977140,
+  "conclusion": "success",
+  "audit_targets": 1171,
+  "audit_completed_utc": "2026-12-13T20:08:27Z",
+  "audit_completed_berlin": "2026-12-13T21:08:27+01:00",
+  "artifact_id": 16694223569,
+  "artifact_sha256": "c71b303242cd2390e96737e938f12a1369936252b9055bec813603ef7f35c82c",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemmas 1, 2 and 4 complete under recorded conventions. All prior 1067 retained. E102-E116 verified: actual weighted spatial correction, exact zero correction integral and trace, corrected and normalized continuous singular-moment regularization, actual spatial and time covariance and strict positivity from the original PSD defect, source-time trace slack, inverse moving-test weak equation, genuine moving-equation Fubini, and common smoothing parameters. The final same-witness Lemma 3 equation assembly, Lemma 5 successor, iteration, Theorem 1 and U3 are not included. Eight deliberate Challenge holes are separate and excluded.",
+  "files": {
+    "axioms.json": {
+      "bytes": 158614,
+      "sha256": "df66dac20fbd5ea85faefb1bf3524465a8c1828da4e66643bbd712538d24b5bf"
+    },
+    "axioms.txt": {
+      "bytes": 139494,
+      "sha256": "2f73e8152be930b02d2e13db98cb4d30e24934a0de6bb5fcf00191f0efdc073d"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "9f4b2e38edd020fbd722d24ce1b986ba99ac1d2dc52ccf81a646d0d1d288f7db"
+    },
+    "job.log": {
+      "bytes": 386550,
+      "sha256": "ef2769d66d6a5d1fa7a7752ed636f2eee3cfa26578e3220bf176d986b92e5f93"
+    }
+  }
+}

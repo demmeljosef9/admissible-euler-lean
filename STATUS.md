@@ -4,74 +4,72 @@ Updated: 13 December 2026.
 
 ## Verified checkpoint
 
-The full library/Solution build, separate Challenge build and all **1067
+The full library/Solution build, separate Challenge build and all **1171
 transitive axiom checks** passed at
-[`db20fcba644354375d363eaca0c88079609264fe`](https://github.com/demmeljosef9/admissible-euler-lean/tree/db20fcba644354375d363eaca0c88079609264fe),
-[Mac ARM64 run 49151369657](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49151369657),
-job `151198789601`, at 19:12:24 UTC / 20:12:24 Berlin on 13 December 2026.
+[`d3b38cb2fd1dbfb9e74428916f9ec3685174f1a2`](https://github.com/demmeljosef9/admissible-euler-lean/tree/d3b38cb2fd1dbfb9e74428916f9ec3685174f1a2),
+[Mac ARM64 run 49157385467](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49157385467),
+job `151217977140`, at 20:08:27 UTC / 21:08:27 Berlin on 13 December 2026.
 Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
 The downloaded artifact SHA-256 was verified and every saved report was
-independently parsed against the unchanged 1067-name list before expansion.
-Exact evidence: `docs/verification/2026-12-13-weighted-smoothing`.
+independently parsed against the unchanged 1171-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-corrected-smoothing`.
 
 ## Mathematical status
 
-**Lemmas 1, 2 and 4 are complete and AI-reviewed for source correspondence.**
-Lemma 1 constructs one actual velocity and symmetric matrix moment for arbitrary
-solenoidal L² data and every permitted generalized energy, with the original
-weak equation, exact initial trace, weak continuity, positive measure defect
-and exact trace ceiling. Singular moments and nonzero means are retained;
-the actual witnesses have Borel moment pairings. Lemma 2 gives the energy bound
-at every nonnegative time, including zero. The natural-dimension generalization
-and smooth-lift/real-time-extension convention are recorded in the ledger.
+**Lemmas 1, 2 and 4 are complete and independently AI-reviewed for source correspondence.**
+The actual Galerkin subsolution allows arbitrary solenoidal L² data, nonzero
+mean and singular matrix moments. Its exact initial trace, original weak
+equation, positive measure defect and trace ceiling are proved. Lemma 2 gives
+the energy bound at every nonnegative time. Lemma 4 constructs one actual
+localized perturbation satisfying both PDE identities, strict positivity,
+zero trace integral, and the exact `1/(32d)` gain and `1/8` cross bound.
 
-`exists_local_oscillation` now supplies the full source Lemma 4: one pair of
-actual smooth compactly supported perturbations, both linear equations, zero
-integrated trace, strict remaining Reynolds positivity, the exact `1/(32d)`
-weighted energy gain and `1/8` cross bound. One adapted spectral partition,
-its cutoff family and its proved trace-mass estimate precede one common
-frequency. Background continuity is required only on the source closed cylinder.
-No family, mass estimate or frequency-existence conclusion is assumed.
-
-**The main existence theorem remains open.** Lemma 3 still needs the actual
-corrected smoothing moment, its equation, covariance/positivity and trace
-normalization, with all seven conclusions for the same witnesses. Lemma 5
-and the actual iterating sequence then remain. The checked final-limit
-implication takes that sequence as an input.
+The 1171-target checkpoint additionally verifies the actual corrected and
+normalized smoothing moment, its genuine spatial/time covariance and strict
+positivity, exact source-time trace bounds, the moving-test weak equation,
+its integrability and Fubini, and one common smoothing parameter choice.
+The same kernels and actual fields occur throughout; no density or stronger
+continuity assumption is imposed on the original singular moments.
 
 ## Candidate continuation
 
-The next gate requests **1171 reports**, adding 104 DRAFT targets in fifteen
-modules. These construct the full-lattice vector correction kernel and its
-actual L2 translation average; the same time-averaged symmetric correction;
-source-time moment mass and trace bounds; literal corrected and normalized
-moments; spatial and time covariance with singular moment defects; and strict
-positivity of the actual normalized Reynolds field. They also justify the
-moving weak equation and genuine joint Fubini, and choose one actual restart,
-blend and smoothing scale with the source restriction and arbitrary weighted
-closeness. Exact statements and remaining links are in E102-E116.
+**Complete proof drafts of Lemmas 3 and 5, Theorem 1 and U3 are now submitted
+for a 1214-declaration gate.** The 43 new targets in sixteen modules and one
+Solution wrapper identify the actual averaged equation, splice the original
+prefix, close all seven smoothing conclusions, construct the actual successor
+with rate `1-1/(128d)` and increment `3 sqrt(D)`, iterate it from the proved
+Galerkin state, and construct one admissible Euler solution. The same solution
+has the exact initial trace and equality to initial energy almost everywhere.
+No analytic premise remains in the final existence statements.
 
-These drafts use the same actual fields and kernel throughout. They add no
-strong source continuity, pointwise time representative, density assumption
-or positive-dilation bound on unrestricted weighted L2. The corrected weak
-integrand still needs to be identified with the averaged moving equation and
-spliced to the original prefix. All seven source conclusions then need one
-common final witness. None of these 104 targets enters the checked count
-before the complete gate passes.
+These are **DRAFT, not checked completions**, until the full build and explicit
+axiom audit pass. E117–E133 in the correspondence ledger record their exact
+source relationships and independent AI reviews. The standalone Challenge
+now exposes the full main statement with thirteen explicit canonical
+definitions and nine compared theorems, including genuine time integrability.
+Its nine deliberate statement holes are compiled separately and excluded
+from all proof-completion counts.
 
-## Next mathematical work
+## Remaining source scope
 
-1. Compile and audit the 104 corrected-moment, covariance and equation drafts.
-2. Identify the kernel-averaged weak equation with the same actual corrected
-   moment, apply the isotropic cancellation and glue the original prefix.
-3. Close all seven conclusions of Lemma 3 with the constructed parameter choice.
-4. Construct Lemma 5's actual successor with rate `1-1/(128d)` and increment
-   `3 sqrt(D)`, iterate, and discharge the checked final representative theorem.
+The primary target is Theorem 1 and its full proof chain. Theorem 2
+(weak–strong uniqueness), U1 (the nonuniqueness/positive-deficit equivalence),
+U2 (the whole-space extension) and U4 (inactivity for a global smooth solution)
+remain open. U3 is only an existential a.e. energy-equality assertion; no
+all-time energy equality or two-time monotonicity is claimed. Smooth periodic
+lifts, real-time extensions and the auxiliary a.e.-measurability convention
+are explicit in R6/R7/R9. The source bytes and dependency pins are unchanged.
 
-All Lean/Lake execution uses the Mac Actions runner. Source TeX/PDF bytes
-and dependency pins are unchanged. Challenge's eight deliberate statement
-holes remain separately compiled and excluded from proof-completion claims.
-Counts include supporting declarations and instances, not manuscript results.
-All work remains in draft PR #1. Comparator, remaining manuscript coverage,
-author review, licensing and final Palomar checks remain later steps.
-No merge, public release or registration has occurred.
+## Next work
+
+1. Compile and repair the 43 final-assembly targets, preserving their statements.
+2. Verify the complete 1214-name axiom report and exact artifact/commit.
+3. Refresh the principal inventory only after that full gate succeeds.
+4. Run the separate official Comparator and independent-kernel checks on Linux
+   Actions; review their actual outputs before asserting submission readiness.
+
+All Lean/Lake execution uses GitHub Actions. Ordinary proof compilation runs
+on the Mac ARM64 runner; the existing Comparator workflow uses Linux as
+required by its sandbox. Counts include supporting declarations and instances.
+All work remains in draft PR #1. Author review, licensing and release metadata
+remain separate later steps. No merge, public release or registration occurred.
