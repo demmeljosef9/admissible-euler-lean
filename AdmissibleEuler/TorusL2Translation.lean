@@ -128,7 +128,8 @@ theorem torusVelocityTranslation_joint_continuous :
   have h := (continuous_snd : Continuous (fun p : Torus d × VelocityL2 d => p.2)).compMeasurePreservingLp
       (torusTranslateMap_continuous.comp continuous_fst)
       (fun p => measurePreserving_torusTranslate p.1) (by norm_num)
-  simpa only [torusVelocityTranslation_apply, torusTranslateMap, Function.comp_def] using h
+  simp only [torusTranslateMap, ContinuousMap.coe_mk, Function.comp_def] at h
+  simpa only [torusVelocityTranslation_apply] using h
 
 /-- Small torus shifts converge strongly to the original `L²` class. -/
 theorem torusVelocityTranslation_tendsto_zero (u : VelocityL2 d) :

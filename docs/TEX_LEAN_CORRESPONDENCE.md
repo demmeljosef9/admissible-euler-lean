@@ -708,6 +708,12 @@ homeomorphism equality, and split the concrete cylinder's coordinate bounds.
 No public statement, measure, norm, source premise or endpoint changes.
 The checked count remains 836 until the complete new gate passes.
 
+The second 863-target pass, run `49140674398` at `0d3c5ac8`, reduced the
+remaining diagnostics to the bundled-map coercion in translation continuity
+and two dependent-codomain inferences for `Fin.cons`. The repair explicitly
+reduces the continuous-map coercion and types each coordinate tuple as
+`Fin (d+1) → ℝ`. All other new proof statements remain unchanged.
+
 Run `49139788747`, job `151161795714`, at
 `3471cf75db895b3ce11aa695e022190d1941b3fa` passed the full library/Solution,
 separate Challenge and all 836 explicit transitive axiom reports at

@@ -200,9 +200,12 @@ theorem closedCell_cylinderBox (b c : ℝ) (hbc : b < c) :
     closedCell (cylinderBox d b c hbc) =
       Icc b c ×ˢ {x : SpatialVector d | ∀ i, 0 ≤ x i ∧ x i ≤ 1} := by
   ext p
-  change ((Fin.cons b (fun _ : Fin d => 0) ≤ Fin.cons p.1 (fun i => p.2 i)) ∧
-      (Fin.cons p.1 (fun i => p.2 i) ≤ Fin.cons c (fun _ : Fin d => 1))) ↔
+  let lo : Fin (d + 1) → ℝ := Fin.cons b (fun _ => 0)
+  let hi : Fin (d + 1) → ℝ := Fin.cons c (fun _ => 1)
+  let q : Fin (d + 1) → ℝ := Fin.cons p.1 (fun i => p.2 i)
+  change (lo ≤ q ∧ q ≤ hi) ↔
     (b ≤ p.1 ∧ p.1 ≤ c) ∧ ∀ i, 0 ≤ p.2 i ∧ p.2 i ≤ 1
+  dsimp only [lo, hi, q]
   simp only [Fin.cons_le_cons, Pi.le_def]
   constructor
   · rintro ⟨⟨ht0, hx0⟩, ⟨ht1, hx1⟩⟩
@@ -216,12 +219,12 @@ theorem openCell_cylinderBox (b c : ℝ) (hbc : b < c) :
     openCell (cylinderBox d b c hbc) =
       Ioo b c ×ˢ {x : SpatialVector d | ∀ i, 0 < x i ∧ x i < 1} := by
   ext p
-  change (Fin.cons p.1 (fun i => p.2 i) ∈
-      Set.pi Set.univ (fun i : Fin (d + 1) =>
-        Set.Ioo (Fin.cons b (fun _ : Fin d => 0) i)
-          (Fin.cons c (fun _ : Fin d => 1) i))) ↔
+  let lo : Fin (d + 1) → ℝ := Fin.cons b (fun _ => 0)
+  let hi : Fin (d + 1) → ℝ := Fin.cons c (fun _ => 1)
+  let q : Fin (d + 1) → ℝ := Fin.cons p.1 (fun i => p.2 i)
+  change (q ∈ Set.pi Set.univ (fun i : Fin (d + 1) => Set.Ioo (lo i) (hi i))) ↔
     (b < p.1 ∧ p.1 < c) ∧ ∀ i, 0 < p.2 i ∧ p.2 i < 1
-  simp only [Set.mem_pi, Set.mem_univ, forall_const, Set.mem_Ioo,
+  simp only [lo, hi, q, Set.mem_pi, Set.mem_univ, forall_const, Set.mem_Ioo,
     Fin.forall_fin_succ, Fin.cons_zero, Fin.cons_succ]
 
 end AdmissibleEuler.SpaceTimeCoordinates
