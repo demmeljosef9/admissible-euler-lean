@@ -135,7 +135,8 @@ private theorem kernel_ae_eq_four {d : ℕ}
     κ t = ξ t := ht
     _ = (4 : ℝ≥0) • η t := by
       dsimp only [ξ]
-      rw [Kernel.withDensity_apply _ measurable_const, withDensity_const,
+      rw [Kernel.withDensity_apply (f := fun _ _ => (4 : ℝ≥0∞)) η measurable_const,
+        withDensity_const,
         Measure.coe_nnreal_smul]
 
 section CommonLimit

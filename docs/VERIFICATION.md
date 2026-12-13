@@ -1,3 +1,27 @@
+# Fourth 744-target compiler result: 13 December
+
+[Run 49123817866](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49123817866)
+at `7316b94166372c82da5999d9493524ebe26010e6`, job `151110925072`,
+completed normally with failure at 14:52 UTC / 15:52 Berlin. WeightedMomentMarginal
+built in 16 seconds and GalerkinWeakEquation in 15 seconds. Eighteen new modules
+have now compiled individually. The full raw job log was recovered.
+
+MomentDisintegration reports two density-rewrite elaboration failures: a
+measurability proof for a product-space function does not infer the implicit
+curried density. The next repair makes those existing density functions explicit.
+The identical call pattern is repaired in MatrixMomentLimit and KernelOrder.
+VelocityMomentKernel's timeout is gone; its local helper instead introduced rigid
+universe parameters. Restricting that local helper to `Type` matches all its
+actual universe-zero spaces. The public declarations and mathematical operators
+are unchanged, with no new axiom target or setting override.
+
+MatrixMomentLimit and KernelOrder were skipped because their dependency failed;
+they remain NOT CHECKED. Full library/Solution, separate Challenge and all 744
+axiom reports remain pending. The fully verified count is 448. Manuscript bytes
+and pins are unchanged, and no Lean/Lake process ran locally.
+
+---
+
 # Third 744-target compiler result: 13 December
 
 [Run 49122263434](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49122263434)

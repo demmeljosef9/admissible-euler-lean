@@ -44,7 +44,7 @@ def indicatorDirectionalL2 {d : ℕ} (s : Set (Torus d))
     VelocityL2 d →L[ℝ] Lp ℝ 2 (torusVolume d) := by
   classical
   -- Keep the indicator-bound proof abstract before specializing its codomain.
-  have hbounded {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F]
+  have hbounded {X F : Type} [MeasurableSpace X] [NormedAddCommGroup F]
       (μ : Measure X) (r : Set X) (hr : MeasurableSet r) (c : F) :
       MemLp (r.indicator (fun _ : X => c)) (∞ : ℝ≥0∞) μ := by
     have hc : MemLp (fun _ : X => c) (∞ : ℝ≥0∞) μ :=

@@ -571,6 +571,14 @@ names remain unchanged. No new assumption, declaration, norm instance or
 setting override is introduced. These repairs await compilation, and the
 full 744-target build/audit remains pending.
 
+Run 49123817866 compiles E57 and E63 individually. E58's two density
+evaluation rewrites now explicitly supply the unchanged curried density;
+the identical rewrite pattern in E59/E62 is repaired too. E61's local abstract
+helper is restricted to universe-zero types, matching all actual domains
+and codomains and removing accidental rigid universe parameters. The actual
+indicator operator, measures, constants, public statements and audit targets
+are unchanged. E59/E62 remain dependency-blocked; full verification is pending.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and

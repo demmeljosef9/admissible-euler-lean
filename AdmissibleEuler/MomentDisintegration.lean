@@ -112,7 +112,7 @@ theorem rebasedTraceKernel_mass_le (t : α) :
     rebasedTraceKernel μ ρ C t Set.univ ≤ (C : ℝ≥0∞) := by
   change (ρ.condKernel.withDensity
     (fun s _ => cappedRnDeriv ρ.fst μ C s)) t Set.univ ≤ (C : ℝ≥0∞)
-  rw [Kernel.withDensity_apply'
+  rw [Kernel.withDensity_apply' (f := fun s _ => cappedRnDeriv ρ.fst μ C s)
     ρ.condKernel ((cappedRnDeriv_measurable ρ.fst μ C).comp measurable_fst)]
   simpa only [cappedRnDeriv, Measure.restrict_univ, lintegral_const, measure_univ, mul_one] using
     (min_le_right (ρ.fst.rnDeriv μ t) (C : ℝ≥0∞))
@@ -152,7 +152,8 @@ theorem rebasedDirectionalKernel_le (t : α) :
     rebasedDirectionalKernel μ ρ C ν B t ≤ B • rebasedTraceKernel μ ρ C t := by
   change ((rebasedTraceKernel μ ρ C).withDensity
     (fun s x => cappedRnDeriv ν ρ B (s, x))) t ≤ _
-  rw [Kernel.withDensity_apply _ (cappedRnDeriv_measurable ν ρ B)]
+  rw [Kernel.withDensity_apply (f := fun s x => cappedRnDeriv ν ρ B (s, x))
+    _ (cappedRnDeriv_measurable ν ρ B)]
   calc
     (rebasedTraceKernel μ ρ C t).withDensity
         (fun x => cappedRnDeriv ν ρ B (t, x)) ≤

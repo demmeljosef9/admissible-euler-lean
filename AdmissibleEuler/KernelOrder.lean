@@ -78,7 +78,7 @@ theorem finiteKernel_ae_le_of_compProd_le
   filter_upwards [heq] with t ht
   rw [ht]
   change (η.withDensity (fun s x => f (s, x))) t ≤ η t
-  rw [Kernel.withDensity_apply _ hf]
+  rw [Kernel.withDensity_apply (f := fun s x => f (s, x)) η hf]
   calc
     (η t).withDensity (fun x => f (t, x)) ≤
         (η t).withDensity (fun _ => (1 : ℝ≥0∞)) :=

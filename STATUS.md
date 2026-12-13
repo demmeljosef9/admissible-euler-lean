@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the third 744-target compiler result.
+Updated: 13 December 2026, after the fourth 744-target compiler result.
 
 ## Verified checkpoint
 
@@ -89,32 +89,26 @@ reflect visibility/instance repairs, not additional manuscript results.
 
 ## Current compiler repair
 
-[Run 49122263434](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49122263434)
-at `0f1b23951a5443889728795bff6af17e95943ebb`, job `151106023521`,
-completed normally with failure at 14:38 UTC / 15:38 Berlin on 13 December.
-WeightedMomentTightness, GalerkinCommonLimit and GalerkinTestFunctions now
-compile. Sixteen new modules have compiled individually during recovery.
-The same finite-measure constructor and ambient derivative proofs resolved
-the previous two blockers, preserving the common witnesses and time zero.
+[Run 49123817866](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49123817866)
+at `7316b94166372c82da5999d9493524ebe26010e6`, job `151110925072`,
+completed normally with failure at 14:52 UTC / 15:52 Berlin on 13 December.
+WeightedMomentMarginal and GalerkinWeakEquation now compile. Eighteen new
+modules have compiled individually during recovery. The finite-mode equation
+retains its projected initial datum and one cutoff for all regularized tests.
 
-The build reached three new failing modules. The next local repairs are:
-
-- WeightedMomentMarginal: use the explicit bounded-continuous-function type
-  and pinned integral-order API, expose the pointwise density expression,
-  and finish the numerical basis-vector norm calculation.
-- VelocityMomentKernel: prove the indicator bound over an abstract normed
-  codomain before specializing to the same actual directional operator.
-- GalerkinWeakEquation: correct one inner-product rewrite direction and close
-  the terminal zero-function equality by reflexivity.
-
-The identical scoped-notation repair is applied to KernelOrder. All public
+Two modules report remaining errors at this layer. MomentDisintegration needs
+explicit curried density arguments in two kernel evaluation rewrites.
+VelocityMomentKernel's abstract local helper needs universe-zero types, matching
+all its actual spaces. The same density-argument repair is propagated to the
+identical calls in downstream MatrixMomentLimit and KernelOrder. All public
 statements, defining formulas, exact energy/trace constants and audit targets
 are unchanged; no new hypothesis, norm instance or setting override is added.
-MomentDisintegration, MatrixMomentLimit and KernelOrder remain unchecked.
-Full library/Solution, separate Challenge and every one of the 744 requested
-axiom reports still must pass. All 296 additions beyond the fully checked 448
-remain DRAFT. The unchanged manuscript passed its hash check, and no Lean/Lake
-process has run in ChatGPT scratch.
+
+MatrixMomentLimit and KernelOrder remain unchecked. Full library/Solution,
+separate Challenge and every one of the 744 requested axiom reports still
+must pass. All 296 additions beyond the fully checked 448 remain DRAFT. The
+unchanged manuscript passed its hash check, and no Lean/Lake process has run
+in ChatGPT scratch.
 
 The Mac is accepting jobs. Historical queue and Abandoned-job observations
 remain in the verification record, with no claimed cause. Further module
