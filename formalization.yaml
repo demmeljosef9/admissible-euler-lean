@@ -1,4 +1,4 @@
-version: "v0.23"
+version: "v0.24"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -47,7 +47,7 @@ status:
     implication are now checked, including the exact initial value and all-time
     bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
     ODEs and finite-measure subsequences are checked as well. The next batch
-    requests 728 reports, with 280 DRAFT targets from EnergyConservingODE,
+    requests 729 reports, with 281 DRAFT targets from EnergyConservingODE,
     SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
     MatrixMeasureExtraction, SpaceTimePeriodization, ScalarCompactness,
     GalerkinTrajectories, HilbertPathLimit, GalerkinVelocityLimit,
@@ -71,13 +71,17 @@ status:
     scalar-action and weak-dual evaluation normalization repairs compiled
     in run 49096475725. WeakQuadratic and ChartVolume then compiled in
     run 49098131757. PeriodizedWave and PeriodizedWaveEstimates compiled
-    in run 49099213313. The next candidate repairs Galerkin construction
-    elaboration, explicitly proves Haar negation invariance, and normalizes
-    one remaining function product in the energy module. Statements and
-    witnesses are unchanged. Removing both redundant Galerkin structure
-    projections leaves ten extra reports: nine exposed proof witnesses and
-    the existing elementwise matrix structure. A temporary Mac-only instance
-    diagnostic does not relax the required build or audit. Compilation remains
+    in run 49099213313. FourierTestApproximation and PeriodizedWaveEnergy
+    compiled in run 49100085054. Only GalerkinEvolution remains blocked at this
+    dependency layer. Raw diagnostics found the inherited normed/module
+    structures but failed ContinuousAdd and operator inference. The next
+    candidate explicitly projects the existing continuity-of-addition property
+    and fixes the real scalar field and source/target conversion parameters.
+    No mathematical structure or witness changes. Eleven reports beyond the
+    original 718 cover nine exposed proof witnesses, the elementwise matrix
+    norm structure and the inherited continuity proof. The optional diagnostic
+    step status is not proof evidence; its raw errors are retained. Compilation
+    remains
     on the Mac; independent
     targets run sequentially and descendants of actual failures are explicitly
     marked unchecked, with all full verification gates still required.

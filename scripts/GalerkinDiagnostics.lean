@@ -21,6 +21,9 @@ open AdmissibleEuler
 
 abbrev G (d N : ℕ) := ↥(galerkinSubspace d N)
 
+local instance gContinuousAdd (d N : ℕ) : ContinuousAdd (G d N) :=
+  ((inferInstance : IsTopologicalAddGroup (G d N)).toContinuousAdd :)
+
 variable (d N : ℕ)
 
 -- Canonical source structures.
@@ -47,6 +50,7 @@ variable (d N : ℕ)
 -- nested CLM type or a locally replaced normed structure.
 noncomputable def convertedBilinear
     (B : G d N →ₗ[ℝ] G d N →ₗ[ℝ] G d N) :=
-  (B.toContinuousBilinearMap :)
+  (LinearMap.toContinuousBilinearMap (𝕜 := ℝ)
+    (E := G d N) (F := G d N) (G := G d N) B :)
 
 end GalerkinInstanceDiagnostic

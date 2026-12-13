@@ -43,6 +43,14 @@ open scoped ContDiff InnerProductSpace
 product inherited from H and ambient L². -/
 abbrev GalerkinSpace (d N : ℕ) := ↥(galerkinSubspace d N)
 
+-- Cache the existing topological-group property explicitly. The Mac
+-- diagnostic synthesizes IsTopologicalAddGroup for this subtype but fails
+-- to find its ContinuousAdd parent through the concrete operator layer.
+-- This proposition changes no additive operation, topology, or norm.
+local instance galerkinSpaceContinuousAdd (d N : ℕ) :
+    ContinuousAdd (GalerkinSpace d N) :=
+  ((inferInstance : IsTopologicalAddGroup (GalerkinSpace d N)).toContinuousAdd :)
+
 theorem continuousToLp_injective (d : ℕ) :
     Function.Injective
       (ContinuousMap.toLp 2 (torusVolume d) ℝ :
@@ -97,7 +105,9 @@ finite dimensionality of the actual source space. -/
 def galerkinRepresentative (d N : ℕ) :
     GalerkinSpace d N →L[ℝ] C(Torus d, SpatialVector d) where
   toLinearMap := galerkinRepresentativeLinear d N
-  cont := (galerkinRepresentativeLinear d N).continuous_of_finiteDimensional
+  cont := LinearMap.continuous_of_finiteDimensional
+    (𝕜 := ℝ) (E := GalerkinSpace d N) (F' := C(Torus d, SpatialVector d))
+    (galerkinRepresentativeLinear d N)
 
 /-- The representative has an actual smooth periodic Euclidean lift. -/
 theorem galerkinRepresentative_contDiff_lift {d N : ℕ} (u : GalerkinSpace d N) :
@@ -224,7 +234,9 @@ boundedness or smoothness of an unspecified vector field is assumed. -/
 -- map before matching concrete subtype instances. This is the same
 -- finite-dimensional conversion; no alternative norm is selected.
 def galerkinAdvection (d N : ℕ) :=
-  ((galerkinAdvectionLinear d N).toContinuousBilinearMap :)
+  (LinearMap.toContinuousBilinearMap (𝕜 := ℝ)
+    (E := GalerkinSpace d N) (F := GalerkinSpace d N) (G := GalerkinSpace d N)
+    (galerkinAdvectionLinear d N) :)
 
 /-- The bilinear map is exactly the projected L² class of the genuine
 advective derivative of the selected smooth representatives. -/

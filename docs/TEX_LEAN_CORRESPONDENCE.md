@@ -517,6 +517,16 @@ is repaired by function-product normalization. No mathematical statement,
 formula, norm, witness, hypothesis or source constant changes. The temporary
 Mac-only instance diagnostic creates no proof-completion claim.
 
+Run `49100085054` compiled E56's full Fourier-test approximation and G24's
+actual one-cutoff wave energy. Its raw diagnostic still failed to infer
+continuous addition on the Galerkin subtype, despite the available topological
+additive-group structure. The next repair explicitly projects that existing
+property as `galerkinSpaceContinuousAdd` and fixes the real scalar/domain
+parameters of the finite-dimensional conversions. The 729th requested report
+is this proposition-only instance. No norm, operation, topology, construction,
+source assumption, conclusion or constant changes. The optional diagnostic
+step label was not compiler success; raw errors and exit code are preserved.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and
