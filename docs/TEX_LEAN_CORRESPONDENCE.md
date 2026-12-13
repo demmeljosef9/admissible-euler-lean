@@ -1078,3 +1078,15 @@ issue: simplify the identity map in its fixed-time continuity slice. This
 one-line repair changes no statement or mathematical argument. The corrected
 moment and time covariance are the only remaining targeted modules before
 the unchanged full build and1171-report audit.
+
+### 1171-target seventh elaboration pass
+
+Run `49156220366`, job `151214285832`, at
+`f39b6435ee6b9f548fff6af9411bf9a51c4edd00` compiled the actual corrected and
+normalized moment declarations. Every module in this104-target batch except
+the final time covariance has now compiled. Its first-pass errors concern
+explicitly supplying the continuous sample-field function and separating the
+entrywise integral calculation into typed steps. The mathematical covariance
+statement and all hypotheses, source coefficients and same-witness identities
+are preserved. The next preflight selects that final module, then performs
+the unchanged full library/Solution, separate Challenge and1171-report audit.

@@ -211,15 +211,17 @@ private theorem covariance_source_velocity_sq_integrable
   let G : ℝ → SpatialVector d := fun τ => spatialKernelVelocity
     (v (max 0 ((t : ℝ) + r * τ)) : VelocityL2 d) r x
   have hmap : Continuous (fun τ : ℝ => variableScaleVelocitySpatialMap v a h t τ) := by
+    have harg : Continuous (fun τ : ℝ => (t, τ)) :=
+      continuous_const.prodMk continuous_id
     have hc := (variableScaleVelocitySpatialMap_joint_continuous v a h
-      hV.weakly_continuous hV.kineticEnergy_le).comp
-        (continuous_const.prodMk continuous_id)
+      hV.weakly_continuous hV.kineticEnergy_le).comp harg
     simpa only [Function.comp_def] using hc
   have hG : Continuous G := by
-    have hc := (ContinuousMap.evalCLM ℝ x).continuous.comp hmap
-    simpa only [Function.comp_def, G, r, variableScaleVelocitySpatialMap,
-      spatialKernelVelocityMap, variableScaleMomentRadius, variableScaleVelocityFieldRadius]
-      using hc
+    have heq : G = fun τ : ℝ => variableScaleVelocitySpatialMap v a h t τ x := by
+      funext τ
+      rfl
+    rw [heq]
+    exact (ContinuousMap.continuous_eval_const x).comp hmap
   have hi : Integrable (fun τ : ℝ => smoothingTimeBump.normed volume τ * ‖G τ‖ ^ 2)
       (volume : Measure ℝ) :=
     (covariance_time_bump_continuous.mul (hG.norm.pow 2)).integrable_of_hasCompactSupport
@@ -272,6 +274,68 @@ private def covarianceEntryCLM (i j : Fin d) : Matrix (Fin d) (Fin d) ℝ →L[�
   (ContinuousLinearMap.proj j : (Fin d → ℝ) →L[ℝ] ℝ).comp
     (ContinuousLinearMap.proj i : Matrix (Fin d) (Fin d) ℝ →L[ℝ] (Fin d → ℝ))
 
+private theorem covariance_entry_integral
+    (C : ℝ → Matrix (Fin d) (Fin d) ℝ) (μ : Measure ℝ) (hC : Integrable C μ)
+    (i j : Fin d) :
+    Integrable (fun τ => C τ i j) μ ∧
+      (∫ τ, C τ i j ∂μ) = (∫ τ, C τ ∂μ) i j :=
+  ⟨(covarianceEntryCLM i j).integrable_comp hC,
+    (covarianceEntryCLM i j).integral_comp_comm hC⟩
+
+private theorem covariance_combination_data
+    (P C : ℝ → Matrix (Fin d) (Fin d) ℝ)
+    (Pbar Cbar : Matrix (Fin d) (Fin d) ℝ) (h : ℝ) (μ : Measure ℝ)
+    [IsProbabilityMeasure μ]
+    (hP : ∀ i j : Fin d,
+      Integrable (fun τ => (1 + h * τ) * P τ i j) μ ∧
+        (∫ τ, (1 + h * τ) * P τ i j ∂μ) = Pbar i j)
+    (hC : ∀ i j : Fin d,
+      Integrable (fun τ => C τ i j) μ ∧ (∫ τ, C τ i j ∂μ) = Cbar i j) :
+    (∀ i j : Fin d,
+      Integrable (fun τ => ((1 + h * τ) • P τ - h • C τ + h ^ 2 • 1) i j) μ) ∧
+      matrixAverage (fun τ => (1 + h * τ) • P τ - h • C τ + h ^ 2 • 1) μ =
+        Pbar - h • Cbar + h ^ 2 • 1 := by
+  constructor
+  · intro i j
+    change Integrable (fun τ => (1 + h * τ) * P τ i j - h * C τ i j +
+      h ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j) μ
+    exact ((hP i j).1.sub ((hC i j).1.const_mul h)).add (integrable_const _)
+  · ext i j
+    change (∫ τ, (1 + h * τ) * P τ i j - h * C τ i j +
+      h ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j ∂μ) =
+        Pbar i j - h * Cbar i j + h ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j
+    have hdiff : Integrable
+        (fun τ => (1 + h * τ) * P τ i j - h * C τ i j) μ :=
+      (hP i j).1.sub ((hC i j).1.const_mul h)
+    rw [integral_add hdiff (integrable_const _),
+      integral_sub (hP i j).1 ((hC i j).1.const_mul h), integral_const_mul,
+      (hP i j).2, (hC i j).2]
+    simp only [integral_const, measureReal_def, measure_univ, ENNReal.toReal_one, one_smul]
+
+private theorem covariance_sample_posSemidef
+    (u : VelocityL2 d) (V : MatrixSignedMeasure d)
+    (hdefect : IsPosSemidefMeasure (V - velocityMoment u))
+    (r : Ioi (0 : ℝ)) (x : Torus d) (h τ : ℝ) (hτ : 0 ≤ h * τ) :
+    Matrix.PosSemidef ((1 + h * τ) • smoothedMatrix V r x -
+      h • spatialVelocityCorrection u r x + h ^ 2 • 1 -
+        Matrix.vecMulVec (spatialKernelVelocity u r x) (spatialKernelVelocity u r x)) := by
+  have hmoment : IsPosSemidefMeasure V := by
+    have hsum := hdefect.add (velocityMoment_isPosSemidefMeasure u)
+    simpa only [sub_add_cancel] using hsum
+  have hbase := SpatialCovariance.moment_covariance_posSemidef u V hdefect r x h
+  have hextra := (smoothedMatrix_posSemidef V hmoment r x).smul hτ
+  have hsum := hbase.add hextra
+  convert hsum using 1
+  ext i j
+  change (1 + h * τ) * smoothedMatrix V r x i j -
+    h * spatialVelocityCorrection u r x i j + h ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j -
+      spatialKernelVelocity u r x i * spatialKernelVelocity u r x j =
+    (smoothedMatrix V r x i j - h * spatialVelocityCorrection u r x i j +
+      h ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j -
+        spatialKernelVelocity u r x i * spatialKernelVelocity u r x j) +
+          (h * τ) * smoothedMatrix V r x i j
+  ring
+
 /-- The literal source corrected moment satisfies the covariance inequality
 for the already constructed continuous velocity field. All source-time
 integrability and almost-everywhere positivity follow from the actual
@@ -287,10 +351,11 @@ theorem IsSubsolution.variableScaleCorrectedMoment_covariance
   let r := variableScaleMomentRadius a h t
   let s : ℝ → ℝ := fun τ => (t : ℝ) + r * τ
   let u : ℝ → SpatialVector d := fun τ => spatialKernelVelocity (v (s τ) : VelocityL2 d) r x
+  let P : ℝ → Matrix (Fin d) (Fin d) ℝ := fun τ => smoothedMatrix (V (s τ)) r x
   let C : ℝ → Matrix (Fin d) (Fin d) ℝ := fun τ =>
     spatialVelocityCorrection (v (s τ) : VelocityL2 d) r x
   let M : ℝ → Matrix (Fin d) (Fin d) ℝ := fun τ =>
-    (1 + (h : ℝ) * τ) • smoothedMatrix (V (s τ)) r x - (h : ℝ) • C τ + (h : ℝ) ^ 2 • 1
+    (1 + (h : ℝ) * τ) • P τ - (h : ℝ) • C τ + (h : ℝ) ^ 2 • 1
   have hu : Integrable u smoothingTimeKernelVolume :=
     (covariance_source_velocity hV a ha h t x).1
   have hu2 : Integrable (fun τ => ‖u τ‖ ^ 2) smoothingTimeKernelVolume :=
@@ -303,33 +368,24 @@ theorem IsSubsolution.variableScaleCorrectedMoment_covariance
   have hCMean : (∫ τ, C τ ∂smoothingTimeKernelVolume) =
       variableScaleVelocityCorrection v a h t x :=
     (covariance_source_correction hV a ha h t x).2
-  have hCent (i j : Fin d) : Integrable (fun τ => C τ i j) smoothingTimeKernelVolume :=
-    (covarianceEntryCLM i j).integrable_comp hC
-  have hCentMean (i j : Fin d) : (∫ τ, C τ i j ∂smoothingTimeKernelVolume) =
-      variableScaleVelocityCorrection v a h t x i j := by
-    calc
-      _ = (∫ τ, C τ ∂smoothingTimeKernelVolume) i j :=
-        (covarianceEntryCLM i j).integral_comp_comm hC
-      _ = _ := congrArg (fun A : Matrix (Fin d) (Fin d) ℝ => A i j) hCMean
-  have hP (i j : Fin d) := covariance_source_principal_entry hV a ha h t x i j
-  have hM (i j : Fin d) : Integrable (fun τ => M τ i j) smoothingTimeKernelVolume := by
-    change Integrable (fun τ => (1 + (h : ℝ) * τ) * smoothedMatrix (V (s τ)) r x i j -
-      (h : ℝ) * C τ i j + (h : ℝ) ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j)
-      smoothingTimeKernelVolume
-    exact ((hP i j).1.sub ((hCent i j).const_mul (h : ℝ))).add (integrable_const _)
+  have hCent (i j : Fin d) :
+      Integrable (fun τ => C τ i j) smoothingTimeKernelVolume ∧
+        (∫ τ, C τ i j ∂smoothingTimeKernelVolume) =
+          variableScaleVelocityCorrection v a h t x i j := by
+    obtain ⟨hi, hm⟩ := covariance_entry_integral C smoothingTimeKernelVolume hC i j
+    refine ⟨hi, ?_⟩
+    rw [hm, hCMean]
+  have hP (i j : Fin d) :
+      Integrable (fun τ => (1 + (h : ℝ) * τ) * P τ i j) smoothingTimeKernelVolume ∧
+        (∫ τ, (1 + (h : ℝ) * τ) * P τ i j ∂smoothingTimeKernelVolume) =
+          variableScalePrincipalMoment a h V t x i j :=
+    covariance_source_principal_entry hV a ha h t x i j
+  have hMD := covariance_combination_data P C (variableScalePrincipalMoment a h V t x)
+    (variableScaleVelocityCorrection v a h t x) (h : ℝ) smoothingTimeKernelVolume hP hCent
+  have hM (i j : Fin d) : Integrable (fun τ => M τ i j) smoothingTimeKernelVolume :=
+    hMD.1 i j
   have hMMean : matrixAverage M smoothingTimeKernelVolume =
-      variableScaleCorrectedMoment v V a h t x + (h : ℝ) ^ 2 • 1 := by
-    ext i j
-    change (∫ τ, (1 + (h : ℝ) * τ) * smoothedMatrix (V (s τ)) r x i j -
-      (h : ℝ) * C τ i j + (h : ℝ) ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j
-      ∂smoothingTimeKernelVolume) =
-        variableScalePrincipalMoment a h V t x i j -
-          (h : ℝ) * variableScaleVelocityCorrection v a h t x i j +
-            (h : ℝ) ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j
-    rw [integral_add ((hP i j).1.sub ((hCent i j).const_mul (h : ℝ))) (integrable_const _),
-      integral_sub (hP i j).1 ((hCent i j).const_mul (h : ℝ)), integral_const_mul,
-      (hP i j).2, hCentMean]
-    simp only [integral_const, measureReal_def, measure_univ, ENNReal.toReal_one, one_smul]
+      variableScaleCorrectedMoment v V a h t x + (h : ℝ) ^ 2 • 1 := hMD.2
   have htail : ∀ᵐ q ∂volume.restrict (Ioi a),
       IsPosSemidefMeasure (V q - velocityMoment (v q : VelocityL2 d)) :=
     ae_restrict_of_ae_restrict_of_subset (fun q hq => ha.trans hq.le) hV.positive_defect
@@ -339,23 +395,8 @@ theorem IsSubsolution.variableScaleCorrectedMoment_covariance
   have hpos : ∀ᵐ τ ∂smoothingTimeKernelVolume,
       (MatrixPerturbation.reynoldsStress (fun i => u τ i) (M τ)).PosSemidef := by
     filter_upwards [hsource, htime] with τ hτ hτmem
-    have hmoment : IsPosSemidefMeasure (V (s τ)) := by
-      have hsum := hτ.add (velocityMoment_isPosSemidefMeasure (v (s τ) : VelocityL2 d))
-      simpa only [sub_add_cancel] using hsum
-    have hbase := SpatialCovariance.moment_covariance_posSemidef
-      (v (s τ) : VelocityL2 d) (V (s τ)) hτ r x (h : ℝ)
-    have hextra := (smoothedMatrix_posSemidef (V (s τ)) hmoment r x).smul
-      (mul_nonneg h.property.le hτmem.1.le)
-    have hsum := hbase.add hextra
-    convert hsum using 1
-    ext i j
-    change (1 + (h : ℝ) * τ) * smoothedMatrix (V (s τ)) r x i j -
-      (h : ℝ) * C τ i j + (h : ℝ) ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j -
-        u τ i * u τ j =
-      (smoothedMatrix (V (s τ)) r x i j - (h : ℝ) * C τ i j +
-        (h : ℝ) ^ 2 * (1 : Matrix (Fin d) (Fin d) ℝ) i j - u τ i * u τ j) +
-          ((h : ℝ) * τ) * smoothedMatrix (V (s τ)) r x i j
-    ring
+    exact covariance_sample_posSemidef (v (s τ) : VelocityL2 d) (V (s τ)) hτ r x
+      (h : ℝ) τ (mul_nonneg h.property.le hτmem.1.le)
   have havg := matrixAverage_reynolds_posSemidef u M smoothingTimeKernelVolume hu hu2 hM hpos
   simpa only [MatrixPerturbation.reynoldsStress, huMean, hMMean] using havg
 

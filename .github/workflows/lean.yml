@@ -101,7 +101,6 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.VariableScaleCorrectedMoment \
               AdmissibleEuler.VariableScaleCovariance
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
