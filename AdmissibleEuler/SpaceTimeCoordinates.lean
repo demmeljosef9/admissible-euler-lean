@@ -206,7 +206,7 @@ theorem closedCell_cylinderBox (b c : ℝ) (hbc : b < c) :
   change (lo ≤ q ∧ q ≤ hi) ↔
     (b ≤ p.1 ∧ p.1 ≤ c) ∧ ∀ i, 0 ≤ p.2 i ∧ p.2 i ≤ 1
   dsimp only [lo, hi, q]
-  simp only [Fin.cons_le_cons, Pi.le_def]
+  simp only [Pi.le_def, Fin.forall_fin_succ, Fin.cons_zero, Fin.cons_succ]
   constructor
   · rintro ⟨⟨ht0, hx0⟩, ⟨ht1, hx1⟩⟩
     exact ⟨⟨ht0, ht1⟩, fun i => ⟨hx0 i, hx1 i⟩⟩

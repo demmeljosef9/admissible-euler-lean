@@ -714,6 +714,11 @@ and two dependent-codomain inferences for `Fin.cons`. The repair explicitly
 reduces the continuous-map coercion and types each coordinate tuple as
 `Fin (d+1) → ℝ`. All other new proof statements remain unchanged.
 
+Run `49141076036` at `f963bba5` compiled TorusL2Translation. The only
+remaining coordinate diagnostic was the unsplit universal quantifier over
+`Fin (d+1)` in the closed-cylinder identity; explicitly splitting zero and
+successor coordinates resolves that proof shape without changing the statement.
+
 Run `49139788747`, job `151161795714`, at
 `3471cf75db895b3ce11aa695e022190d1941b3fa` passed the full library/Solution,
 separate Challenge and all 836 explicit transitive axiom reports at
