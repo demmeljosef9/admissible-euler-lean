@@ -23,14 +23,15 @@ included in proof-completion claims.
 
 ## Current dependencies
 
-The fully audited checkpoint contains 448 declarations and includes the
-completed source Lemma 2, actual weak Euler/subsolution definitions and their
-integral/measure bridges, weighted convergence, periodic integration by parts,
-Fourier approximation and generic representative reconstruction. The current
-actual Galerkin, disintegration, smooth-test and localized-wave batch
-requests 744 reports. Its 296 additions remain DRAFT. The actual smooth-H
-density bridge and final admissible representative implication for a supplied
-converging subsolution sequence are now checked.
+The fully audited checkpoint contains 744 declarations at
+`13ad5c3f01636fe96d2e2d7193c740ef91edf95d`, run 49125820106. It includes
+Lemma 2, the actual spaces and analytical bridges, Galerkin evolution and one
+common velocity/moment subsequence, exact trace passage, conditional kernels
+and the signed matrix family, finite-mode test equations, and actual localized
+torus-wave estimates. The final admissible representative implication is
+checked for a supplied converging subsolution sequence. Lemma 1 still needs
+the limiting full-test equation and positive defect; the smoothing and full
+perturbation constructions remain open.
 
 | Milestone | Mathematical obligation | Remaining completion criterion |
 |---|---|---|
@@ -42,26 +43,35 @@ converging subsolution sequence are now checked.
 | M6 — Iteration and limit | Lemma 5 and Theorem 1. | Construct the sequence with rate `1−1/(128d)` and increment `3√D`, then discharge all final-limit inputs. |
 | M7 — Remaining coverage and release | Theorem 2 and remaining inventoried claims; Palomar preparation. | Reconcile advertised scope, complete the applicable checks and record the exact reviewed release snapshot. |
 
-## Immediate compiler cycle
+## Next mathematical cycle
 
-The 448-target base is verified. Compile and audit the current 744-target
-integration next. Twenty-one new modules have compiled individually, most
-recently MomentDisintegration, VelocityMomentKernel and KernelOrder in
-run 49124370140. Repair the three local MatrixMomentLimit coercion rewrites,
-then run the full library/Solution, separate Challenge and axiom audit. All
-common witnesses, constants and endpoint-zero conclusions remain fixed.
+The full 744-target library/Solution, separate Challenge and axiom audit passed.
+Its exact reports are preserved before expanding the target list. Develop small
+coherent continuations from this checked base:
 
-The focused sequence retains the unresolved targets and the full
-library/Solution gate covers every module. The 15 follow-on reports remain
-DRAFT even though the four stress-remainder theorems now compile; the axiom
-audit has not been reached. No new proof-module expansion is needed before
-this concrete batch has compiler and axiom evidence.
+1. Actual velocity-kernel Fatou inequality, with spatial weak L² lower
+   semicontinuity and the actual joint Galerkin field. No joint pointwise
+   representative of the limiting velocity is assumed.
+2. Positive/negative finite polarization combinations for the same common
+   moment limits. Transfer product-measure order to kernels and use countably
+   many rational directions to obtain one null set for defect positivity.
+3. Uniform full-test error for the actual Galerkin residual and its convergence
+   to zero. Then pass the same residual to the existing velocity and signed
+   moment witnesses, retaining the exact initial datum.
 
-The sequential driver skips only descendants of known failed targets,
-preserving independent diagnostics and failing the full gate whenever any
-target remains unchecked. Full library/Solution, separate Challenge and every
-explicit audit report remain required. Preserve exact successful evidence and
-hold further module expansion while this concrete batch awaits compiler feedback. The PR remains draft while the full existence theorem is open.
+For the weak equation, approximate tests before taking the moment limit; this
+avoids a second approximation-continuity proof for singular limiting moments.
+Use bounded continuous exp-weighted derivative extensions obtained by clamping
+time to one compact interval. No negative-time growth assumption or new
+subsequence is added. Integrability is established before each integral identity.
+
+After Lemma 1, continue restart/splicing and smoothing, and the actual-wave
+strict-positivity and finite-assembly arguments. The compact-sphere coercivity
+and structured Reynolds remainder route is prepared for the latter.
+
+Every new module needs a source comparison, targeted compilation, full build
+and expanded explicit audit. Keep verified and draft counts separate. The PR
+remains draft while the full existence theorem is open.
 
 ## Smooth solenoidal density and the final representative
 

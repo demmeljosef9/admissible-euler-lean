@@ -1,4 +1,4 @@
-version: "v0.25"
+version: "v0.26"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -27,88 +27,36 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 448-target snapshot at 28f9170dff729651c6ede440aa34d15ee5bb59ff passed
-    Mac run 48950277638, including the complete library/Solution, separate
-    Challenge and explicit transitive axiom audit. Lemma 2 is complete and
-    independently source-reviewed: IsSubsolution.kineticEnergy_le bounds the
-    same actual path at every nonnegative time, including zero, retaining
-    singular moments and the source generalized-energy ceiling. The checked
-    development includes actual weak Euler/subsolution definitions, derived
-    temporal integrability and measure pairings, the weighted Hilbert space,
-    zero-deficit Euler solutions, conditional geometric convergence, closed
-    a.e. limit constraints and the actual distributional equation for a supplied
-    converging subsolution sequence. Lemmas 1, 3, 4 and 5 and the full existence
-    theorem remain open; the sequence and source solution are not yet
-    constructed. Actual ambient Fourier approximation, periodic integration
-    by parts and generic dense-pairing representative reconstruction are checked.
-    Wave expansions, frequency bounds, activation choice, actual subsolution
-    blending and oscillatory averaging are checked. Actual smooth-H density,
-    scalar primitives and the final same-weighted-class admissible representative
-    implication are now checked, including the exact initial value and all-time
-    bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
-    ODEs and finite-measure subsequences are checked as well. The next batch
-    requests 744 reports, with 296 DRAFT targets from EnergyConservingODE,
-    SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
-    MatrixMeasureExtraction, SpaceTimePeriodization, ScalarCompactness,
-    GalerkinTrajectories, HilbertPathLimit, GalerkinVelocityLimit,
-    WeightedMomentTightness, GalerkinCommonLimit, PeriodizedWave,
-    WeakQuadratic, WeakLpLimit, FourierTestApproximation,
-    WeightedMomentMarginal, MomentDisintegration, MatrixMomentLimit,
-    ChartVolume, PeriodizedWaveEstimates, PeriodizedWaveEnergy and
-    GalerkinTestFunctions, VelocityMomentKernel, KernelOrder,
-    GalerkinWeakEquation and PeriodizedStressEstimates. These construct actual finite evolution, a common
-    velocity/moment subsequence, exact trace passage, conditional spatial
-    measures and a symmetric measurable signed matrix family; actual smooth
-    finite-Fourier test paths with L2 time differentiation; and localized
-    torus waves with derived linear constraints and one-cutoff energy gain.
-    The rough subsolution, smoothing, quantitative localized perturbation and
-    iteration witnesses remain to be completed. Defect positivity and the
-    limiting full-test equation remain open. The finite-mode weak identity
-    with projected initial datum is now drafted, as are the genuine velocity
-    density kernel, one-common-null-set kernel order bridge and same-wave
-    stress remainder estimate. These 15 follow-on reports were prepared while
-    run 49103517568 remained unassigned. The four stress-remainder theorems
-    subsequently compiled in run 49105069855. The velocity kernel and finite
-    weak equation were reached in run 49122263434 and require local repairs;
-    GalerkinWeakEquation compiled in run 49123817866, and VelocityMomentKernel
-    and KernelOrder in run 49124370140. No complete 744-target audit has yet run.
-    Correspondence E42–E63/G20–G25
-    records their exact scope, proof changes and assumptions.
-    The last 532-target attempt was interrupted with its build still marked
-    running; it supplies no new verification claim. The 718-target recovery
-    job later ran and its logs were recovered on 13 December. Concrete
-    scalar-action and weak-dual evaluation normalization repairs compiled
-    in run 49096475725. WeakQuadratic and ChartVolume then compiled in
-    run 49098131757. PeriodizedWave and PeriodizedWaveEstimates compiled
-    in run 49099213313. FourierTestApproximation and PeriodizedWaveEnergy
-    compiled in run 49100085054. GalerkinEvolution then compiled in
-    run 49101330632, and GalerkinTrajectories in run 49101841679.
-    Run 49105069855 then compiled GalerkinVelocityLimit, WeakLpLimit and
-    PeriodizedStressEstimates, with the actual stress-decomposition wrapper.
-    Run 49121740953 removed a derivative timeout and exposed two conversion
-    mismatches. Their repairs compiled in run 49122263434, together with
-    WeightedMomentTightness, GalerkinCommonLimit and GalerkinTestFunctions.
-    WeightedMomentMarginal and GalerkinWeakEquation compiled in run 49123817866,
-    followed by MomentDisintegration, VelocityMomentKernel and KernelOrder
-    in run 49124370140. Twenty-one new modules have compiled individually.
-    Only MatrixMomentLimit reports a focused error. Run 49125397273 checks
-    its two scalar-action conversions; the final real trace-mass cast remains.
-    The next proof separates the order estimate from the scalar equality. Public
-    headers, fields, constants and audit targets are unchanged. The full
-    744-target build/audit remains pending.
-    The intended measurability, slice identification
-    and energy hypotheses are now explicit in WeightedMomentTightness;
-    WeightedMomentMarginal and MatrixMomentLimit explicitly retain the same
-    common-limit hypothesis. E52/E57/E59 record these DRAFT auxiliary signature
-    completions. The actual Galerkin construction supplies their inputs;
-    the source initial-data assumptions, common witnesses and bounds do not change.
-    Eleven reports beyond the original 718 cover nine exposed proof witnesses,
-    the elementwise matrix norm structure and the inherited continuity proof.
-    The optional diagnostic is retired; raw errors remain in the verification
-    record. Compilation remains on the Mac; independent
-    targets run sequentially and descendants of actual failures are explicitly
-    marked unchecked, with all full verification gates still required.
-    The proof environment has no sorry; Challenge has eight separate statement holes.
+    The 744-target snapshot at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d passed Mac run 49125820106,
+    including the full library/Solution, separate Challenge and all explicit
+    transitive axiom reports. The exact evidence is saved in
+    docs/verification/2026-12-13-galerkin-waves and independently parsed against
+    the 744-name list. Lemma 2 is complete and source-reviewed, with the actual
+    same-path bound at every nonnegative time, including zero and singular
+    moments. No further numbered source result is declared complete.
+    Checked supporting work includes the actual torus, Euclidean L2 and
+    solenoidal spaces, weak Euler/subsolution definitions, genuine measure
+    pairings and integral bridges, weighted deficit and convergence, Fourier
+    density and the final admissible representative implication for a supplied
+    converging subsolution sequence. The 296 newly checked targets construct
+    actual Galerkin evolution with exact projected-data energy, one common
+    velocity/moment subsequence, exact summed trace passage, finite conditional
+    kernels, and a symmetric measurable signed matrix family with the exact
+    half-trace ceiling. They also prove finite-mode weak equations, smooth
+    finite-Fourier test approximation, the actual velocity-density kernel and
+    a common-null-set kernel order bridge. Actual localized torus waves have
+    checked linear equations, zero integrated stress trace, fixed-constant
+    velocity/stress remainders and one-cutoff weighted energy gain.
+    Lemma 1 still requires defect positivity and the full-test limiting equation.
+    Lemmas 3, 4 and 5 still require smoothing, finite wave assembly and actual
+    iteration witnesses. Theorem 1 and the remaining manuscript coverage remain
+    open. The source initial-data assumptions, common witnesses and constants
+    are preserved; no zero-mean hypothesis is added. Differences and proof
+    replacements are recorded in E42–E63/G20–G25 of the correspondence report.
+    The original manuscript bytes and dependency pins are unchanged. All
+    Lean/Lake execution used the self-hosted Mac through GitHub Actions.
+    The proof development has no sorry; Challenge has eight separate statement
+    holes. Follow-on modules in preparation are outside the verified count.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -157,7 +105,7 @@ fidelity:
     quadratic time-integral bounds and genuine signed-measure test pairings.
     Matrix-valued smoothness in the localized stress calculus uses the existing
     elementwise nested-Pi norm; no operator-norm identification is asserted.
-    The uncompiled Galerkin candidates use symmetric integer frequency boxes
+    The checked Galerkin construction uses symmetric integer frequency boxes
     instead of spherical cutoffs, retaining the zero mode. A common weighted
     product-measure extraction replaces separate finite-time extractions.
     Actual disintegration is rebased from the trace time marginal through
@@ -169,8 +117,8 @@ fidelity:
     is derived via a continuous-field primitive, including time zero.
     The actual periodized one-cutoff wave has explicit frequency-independent
     remainder constants and a derived weighted energy limit; assembled source
-    positivity and gain constants remain open. These are recorded DRAFT
-    proof constructions, not newly checked manuscript results. The directional
+    positivity and gain constants remain open. These are checked supporting
+    constructions, with no additional numbered source result declared complete. The directional
     velocity kernel is measured through actual indicator-direction L2 maps
     and weak lower semicontinuity, avoiding a joint representative. Product
     measure order is transferred to kernels using a capped RN density and
@@ -178,14 +126,14 @@ fidelity:
     retains the projected initial datum; its spectral cutoff precedes all
     source tests and times. The stress remainder uses the existing elementwise
     matrix norm and genuine Euclidean vector norms.
-    Draft auxiliary moment signatures now explicitly retain the intended
+    The checked auxiliary moment signatures explicitly retain the intended
     measurability, representative, energy and common-limit hypotheses used
     in their proofs; these inputs are supplied by the actual construction.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemma 2 complete; 448 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemma 2 complete; 744 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 448 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 744 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
@@ -234,4 +182,24 @@ alignment:
       module: "AdmissibleEuler.Subsolution"
       status: "complete and source-reviewed at 4d43128631555f00461ff4882d67fe75143d5fd3, run 48946400403"
       note: "Same actual path and source energy ceiling, singular moments allowed, all t≥0 including zero. Generalizes to every natural dimension. A relative-neighborhood argument replaces the source sequence/liminf step; actual energy-integral and weak-H-inclusion bridges are proved."
+    - source: "Lemma 1: common velocity and moment subsequence"
+      lean: "AdmissibleEuler.exists_common_galerkin_velocity_and_moment_limits"
+      module: "AdmissibleEuler.GalerkinCommonLimit"
+      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
+      note: "Same velocity, moment family and index map; prescribed initial datum, all-time energy and compact-time weak convergence. Defect positivity and the full equation remain open."
+    - source: "Lemma 1: exact half-trace bound of the limiting moment"
+      lean: "AdmissibleEuler.limitMatrixMoment_trace_bound"
+      module: "AdmissibleEuler.MatrixMomentLimit"
+      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
+      note: "Same common-limit family and actual disintegration; exact budget, one common null set and spatial singularities retained."
+    - source: "Lemma 1: finite-mode weak Galerkin equation"
+      lean: "AdmissibleEuler.exists_galerkin_cutoff_regularized_weakEquation"
+      module: "AdmissibleEuler.GalerkinWeakEquation"
+      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
+      note: "One cutoff before data/test/time; exact projected initial datum retained. Full-test and limiting passage remains open."
+    - source: "Lemma 4, Step D: actual localized-wave stress remainder"
+      lean: "AdmissibleEuler.PeriodizedStressEstimates.stress_remainder_norm_le"
+      module: "AdmissibleEuler.PeriodizedStressEstimates"
+      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
+      note: "Same actual wave and potential; explicit constants fixed before frequency. Elementwise matrix norm is used; strict positivity and finite assembly remain open."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

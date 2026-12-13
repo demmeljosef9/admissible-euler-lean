@@ -10,45 +10,33 @@ admissible weak solutions for the incompressible Euler equations**,
 bound at every nonnegative time, including zero. Its formal statement and
 proof differences have been reviewed against the supplied TeX.
 
-The current checked snapshot has **448 audited declarations**. It includes the
-actual torus, Euclidean L² and solenoidal spaces, weak Euler/subsolution
-predicates, their integral and measure bridges, weighted deficit and convergence
-arguments, and localized differential identities. The library/Solution,
-separate Challenge and transitive axiom audit passed at
-`28f9170dff729651c6ede440aa34d15ee5bb59ff`,
-[Mac run 48950277638](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48950277638).
+The current checked snapshot has **744 audited declarations**. The full
+library/Solution build, separate Challenge build and all explicit transitive
+axiom reports passed at
+`13ad5c3f01636fe96d2e2d7193c740ef91edf95d`,
+[Mac run 49125820106](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49125820106).
+The audit completed on 13 December 2026 at 15:10:49 UTC / 16:10:49 Berlin.
+The saved reports contain only `propext`, `Classical.choice` and `Quot.sound`.
 
-**The full existence theorem is still open.** Its Galerkin, smoothing and
-localized oscillation constructions remain necessary. The checked final-limit
-implication takes a converging source subsolution sequence as an explicit input.
+The checked construction now includes genuine Galerkin evolution, one common
+velocity/moment subsequence, disintegration retaining spatial singularities,
+and a symmetric measurable signed moment family with the exact half-trace
+bound. It also includes finite-mode weak equations, smooth finite-Fourier test
+approximation, an actual velocity-density kernel and a common-null-set order
+bridge. The localized torus waves have checked linear equations, zero integrated
+stress trace, remainder estimates and one-cutoff weighted energy gain.
 
-Fourier approximation, periodic integration by parts, dense-test continuity and
-general representative reconstruction are checked, as are the wave expansions,
-frequency bounds, activation choice, subsolution blending and oscillatory
-averaging. The actual smooth-H density, scalar primitives and final admissible
-representative implication for a supplied converging subsolution sequence are
-now checked. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
-ODEs and finite-measure subsequences are checked too. The current integration
-requests 744 reports; its 296 additions remain DRAFT. These include actual
-Galerkin trajectories and one common velocity/moment subsequence, exact trace
-passage and disintegration into a measurable symmetric signed matrix family,
-smooth finite-Fourier test approximation with actual L² differentiation, and
-localized torus waves with linear equations, zero integrated trace and the
-one-cutoff weighted energy gain. The limiting defect positivity and weak
-equation, complete smoothing and assembled perturbation remain open. The next
-15 DRAFT reports add the actual velocity-density kernel, a common-null-set
-kernel order bridge, the finite-mode weak identity with projected initial
-datum, and the same-wave stress remainder estimate.
-Recovered logs led to focused compiler repairs. Thirteen further modules have
-now compiled individually. The latest Mac run, 49105069855, compiled
-GalerkinVelocityLimit, WeakLpLimit and PeriodizedStressEstimates, including
-the same-wave stress wrapper. Two reported blockers remain: a bundled-measure
-normalization in WeightedMomentTightness and derivative-instance conversion
-in GalerkinTestFunctions. Run 49121740953 removed the timeout and supplied
-explicit diagnostics for these conversions. Their focused repairs preserve the statements
-and actual construction witnesses. The complete build and audit remain pending;
-the last fully checked count is 448.
-Exact scope and differences are recorded below.
+**The full existence theorem is still open.** Lemma 1 needs the positive defect
+and the full limiting weak equation. Lemma 3 needs its smoothing construction;
+Lemma 4 needs strict positivity, cutoff mass and finite assembly. The actual
+iteration in Lemma 5 is not yet constructed. The checked final-limit implication
+takes a converging source subsolution sequence as an explicit input. No new
+numbered paper lemma is declared complete by the larger audit count.
+
+The original TeX/PDF and all pins are unchanged. The exact mathematical
+statement differences, replacement arguments and remaining inputs are recorded
+in the correspondence report. Follow-on proof modules in preparation are
+separate from the verified 744-target snapshot.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 

@@ -1,3 +1,34 @@
+# Complete 744-target verification: 13 December
+
+[Run 49125820106](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49125820106)
+at `13ad5c3f01636fe96d2e2d7193c740ef91edf95d`, job `151117213377`, **passed**.
+The full library and Solution built, Challenge built separately, and all
+744 requested transitive axiom reports passed at 15:10:49 UTC / 16:10:49 Berlin.
+The exact log and reports were saved before changing the audit list, and
+`scripts/check_axioms.py` independently accepted all 744 saved reports.
+Only `propext`, `Classical.choice` and `Quot.sound` occur.
+
+Evidence is in `verification/2026-12-13-galerkin-waves/` beside this document:
+`job.log`, `axioms.txt`, `axioms.json` and `record.json`. GitHub artifact
+`16680998471` has SHA-256
+`c72854d0319079c25e859b3f9ab8274d98d74ea39e4a89e45f71192eaa4539fc`.
+The saved UTF-8 job log has 228690 bytes and SHA-256
+`60ca6cd1121b1ee7d0ddc6d266cd719d8f59de9c97069e8895575f227d0bd34d`.
+
+The 296 additions to the earlier 448 checkpoint are now checked supporting
+constructions. This includes the actual common Galerkin limit, disintegration,
+signed moments and exact trace bound; finite-mode weak equation; velocity-density
+kernel and order bridge; and actual localized-wave identities and estimates.
+Defect positivity, the full limiting test equation, smoothing, finite wave
+assembly and the existence theorem remain open. No new numbered manuscript
+result is declared complete. Manuscript bytes and dependency pins are unchanged;
+all Lean/Lake execution occurred on the Mac through Actions.
+
+The older failed and queued results below are historical diagnostics, not the
+current verification status. Their repairs are now covered by this full audit.
+
+---
+
 # Seventh 744-target compiler result: 13 December
 
 [Run 49125397273](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49125397273)

@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the seventh 744-target compiler result.
+Updated: 13 December 2026, after the complete 744-target build and axiom audit.
 
 ## Verified checkpoint
 
@@ -12,15 +12,17 @@ the positive defect and trace ceiling. Weak continuity supplies every-time
 validity. The generalization to all natural dimensions and the replacement
 neighborhood argument are recorded in the correspondence report.
 
-The full library/Solution build, separate Challenge build and all **448
+The full library/Solution build, separate Challenge build and all **744
 transitive axiom checks** passed at
-[`28f9170dff729651c6ede440aa34d15ee5bb59ff`](https://github.com/demmeljosef9/admissible-euler-lean/tree/28f9170dff729651c6ede440aa34d15ee5bb59ff),
-[Mac ARM64 run 48950277638](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48950277638),
-job `150555577574`. The reports contain only `propext`, `Classical.choice` and
-`Quot.sound`. Challenge's eight deliberate statement holes are compiled
-separately and excluded from proof-completion claims. Exact logs, axiom reports
-and checksums are retained in `docs/verification/2026-12-12-representative`; the earlier
-Lemma 2 checkpoint remains in `docs/verification/2026-12-12-analysis`.
+[`13ad5c3f01636fe96d2e2d7193c740ef91edf95d`](https://github.com/demmeljosef9/admissible-euler-lean/tree/13ad5c3f01636fe96d2e2d7193c740ef91edf95d),
+[Mac ARM64 run 49125820106](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49125820106),
+job `151117213377`. The audit completed at 15:10:49 UTC / 16:10:49 Berlin.
+Every report contains only `propext`, `Classical.choice` and `Quot.sound`.
+The saved reports were independently parsed against the unchanged 744-name
+list. Challenge's eight deliberate statement holes are compiled separately
+and excluded from proof-completion claims. Exact logs, axiom reports and
+checksums are retained in `docs/verification/2026-12-13-galerkin-waves`;
+earlier verified checkpoints remain in the verification history.
 
 The checked foundation includes actual weak Euler/subsolution definitions,
 derived spatial and temporal integrability, signed matrix-measure positivity
@@ -43,12 +45,13 @@ subsolution sequence, whose construction remains open. All work remains in
 draft PR #1; no merge, public release or Palomar registration has occurred.
 The original TeX and PDF are unchanged.
 
-## Current integration batch
+## Newly checked construction components
 
-The root imports and audit now request **744 targets**. The 296 additions
-since the verified checkpoint remain DRAFT until a complete build and audit pass:
+The following 296 additional targets are now compiled and axiom-audited,
+beyond the earlier 448-target checkpoint. Conditional results retain their
+explicit construction inputs; this count is not a count of manuscript lemmas.
 
-| Module | Candidates | Scope |
+| Module | Audited targets | Scope |
 |---|---:|---|
 | EnergyConservingODE | 4 | Genuine finite-dimensional global evolution from C¹ regularity and pointwise energy cancellation. |
 | SpatialAdvection | 7 | Actual periodic advection, skew-adjointness and energy cancellation, including L² embeddings. |
@@ -79,52 +82,41 @@ since the verified checkpoint remain DRAFT until a complete build and audit pass
 | GalerkinWeakEquation | 3 | Actual finite-mode weak equation, time-zero boundary term with projected datum and one cutoff for all regularized tests. |
 | PeriodizedStressEstimates / PeriodizedWave | 4 | Same-wave stress decomposition, actual material-potential bound and explicit elementwise stress remainder. |
 
-Their mathematical differences and unsupplied construction inputs are explicit
-in correspondence E42–E63/G20–G25. Source/API review is not compilation.
-The 119 additions after the previous 599-target batch are coherent, source-reviewed
-candidates. This repair also adds explicit reports for nine exposed supporting
-proofs, one existing matrix norm structure and one inherited continuity property.
-Those eleven reports
-reflect visibility/instance repairs, not additional manuscript results.
+Their exact mathematical differences and remaining construction inputs are
+recorded in correspondence E42–E63/G20–G25. The count includes nine supporting
+proof witnesses exposed for public definitions, one existing matrix norm
+structure and one inherited continuity property. These reports do not count
+as additional manuscript results.
 
-## Current compiler repair
+## Recovery outcome
 
-[Run 49124370140](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49124370140)
-at `ded260e68431f1db2945d1ef3c700a7871bd97d6`, job `151112664621`,
-completed normally with failure at 14:57 UTC / 15:57 Berlin on 13 December.
-MomentDisintegration, VelocityMomentKernel and KernelOrder now compile.
-Twenty-one new modules have compiled individually during recovery.
+All targets in the prior 744 batch now pass together. The checked chain
+constructs actual Galerkin paths, one common velocity/moment subsequence,
+time disintegration preserving spatial singularities, a symmetric measurable
+signed matrix family with the exact half-trace ceiling, the finite-mode weak
+equation, the actual velocity-density kernel, and a common-null-set order
+bridge. The same localized torus waves have checked linear equations, zero
+integrated stress trace, remainder bounds and one-cutoff weighted energy gain.
 
-Run [49125397273](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49125397273)
-at `aff23246ae14180d709c0a6ef3350b3d108c73b6`, job `151115886352`,
-completed at 15:05 UTC / 16:05 Berlin. The two scalar-action identities now
-compile. Only the final real trace-mass conversion in MatrixMomentLimit
-remains. Its next proof separates the order estimate and scalar equality
-explicitly. The actual signed matrix, common kernels, factor-four diagonal
-identity, exact half-trace ceiling and all audit targets are unchanged.
-
-Full library/Solution, separate Challenge and every one of the 744 requested
-axiom reports still must pass. All 296 additions beyond the fully checked 448
-remain DRAFT. The unchanged manuscript passed its hash check, and no Lean/Lake
-process has run in ChatGPT scratch.
-
-The Mac is accepting jobs. Historical queue and Abandoned-job observations
-remain in the verification record, with no claimed cause. Further module
-expansion is held until the current batch has full compiler and axiom evidence.
+The limiting positive defect and full-test weak equation are still missing
+from Lemma 1. No new numbered source result is declared complete. The original
+TeX/PDF bytes and all pins are unchanged. Compiler repairs and historical
+runner observations are retained in the verification record, without an
+inferred cause for the Abandoned job. No Lean/Lake process ran locally.
 
 ## Next mathematical work
 
-1. Compile and audit the current 744 targets; repair the newly reached descendants.
-2. Verify the actual common velocity/moment limit, disintegration, signed
-   family, velocity-density kernel, order bridge and finite-mode equation.
-   Prove the localized limiting inequality and defect positivity; pass the
-   equation to the same limits and full smooth test class, then assemble
-   every field of Lemma 1.
+1. Prove localized Fatou lower semicontinuity for the actual velocity kernel;
+   combine the same finite polarization limits and obtain defect positivity
+   on one common time-null set.
+2. Prove the full smooth-test Galerkin residual tends to zero, pass that same
+   residual to the common velocity/moment limit, then assemble every field
+   of Lemma 1. Three small follow-on modules are in preparation; they are
+   outside the verified 744-count until separately compiled and audited.
 3. Complete Lemma 3: restart and splice, variable-scale smoothing, positivity,
    weighted approximation and all seven conclusions for common witnesses.
-4. Verify the actual periodized wave, trace and one-cutoff energy candidates;
-   verify the stress remainder, then complete cutoff mass, finite cuboid assembly, strict
-   positivity and exact gain/cross-term constants for the same witnesses.
+4. Use the checked wave estimates to prove strict Reynolds positivity, cutoff
+   mass, finite cuboid assembly and exact gain/cross-term constants.
 5. Assemble Lemma 5 with rate `1−1/(128d)` and increment `3√D`, construct the
    sequence, and apply the checked final representative implication.
 
