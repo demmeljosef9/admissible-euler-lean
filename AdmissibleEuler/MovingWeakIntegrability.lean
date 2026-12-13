@@ -76,8 +76,11 @@ private theorem kernel_support_ae :
 private theorem joint_support_ae (a : ℝ) :
     ∀ᵐ q : SampleDomain d ∂(volume.restrict (Ici a)).prod (smoothingKernelVolume d),
       q.1 ∈ Ici a ∧ q.2 ∈ tsupport (smoothingKernel d) :=
-  (quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ici)).and
-    (quasiMeasurePreserving_snd.ae kernel_support_ae)
+  ((Measure.quasiMeasurePreserving_fst
+    (μ := volume.restrict (Ici a)) (ν := smoothingKernelVolume d)).ae
+      (ae_restrict_mem measurableSet_Ici)).and
+    ((Measure.quasiMeasurePreserving_snd
+      (μ := volume.restrict (Ici a)) (ν := smoothingKernelVolume d)).ae kernel_support_ae)
 
 /-- The actual joint source-time map is nonsingular for restricted source
 time and the actual kernel measure. Its positive slopes are derived from

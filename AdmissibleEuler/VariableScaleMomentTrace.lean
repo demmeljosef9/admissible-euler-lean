@@ -216,7 +216,8 @@ theorem variableScaleMomentIntegrand_prod_integrable {d : ℕ}
   have hBprod : ∀ᵐ p : ℝ × Torus d
       ∂((volume.restrict (Ici (0 : ℝ))).prod (torusVolume d)),
       (ν p.1).variation.real univ ≤ B :=
-    quasiMeasurePreserving_fst.ae hB
+    (Measure.quasiMeasurePreserving_fst (μ := volume.restrict (Ici (0 : ℝ)))
+      (ν := torusVolume d)).ae hB
   apply (hb.comp_fst (torusVolume d)).mono' hm
   filter_upwards [hBprod] with p hpB
   have hkernel : ‖translatedSpatialKernelMap d (variableScaleMomentRadius a h t) p.2‖ ≤ max D 0 :=
@@ -314,8 +315,11 @@ theorem IsSubsolution.variableScalePrincipalMoment_trace_integral {d : ℕ}
   have hentries (i : Fin d) := variableScaleMomentEntry_integrable a h (fun s => V s i i)
     (hV.weakly_measurable i i) (2 * E) (hV.moment_entry_variation_bound i i) t
   constructor
-  · simpa only [Finset.mul_sum] using
-      integrable_finsetSum Finset.univ (fun i _ => (hmass i).1)
+  · change Integrable (fun s => variableScaleMomentTimeWeight a h t s *
+      (∑ i : Fin d, V s i i univ)) (volume.restrict (Ici (0 : ℝ)))
+    apply (integrable_finsetSum Finset.univ (fun i _ => (hmass i).1)).congr
+    filter_upwards with s
+    exact (Finset.mul_sum Finset.univ _ _).symm
   · change (∫ x : Torus d, ∑ i : Fin d,
         variableScaleMomentEntry a h (fun s => V s i i) t x ∂torusVolume d) = _
     rw [integral_finsetSum Finset.univ (fun i _ => hentries i)]
@@ -349,7 +353,11 @@ private theorem ae_moment_source_time (a : ℝ) (h : Ioi (0 : ℝ)) (t : Ioi a)
     refine ⟨measurable_const.mul measurable_id, ?_⟩
     have hmap : Measure.map (fun τ : ℝ => r * τ) volume =
         ENNReal.ofReal r⁻¹ • (volume : Measure ℝ) := by
-      simpa only [affineTimeChange, sub_zero, zero_add] using map_affineTimeChange_volume 0 hr
+      have heq : (fun τ : ℝ => r * τ) = affineTimeChange 0 r := by
+        funext τ
+        simp only [affineTimeChange, sub_zero, zero_add]
+      rw [heq]
+      exact map_affineTimeChange_volume 0 hr
     rw [hmap]
     exact Measure.smul_absolutelyContinuous
   have hforward : Measure.QuasiMeasurePreserving (fun τ : ℝ => (t : ℝ) + r * τ)
@@ -362,7 +370,8 @@ private theorem ae_moment_source_time (a : ℝ) (h : Ioi (0 : ℝ)) (t : Ioi a)
   apply hτ
   change a < (t : ℝ) + r * τ
   have hpos : 0 < r * τ := mul_pos hr hmem.1
-  linarith [t.property]
+  have ht : a < (t : ℝ) := t.property
+  exact ht.trans (lt_add_of_pos_right (t : ℝ) hpos)
 
 /-- The original a.e. tail trace slack and the original global ceiling
 give exactly the source upper bound for the principal smoothed trace.
@@ -395,7 +404,10 @@ theorem IsSubsolution.variableScalePrincipalMoment_trace_le {d : ℕ}
         ((smoothingTimeBump.integrable_normed.mul_const _).integrableOn)
       filter_upwards [hpull, ae_restrict_mem measurableSet_Ioo] with τ hτ hmem
       have hscale : (h : ℝ) * τ ≤ (h : ℝ) := by
-        nlinarith [h.property, hmem.2]
+        calc
+          (h : ℝ) * τ ≤ (h : ℝ) * 1 :=
+            mul_le_mul_of_nonneg_left hmem.2.le h.property.le
+          _ = (h : ℝ) := mul_one _
       have hnonneg : 0 ≤ (h : ℝ) * τ := mul_nonneg h.property.le hmem.1.le
       have hextra : (h : ℝ) * τ *
           (∑ i : Fin d, V ((t : ℝ) + variableScaleMomentRadius a h t * τ) i i univ) ≤

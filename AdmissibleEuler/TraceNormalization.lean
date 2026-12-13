@@ -53,11 +53,20 @@ theorem traceDiscrepancy_continuous {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] (E : ℝ) (A : X → Torus d → Matrix (Fin d) (Fin d) ℝ)
     (hA : Continuous (Function.uncurry A)) :
     Continuous (fun t => traceDiscrepancy E (A t)) := by
-  have hi : Continuous (fun t => ∫ x in (univ : Set (Torus d)),
-      Matrix.trace (A t x) ∂torusVolume d) :=
-    continuous_parametric_integral_of_continuous
-      (μ := torusVolume d) (trace_continuous hA) isCompact_univ
-  simp only [Measure.restrict_univ] at hi
+  let F (t : X) : C(Torus d, ℝ) :=
+    ⟨fun x => Matrix.trace (A t x),
+      trace_continuous (hA.comp (continuous_const.prodMk continuous_id))⟩
+  have hF : Continuous F := by
+    apply ContinuousMap.continuous_of_continuous_uncurry
+    exact trace_continuous hA
+  have hi0 := (signedMeasurePairing (torusVolume d).toSignedMeasure).continuous.comp hF
+  have heq : (fun t : X => signedMeasurePairing (torusVolume d).toSignedMeasure (F t)) =
+      (fun t : X => ∫ x : Torus d, Matrix.trace (A t x) ∂torusVolume d) := by
+    funext t
+    exact signedMeasurePairing_toSignedMeasure (torusVolume d) (F t)
+  have hi : Continuous (fun t : X => ∫ x : Torus d,
+      Matrix.trace (A t x) ∂torusVolume d) := by
+    simpa only [Function.comp_def, heq] using hi0
   exact continuous_const.sub (continuous_const.mul hi)
 
 /-- The actual normalized field retains joint continuity. -/
@@ -65,7 +74,8 @@ theorem normalizedMoment_continuous {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] (E : ℝ) (A : X → Torus d → Matrix (Fin d) (Fin d) ℝ)
     (hA : Continuous (Function.uncurry A)) :
     Continuous (fun p : X × Torus d => normalizedMoment E (A p.1) p.2) := by
-  have hδ := (traceDiscrepancy_continuous E A hA).comp continuous_fst
+  have hδ : Continuous (fun p : X × Torus d => traceDiscrepancy E (A p.1)) :=
+    (traceDiscrepancy_continuous E A hA).comp continuous_fst
   exact hA.add (((continuous_const.mul hδ).div_const (d : ℝ)).smul continuous_const)
 
 /-- Symmetry of the actual moment is retained by the isotropic addition. -/

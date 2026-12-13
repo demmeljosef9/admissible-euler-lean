@@ -143,7 +143,12 @@ private theorem covariance_ae_source_time (a : ℝ) (h : Ioi (0 : ℝ)) (t : Ioi
     refine ⟨measurable_const.mul measurable_id, ?_⟩
     have hmap : Measure.map (fun τ : ℝ => r * τ) volume =
         ENNReal.ofReal r⁻¹ • (volume : Measure ℝ) := by
-      simpa only [affineTimeChange, sub_zero, zero_add] using map_affineTimeChange_volume 0 hr
+      have heq : affineTimeChange 0 r = (fun τ : ℝ => r * τ) := by
+        funext τ
+        change 0 + r * (τ - 0) = r * τ
+        ring
+      rw [← heq]
+      exact map_affineTimeChange_volume 0 hr
     rw [hmap]
     exact Measure.smul_absolutelyContinuous
   have hforward : Measure.QuasiMeasurePreserving (fun τ : ℝ => (t : ℝ) + r * τ)
@@ -157,7 +162,8 @@ private theorem covariance_ae_source_time (a : ℝ) (h : Ioi (0 : ℝ)) (t : Ioi
   apply hτ
   change a < (t : ℝ) + r * τ
   have hpos : 0 < r * τ := mul_pos hr hmem.1
-  linarith [t.property]
+  have ht : a < (t : ℝ) := t.property
+  linarith only [ht, hpos]
 
 private theorem covariance_source_velocity
     {u₀ : SolenoidalL2 d} {E : ℝ} {v : ℝ → SolenoidalL2 d}

@@ -303,7 +303,11 @@ theorem translatedWeightedSpatialKernel_translate (d : ℕ) (r : ℝ) (x y z : T
 def translatedWeightedSpatialKernelMap (d : ℕ) (r : Ioi (0 : ℝ)) (x : Torus d) :
     C(Torus d, SpatialVector d) where
   toFun := translatedWeightedSpatialKernel d (r : ℝ) x
-  continuous_toFun := translatedWeightedSpatialKernel_continuous_right d r.property x
+  continuous_toFun := by
+    have hargs : Continuous (fun y : Torus d => ((r, x), y)) :=
+      (continuous_const.prodMk continuous_id)
+    have hc := (translatedWeightedSpatialKernel_positiveRadius_continuous d).comp hargs
+    simpa only [Function.comp_def] using hc
 
 /-- Bundling leaves every exact vector kernel value unchanged. -/
 theorem translatedWeightedSpatialKernelMap_apply (d : ℕ) (r : Ioi (0 : ℝ))

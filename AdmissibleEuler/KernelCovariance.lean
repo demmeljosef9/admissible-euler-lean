@@ -51,9 +51,11 @@ private theorem centered_sq_integrable (k u : X → ℝ)
     (hku2 : Integrable (fun x => k x * u x ^ 2) μ) (m : ℝ) :
     Integrable (fun x => k x * (u x - m) ^ 2) μ := by
   apply ((hku2.sub (hku.const_mul (2 * m))).add (hk.const_mul (m ^ 2))).congr
-  exact Eventually.of_forall (fun x => by change
-    k x * u x ^ 2 - 2 * m * (k x * u x) + m ^ 2 * k x =
-      k x * (u x - m) ^ 2; ring)
+  apply Eventually.of_forall
+  intro x
+  change k x * u x ^ 2 - 2 * m * (k x * u x) + m ^ 2 * k x =
+    k x * (u x - m) ^ 2
+  ring
 
 private theorem centered_sq_integral (k u : X → ℝ)
     (hk : Integrable k μ) (hku : Integrable (fun x => k x * u x) μ)
@@ -65,9 +67,14 @@ private theorem centered_sq_integral (k u : X → ℝ)
   calc
     _ = ∫ x, k x * u x ^ 2 - 2 * m * (k x * u x) + m ^ 2 * k x ∂μ := by
       apply integral_congr_ae
-      exact Eventually.of_forall (fun x => by dsimp only [m]; ring)
+      apply Eventually.of_forall
+      intro x
+      dsimp only [m]
+      ring
     _ = _ := by
-      rw [integral_add (hku2.sub (hku.const_mul (2 * m))) (hk.const_mul (m ^ 2)),
+      have hsub : Integrable (fun x => k x * u x ^ 2 - 2 * m * (k x * u x)) μ :=
+        hku2.sub (hku.const_mul (2 * m))
+      rw [integral_add hsub (hk.const_mul (m ^ 2)),
         integral_sub hku2 (hku.const_mul (2 * m)), integral_const_mul,
         integral_const_mul, hmass]
       dsimp only [m]
@@ -89,8 +96,10 @@ theorem integrated_covariance_nonneg (k g u : X → ℝ) {N : ℝ} (hN : 0 ≤ N
   have hcenter := centered_sq_integrable k u hk hku hku2 m
   have hcross : Integrable (fun x => g x * (u x - m)) μ := by
     apply (hgu.sub (hg.const_mul m)).congr
-    exact Eventually.of_forall (fun x => by change g x * u x - m * g x =
-      g x * (u x - m); ring)
+    apply Eventually.of_forall
+    intro x
+    change g x * u x - m * g x = g x * (u x - m)
+    ring
   have hcrossEq : (∫ x, g x * (u x - m) ∂μ) = ∫ x, g x * u x ∂μ := by
     calc
       _ = ∫ x, g x * u x - m * g x ∂μ := by
@@ -107,7 +116,9 @@ theorem integrated_covariance_nonneg (k g u : X → ℝ) {N : ℝ} (hN : 0 ≤ N
       (h ^ 2 * N ^ 2) * k x
     have hb := scalar_young (hk0 x) hN (hgBound x) h (u x - m)
     nlinarith
-  rw [integral_add (hcenter.sub (hcross.const_mul (2 * h)))
+  have hdiff : Integrable (fun x => k x * (u x - m) ^ 2 -
+      2 * h * (g x * (u x - m))) μ := hcenter.sub (hcross.const_mul (2 * h))
+  rw [integral_add hdiff
       (hk.const_mul (h ^ 2 * N ^ 2)),
     integral_sub hcenter (hcross.const_mul (2 * h)), integral_const_mul,
     integral_const_mul, hmass, hcrossEq,

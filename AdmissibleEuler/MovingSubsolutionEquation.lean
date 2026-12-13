@@ -251,7 +251,6 @@ theorem movingWeakIntegrand_eq_scaled_pullback
     rw [operatorTestField_apply, operatorTestField_apply]
     dsimp only [ψ]
     rw [spatialDerivative_movingAffineTest, hinv]
-    rfl
   have htcont : Continuous (timeDerivative φ t) :=
     (timeDerivative_joint_continuous φ hφ.1).comp (continuous_const.prodMk continuous_id)
   have hbcont : Continuous (fun x : Torus d => spatialDerivative (φ t) x b) :=
@@ -274,7 +273,6 @@ theorem movingWeakIntegrand_eq_scaled_pullback
         filter_upwards with y
         dsimp only [ψ]
         rw [timeDerivative_movingAffineTest φ hφ.1, hinv]
-        rfl
       _ = c⁻¹ * ∫ y : Torus d, inner ℝ ((v s : VelocityL2 d) y)
           (timeDerivative φ t (y - q) - spatialDerivative (φ t) (y - q) b)
           ∂torusVolume d := by
@@ -378,7 +376,7 @@ theorem movingWeakEquation
       c * P (affineTimeChange a c t) :=
     movingWeakIntegrand_eq_scaled_pullback v V a hc0 b φ hφ.1 t
   have hQint : IntegrableOn (movingWeakIntegrand v V a c b φ hφ.1) (Ici a) :=
-    (hPt.const_mul c).congr_fun (fun t _ => (hQ t).symm) measurableSet_Ici
+    (hPt.const_mul c).congr (Eventually.of_forall fun t => (hQ t).symm)
   have hIntegral : (∫ t in Ici a, movingWeakIntegrand v V a c b φ hφ.1 t) =
       ∫ s in Ici a, P s := by
     calc
