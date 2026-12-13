@@ -31,7 +31,7 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory Filter Set FourierTestApproximation
-open scoped InnerProductSpace Topology
+open scoped InnerProductSpace Topology NNReal
 
 private theorem linear_pairing_norm_le {d : ℕ} (u : VelocityL2 d)
     (b : Torus d → SpatialVector d) (hb : Continuous b)
@@ -118,6 +118,8 @@ theorem galerkin_weakEulerResidual_sub_norm_le {d : ℕ}
           2 * B * kineticEnergy (u₀ : VelocityL2 d) * (εx : ℝ) := by
   dsimp only
   let K₂ := ‖ContinuousMap.toLp (E := SpatialVector d) 2 (torusVolume d) ℝ‖
+  have hK₂ : 0 ≤ K₂ :=
+    norm_nonneg (ContinuousMap.toLp (E := SpatialVector d) 2 (torusVolume d) ℝ)
   intro N
   let F : ℝ → ℝ := fun t => ∫ x : Torus d,
     inner ℝ ((galerkinVelocity d N u₀ t : VelocityL2 d) x) (timeDerivative φ t x) +
@@ -166,7 +168,7 @@ theorem galerkin_weakEulerResidual_sub_norm_le {d : ℕ}
         add_le_add
           (mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right (galerkinVelocity_norm_le d N u₀ t)
-              (norm_nonneg _)) εt.property)
+              hK₂) εt.property)
           (mul_le_mul_of_nonneg_left (galerkinVelocity_energy_le d N u₀ t)
             (mul_nonneg (by norm_num) εx.property))
       _ = _ := by ring
@@ -187,7 +189,13 @@ theorem galerkin_weakEulerResidual_sub_norm_le {d : ℕ}
         exact hbound t ht)
     have hvolume : (volume.restrict (Icc (0 : ℝ) B)).real univ = B := by
       simp [measureReal_def, hB]
-    simpa only [hvolume, mul_comm] using h
+    rw [hvolume] at h
+    calc
+      ‖∫ t in Icc (0 : ℝ) B, F t - G t‖ ≤
+          (K₂ * ‖u₀‖ * (εt : ℝ) +
+            2 * (εx : ℝ) * kineticEnergy (u₀ : VelocityL2 d)) * B := h
+      _ = B * (K₂ * ‖u₀‖ * (εt : ℝ) +
+          2 * (εx : ℝ) * kineticEnergy (u₀ : VelocityL2 d)) := mul_comm _ _
   have hzeroInt :
       ‖(∫ x : Torus d, inner ℝ ((galerkinProjection d N u₀ : VelocityL2 d) x)
           (φ 0 x) ∂torusVolume d) -
@@ -207,7 +215,7 @@ theorem galerkin_weakEulerResidual_sub_norm_le {d : ℕ}
       _ ≤ ‖u₀‖ * K₂ * (ε₀ : ℝ) :=
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right (norm_galerkinProjection_le N u₀)
-            (norm_nonneg _)) ε₀.property
+            hK₂) ε₀.property
       _ = _ := by ring
   have hres :
       weakEulerResidual (galerkinProjection d N u₀) (galerkinVelocity d N u₀) φ -

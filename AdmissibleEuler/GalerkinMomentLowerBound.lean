@@ -63,7 +63,11 @@ theorem velocityDirectionalMeasure_lintegral_continuous
   intro x
   change ENNReal.ofReal ((inner ℝ a (u x)) ^ 2) * (b x : ℝ≥0∞) =
     ENNReal.ofReal ((b x : ℝ) * (inner ℝ a (u x)) ^ 2)
-  rw [ENNReal.ofReal_mul (b x).property, ENNReal.ofReal_coe_nnreal, mul_comm]
+  have hmul (c : ℝ≥0) (r : ℝ) :
+      (c : ℝ≥0∞) * ENNReal.ofReal r = ENNReal.ofReal ((c : ℝ) * r) := by
+    simpa only [ENNReal.ofReal_coe_nnreal] using
+      (ENNReal.ofReal_mul (p := (c : ℝ)) (q := r) c.property).symm
+  exact (mul_comm _ _).trans (hmul (b x) _)
 
 /-- For the same weakly continuous Galerkin velocity limit and the same
 index map, every bounded nonnegative continuous space-time test satisfies
@@ -156,7 +160,12 @@ theorem galerkin_velocityDirectional_lintegral_le_liminf
           ENNReal.ofReal ((inner ℝ a (galerkinField d (φ n) u₀ t x)) ^ 2) =
         ENNReal.ofReal ((b x : ℝ) *
           (inner ℝ a ((galerkinVelocity d (φ n) u₀ t : VelocityL2 d) x)) ^ 2)
-      rw [hx, ENNReal.ofReal_mul (b x).property, ENNReal.ofReal_coe_nnreal]
+      rw [hx]
+      have hmul (c : ℝ≥0) (r : ℝ) :
+          (c : ℝ≥0∞) * ENNReal.ofReal r = ENNReal.ofReal ((c : ℝ) * r) := by
+        simpa only [ENNReal.ofReal_coe_nnreal] using
+          (ENNReal.ofReal_mul (p := (c : ℝ)) (q := r) c.property).symm
+      exact hmul (b x) _
     rw [hleft]
     simp_rw [hright]
     exact hliminf

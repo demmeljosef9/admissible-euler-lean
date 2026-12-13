@@ -1,3 +1,30 @@
+# First 757-target run and statement-preserving repairs: 13 December
+
+[Run 49128071338](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49128071338)
+at `b11b6ad4818797e09a0ce3600d1f59614e8f4831`, job `151124430089`, failed in
+the focused build. RationalMeasurePositivity compiled successfully. The full
+library/Solution, separate Challenge and 757-report audit have not passed.
+The verified checkpoint remains the complete 744-target run below.
+
+The next repair preserves every new public statement and defining formula:
+
+- GalerkinMomentLowerBound specializes the same nonnegative scalar density
+  identity before applying it to the concrete L² integrands.
+- PolarizationCombination corrects the scope of a finite-sum binder and
+  spells out nonnegative-real and finite-measure coercions in the existing
+  polynomial/density identities.
+- GalerkinFullTestEquation opens the NNReal notation scope, names the
+  nonnegativity proof of its existing operator norm, and replaces a broad
+  commutativity simplification by one explicit multiplication equality.
+
+No dependency pin, norm, source assumption, constant, subsequence, initial
+term or endpoint changes. No heartbeat or transparency override is added.
+The 13 candidates retain their source/API review and await the complete gate.
+The manuscript integrity and project source checks pass locally; no local
+Lean/Lake process ran. The raw failure log is retained in the working record.
+
+---
+
 # Thirteen follow-on candidates prepared: 13 December
 
 The exact successful 744-target evidence was saved and independently parsed

@@ -116,10 +116,12 @@ verified 744-target base. Four new modules preserve the existing constructions:
 | PolarizationCombination | 7 | Exact finite positive/negative quadratic combinations and their convergence along the same common moment limits. |
 | GalerkinFullTestEquation | 2 | Uniform test-residual error and vanishing full smooth-test Galerkin residual, retaining projected initial data. |
 
-These candidates have source/API review, with the rational-direction bridge
-independently reviewed. They have not yet run through Lean. Correspondence
-E64–E67 records their exact statements, replacement arguments and remaining
-inputs. In particular, they do not yet combine the Fatou inequality with the
+The first expanded Mac run, `49128071338` at `b11b6ad4818797e09a0ce3600d1f59614e8f4831`,
+compiled RationalMeasurePositivity. The other three modules failed on scalar
+coercions, finite-sum syntax, finite-measure coercions and elaboration; the
+complete gate and axiom audit therefore remain pending. The next repair keeps
+all 13 public statements unchanged. Correspondence E64–E67 records their exact
+statements, replacement arguments and remaining inputs. In particular, they do not yet combine the Fatou inequality with the
 polarization limits, prove actual defect positivity, or pass the nonlinear
 residual to the signed limiting family. Lemma 1 remains OPEN.
 

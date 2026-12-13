@@ -480,6 +480,15 @@ exclude follow-on work not yet frozen, compiled and audited.
 | E66 | Lemma 1, arbitrary-direction moments from the common finite family / `PolarizationCombination.lean` | Seven candidates and three definitions give the coefficients c(inl i)=−aᵢΣⱼaⱼ and c(inr(i,j))=aᵢaⱼ/2, their positive/negative finite measure combinations, exact scalar/density/Galerkin balances, and convergence of both combinations under the same hlim. | Ordered pair indices and the coefficient one-half match the existing symmetric one-quarter matrix reconstruction. Moving negative coefficient terms to the left preserves genuine positive measures. The generic density identity requires measurability of its field; the actual Galerkin field supplies it. No arbitrary-direction weak limit or additional extraction is assumed. The common ν and index map are unchanged. Combining these identities with E64 and the kernel-order bridge remains OPEN. DRAFT. |
 | E67 | Lemma 1, approximation in the weak Galerkin formulation / `GalerkinFullTestEquation.lean` | Two candidates prove a residual error bound uniform in every Galerkin cutoff and show that the full residual tends to zero for each original divergence-free source test. | Uses the existing finite Fourier regularization before taking the velocity/moment limit. One derivative-tail cutoff B works for every regularization; E63 supplies its original common finite-space cutoff. The auxiliary bound is K₂‖u₀‖(ε₀+Bεₜ)+2B E[u₀]εₓ, with K₂ the norm of the actual continuous-field-to-L² map. Its error assumptions are derived in the final theorem. Every finite residual retains P_Nu₀, tests may be nonzero at zero, and divergence is needed only for nonnegative time. No subsequence or limiting moment input is introduced. Identifying the residual limit with the same signed-family subsolution equation remains OPEN. DRAFT. |
 
+**E64–E67 first compiler pass.** Run `49128071338` compiled E65; the other
+three modules need elaboration repairs, and the complete 757-target gate has
+not passed. The scalar identities are specialized before applying them to
+concrete L² terms, finite-sum scope and bundled-measure coercions are explicit,
+and E67 spells out NNReal notation, operator-norm nonnegativity and one scalar
+commutativity step. No public statement, defining formula, coefficient,
+constant, hypothesis, witness or source endpoint is changed. All 13 additions
+remain outside the verified 744-target count pending the complete audit.
+
 All construction rows E42–E63/G20–G25 now have complete compiler and
 transitive axiom evidence at the 744-target checkpoint. Their conditional
 hypotheses and remaining source obligations remain exactly as stated in each

@@ -70,9 +70,9 @@ private theorem coordinate_polarization_sum {ι : Type*} [Fintype ι]
         ((1 / 2 : ℝ) * (a i * z i ^ 2)) * (∑ j, a j) +
         ((1 / 2 : ℝ) * a i) * (∑ j, a j * z j ^ 2) := by
     calc
-      _ = ∑ j, (a i * z i) * (a j * z j) +
+      _ = ∑ j, ((a i * z i) * (a j * z j) +
           ((1 / 2 : ℝ) * (a i * z i ^ 2)) * a j +
-          ((1 / 2 : ℝ) * a i) * (a j * z j ^ 2) := by
+          ((1 / 2 : ℝ) * a i) * (a j * z j ^ 2)) := by
         apply Finset.sum_congr rfl
         intro j _
         ring
@@ -137,10 +137,15 @@ private theorem polarization_density_balance {d : ℕ} (a z : SpatialVector d) :
         (inner ℝ (spatialPolarizationDirection k) z) ^ 2) =
         ∑ k, (w k : ℝ≥0∞) *
           ENNReal.ofReal ((inner ℝ (spatialPolarizationDirection k) z) ^ 2) := by
-    rw [ENNReal.ofReal_sum_of_nonneg (fun k _ => mul_nonneg (w k).property (sq_nonneg _))]
-    apply Finset.sum_congr rfl
-    intro k _
-    rw [ENNReal.ofReal_mul (w k).property, ENNReal.ofReal_coe_nnreal]
+    calc
+      _ = ∑ k : MatrixPolarizationIndex d, ENNReal.ofReal ((w k : ℝ) *
+          (inner ℝ (spatialPolarizationDirection k) z) ^ 2) :=
+        ENNReal.ofReal_sum_of_nonneg (fun k _ =>
+          mul_nonneg (w k).property (sq_nonneg (inner ℝ (spatialPolarizationDirection k) z)))
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro k _
+        rw [ENNReal.ofReal_mul (w k).property, ENNReal.ofReal_coe_nnreal]
   have hnonneg : 0 ≤ ∑ k : MatrixPolarizationIndex d,
       (Real.toNNReal (-polarizationCoefficient a k) : ℝ) *
         (inner ℝ (spatialPolarizationDirection k) z) ^ 2 :=
@@ -209,13 +214,44 @@ theorem galerkinDirectionalMoment_polarization_balance (d N : ℕ)
         galerkinDirectionalMoment d N u₀ (spatialPolarizationDirection k)) =
       polarizationPositiveCombination a (fun k =>
         galerkinDirectionalMoment d N u₀ (spatialPolarizationDirection k)) := by
+  let f : ℝ × Torus d → SpatialVector d := fun p => galerkinField d N u₀ p.1 p.2
+  let ρ : MatrixPolarizationIndex d → FiniteMeasure (ℝ × Torus d) := fun k =>
+    galerkinDirectionalMoment d N u₀ (spatialPolarizationDirection k)
+  have hto (b : SpatialVector d) :
+      (galerkinDirectionalMoment d N u₀ b : Measure (ℝ × Torus d)) =
+        weightedDirectionalMeasure f b := by
+    rw [galerkinDirectionalMoment, weightedDirectionalFiniteMeasure,
+      FiniteMeasure.toMeasure_mk]
+  have hcomb (w : MatrixPolarizationIndex d → ℝ≥0) :
+      (↑(∑ k, w k • ρ k) : Measure (ℝ × Torus d)) =
+        ∑ k, w k • weightedDirectionalMeasure f (spatialPolarizationDirection k) := by
+    calc
+      _ = ∑ k, (↑(w k • ρ k) : Measure (ℝ × Torus d)) :=
+        FiniteMeasure.toMeasure_sum
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro k _
+        exact (FiniteMeasure.toMeasure_smul (w k) (ρ k)).trans
+          (congrArg (fun m : Measure (ℝ × Torus d) => w k • m)
+            (hto (spatialPolarizationDirection k)))
   apply FiniteMeasure.toMeasure_injective
-  simp only [polarizationNegativeCombination, polarizationPositiveCombination,
-    FiniteMeasure.toMeasure_add, FiniteMeasure.toMeasure_sum, FiniteMeasure.toMeasure_smul,
-    galerkinDirectionalMoment, weightedDirectionalFiniteMeasure, FiniteMeasure.toMeasure_mk]
-  exact weightedDirectionalMeasure_polarization_balance
-    (fun p => galerkinField d N u₀ p.1 p.2)
-    (galerkinField_joint_continuous d N u₀).measurable a
+  change (↑(galerkinDirectionalMoment d N u₀ a +
+      ∑ k, Real.toNNReal (-polarizationCoefficient a k) • ρ k) : Measure (ℝ × Torus d)) =
+    (↑(∑ k, Real.toNNReal (polarizationCoefficient a k) • ρ k) : Measure (ℝ × Torus d))
+  calc
+    _ = (galerkinDirectionalMoment d N u₀ a : Measure (ℝ × Torus d)) +
+        (↑(∑ k, Real.toNNReal (-polarizationCoefficient a k) • ρ k) :
+          Measure (ℝ × Torus d)) := FiniteMeasure.toMeasure_add _ _
+    _ = weightedDirectionalMeasure f a +
+        ∑ k, Real.toNNReal (-polarizationCoefficient a k) •
+          weightedDirectionalMeasure f (spatialPolarizationDirection k) :=
+      congrArg₂ (fun m n : Measure (ℝ × Torus d) => m + n) (hto a)
+        (hcomb (fun k => Real.toNNReal (-polarizationCoefficient a k)))
+    _ = ∑ k, Real.toNNReal (polarizationCoefficient a k) •
+        weightedDirectionalMeasure f (spatialPolarizationDirection k) :=
+      weightedDirectionalMeasure_polarization_balance f
+        (galerkinField_joint_continuous d N u₀).measurable a
+    _ = _ := (hcomb (fun k => Real.toNNReal (polarizationCoefficient a k))).symm
 
 /-- A fixed positive combination converges along the supplied common
 weakly convergent finite family. No further subsequence is selected. -/
