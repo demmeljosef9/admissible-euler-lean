@@ -36,11 +36,10 @@ smooth finite-Fourier test approximation with actual L² differentiation, and
 localized torus waves with linear equations, zero integrated trace and the
 one-cutoff weighted energy gain. The limiting defect positivity and weak
 equation, complete smoothing and assembled perturbation remain open.
-Recovered logs led to focused compiler repairs. Eight further modules have
-now compiled individually, most recently FourierTestApproximation and
-PeriodizedWaveEnergy in run 49100085054. Only GalerkinEvolution remains blocked
-at the current dependency layer. Its representative and bilinear-map
-constructions now compile; two local proof elaboration repairs are being checked.
+Recovered logs led to focused compiler repairs. Nine further modules have
+now compiled individually, most recently GalerkinEvolution in run 49101330632.
+The next module, GalerkinTrajectories, is down to one continuity-proof
+elaboration timeout, with a generic-helper repair ready for checking.
 Dependent Galerkin/moment modules remain unchecked. The complete build and
 audit are pending, and the last fully checked count remains 448.
 Exact scope and differences are recorded below.

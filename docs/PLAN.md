@@ -45,13 +45,14 @@ converging subsolution sequence are now checked.
 ## Immediate compiler cycle
 
 The 448-target base is verified. Compile and audit the current 729-target
-integration next. Eight further modules have compiled individually, including
+integration next. Nine further modules have compiled individually, including
 FourierTestApproximation and PeriodizedWaveEnergy in run 49100085054. The only
-remaining failure at this dependency layer is GalerkinEvolution. Its inherited
-continuity property and finite-dimensional map constructions now elaborate.
-The next candidate fixes the concrete space/scalar arguments in its two last
-reported proof errors. The temporary broad diagnostic is retired; the normal
-build and explicit audit determine verification. No structure or witness changes.
+remaining failure at this dependency layer is now GalerkinTrajectories:
+GalerkinEvolution compiled in run 49101330632. A private generic derivative
+helper avoids expensive elaboration of the chosen trajectory's continuity
+proof. Its path, vector field and statement remain unchanged. The temporary
+broad diagnostic is retired; the normal build and explicit audit determine
+verification.
 
 The sequential driver skips only descendants of known failed targets,
 preserving independent diagnostics and failing the full gate whenever any

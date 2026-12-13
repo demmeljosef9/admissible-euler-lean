@@ -481,7 +481,9 @@ use them. One local projection selects the existing elementwise matrix norm;
 `galerkinSpaceContinuousAdd` projects the inherited topological additive-group
 proof. The two attempted Galerkin norm-structure overrides were removed.
 Finite-dimensional conversions and derivative specializations specify their
-actual scalar/space parameters; torus negation invariance is proved explicitly
+actual scalar/space parameters. The chosen trajectory's continuity is derived
+through a private generic pointwise-derivative helper for the same path.
+Torus negation invariance is proved explicitly
 from the circle Haar measures and their product. Function-product and scalar
 normalizations expose definitionally equal expressions. These are elaboration
 and visibility repairs, not new mathematical differences or source coverage.

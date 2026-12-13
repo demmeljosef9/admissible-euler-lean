@@ -72,12 +72,11 @@ status:
     in run 49096475725. WeakQuadratic and ChartVolume then compiled in
     run 49098131757. PeriodizedWave and PeriodizedWaveEstimates compiled
     in run 49099213313. FourierTestApproximation and PeriodizedWaveEnergy
-    compiled in run 49100085054. Only GalerkinEvolution remains blocked at this
-    dependency layer. Raw diagnostics found the inherited normed/module
-    structures but failed ContinuousAdd and operator inference. The inherited
-    continuity proof and explicit finite-dimensional conversions now elaborate
-    in run 49100828179. The next candidate supplies the concrete space/scalar
-    arguments in two remaining proof errors. No structure or witness changes.
+    compiled in run 49100085054. GalerkinEvolution then compiled in
+    run 49101330632. The next module, GalerkinTrajectories, has one root
+    continuity-proof elaboration timeout. A private generic derivative helper
+    now specializes to the same trajectory and vector field. No structure,
+    statement, assumption or witness changes.
     Eleven reports beyond the original 718 cover nine exposed proof witnesses,
     the elementwise matrix norm structure and the inherited continuity proof.
     The optional diagnostic is retired; raw errors remain in the verification

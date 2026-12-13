@@ -68,10 +68,20 @@ theorem galerkinTrajectory_hasDerivAt (d N : ℕ) (u₀ : SolenoidalL2 d) (t : �
       (galerkinVectorField d N (galerkinTrajectory d N u₀ t)) t :=
   (galerkinTrajectory_spec d N u₀).2.1 t
 
+private theorem continuous_of_hasDerivAt_real
+    {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (f f' : ℝ → H) (hf : ∀ t : ℝ, HasDerivAt f (f' t) t) :
+    Continuous f := by
+  apply continuous_iff_continuousAt.mpr
+  intro t
+  exact (hf t).continuousAt
+
 theorem galerkinTrajectory_continuous (d N : ℕ) (u₀ : SolenoidalL2 d) :
-    Continuous (galerkinTrajectory d N u₀) :=
-  continuous_iff_continuousAt.mpr
-    (fun t => (galerkinTrajectory_hasDerivAt d N u₀ t).continuousAt)
+    Continuous (galerkinTrajectory d N u₀) := by
+  exact (continuous_of_hasDerivAt_real (H := GalerkinSpace d N)
+    (galerkinTrajectory d N u₀)
+    (fun t => galerkinVectorField d N (galerkinTrajectory d N u₀ t))
+    (galerkinTrajectory_hasDerivAt d N u₀) :)
 
 /-- The same finite-dimensional trajectory, included in the actual H. -/
 def galerkinVelocity (d N : ℕ) (u₀ : SolenoidalL2 d) (t : ℝ) : SolenoidalL2 d :=

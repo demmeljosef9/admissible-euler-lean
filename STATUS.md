@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the fifth completed compiler-repair cycle.
+Updated: 13 December 2026, after the sixth completed compiler-repair cycle.
 
 ## Verified checkpoint
 
@@ -92,12 +92,15 @@ compiled FourierTestApproximation and PeriodizedWaveEnergy. Previous repair
 runs compiled SpatialAdvection, HilbertPathLimit, WeakQuadratic, ChartVolume,
 PeriodizedWave and PeriodizedWaveEstimates.
 
-Run `49100828179` at `3361c3cc4d22d3caf08635a61ef438ecb182e3d1`,
-job `151038312840`, then compiled the Galerkin representative and bilinear-map
-constructions. Only two proof errors remain in GalerkinEvolution: concrete
-specialization of the generic smoothness lemma and an inner-product negation
-rewrite. The next repair explicitly supplies their Hilbert space and real
-scalar arguments, with unchanged statements and witnesses.
+Run [`49101330632`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49101330632)
+at `8261ef05511692c27dd9f56202465a1e4b269602`, job `151039903270`,
+compiled the full GalerkinEvolution module in 21 seconds. The next module,
+GalerkinTrajectories, has one root timeout in its continuity proof; two later
+errors depend on that declaration. Its remaining candidates produced no
+independent diagnostic. The next repair derives continuity in a private
+generic derivative helper and specializes to the same chosen trajectory,
+preventing backward elaboration from unfolding the global ODE construction.
+The theorem statement, path, vector field and witnesses are unchanged.
 
 The raw diagnostic confirmed the continuity-of-addition projection now works;
 unused broad operator-instance searches still failed. The temporary diagnostic

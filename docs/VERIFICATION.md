@@ -1,3 +1,19 @@
+# Sixth completed repair cycle: 13 December
+
+[Run 49101330632](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49101330632)
+at `8261ef05511692c27dd9f56202465a1e4b269602`, job `151039903270`,
+compiled GalerkinEvolution in 21 seconds. GalerkinTrajectories then reported
+one root timeout at `galerkinTrajectory_continuous`; its two later errors
+are missing-declaration consequences. The next candidate proves the same
+continuity via a private generic pointwise-derivative helper, with the actual
+space, chosen trajectory and vector field supplied explicitly. Focused peer
+review found no statement or witness change. No new audit target or heartbeat
+setting is introduced. Descendant limit modules remain unchecked until this
+module builds. The complete proof/audit gates are pending: 448 fully verified,
+729 requested.
+
+---
+
 # Fifth completed repair cycle: 13 December
 
 [Run 49100828179](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49100828179)
