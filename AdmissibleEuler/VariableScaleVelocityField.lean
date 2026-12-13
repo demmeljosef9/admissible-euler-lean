@@ -127,12 +127,6 @@ private theorem time_bump_continuous :
     smoothingTimeBump.contDiff_normed
   exact h.continuous
 
-private theorem time_bump_hasCompactSupport :
-    HasCompactSupport (smoothingTimeBump.normed (volume : Measure ℝ)) := by
-  change IsCompact (tsupport (smoothingTimeBump.normed (volume : Measure ℝ)))
-  rw [smoothingTimeBump.tsupport_normed_eq]
-  exact isCompact_closedBall _ _
-
 private theorem time_bump_nonzero_mem {τ : ℝ}
     (hτ : smoothingTimeBump.normed (volume : Measure ℝ) τ ≠ 0) :
     τ ∈ Ioo (0 : ℝ) 1 := by
@@ -152,6 +146,16 @@ private theorem variableScaleVelocityFieldIntegrand_joint_continuous
   exact (time_bump_continuous.comp continuous_snd).smul
     (variableScaleVelocitySpatialMap_joint_continuous v a h hv hE)
 
+private theorem velocityFieldIntegrand_eq_zero_of_bump
+    (v : ℝ → SolenoidalL2 d) (a : ℝ) (h : Ioi (0 : ℝ)) (t : Ioi a) (τ : ℝ)
+    (hzero : smoothingTimeBump.normed volume τ = 0) :
+    variableScaleVelocityFieldIntegrand v a h t τ = 0 := by
+  apply ContinuousMap.ext
+  intro x
+  change smoothingTimeBump.normed volume τ • variableScaleVelocitySpatialMap v a h t τ x = 0
+  rw [hzero]
+  exact zero_smul ℝ _
+
 /-- The actual continuous-field-valued time average is genuinely Bochner
 integrable, from the source hypotheses alone. -/
 theorem variableScaleVelocityFieldIntegrand_integrable
@@ -159,11 +163,20 @@ theorem variableScaleVelocityFieldIntegrand_integrable
     (hv : ContinuousOn (fun s => toWeakSpace ℝ (SolenoidalL2 d) (v s)) (Ici (0 : ℝ)))
     (hE : ∀ s : ℝ, 0 ≤ s → kineticEnergy (v s : VelocityL2 d) ≤ E) (t : Ioi a) :
     Integrable (variableScaleVelocityFieldIntegrand v a h t) (volume : Measure ℝ) := by
-  have hc : Continuous (variableScaleVelocityFieldIntegrand v a h t) :=
-    (variableScaleVelocityFieldIntegrand_joint_continuous v a h hv hE).comp
-      (continuous_const.prodMk continuous_id)
-  have hs : HasCompactSupport (variableScaleVelocityFieldIntegrand v a h t) :=
-    time_bump_hasCompactSupport.smul_right
+  have hp : Continuous (fun τ : ℝ => (t, τ)) := continuous_const.prodMk continuous_id
+  have hc0 := (variableScaleVelocityFieldIntegrand_joint_continuous v a h hv hE).comp hp
+  have hc : Continuous (variableScaleVelocityFieldIntegrand v a h t) := by
+    simpa only [Function.comp_def] using hc0
+  have hs : HasCompactSupport (variableScaleVelocityFieldIntegrand v a h t) := by
+    apply HasCompactSupport.of_support_subset_isCompact
+      (isCompact_Icc : IsCompact (Icc (0 : ℝ) 1))
+    intro τ hτ
+    by_contra hn
+    have hzero : smoothingTimeBump.normed volume τ = 0 := by
+      by_contra hb
+      have hm := time_bump_nonzero_mem hb
+      exact hn ⟨hm.1.le, hm.2.le⟩
+    exact hτ (velocityFieldIntegrand_eq_zero_of_bump v a h t τ hzero)
   exact hc.integrable_of_hasCompactSupport hs
 
 /-- The same average varies continuously in the uniform spatial norm
@@ -190,7 +203,7 @@ theorem variableScaleVelocityFieldMap_continuous
       by_contra hn
       have hm := time_bump_nonzero_mem hn
       exact hτ ⟨hm.1.le, hm.2.le⟩
-    simp only [variableScaleVelocityFieldIntegrand, hzero, zero_smul]
+    exact velocityFieldIntegrand_eq_zero_of_bump v a h t τ hzero
   rw [heq]
   exact hc
 
@@ -249,7 +262,9 @@ theorem continuousFieldL2_variableScaleVelocityField
       apply integral_congr_ae
       apply Eventually.of_forall
       intro τ
-      unfold variableScaleVelocityFieldIntegrand
+      change ContinuousMap.toLp 2 (torusVolume d) ℝ
+        (smoothingTimeBump.normed volume τ • variableScaleVelocitySpatialMap v a h t τ) =
+          ∫ z : SpatialVector d, L (f (τ, z))
       rw [map_smul]
       change smoothingTimeBump.normed volume τ •
         spatialKernelVelocityL2 (variableScaleVelocityFieldRadius a h t)

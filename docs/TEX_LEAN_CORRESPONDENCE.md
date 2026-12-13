@@ -933,3 +933,13 @@ statements and needed only explicit composition simplification and a typed
 eventual positive-scale membership. All mathematical types remain unchanged.
 The complete 1067-target gate, including the continuous velocity representative
 and full axiom audit, is still required; 991 is the verified count.
+
+Run `49150366297`, job `151195646989`, at `d9c71e3cfa9056368699833e7e79173fd891ef74`
+compiled the actual strong weighted convergence and the exact spatial
+kernel/L2 translation-average identity. The final velocity-field module
+was reached for the first time. Its compact-support proof now explicitly
+identifies zero continuous maps and bounds time support by `[0,1]`, avoiding
+an overloaded scalar-action inference timeout; its toLp/Fubini step exposes
+the exact applied scalar-multiple function before rewriting. All eight public
+statements are unchanged. No proof options or axioms changed. The complete
+1067-target gate is still required before increasing the checked count.
