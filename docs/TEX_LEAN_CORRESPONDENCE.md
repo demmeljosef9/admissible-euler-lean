@@ -922,3 +922,14 @@ conversion to its displayed lambda and by explicitly exposing the Euclidean
 coordinate goal. Its coordinate-integral proof uses a typed equality step.
 No mathematical type or proof option changes; the full gate remains 1067,
 and the complete checked checkpoint remains 991.
+
+Run `49149787636`, job `151193804924`, at `c3406760c46f941e64a342f9d27b754648b2b00e`
+compiled the actual weighted smoothing norm bound and the inverse moving-affine
+tests. All spatial-velocity continuity timeouts were resolved without changing
+options; the sole remaining module error was private proof visibility inside
+a public continuous-map definition, fixed by an explicit proof block.
+The strong weighted convergence module reached its final norm/scale-selection
+statements and needed only explicit composition simplification and a typed
+eventual positive-scale membership. All mathematical types remain unchanged.
+The complete 1067-target gate, including the continuous velocity representative
+and full axiom audit, is still required; 991 is the verified count.

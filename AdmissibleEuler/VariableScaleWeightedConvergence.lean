@@ -122,7 +122,7 @@ theorem variableScaleVelocitySplice_weightedL2_distance_tendsto_zero
       (variableScaleVelocitySplice_memLp v ha h hv hE)
       (memLp_weightedTimeVolume_of_bound _ (solenoidal_weak_continuousOn_inclusion hv) hE)]
     exact Real.sqrt_sq (norm_nonneg _)
-  simpa only [heq, Real.sqrt_zero] using hs
+  simpa only [Function.comp_def, heq, Real.sqrt_zero] using hs
 
 /-- A positive smoothing scale can satisfy any prescribed smallness of
 both the scale and the actual source weighted distance simultaneously. -/
@@ -139,7 +139,8 @@ theorem exists_variableScaleVelocitySplice_weighted_close
     (Iio_mem_nhds hε)
   have hscale : ∀ᶠ h : ℝ in 𝓝[Ioi (0 : ℝ)] 0, h < δ :=
     (eventually_lt_nhds hδ).filter_mono nhdsWithin_le_nhds
-  exact ((self_mem_nhdsWithin.and hscale).and hclose).exists.imp
+  have hpos : ∀ᶠ h : ℝ in 𝓝[Ioi (0 : ℝ)] 0, 0 < h := self_mem_nhdsWithin
+  exact ((hpos.and hscale).and hclose).exists.imp
     (fun h hh => ⟨hh.1.1, hh.1.2, hh.2⟩)
 
 end AdmissibleEuler

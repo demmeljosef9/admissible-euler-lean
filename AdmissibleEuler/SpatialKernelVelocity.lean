@@ -144,7 +144,7 @@ private theorem spatialKernelVelocity_continuous (r : Ioi (0 : ℝ)) (u : Veloci
 def spatialKernelVelocityMap (r : Ioi (0 : ℝ)) (u : VelocityL2 d) :
     C(Torus d, SpatialVector d) where
   toFun := spatialKernelVelocity u r
-  continuous_toFun := spatialKernelVelocity_continuous r u
+  continuous_toFun := by exact spatialKernelVelocity_continuous r u
 
 /-- Joint pointwise continuity on the compact torus gives continuity in
 the uniform norm of continuous representatives. -/
