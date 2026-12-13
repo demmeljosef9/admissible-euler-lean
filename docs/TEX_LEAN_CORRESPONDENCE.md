@@ -46,8 +46,9 @@ Lemma 1 is also CLOSED at `4be9ecb3b3822e7f391ea4286946027804856093`,
 The full 789-target build and audit passed. Its actual source witness exposes
 genuinely Borel measurable moment pairings, retaining the shared smooth-lift
 and real-time-extension conventions. Lemma 4 is also CLOSED at the recorded
-991-target gate. The 1171-target gate checks E102–E116; full L3/L5/T1/U3
-are complete DRAFT constructions awaiting the 1214-target gate. Verification records identify
+991-target gate. The 1214-target gate at `f717bdf1cb9f4120224603fbbd564d4500a03600`
+(run 49160854068) now closes L3, L5, T1 and U3. E117–E133 and all prior
+1171 reports passed the full build and allowed-axiom audit. Verification records identify
 the tested commit and actual declarations; a running workflow is not evidence.
 
 For a paper claim `P` and Lean claim `L`, record whether `L ⇒ P`, `P ⇒ L`, both,
@@ -71,7 +72,7 @@ including the a.e. measurability convention in R9, remain explicit.
 | C1 | `d` is an integer greater than one; the domain is `(ℝ/ℤ)^d`. | CHECKED `Torus d := Fin d → AddCircle (1 : ℝ)` with actual product `torusVolume`, normalization theorem and probability instance. These foundational definitions work for all `d`; the main theorem still requires every `d≥2`. TorusIntegration proves the actual measure-preserving map from product Lebesgue measure on [0,1)^d, integrability transport and integral/energy formulas. |
 | C2 | Vector norms and dot products are Euclidean; `a ⊗ b` has entries `aᵢ bⱼ`. | CHECKED `SpatialVector d := EuclideanSpace ℝ (Fin d)` and `VelocityL2 d` use the actual Euclidean norm; the coordinate energy identity is checked. Existing coordinate matrix helpers use `dotProduct`. The ordinary function-space supremum norm is not used as Euclidean energy. |
 | C3 | `H` consists of divergence-free vector-valued `L²` classes. No zero-mean hypothesis is imposed. | CHECKED `solenoidalSubspace` is the kernel intersection of all smooth scalar-test divergence functionals. `SolenoidalL2` has inherited inner product and proved closedness/completeness. The functional equals the actual negative gradient integral, whose integrability is derived. Smooth-lift/manifold interpretation remains explicit. |
-| C4 | Time is `[0,∞)`; `u ∈ C_w([0,∞);H)` and `u(0)=u₀`. | CHECKED time-extension helpers use real paths restricted to `Ici 0`, with negative times unconstrained. CHECKED `solenoidal_weak_continuousOn_inclusion` supplies the actual H-to-ambient weak-continuity bridge. E39 constructs the weakly continuous representative and exact initial trace from a supplied converging subsolution sequence; E129–E132 now construct that sequence and the actual T1/U3 witnesses as DRAFTs pending the full gate. |
+| C4 | Time is `[0,∞)`; `u ∈ C_w([0,∞);H)` and `u(0)=u₀`. | CHECKED time-extension helpers use real paths restricted to `Ici 0`, with negative times unconstrained. CHECKED `solenoidal_weak_continuousOn_inclusion` supplies the actual H-to-ambient weak-continuity bridge. E39 constructs the weakly continuous representative and exact initial trace from a supplied converging subsolution sequence; CHECKED E129–E132 construct that actual sequence and the same T1/U3 witnesses; the primary existence chain is CLOSED at the 1214-target gate. |
 | C5 | Smooth divergence-free test functions can be nonzero at time zero and have compact support in the time half-line. | CHECKED spatial derivatives and regularity descend from smooth Euclidean lifts. CHECKED `IsSmoothVectorTest` uses joint smoothness on real time and a positive upper cutoff; `IsDivergenceFreeTest` imposes divergence zero only for nonnegative times. Actual time derivatives, bounds, cutoff inheritance and an example nonzero at zero are checked. TestSupport proves the exact equivalence with compact support on the true half-line times the torus. Smoothness is interpreted by periodic lifts and real-time extensions, as explicitly recorded in R6. |
 | C6 | `E[v] = (1/2)∫ |v|²`; admissibility is `E[u(t)] ≤ E[u₀]` for every `t ≥ 0`. | CHECKED `kineticEnergy` is half the actual L² norm squared and equals the source integral, with squared-norm integrability proved. `MeasureEnergy` derives the a.e. bound from PSD defect and trace mass; weak continuity and the actual H inclusion give `IsSubsolution.kineticEnergy_le` for every nonnegative time. This closes L2; no two-time monotonicity is asserted. |
 | C7 | `V_t` is a weakly measurable family of finite symmetric matrix-valued measures; positivity and trace bounds are initially almost everywhere in time. | CHECKED `MatrixSignedMeasure` has genuine signed entries, and `IsPosSemidefMeasure` tests every measurable-set mass matrix. The tensor density is integrable and representative-independent. Fixed and varying test pairings and their time integrability are checked for the actual D2 fields. Singular parts are retained. The a.e.-measurability convention is recorded in R9. |
@@ -87,14 +88,14 @@ pending; no equivalence with an unspecified future Lean statement is asserted.
 | ID | Source location | Required content | Lean coverage | Status |
 |---|---|---|---|---|
 | D1 | Definition 1, line 124 | Weak continuity; solenoidality; the distributional equation with its initial term for every admissible test; energy admissibility at every time. | Actual `IsWeakEulerSolution` and `IsAdmissibleWeakEulerSolution` compile with checked spatial/time integrability, compact-support, coordinate-contraction and cube-integration bridges. No separate initial-equality or integrability field is inserted. | Definitions and analytic bridges CHECKED; remaining smooth-test convention and full final source review tracked explicitly |
-| T1 | `main-thm`, line 135 | For every `u₀ ∈ H`, one global admissible weak solution with that initial datum. | `exists_admissible_weak_euler_solution` and `globalAdmissibleEulerExistence` construct the actual solution for every d>1, with exact initial equality and no remaining analytic premise. `main_existence_specification` exposes the ambient statement and the same-witness U3 conclusion. | DRAFT, pending full 1214-target gate; E129–E133 |
+| T1 | `main-thm`, line 135 | For every `u₀ ∈ H`, one global admissible weak solution with that initial datum. | `exists_admissible_weak_euler_solution` and `globalAdmissibleEulerExistence` construct the actual solution for every d>1, with exact initial equality and no remaining analytic premise. `main_existence_specification` exposes the ambient statement and the same-witness U3 conclusion. | CLOSED at `f717bdf1`, run 49160854068; E129–E133; independent AI source review |
 | T2 | Theorem 2, line 155 | A `C¹` Euler solution `U` and an admissible weak solution with the same initial datum agree on `[0,T]`. | Stated and cited, without proof, in the manuscript. A formal proof or suitable checked library theorem is required. | OPEN |
 | D2 | `def-sub`, line 180 | Actual weak formulation, initial trace, measure-valued symmetric moment, positive semidefinite defect almost everywhere, and generalized-energy bound almost everywhere. | Actual `IsSubsolution` retains all these fields. Moment testing, weak measurability, positivity/variation, time-dependent integrability and density pairing are CHECKED. Its energy implication is the completed L2 specialization. | Definitions and analytic well-posedness CHECKED; R9 convention remains explicit |
 | L1 | `existence-sub`, line 201 | For every `u₀ ∈ H` and `Ē ≥ E[u₀]`, a subsolution with initial datum `u₀` and generalized energy `Ē`. | `exists_subsolution_measurable_moment`, `exists_subsolution_initial_energy` and `exists_subsolution` construct the same v,V with every Definition 2 field and actual Borel moment pairings, for arbitrary data and every permitted energy. All analytical premises are discharged. Generalizes to every natural dimension; the shared smooth-test convention is retained. | CLOSED at `4be9ecb3`, run 49134301770 |
 | L2 | `properties-sub`, line 230 | Every subsolution of generalized energy `Ē` satisfies `E[v(t)] ≤ Ē` at every time. | `AdmissibleEuler.IsSubsolution.kineticEnergy_le` derives the bound for the same actual source path via the H-to-ambient weak inclusion, PSD defect and trace bound. No a.e. energy bound is assumed. The actual integral-energy bridge is checked. | CLOSED at `4d43128631555f00461ff4882d67fe75143d5fd3`, run 48946400403; independent source comparison completed |
-| L3 | `deficite-smoothing`, line 248 | From D(v)>0, obtain one a>0, one compact I inside (a,∞) and one subsolution satisfying all seven source conclusions. | `IsSubsolution.exists_smoothing` supplies the common witnesses and actual continuous representatives, original prefix, full weak equation, strict positivity, exact trace and all quantitative bounds. General permitted E specializes to initial energy. | DRAFT, pending full gate; E124–E127 |
+| L3 | `deficite-smoothing`, line 248 | From D(v)>0, obtain one a>0, one compact I inside (a,∞) and one subsolution satisfying all seven source conclusions. | `IsSubsolution.exists_smoothing` supplies the common witnesses and actual continuous representatives, original prefix, full weak equation, strict positivity, exact trace and all quantitative bounds. General permitted E specializes to initial energy. | CLOSED at `f717bdf1`, run 49160854068; E124–E127; independent AI source review |
 | L4 | `local-oscillations`, line 343 | From continuous w,W and positive definite R=W−w⊗w on the closed positive-time cylinder, obtain smooth compactly supported perturbations satisfying both linear equations, zero integrated trace, strict remaining positivity and both exact quantitative bounds. | `AdmissibleEuler.exists_local_oscillation` constructs the same actual z,Z for every conclusion, including 1/(32d) gain and 1/8 cross ratio. All partition, cutoff, mass and frequency inputs are discharged. Relative background continuity only; all-time equations and genuine weighted integrability strengthen the conclusion. Recorded norm, torus and smooth-test conventions apply. | CLOSED at `4e0c183b793017768902937b922a372af6381f0a`, run 49147387885; independent AI source comparison completed |
-| L5 | `convex-integration-step`, line 448 | One successor with deficit rate 1−1/(128d) and weighted increment at most 3 sqrt(D), with the same datum and ceiling. | `IsSubsolution.exists_perturbation_step` invokes the actual smoothing and local-oscillation witnesses, including the zero-deficit branch. | DRAFT, pending full gate; E128/E130 |
+| L5 | `convex-integration-step`, line 448 | One successor with deficit rate 1−1/(128d) and weighted increment at most 3 sqrt(D), with the same datum and ceiling. | `IsSubsolution.exists_perturbation_step` invokes the actual smoothing and local-oscillation witnesses, including the zero-deficit branch. | CLOSED at `f717bdf1`, run 49160854068; E128/E130; independent AI source review |
 
 ### Quantitative conclusions retained verbatim in meaning
 
@@ -116,18 +117,18 @@ or a literature citation from being mistaken for completion of an analytical ste
 | ID | Source passage | Formal obligation | Status |
 |---|---|---|---|
 | P1 | L1 proof | Actual Fourier/Leray Galerkin ODE, global energy, common weakly continuous velocity and measurable singular-moment limit, PSD defect and full original-test equation. Symmetric cofinal frequency boxes replace spherical truncation and retain zero mode. | CLOSED with L1 |
-| P3a | L3, continuation and convex combination | Activation, actual restart, original-prefix splice, convex defect and uniform tail slack are checked. SmoothingPreparation chooses the common blend and scale. | Constituents CHECKED at 1171; final L3 DRAFT |
-| P3b | L3, variable-scale convolution | Full-lattice kernels regularize actual L2 velocity and singular moments. The actual correction and isotropic shift are defined. Genuine pairing/Fubini and transformed tests yield the original distributional equation and exact activation trace. | Corrected moment/covariance CHECKED at 1171; final equation/splice DRAFT |
-| P3c | L3, estimates | Weighted strong convergence follows from the integrated Jensen bound, weak cross pairing and polarization. This replaces the source pointwise time-differentiation route; separate pointwise-a.e. strong convergence is not exported. Common scale/interval give exact L3 bounds. | Weighted approximation/positivity CHECKED; final common-witness estimates DRAFT |
+| P3a | L3, continuation and convex combination | Activation, actual restart, original-prefix splice, convex defect and uniform tail slack are checked. SmoothingPreparation chooses the common blend and scale. | CLOSED within L3 at the 1214-target gate |
+| P3b | L3, variable-scale convolution | Full-lattice kernels regularize actual L2 velocity and singular moments. The actual correction and isotropic shift are defined. Genuine pairing/Fubini and transformed tests yield the original distributional equation and exact activation trace. | CLOSED within L3 at the 1214-target gate |
+| P3c | L3, estimates | Weighted strong convergence follows from the integrated Jensen bound, weak cross pairing and polarization. This replaces the source pointwise time-differentiation route; separate pointwise-a.e. strong convergence is not exported. Common scale/interval give exact L3 bounds. | CLOSED within L3 at the 1214-target gate |
 | P4a | L4 Step A | Actual eigenpair construction, rank-one cancellation, half-bound and trace estimate are proved. Maximality is used internally, not exposed as a witness conclusion; see G4. | CHECKED for its role in the CLOSED L4 |
 | P4b | L4 Step B | One finite tagged partition gives the exact quarter-amplitude margin and half-trace estimate on each whole closed cell before frequency. Compactness replaces the source explicit matrix-norm modulus. | CHECKED/CLOSED within L4 |
 | P4c | L4 Step C and start of D | Unit perpendicular directions, actual smooth localized potentials and stresses, same-cell half-mass cutoffs, torus gluing, finite assembly, both PDE identities and zero integrated trace. | CHECKED/CLOSED within L4 |
 | P4d | L4 Step D | Actual-wave uniform remainders, oscillatory energy/cross limits, finite mass sum and one common frequency yield strict positivity and exact assembled constants. | CHECKED/CLOSED within L4 |
-| P5 | L5 proof | Actual smoothing and actual localized perturbation give the same successor with original datum and ceiling. Signed-density positivity and the original equation precede exact contraction/increment arithmetic. Zero deficit is explicit. | DRAFT, pending full gate |
-| P6 | Final proof of T1 | SubsolutionSequence constructs the actual recursion from the Galerkin state and true L5 successor. AdmissibleExistence discharges the step internally; the same weighted limit gives the actual representative, initial trace and all-time energy. U3 passes zero deficit to the same representative. | Complete DRAFT assembly, pending full gate |
+| P5 | L5 proof | Actual smoothing and actual localized perturbation give the same successor with original datum and ceiling. Signed-density positivity and the original equation precede exact contraction/increment arithmetic. Zero deficit is explicit. | CLOSED within L5 at the 1214-target gate |
+| P6 | Final proof of T1 | SubsolutionSequence constructs the actual recursion from the Galerkin state and true L5 successor. AdmissibleExistence discharges the step internally; the same weighted limit gives the actual representative, initial trace and all-time energy. U3 passes zero deficit to the same representative. | CLOSED within T1/U3 at the 1214-target gate |
 | U1 | Introduction, weak–strong uniqueness discussion | Nonuniqueness of admissible solutions for given data is equivalent to existence of a positive-deficit subsolution. The manuscript states this without a proof. | OPEN; scope explicitly tracked |
 | U2 | Introduction, limitations | Extension to `ℝᵈ` with modifications. No whole-space theorem or proof is supplied. | OPEN; torus development does not establish this claim |
-| U3 | Introduction, limitations | The constructed solution has equality to initial energy almost everywhere. | Complete DRAFT `exists_admissible_weak_euler_solution_energy_eq_ae`, pending full gate; no all-time equality or two-time monotonicity |
+| U3 | Introduction, limitations | The constructed solution has equality to initial energy almost everywhere. | CLOSED `exists_admissible_weak_euler_solution_energy_eq_ae` at `f717bdf1`, run 49160854068; no all-time equality or two-time monotonicity |
 | U4 | Introduction, weak–strong uniqueness discussion | A global smooth solution leaves the construction inactive; there is no conflict with uniqueness. | OPEN; requires the relevant uniqueness/zero-deficit argument |
 
 ### Actual helper declarations
@@ -1196,3 +1197,38 @@ The full gate is blocked at E127 by three positive-time extension rewrites:
 the source membership proof and its literal strict inequality need explicit
 identification before reducing the dependent branch. No analytic hypothesis
 or source conclusion is changed. L5/T1/U3 descendants remain untested.
+
+## Main existence checkpoint: full 1214-target verification
+
+Commit `f717bdf1cb9f4120224603fbbd564d4500a03600`, Mac run 49160854068
+(job 151229147516), passed the full library/Solution, separate Challenge
+and all 1214 explicit transitive axiom reports at 20:41:46 UTC / 21:41:46
+Berlin on 13 December 2026. Artifact 16696071601 has independently verified
+SHA-256 `14d4208d71e91b2270522deb1d9a60abdeaf15733d9d58ba52b0c434b6ab776e`.
+Its exact commit and reports were parsed against the unchanged target list.
+Only propext, Classical.choice and Quot.sound occur. Exact evidence is in
+`docs/verification/2026-12-13-main-existence`.
+
+E117–E133 are CHECKED. Full L3, L5, T1 and U3 are CLOSED under the recorded
+source conventions, in addition to the previously closed L1/L2/L4. The last
+repairs changed proof reductions only; their public statements were unchanged.
+The same actual sequence, limit and representative occur throughout. Final
+existence has no analytic step, smoothing, covariance, oscillation, convergence
+or successor premise. Arbitrary solenoidal L2 data, arbitrary means, every
+d>1, initial trace, original tests and every-time energy are retained. The
+source-target comparison and review of mathematical proof replacements were
+performed independently by AI agents; human author review is not claimed.
+
+T2/U1/U2/U4 remain OPEN. U3 is existential and almost everywhere; it gives
+neither energy equality at all times nor a two-time inequality. The R6/R7
+periodic-lift/real-time-extension and R9 auxiliary measurability conventions
+remain explicit. L1 has a Borel moment witness, but no general Borel conversion
+for every recursive moment is asserted. G11's sufficient finite dimension
+defect bound and E96's integrated weighted convergence replace the source
+intermediate estimates without asserting their sharper/pointwise versions.
+
+The independent Comparator is enabled with a narrow branch/path push trigger
+after this completed proof gate. It compares nine theorem statements and
+thirteen canonical definitions in separate environments and invokes con-ron,
+Nanoda and Lean's default checker. Its outcome is a separate pending check.
+No paranoid-mode checks, human review, release or registration are asserted.

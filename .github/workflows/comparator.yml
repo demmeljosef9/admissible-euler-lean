@@ -1,6 +1,14 @@
-name: Palomar comparator (manual)
+name: Palomar comparator
 
 on:
+  push:
+    branches: ['codex/initial-formalization']
+    paths:
+      - '.github/workflows/comparator.yml'
+      - 'scripts/verify-comparator.sh'
+      - 'comparator.json'
+      - 'Challenge.lean'
+      - 'Solution.lean'
   workflow_dispatch:
 
 permissions:
@@ -30,4 +38,16 @@ jobs:
           sudo apt-get install -y -qq bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Compare statements and check exported proofs
-        run: bash scripts/verify-comparator.sh
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification-comparator
+          git rev-parse HEAD > verification-comparator/commit.txt
+          bash scripts/verify-comparator.sh 2>&1 | tee verification-comparator/comparator.log
+      - name: Save independent verification evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: comparator-verification-${{ github.sha }}
+          path: verification-comparator/
+          if-no-files-found: warn

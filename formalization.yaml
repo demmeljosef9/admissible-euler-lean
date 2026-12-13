@@ -1,12 +1,11 @@
-version: "v0.34"
+version: "v0.35"
 project:
   name: "Admissible Euler in Lean"
   description: >-
-    In-progress formalization of global existence of admissible weak solutions
-    to incompressible Euler on the torus. The full existence theorem remains the target. Current checked coverage includes
-    Lemmas 1 and 2 with actual subsolution existence and all-time energy conclusions,
-    the full same-witness local oscillation construction in Lemma 4, genuine measure and integral
-    bridges, and conditional weighted convergence arguments. The main existence theorem remains open.
+    Lean proof of the primary global existence theorem for admissible weak
+    incompressible Euler solutions on the torus, including its complete
+    Lemmas 1-5 proof chain and the constructed solution's a.e. energy equality.
+    The separate uniqueness and whole-space claims remain outside completed scope.
   authors:
     - "Josef Demmel"
   license: "LicenseRef-Pending-Release-Decision"
@@ -27,20 +26,21 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 1171-target snapshot d3b38cb2fd1dbfb9e74428916f9ec3685174f1a2 passed
-    Mac run 49157385467: full library/Solution, separate Challenge and every
-    explicit transitive axiom report. Artifact hash, exact commit and all reports
-    were independently checked against the unchanged audit before expansion.
-    Evidence is in docs/verification/2026-12-13-corrected-smoothing. Lemmas 1,
-    2 and 4 are complete under recorded conventions. Actual corrected and
-    normalized moments, genuine covariance/strict positivity, trace bounds,
-    moving-test equation/Fubini and common smoothing parameters are checked.
-    The next 43 DRAFT targets request a 1214-report gate for full Lemma 3,
-    Lemma 5, actual iteration, Theorem 1 and the same solution's a.e. energy
-    equality U3. No analytic premise remains in the final draft existence
-    statements. T2/U1/U2/U4 remain open. The standalone Challenge now has
-    thirteen explicit canonical definitions and nine compared theorem targets.
-    Source bytes and pins are unchanged. All Lean/Lake execution uses Actions.
+    The full 1214-target snapshot f717bdf1cb9f4120224603fbbd564d4500a03600
+    passed Mac run 49160854068: library/Solution, separate Challenge and every
+    explicit transitive axiom report. Artifact hash, exact commit and all
+    reports were independently checked against the unchanged audit. Evidence
+    is in docs/verification/2026-12-13-main-existence. Primary Theorem 1,
+    Lemmas 1-5 and same-solution a.e. energy equality U3 are complete and
+    independently AI source-reviewed under recorded conventions. The actual
+    Galerkin state, smoothing, oscillation, successor, sequence, weighted limit
+    and representative are constructed. No analytic premise remains in the
+    final existence statements. Arbitrary solenoidal L2 data and means, every
+    d>1, original tests, exact initial trace and all-time energy are retained.
+    T2/U1/U2/U4 remain open. The standalone Challenge has thirteen explicit
+    canonical definitions and nine compared theorem targets. All nine deliberate
+    Challenge holes are separate and excluded. Official Comparator/external
+    kernel verification is the next check. Source bytes and pins are unchanged.
     No merge, release, registration or human code review is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -83,7 +83,7 @@ fidelity:
     initial values. Derivative bounds and spatial integrability are derived.
     H is the closed intersection of distributional-test kernels, with no
     zero-mean condition. Time-integrability and compact-support bridges are checked; remaining
-    test-class conventions remain explicit; full main-theorem assembly is drafted and awaits the full gate.
+    test-class conventions remain explicit; full main-theorem assembly is now checked at the 1214-target gate.
     The checked development derives compact
     norm bounds and strong measurability from weak continuity, proves actual
     velocity-space separability and weak-topology equivalence, and supplies
@@ -123,12 +123,37 @@ fidelity:
     limit, with one time cutoff and exact projected initial data.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemmas 1, 2 and 4 complete; 1171 declarations compiled and axiom-audited; final T1/L3/L5/U3 drafted"
+  status: "Independent AI source correspondence review; Theorem 1, Lemmas 1-5 and U3 complete; 1214 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 1171 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 1214 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. The final primary source inventory review is recorded; T2/U1/U2/U4 remain open. Human author review and the independent Comparator check remain pending."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
+    - source: "Theorem 1, main-thm: complete global admissible existence"
+      lean: "AdmissibleEuler.exists_admissible_weak_euler_solution"
+      module: "AdmissibleEuler.AdmissibleExistence"
+      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
+      note: "Arbitrary actual solenoidal L2 datum and mean, every d>1, exact initial trace, original tests and every-time energy; actual sequence/limit/representative constructed. R6/R7/R9 conventions explicit."
+    - source: "Lemma 3, deficite-smoothing: complete common-witness smoothing"
+      lean: "AdmissibleEuler.IsSubsolution.exists_smoothing"
+      module: "AdmissibleEuler.Smoothing"
+      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
+      note: "All seven conclusions, original prefix, actual continuous representatives and exact constants. General permitted E specializes to initial energy. No analytic premise remains."
+    - source: "Lemma 5, convex-integration-step: complete actual successor"
+      lean: "AdmissibleEuler.IsSubsolution.exists_perturbation_step"
+      module: "AdmissibleEuler.ConvexIntegrationStep"
+      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
+      note: "Same original datum and ceiling; exact deficit rate 1-1/(128d) and increment 3 sqrt(D). Includes zero deficit. All smoothing/oscillation inputs discharged."
+    - source: "Introduction limitations, U3: a.e. energy equality of constructed solution"
+      lean: "AdmissibleEuler.exists_admissible_weak_euler_solution_energy_eq_ae"
+      module: "AdmissibleEuler.AdmissibleEnergyEquality"
+      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
+      note: "One same admissible solution with exact initial trace and equality to initial energy a.e.; no all-time equality or two-time inequality."
+    - source: "Theorem 1 and U3: explicit standalone statement"
+      lean: "AdmissibleEuler.main_existence_specification"
+      module: "Solution"
+      status: "compiled and axiom-audited at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
+      note: "Explicit ambient Euclidean L2 datum, distributional divergence, weak continuity, original equation with genuine integrability, initial equality, all-time energy and a.e. equality. Nine theorems and thirteen definitions await independent Comparator."
     - source: "Lemma 4, local-oscillations: full construction"
       lean: "AdmissibleEuler.exists_local_oscillation"
       module: "AdmissibleEuler.LocalOscillation"
