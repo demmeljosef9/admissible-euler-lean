@@ -101,12 +101,13 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.SmoothingKernelMoments \
-              AdmissibleEuler.VariableScaleVelocity \
-              AdmissibleEuler.PeriodizedWaveCrossTerm \
-              AdmissibleEuler.FiniteWaveAssembly \
-              AdmissibleEuler.FiniteWaveEquations \
-              AdmissibleEuler.FiniteWaveGain
+              AdmissibleEuler.VariableScaleVelocityContinuity \
+              AdmissibleEuler.ScaledSpatialKernel \
+              AdmissibleEuler.FiniteWavePositivity \
+              AdmissibleEuler.TorusCylinderIntegral \
+              AdmissibleEuler.PartitionCutoffs \
+              AdmissibleEuler.AdaptedSpectralPartition \
+              AdmissibleEuler.WaveNormBridge
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

@@ -116,3 +116,11 @@ public import AdmissibleEuler.PeriodizedWaveCrossTerm
 public import AdmissibleEuler.FiniteWaveAssembly
 public import AdmissibleEuler.FiniteWaveEquations
 public import AdmissibleEuler.FiniteWaveGain
+
+public import AdmissibleEuler.VariableScaleVelocityContinuity
+public import AdmissibleEuler.ScaledSpatialKernel
+public import AdmissibleEuler.FiniteWavePositivity
+public import AdmissibleEuler.TorusCylinderIntegral
+public import AdmissibleEuler.PartitionCutoffs
+public import AdmissibleEuler.AdaptedSpectralPartition
+public import AdmissibleEuler.WaveNormBridge

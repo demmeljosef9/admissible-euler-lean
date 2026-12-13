@@ -19,47 +19,49 @@ shared smooth-lift/extension convention. Lemma 2 gives the energy bound at
 every nonnegative time, including zero.
 
 **The main existence theorem remains open.** Lemmas 3–5 still require
-variable-scale smoothing, finite wave assembly and actual iteration witnesses.
+variable-scale smoothing, the final finite-family construction and actual iteration witnesses.
 The checked final-limit implication takes the converging subsolution sequence
 as an input; construction of that sequence is not yet complete.
 
 The actual localized torus waves have checked linear equations, zero integrated
 stress trace, remainder estimates, one-cutoff energy gain and eventual actual
 positivity after the source leading quarter-margin. This supporting result
-has constants fixed before frequency; finite assembly remains open.
+has constants fixed before frequency. The finite assembly now has checked
+regularity, linear equations and energy/cross estimates for supplied cutoffs;
+selection from the background and the full Lemma 4 conclusion remain open.
 
 ## Verification
 
-The full library/Solution build, separate Challenge build and all **863
+The full library/Solution build, separate Challenge build and all **905
 transitive axiom checks** passed at
-[`51267a23ee89d4358fb55e7b04f29c5925dac0de`](https://github.com/demmeljosef9/admissible-euler-lean/tree/51267a23ee89d4358fb55e7b04f29c5925dac0de),
-[Mac ARM64 run 49141396359](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49141396359),
-job `151166928713`, at 17:37:31 UTC / 18:37:31 Berlin on 13 December 2026.
+[`fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f`](https://github.com/demmeljosef9/admissible-euler-lean/tree/fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f),
+[Mac ARM64 run 49143203711](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49143203711),
+job `151172681139`, at 17:55:35 UTC / 18:55:35 Berlin on 13 December 2026.
 Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
 The downloaded artifact SHA-256 was verified and every saved report was
-independently parsed against the unchanged 863-name list before expansion.
-Exact evidence: `docs/verification/2026-12-13-translations-and-cells`.
+independently parsed against the unchanged 905-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-averaging-and-finite-waves`.
 
 ## Continuation
 
-The translation and actual space-time coordinate bridges are now checked.
-They preserve the original solenoidal Hilbert space, arbitrary mean, Euclidean
-norm, and exact volume normalization, with all geometric conclusions for the
-same finite partition. Source correspondence E84/G30 records their scope.
+The actual kernel moments and solenoidal Bochner average are now checked,
+including its source formula, energy ceiling and exact activation trace.
+The checked finite waves have both linear equations, zero integrated stress
+trace, exact energy additivity and simultaneous gain/cross bounds at one
+common frequency. Source correspondence E85/E86/G31–G33 records their scope.
+The finite family is still supplied to those checked statements.
 
-The next gate requests **905 reports**, adding 42 DRAFT targets:
-SmoothingKernelMoments (8), VariableScaleVelocity (9),
-PeriodizedWaveCrossTerm (8), FiniteWaveAssembly (10),
-FiniteWaveEquations (2) and FiniteWaveGain (5).
-These define the actual solenoidal Bochner average and prove its source
-formula, energy ceiling and activation trace; construct the kernel's exact
-moments; derive the source-cylinder cross-term limit; and combine actual
-finite waves with their equations, additive energy and simultaneous gain and
-cross bound at one common frequency. The finite family is still supplied:
-its spectral/cutoff selection and background-deficit lower bound remain open.
-All 42 are outside the verified count until the complete gate passes.
-Weak continuity of the average and finite-wave positivity/support are being
-developed separately and are not imported or included in this count.
+The next gate requests **953 reports**, adding 48 DRAFT targets:
+VariableScaleVelocityContinuity (7), ScaledSpatialKernel (18),
+FiniteWavePositivity (9), TorusCylinderIntegral (8), PartitionCutoffs (1),
+AdaptedSpectralPartition (1), and WaveNormBridge (4).
+These prove weak continuity and activation splicing of the actual average;
+construct the normalized spatial kernel for every positive radius; derive
+finite-wave support and positivity; select actual adapted spectral cells and
+one cutoff family; and connect actual cylinder integrals and wave energy to
+the source torus measure and weighted L² norm. All 48 remain outside the
+verified count until the complete gate passes. The finite trace-mass estimate
+and final same-witness Lemma 4 assembly are the next construction steps.
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence](docs/TEX_LEAN_CORRESPONDENCE.md)

@@ -17,11 +17,11 @@ together. Challenge's intentional holes are never proof completions.
 
 ## Verified mathematical checkpoint
 
-The complete 863-target checkpoint at
-`51267a23ee89d4358fb55e7b04f29c5925dac0de`, run `49141396359`, passed
+The complete 905-target checkpoint at
+`fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f`, run `49143203711`, passed
 the library/Solution build, separate Challenge and every transitive axiom
 check. Downloaded evidence is independently hashed and parsed in
-`verification/2026-12-13-translations-and-cells`.
+`verification/2026-12-13-averaging-and-finite-waves`.
 
 **Lemmas 1 and 2 are complete and source-reviewed.** The same actual
 Galerkin limit witnesses give arbitrary initial solenoidal L² data,
@@ -48,24 +48,24 @@ constants are fixed before frequency. Finite assembly remains open.
 
 ## Immediate compilation checkpoint
 
-The translation and actual space-time coordinate bridges are now checked.
-They preserve the original solenoidal Hilbert space, arbitrary mean, Euclidean
-norm, and exact volume normalization, with all geometric conclusions for the
-same finite partition. Source correspondence E84/G30 records their scope.
+The actual kernel moments and solenoidal Bochner average are now checked,
+including its source formula, energy ceiling and exact activation trace.
+The checked finite waves have both linear equations, zero integrated stress
+trace, exact energy additivity and simultaneous gain/cross bounds at one
+common frequency. Source correspondence E85/E86/G31–G33 records their scope.
+The finite family is still supplied to those checked statements.
 
-The next gate requests **905 reports**, adding 42 DRAFT targets:
-SmoothingKernelMoments (8), VariableScaleVelocity (9),
-PeriodizedWaveCrossTerm (8), FiniteWaveAssembly (10),
-FiniteWaveEquations (2) and FiniteWaveGain (5).
-These define the actual solenoidal Bochner average and prove its source
-formula, energy ceiling and activation trace; construct the kernel's exact
-moments; derive the source-cylinder cross-term limit; and combine actual
-finite waves with their equations, additive energy and simultaneous gain and
-cross bound at one common frequency. The finite family is still supplied:
-its spectral/cutoff selection and background-deficit lower bound remain open.
-All 42 are outside the verified count until the complete gate passes.
-Weak continuity of the average and finite-wave positivity/support are being
-developed separately and are not imported or included in this count.
+The next gate requests **953 reports**, adding 48 DRAFT targets:
+VariableScaleVelocityContinuity (7), ScaledSpatialKernel (18),
+FiniteWavePositivity (9), TorusCylinderIntegral (8), PartitionCutoffs (1),
+AdaptedSpectralPartition (1), and WaveNormBridge (4).
+These prove weak continuity and activation splicing of the actual average;
+construct the normalized spatial kernel for every positive radius; derive
+finite-wave support and positivity; select actual adapted spectral cells and
+one cutoff family; and connect actual cylinder integrals and wave energy to
+the source torus measure and weighted L² norm. All 48 remain outside the
+verified count until the complete gate passes. The finite trace-mass estimate
+and final same-witness Lemma 4 assembly are the next construction steps.
 
 Read exact diagnostics before changing a pending proof. Keep the statements,
 source constants and witnesses fixed during elaboration repairs. After the
