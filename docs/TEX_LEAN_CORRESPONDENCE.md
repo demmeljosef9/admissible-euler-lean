@@ -20,11 +20,13 @@ agrees with the title, definitions and numbered statements checked during
 intake. A complete final comparison remains required. The TeX's dynamic date
 does not determine the mathematical baseline: the file hashes do.
 
-The primary target is Theorem 1 with its complete proof chain. Theorem 2 and
-the additional mathematical claims below remain in the inventory; they are
-not silently counted as consequences already formalized or removed from
-whole-paper coverage. Historical literature descriptions are bibliographic
-context, not new results claimed by this project.
+The verified active scope is Theorem 1 with its complete Lemmas 1–5 proof
+chain, same-solution a.e. energy equality U3, and both directions of the
+nonuniqueness criterion U1. Theorem 2 is excluded at the user's explicit
+request on 13 December 2026; its draft work is preserved only in history.
+The additional whole-space and inactivity claims U2/U4 remain unformalized
+and explicitly inventoried. Historical literature descriptions are
+bibliographic context, not new results claimed by this project.
 
 ## Status and implication conventions
 
@@ -48,8 +50,12 @@ genuinely Borel measurable moment pairings, retaining the shared smooth-lift
 and real-time-extension conventions. Lemma 4 is also CLOSED at the recorded
 991-target gate. The 1214-target gate at `f717bdf1cb9f4120224603fbbd564d4500a03600`
 (run 49160854068) now closes L3, L5, T1 and U3. E117–E133 and all prior
-1171 reports passed the full build and allowed-axiom audit. Verification records identify
-the tested commit and actual declarations; a running workflow is not evidence.
+1171 reports passed the full build and allowed-axiom audit. U1 is CLOSED at
+`f27a1d58836307eb3a8d8c8f6628e4056b059528`, run `49169305950`, with all
+1231 declarations passing the full build and allowed-axiom audit (E134–E145).
+Verification records identify the tested commit and actual declarations;
+a running workflow is not evidence. Later chronological entries retain their
+historical scope labels; the inventory and final scope decision govern current status.
 
 For a paper claim `P` and Lean claim `L`, record whether `L ⇒ P`, `P ⇒ L`, both,
 or neither has been established. A bridge with an unproved hypothesis remains
@@ -89,7 +95,7 @@ pending; no equivalence with an unspecified future Lean statement is asserted.
 |---|---|---|---|---|
 | D1 | Definition 1, line 124 | Weak continuity; solenoidality; the distributional equation with its initial term for every admissible test; energy admissibility at every time. | Actual `IsWeakEulerSolution` and `IsAdmissibleWeakEulerSolution` compile with checked spatial/time integrability, compact-support, coordinate-contraction and cube-integration bridges. No separate initial-equality or integrability field is inserted. | Definitions and analytic bridges CHECKED; remaining smooth-test convention and full final source review tracked explicitly |
 | T1 | `main-thm`, line 135 | For every `u₀ ∈ H`, one global admissible weak solution with that initial datum. | `exists_admissible_weak_euler_solution` and `globalAdmissibleEulerExistence` construct the actual solution for every d>1, with exact initial equality and no remaining analytic premise. `main_existence_specification` exposes the ambient statement and the same-witness U3 conclusion. | CLOSED at `f717bdf1`, run 49160854068; E129–E133; independent AI source review |
-| T2 | Theorem 2, line 155 | A `C¹` Euler solution `U` and an admissible weak solution with the same initial datum agree on `[0,T]`. | Stated and cited, without proof, in the manuscript. A formal proof or suitable checked library theorem is required. | OPEN |
+| T2 | Theorem 2, line 155 | A `C¹` Euler solution `U` and an admissible weak solution with the same initial datum agree on `[0,T]`. | Stated and cited, without proof, in the manuscript. Explicitly excluded from requested formalization by the user on 13 December 2026. Paused draft work is preserved in history only. | EXCLUDED BY USER |
 | D2 | `def-sub`, line 180 | Actual weak formulation, initial trace, measure-valued symmetric moment, positive semidefinite defect almost everywhere, and generalized-energy bound almost everywhere. | Actual `IsSubsolution` retains all these fields. Moment testing, weak measurability, positivity/variation, time-dependent integrability and density pairing are CHECKED. Its energy implication is the completed L2 specialization. | Definitions and analytic well-posedness CHECKED; R9 convention remains explicit |
 | L1 | `existence-sub`, line 201 | For every `u₀ ∈ H` and `Ē ≥ E[u₀]`, a subsolution with initial datum `u₀` and generalized energy `Ē`. | `exists_subsolution_measurable_moment`, `exists_subsolution_initial_energy` and `exists_subsolution` construct the same v,V with every Definition 2 field and actual Borel moment pairings, for arbitrary data and every permitted energy. All analytical premises are discharged. Generalizes to every natural dimension; the shared smooth-test convention is retained. | CLOSED at `4be9ecb3`, run 49134301770 |
 | L2 | `properties-sub`, line 230 | Every subsolution of generalized energy `Ē` satisfies `E[v(t)] ≤ Ē` at every time. | `AdmissibleEuler.IsSubsolution.kineticEnergy_le` derives the bound for the same actual source path via the H-to-ambient weak inclusion, PSD defect and trace bound. No a.e. energy bound is assumed. The actual integral-energy bridge is checked. | CLOSED at `4d43128631555f00461ff4882d67fe75143d5fd3`, run 48946400403; independent source comparison completed |
@@ -1462,3 +1468,18 @@ proved claims because its uniqueness premise was cited through T2 in the
 source. The verified substantive scope is T1, L1–L5, U3 and both directions
 of U1. This change in active scope is explicit; no unproved assertion is
 relabeled as a completed Lean theorem.
+
+
+### Active tree after scope cleanup
+
+Paused Theorem 2 draft work is preserved in forward commit
+`d8113d0e0bbffbff1f91766c673eb6649fe048d4`. The following cleanup commit
+restores every active Lean file, the 1231-name audit and ordinary workflow to
+exactly the verified `f27a1d58836307eb3a8d8c8f6628e4056b059528` state, while
+retaining U1 verification evidence and this explicit source-scope record.
+The cleanup uses a normal forward commit, not a force push or history rewrite.
+All E146–E158 descriptions are historical excluded candidates. No T2 theorem,
+strong-solution predicate, cutoff approximation or C1 auxiliary module remains
+in the active build. T1/L1–L5/U3/U1 and their original source meanings are
+unchanged. The active scope table and metadata distinguish the user's T2
+exclusion from U2/U4's unformalized explanatory claims.

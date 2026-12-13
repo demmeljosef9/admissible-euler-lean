@@ -4,36 +4,25 @@ Formalization of Josef Demmel and Emil Wiedemann, **Global existence of
 admissible weak solutions for the incompressible Euler equations**,
 [arXiv:2612.15427v1](https://arxiv.org/abs/2612.15427v1).
 
-## Proved primary result
+## Proved results
 
-**Theorem 1, its complete proof chain in Lemmas 1–5, and the constructed
-solution's almost-everywhere energy equality are proved and axiom-audited.**
-Independent AI source reviews are recorded in the correspondence ledger.
-For every dimension d>1 and arbitrary divergence-free Euclidean L² datum
-on the unit torus, the construction gives one global weakly continuous
-Euler solution with the exact initial datum and kinetic energy at most its
-initial energy at every nonnegative time. No zero-mean or extra regularity
-hypothesis is imposed. The same constructed solution has equality to its
-initial energy almost everywhere.
+For every d>1 and arbitrary divergence-free Euclidean L² datum on the unit
+torus, the construction gives one global weakly continuous Euler solution
+with the prescribed initial datum and kinetic energy bounded by its initial
+energy at every nonnegative time. The same constructed solution has equality
+to its initial energy almost everywhere. No zero-mean or extra regularity
+hypothesis is imposed.
 
-The proof constructs its Galerkin subsolution, actual variable-scale
+The full Lemmas 1–5 proof chain constructs the Galerkin subsolution, actual
 smoothing, localized oscillation, quantitative successor, iterating sequence,
 weighted limit and weakly continuous representative. No analytic existence
-premise remains in the final theorems. Singular input matrix moments,
-original tests nonzero at time zero, common witnesses and all source
-quantitative constants are retained.
+premise remains in the final theorem.
 
-## Verification
-
-The full library/Solution build, separate Challenge build and all **1214
-transitive axiom checks** passed at
-[`f717bdf1cb9f4120224603fbbd564d4500a03600`](https://github.com/demmeljosef9/admissible-euler-lean/tree/f717bdf1cb9f4120224603fbbd564d4500a03600),
-[Mac ARM64 run 49160854068](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49160854068),
-job `151229147516`, at 20:41:46 UTC / 21:41:46 Berlin on 13 December 2026.
-Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
-The downloaded artifact SHA-256, exact commit and every report were
-independently verified against the unchanged 1214-name audit list.
-Evidence: `docs/verification/2026-12-13-main-existence`.
+U1 is also complete: admissible nonuniqueness for any fixed datum is equivalent
+to existence of a positive-deficit subsolution with that same datum and exact
+initial-energy ceiling. Distinctness is at a nonnegative time. The forward
+proof uses the actual midpoint; the converse constructs two solutions while
+preserving one separating smooth test pairing through the iterations.
 
 ## Main declarations
 
@@ -46,69 +35,59 @@ Evidence: `docs/verification/2026-12-13-main-existence`.
 | Lemma 5 | `IsSubsolution.exists_perturbation_step` | `ConvexIntegrationStep` |
 | Theorem 1 | `exists_admissible_weak_euler_solution`, `globalAdmissibleEulerExistence` | `AdmissibleExistence` |
 | A.e. energy equality U3 | `exists_admissible_weak_euler_solution_energy_eq_ae` | `AdmissibleEnergyEquality` |
-| Explicit standalone T1/U3 statement | `main_existence_specification` | `Solution` |
+| Nonuniqueness criterion U1 | `nonunique_iff_exists_positive_deficit_subsolution` | `Nonuniqueness` |
+| Standalone T1/U3 statement | `main_existence_specification` | `Solution` |
 
 All names have namespace prefix `AdmissibleEuler.`
 
-## Source coverage and conventions
+## Verification
 
-The primary target is Theorem 1 and its full proof chain. Theorem 2
-(weak–strong uniqueness), U2 (the whole-space extension) and U4 (inactivity
-for a global smooth solution) remain open. U1 is now checked at the
-1231-target checkpoint described below. U3 is an existential a.e. assertion, not all-time energy equality
-or a two-time energy inequality.
-
-The formalization uses smooth periodic lifts and real-time extensions
-(R6/R7), and a.e.-measurable pairings for general auxiliary moment families
-(R9). These conventions and their unproved alternative-formalism equivalences
-remain explicit. The L1 witness has stronger Borel moment pairings. The
-final Euler predicate contains no auxiliary moment-family field. Replacement
-proofs include cofinal Fourier boxes, integrated weighted convergence and a
-sufficient finite dimension factor in the intermediate defect estimate.
-The immutable manuscript bytes and dependency pins are unchanged.
-
-## Independent verification and review
-
-The official Comparator passed at
-[`0eb54e0216270a03e1b87a3f2562936b2fe587de`](https://github.com/demmeljosef9/admissible-euler-lean/tree/0eb54e0216270a03e1b87a3f2562936b2fe587de),
-[Linux run 49161681914](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49161681914),
-job `151231813563`, on 13 December 2026. All nine theorem types and thirteen
-canonical definition bodies were accepted in separate environments. The
-exported proof was accepted by con-ron, Nanoda and Lean's default kernel;
-con-ron reports 72,000 accepted declarations. The downloaded artifact hash
-and exact source commit were independently checked. Unchanged evidence is in
-`docs/verification/2026-12-13-comparator`. The nine deliberate Challenge
-statement holes remain separate from all proof-completion claims.
-
-All Lean/Lake execution uses GitHub Actions. Ordinary proof compilation runs
-on Mac ARM64; the Comparator uses Linux for its required sandbox. PR #1 remains
-draft for review. AI source review is distinct from human author review.
-Licensing, final release metadata and registration remain later steps.
-No merge, public release or Palomar registration has occurred.
-
-## Verified nonuniqueness equivalence and active T2 work
-
-Both directions of U1 passed the complete build and all 1231 axiom checks
-at `f27a1d58836307eb3a8d8c8f6628e4056b059528`,
+The full library/Solution build, separate Challenge and all **1231 explicit
+transitive axiom checks** passed at
+[`f27a1d58836307eb3a8d8c8f6628e4056b059528`](https://github.com/demmeljosef9/admissible-euler-lean/tree/f27a1d58836307eb3a8d8c8f6628e4056b059528),
 [Mac run 49169305950](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49169305950),
 job `151256126017`, at 21:59:56 UTC / 22:59:56 Berlin on 13 December 2026.
-The artifact hash, exact source commit and every report were independently
-verified. Evidence: `docs/verification/2026-12-13-nonuniqueness`.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The artifact ZIP hash, exact source commit and every report were independently
+verified against the unchanged 1231-name list; parsed JSON equals the saved
+artifact JSON. Original evidence is in `docs/verification/2026-12-13-nonuniqueness`.
 
-`AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution` proves
-that, for every d>1 and arbitrary solenoidal L2 datum, admissible nonuniqueness
-is equivalent to a positive-deficit subsolution with exactly the same datum
-and initial-energy ceiling. Distinctness is at a nonnegative time. The
-converse constructs two actual iterations while retaining a separating smooth
-test pairing. No analytic or iteration premise remains. The source comparison
-was independently AI-reviewed. The earlier independent Comparator evidence
-applies to the primary-existence snapshot, not to the new U1 theorem.
+## Independent primary-existence verification
 
-The active T2 candidates provide genuine C1 torus calculus, pressure/transport
-cancellations, a finite closed-cylinder classical Euler predicate, fixed-test
-endpoint identities, continuous weak/strong pairings, and scalar Gronwall.
-C1 cutoff preparation handles arbitrary exterior time extensions. These
-candidates await their own Actions gate. The full C1 test-density, moving-test,
-strong-energy and weak–strong uniqueness proof remain unfinished. T2/U2/U4
-are not counted complete, and no global C1 extension or C-infinity premise
-has been added to the source strong solution.
+The primary-existence snapshot passed the official Comparator at
+[`0eb54e0216270a03e1b87a3f2562936b2fe587de`](https://github.com/demmeljosef9/admissible-euler-lean/tree/0eb54e0216270a03e1b87a3f2562936b2fe587de),
+[Linux run 49161681914](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49161681914).
+All nine theorem types and thirteen canonical definitions were accepted in
+separate environments, and con-ron, Nanoda and Lean's default kernel accepted
+the exported proof. Con-ron reports 72,000 accepted declarations. Evidence:
+`docs/verification/2026-12-13-comparator`.
+
+That independent-kernel result applies to its exact primary-existence snapshot.
+The new U1 theorem has the separate full Mac build and 1231-target axiom
+verification above; an independent Comparator check of U1 is not claimed.
+Nine deliberate Challenge statement holes remain separate from all Solution
+proof-completion claims. Source comparison was independently AI-reviewed;
+human author review is not claimed.
+
+## Source coverage and conventions
+
+Theorem 2 is **excluded at the user's explicit request** on 13 December 2026.
+Its unfinished candidate development was removed from the active proof tree
+and preserved in commit history at
+[`d8113d0e`](https://github.com/demmeljosef9/admissible-euler-lean/tree/d8113d0e0bbffbff1f91766c673eb6649fe048d4).
+No T2 candidate is counted as a proved result or a blocker to the requested scope.
+
+The informal whole-space extension U2 and global-smooth-solution inactivity
+interpretation U4 are not formalized. U3 is almost-everywhere energy equality,
+not all-time equality or a two-time energy inequality. The periodic-lift and
+real-time-extension conventions R6/R7 and a.e.-measurable auxiliary moment
+convention R9 remain explicit in the correspondence ledger. Their alternative
+formalism equivalences are not claimed. Source bytes and dependency pins are
+unchanged.
+
+## Review
+
+All Lean/Lake execution runs through GitHub Actions. Ordinary builds use the
+Mac ARM64 runner; Comparator uses Linux. [PR #1](https://github.com/demmeljosef9/admissible-euler-lean/pull/1)
+remains draft. Licensing, final release review and Palomar registration remain
+later steps. No merge, release or registration has occurred.

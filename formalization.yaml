@@ -5,7 +5,8 @@ project:
     Lean proof of the primary global existence theorem for admissible weak
     incompressible Euler solutions on the torus, including its complete
     Lemmas 1-5 proof chain and the constructed solution's a.e. energy equality.
-    The separate uniqueness and whole-space claims remain outside completed scope.
+    The nonuniqueness criterion U1 is also complete. Theorem 2 is excluded
+    at the user's request; informal whole-space/inactivity claims are unformalized.
   authors:
     - "Josef Demmel"
   license: "LicenseRef-Pending-Release-Decision"
@@ -41,7 +42,9 @@ status:
     8f97a3475942628cf155e0e11365f579c8851bdd, run 49167830688, with independently
     verified artifact and all axiom reports. Both U1 directions passed the
     1231-target gate at f27a1d58836307eb3a8d8c8f6628e4056b059528, run 49169305950.
-    Full T2/U2/U4 remain open; new C1 groundwork is awaiting compilation.
+    Theorem 2 is excluded at the user's explicit request on 13 December 2026.
+    Its unfinished C1 drafts are preserved in history at d8113d0e and removed
+    from the active proof tree. U2/U4 remain outside proved claims.
     The standalone Challenge has thirteen explicit
     canonical definitions and nine compared theorem targets. All nine deliberate
     Challenge holes are separate and excluded. Official Comparator passed at
@@ -134,10 +137,15 @@ fidelity:
 review:
   status: "Independent AI source correspondence review; Theorem 1, Lemmas 1-5, U3 and U1 complete; 1231 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 1231 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. The final primary source inventory review is recorded; T2/U2/U4 remain open. U1 passed run 49169305950. Official Comparator and three kernel checks passed at 0eb54e02, run 49161681914. Human author review remains pending."
+  notes: "All 1231 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. The final primary source inventory review is recorded; T2 is excluded by the user; U2/U4 are not formalized. U1 passed run 49169305950. Official Comparator and three kernel checks passed at 0eb54e02, run 49161681914. Human author review remains pending."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
+    - source: "Introduction weak–strong uniqueness discussion, U1: nonuniqueness criterion"
+      lean: "AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution"
+      module: "AdmissibleEuler.Nonuniqueness"
+      status: "complete and AI source-reviewed at f27a1d58836307eb3a8d8c8f6628e4056b059528, run 49169305950"
+      note: "Both directions, every d>1 and arbitrary solenoidal L2 datum, exact initial-energy ceiling and distinctness at a nonnegative time. Actual subsolutions and both solution iterations are constructed; no analytic existence premise remains. E134–E145 record the proof and source relationship."
     - source: "Theorem 1, main-thm: complete global admissible existence"
       lean: "AdmissibleEuler.exists_admissible_weak_euler_solution"
       module: "AdmissibleEuler.AdmissibleExistence"

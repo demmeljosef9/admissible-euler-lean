@@ -181,14 +181,3 @@ public import AdmissibleEuler.WeakPerturbationStep
 public import AdmissibleEuler.PairingIteration
 public import AdmissibleEuler.SubsolutionSeparation
 public import AdmissibleEuler.Nonuniqueness
-public import AdmissibleEuler.TorusC1Calculus
-public import AdmissibleEuler.TorusC1Advection
-public import AdmissibleEuler.C1SpaceTimeCalculus
-public import AdmissibleEuler.ClassicalEuler
-public import AdmissibleEuler.RelativeEnergyGronwall
-public import AdmissibleEuler.FixedTestEndpoint
-public import AdmissibleEuler.C1TestDensity
-public import AdmissibleEuler.WeakStrongPairing
-public import AdmissibleEuler.ClassicalDerivative
-public import AdmissibleEuler.ClassicalPath
-public import AdmissibleEuler.ClassicalRelativeEnergy

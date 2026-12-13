@@ -1,3 +1,22 @@
+# Latest verified proof scope: T1, L1–L5, U3 and U1
+
+The full library/Solution build, separate Challenge and all **1231 explicit
+transitive axiom checks** passed at
+[`f27a1d58836307eb3a8d8c8f6628e4056b059528`](https://github.com/demmeljosef9/admissible-euler-lean/tree/f27a1d58836307eb3a8d8c8f6628e4056b059528),
+[Mac run 49169305950](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49169305950),
+job `151256126017`, at 21:59:56 UTC / 22:59:56 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The artifact ZIP hash, exact source commit and every report were independently
+verified against the unchanged 1231-name list; parsed JSON equals the saved
+artifact JSON. Original evidence is in `docs/verification/2026-12-13-nonuniqueness`.
+
+Theorem 2 was subsequently excluded by the user. The active proof tree is
+restored to this exact verified Lean snapshot; its unverified T2 continuation
+is retained only in history at d8113d0e. Earlier chronological checkpoints
+below retain their historical scope labels and counts.
+
+---
+
 ## Independent Comparator verification: 13 December 2026
 
 The official Comparator passed at code/documentation checkpoint
