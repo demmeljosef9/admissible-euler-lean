@@ -4,7 +4,7 @@ project:
   description: >-
     In-progress formalization of global existence of admissible weak solutions
     to incompressible Euler on the torus. The full existence theorem remains the target. Current checked coverage includes
-    Lemma 2 with its actual subsolution and all-time energy conclusion, supporting
+    Lemmas 1 and 2 with actual subsolution existence and all-time energy conclusions, supporting
     matrix and differential arguments in Lemma 4, genuine measure and integral
     bridges, and conditional weighted convergence arguments. The main existence theorem remains open.
   authors:
@@ -27,40 +27,23 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 757-target snapshot at 0eb5fd2fd00c5c6578a19e67f47e140dc3ff0225 passed Mac
-    run 49129507014, including the full library/Solution, separate Challenge
-    and every explicit transitive axiom report. Only propext, Classical.choice
-    and Quot.sound occur. Exact evidence is saved in
-    docs/verification/2026-12-13-galerkin-tests and was independently parsed
-    against the unchanged 757-name list before further expansion. The earlier
-    744-target evidence is retained in docs/verification/2026-12-13-galerkin-waves.
-    Lemma 2 is complete and source-reviewed for the same actual subsolution
-    at every nonnegative time, including zero and singular moments. No further
-    numbered source result is declared complete. Checked supporting work
-    includes actual spaces and integrability, global Galerkin evolution,
-    common velocity/moment extraction, exact summed trace passage, finite
-    conditional kernels and a symmetric measurable signed matrix family.
-    The 13 newly checked targets add localized Fatou for the actual velocity
-    kernel, rational whole-measure positivity, exact positive/negative finite
-    polarization combinations and vanishing full smooth-test Galerkin residual.
-    They retain the projected initial datum and original source-test class.
-    Actual localized waves have checked linear equations, zero integrated
-    stress trace, velocity/stress remainders and one-cutoff weighted energy gain.
-    The final admissible representative implication is checked for a supplied
-    converging subsolution sequence. Lemma 1 still requires actual defect
-    positivity and the nonlinear limiting equation. Seven further modules
-    with 18 candidate targets plus 14 recovered draft targets now request a
-    789-report gate. The additions assemble the nonlinear moment limit, full
-    limiting equation, every field of Lemma 1 and actual-wave remainder
-    absorption after an explicit leading margin. They remain DRAFT until
-    that complete build and audit pass.
-    Lemmas 3, 4 and 5 still require restart/smoothing, finite wave assembly
-    and iteration witnesses. Theorem 1 and remaining manuscript coverage are
-    open. No zero-mean assumption is added. Source differences are recorded in
-    E42–E77/G20–G26. The TeX/PDF bytes and pins are unchanged, all Lean/Lake
-    execution uses the Mac Actions runner, and no merge, public release or
-    Palomar registration has occurred. The development has no sorry;
-    Challenge has eight deliberately separate statement holes.
+    The 789-target snapshot at 4be9ecb3b3822e7f391ea4286946027804856093 passed
+    Mac run 49134301770: full library/Solution, separate Challenge and every
+    explicit transitive axiom check. Only propext, Classical.choice and
+    Quot.sound occur. Artifact SHA-256 and saved reports were independently
+    verified before expansion; evidence is in
+    docs/verification/2026-12-13-subsolution-existence. Lemmas 1 and 2 are
+    complete and source-reviewed under the recorded conventions. The actual
+    existence witness retains arbitrary initial solenoidal L2 data, nonzero
+    mean, exact initial trace, original tests, singular symmetric moments,
+    genuine Borel moment pairings, positive defect and exact trace ceiling
+    for every permitted generalized energy. Source differences are E42-E77.
+    G26 proves actual-wave positivity after the leading margin. The next 33
+    DRAFT targets request an 822-report gate for translation, restart/splicing,
+    trace slack, the smoothing kernel, local frozen margins and weighted
+    cutoffs. Lemmas 3-5 and Theorem 1 remain open. Source bytes and pins are
+    unchanged. All Lean/Lake execution uses the Mac Actions runner. No merge,
+    public release, registration or human code review is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -121,8 +104,8 @@ fidelity:
     is derived via a continuous-field primitive, including time zero.
     The actual periodized one-cutoff wave has explicit frequency-independent
     remainder constants and a derived weighted energy limit; assembled source
-    positivity and gain constants remain open. These are checked supporting
-    constructions, with no additional numbered source result declared complete. The directional
+    positivity and gain constants remain open. These constructions now feed the complete Lemma 1 witness. Its actual
+    Borel moment pairings avoid a representative conversion for these witnesses. The directional
     velocity kernel is measured through actual indicator-direction L2 maps
     and weak lower semicontinuity, avoiding a joint representative. Product
     measure order is transferred to kernels using a capped RN density and
@@ -133,21 +116,26 @@ fidelity:
     The checked auxiliary moment signatures explicitly retain the intended
     measurability, representative, energy and common-limit hypotheses used
     in their proofs; these inputs are supplied by the actual construction.
-    The next DRAFT lower-bound proof integrates spatial weak lower
+    The checked lower-bound proof integrates spatial weak lower
     semicontinuity using Fatou on the same velocity kernel; only approximants
     use joint fields. Positive/negative coefficients recover arbitrary
     directional squares from the same finite family. Rational whole-measure
     inequalities are intersected before introducing arbitrary spatial sets.
-    The DRAFT full-test residual is approximated before taking the moment
+    The checked full-test residual is approximated before taking the moment
     limit, with one time cutoff and exact projected initial data.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemma 2 complete; 757 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemmas 1 and 2 complete; 789 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 757 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 789 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
+    - source: "Lemma 1, existence-sub: actual subsolution existence"
+      lean: "AdmissibleEuler.exists_subsolution_measurable_moment"
+      module: "AdmissibleEuler.GalerkinSubsolution"
+      status: "complete and source-reviewed at 4be9ecb3b3822e7f391ea4286946027804856093, run 49134301770"
+      note: "Same witnesses for all source fields; arbitrary data/energy, exact initial trace, original tests, singular moments and stronger Borel pairings. Generalizes to every natural dimension under shared smooth-lift/extension conventions."
     - source: "Lemma 4, Step A, equation reynoldscorr"
       lean: "AdmissibleEuler.stress_cancellation"
       module: "Solution"

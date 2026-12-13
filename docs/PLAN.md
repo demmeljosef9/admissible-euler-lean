@@ -11,8 +11,7 @@ Retain the zero Fourier mode. Singular matrix-valued moments are allowed.
 The immutable source, full inventory and exact mathematical differences are
 recorded in [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md).
 [STATUS.md](../STATUS.md) is authoritative for tested commits and runs.
-Lemma 2 is complete at the recorded 287-target checkpoint. The other numbered
-results remain OPEN. The full theorem cannot be
+Lemma 2 is complete at the recorded 287-target checkpoint. Lemmas 3–5 and the main theorem remain OPEN. The full theorem cannot be
 replaced by a statement conditional on its missing analytical constructions.
 
 All Lean/Lake execution uses the authorized GitHub Actions runner. Keep the
@@ -23,57 +22,46 @@ included in proof-completion claims.
 
 ## Current dependencies
 
-The fully audited checkpoint contains 757 declarations at
-`0eb5fd2fd00c5c6578a19e67f47e140dc3ff0225`, run 49129507014. It includes
-Lemma 2, the actual spaces and analytical bridges, Galerkin evolution and one
-common velocity/moment subsequence, exact trace passage, conditional kernels
-and the signed matrix family, finite-mode test equations, and actual localized
-torus-wave estimates. The final admissible representative implication is
-checked for a supplied converging subsolution sequence. Lemma 1 still needs
-the limiting full-test equation and positive defect; the smoothing and full
-perturbation constructions remain open.
+**Lemmas 1 and 2 are complete and source-reviewed.**
+`exists_subsolution_measurable_moment` constructs one velocity and matrix
+moment for arbitrary solenoidal L² data and every generalized energy at
+least its initial energy. The same witnesses satisfy weak continuity, exact
+initial trace, symmetry, genuinely Borel measurable moment pairings, the
+full original test equation, a.e. positive defect and exact half-trace ceiling.
+Singular moments and nonzero mean are retained. The two simpler existence
+wrappers are checked. The natural-dimension generalization and expanded
+weighted Galerkin/disintegration proof are recorded in E42–E77, under the
+shared smooth-lift/extension convention. Lemma 2 gives the energy bound at
+every nonnegative time, including zero.
 
-| Milestone | Mathematical obligation | Remaining completion criterion |
-|---|---|---|
-| M1 — Specification | Actual torus, Euclidean energy, H, tests, weak Euler and subsolution meanings. | Complete source bridges and check the actual definitions, without hidden regularity or mean restrictions. |
-| M2 — Basic analysis | Source all-time energy estimate, measure positivity/variation and weighted deficit. | Lemma 2 and its actual D2 energy specialization are checked; remaining definition conventions are tracked under M1. |
-| M3 — Rough existence | Lemma 1 Galerkin solutions and the common velocity/moment limit. | Construct the witnesses and prove every field of IsSubsolution. |
-| M4 — Smoothing | Lemma 3 and its seven simultaneous conclusions. | Restart/splice, variable-scale convolution, positivity and quantitative weighted convergence for one common construction. |
-| M5 — Oscillations | Lemma 4 localized perturbation. | Support, torus gluing, positivity, moment trace, averaging and exact gain/cross-term constants. |
-| M6 — Iteration and limit | Lemma 5 and Theorem 1. | Construct the sequence with rate `1−1/(128d)` and increment `3√D`, then discharge all final-limit inputs. |
-| M7 — Remaining coverage and release | Theorem 2 and remaining inventoried claims; Palomar preparation. | Reconcile advertised scope, complete the applicable checks and record the exact reviewed release snapshot. |
+**The main existence theorem remains open.** Lemmas 3–5 still require
+variable-scale smoothing, finite wave assembly and actual iteration witnesses.
+The checked final-limit implication takes the converging subsolution sequence
+as an input; construction of that sequence is not yet complete.
+
+The actual localized torus waves have checked linear equations, zero integrated
+stress trace, remainder estimates, one-cutoff energy gain and eventual actual
+positivity after the source leading quarter-margin. This supporting result
+has constants fixed before frequency; finite assembly remains open.
 
 ## Next mathematical cycle
 
-The four follow-on modules are checked in the complete 757-target gate:
-GalerkinMomentLowerBound (2 reports), RationalMeasurePositivity (2),
-PolarizationCombination (7) and GalerkinFullTestEquation (2). The exact
-757-name reports were saved and independently parsed before further expansion.
+The next gate requests **822 reports**, adding 33 DRAFT targets:
+TimeTranslationTests (11), SubsolutionRestart (5), FrozenStressMargin (2),
+CutoffMass (2), SmoothingKernel (9) and SubsolutionSlack (4).
+They construct source test translations, finite-time trace cancellation,
+actual restart/splicing, positive trace slack with weighted approximation,
+a normalized smoothing kernel, local frozen margins and half-mass cutoffs.
+These 33 remain outside the verified count until the complete gate passes.
+Correspondence E78–E81/G27–G28 records their exact statements and differences.
 
-The next seven modules connect these checked ingredients: actual velocity
-quadratic-measure identification, bounded weighted time tests, product-measure
-order, linear equation limits, weighted kernel integration, finite kernel
-combination reconstruction and the actual positive defect. Their 18 targets
-are now joined by 14 recovered draft targets for the nonlinear moment limit,
-full limiting equation, actual Lemma 1 assembly and actual-wave positivity
-after a supplied leading margin. The requested 789-target batch remains
-outside the verified count until the complete build and audit pass. Compile
-these candidates before declaring any additional source field or numbered
-result complete.
-
-For the weak equation, approximate tests before taking the moment limit; this
-avoids a second approximation-continuity proof for singular limiting moments.
-Use bounded continuous exp-weighted derivative extensions obtained by clamping
-time to one compact interval. No negative-time growth assumption or new
-subsequence is added. Integrability is established before each integral identity.
-
-After Lemma 1, continue restart/splicing and smoothing, and the actual-wave
-strict-positivity and finite-assembly arguments. The compact-sphere coercivity
-and structured Reynolds remainder route is prepared for the latter.
-
-Every new module needs a source comparison, targeted compilation, full build
-and expanded explicit audit. Keep verified and draft counts separate. The PR
-remains draft while the full existence theorem is open.
+Next construct the variable-scale convolution itself and its signed-moment
+correction, after the actual restart/blend preparation. In parallel select
+finitely many cuboids, sum localized waves with disjoint supports, and retain
+the exact 1/(32d) energy gain and 1/8 cross-term estimate. The final Lemma 5
+witnesses must preserve every subsolution field, initial datum and constants
+before applying the checked sequence limit. Keep verified and draft counts
+distinct; all Lean/Lake execution remains on GitHub Actions.
 
 ## Smooth solenoidal density and the final representative
 

@@ -1,3 +1,43 @@
+# Complete recovery and Lemma 1 verification: 13 December
+
+The full library/Solution build, separate Challenge build and all **789
+transitive axiom checks** passed at
+[`4be9ecb3b3822e7f391ea4286946027804856093`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4be9ecb3b3822e7f391ea4286946027804856093),
+[Mac ARM64 run 49134301770](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49134301770),
+job `151144401457`, at 16:33:07 UTC / 17:33:07 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 789-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-subsolution-existence`.
+
+Artifact `16685041076` has verified SHA-256
+`d5175bd2652abcfba349aae61bfef121fa5824cc569226d9b4337095410ffeca`.
+The artifact reports exactly match the independent parser and tested commit.
+Saved evidence includes the raw job log, reports and per-file checksums.
+
+Runs 49133077086 and 49133785024 identified local elaboration errors; their
+repairs preserved mathematical statements. The successful gate includes all
+18 prior actual-limit candidates, two nonlinear limits, two equation lemmas,
+three existence statements and seven wave-positivity targets. No heartbeat,
+transparency, source assumption or dependency pin was changed.
+
+Independent source review closes Lemma 1 with the same witnesses and stronger
+Borel moment pairings, under the recorded smooth-lift/extension convention.
+The exact dimension and construction differences are in E42–E77. Lemma 2 is
+already complete. Lemmas 3–5 and Theorem 1 remain open. No human review or
+independent Comparator success is claimed.
+
+The next gate requests **822 reports**, adding 33 DRAFT targets:
+TimeTranslationTests (11), SubsolutionRestart (5), FrozenStressMargin (2),
+CutoffMass (2), SmoothingKernel (9) and SubsolutionSlack (4).
+They construct source test translations, finite-time trace cancellation,
+actual restart/splicing, positive trace slack with weighted approximation,
+a normalized smoothing kernel, local frozen margins and half-mass cutoffs.
+These 33 remain outside the verified count until the complete gate passes.
+Correspondence E78–E81/G27–G28 records their exact statements and differences.
+
+---
+
 # First 775-target pass and unchanged-statement repairs: 13 December
 
 [Run 49130729341](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49130729341)

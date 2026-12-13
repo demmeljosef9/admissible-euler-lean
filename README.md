@@ -6,78 +6,68 @@ admissible weak solutions for the incompressible Euler equations**,
 
 ## Current scope
 
-**Lemma 2 is complete:** every actual subsolution satisfies the kinetic-energy
-bound at every nonnegative time, including zero. Its formal statement and
-proof differences have been reviewed against the supplied TeX.
+**Lemmas 1 and 2 are complete and source-reviewed.**
+`exists_subsolution_measurable_moment` constructs one velocity and matrix
+moment for arbitrary solenoidal L² data and every generalized energy at
+least its initial energy. The same witnesses satisfy weak continuity, exact
+initial trace, symmetry, genuinely Borel measurable moment pairings, the
+full original test equation, a.e. positive defect and exact half-trace ceiling.
+Singular moments and nonzero mean are retained. The two simpler existence
+wrappers are checked. The natural-dimension generalization and expanded
+weighted Galerkin/disintegration proof are recorded in E42–E77, under the
+shared smooth-lift/extension convention. Lemma 2 gives the energy bound at
+every nonnegative time, including zero.
 
-The current checked snapshot has **757 audited declarations**. The full
-library/Solution build, separate Challenge build and all explicit transitive
-axiom reports passed at
-`0eb5fd2fd00c5c6578a19e67f47e140dc3ff0225`,
-[Mac run 49129507014](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49129507014).
-The audit completed on 13 December 2026 at 15:46:33 UTC / 16:46:33 Berlin.
-The saved reports contain only `propext`, `Classical.choice` and `Quot.sound`.
+**The main existence theorem remains open.** Lemmas 3–5 still require
+variable-scale smoothing, finite wave assembly and actual iteration witnesses.
+The checked final-limit implication takes the converging subsolution sequence
+as an input; construction of that sequence is not yet complete.
 
-The checked construction now includes genuine Galerkin evolution, one common
-velocity/moment subsequence, disintegration retaining spatial singularities,
-and a symmetric measurable signed moment family with the exact half-trace
-bound. It also includes finite-mode weak equations, smooth finite-Fourier test
-approximation, an actual velocity-density kernel and a common-null-set order
-bridge. The localized torus waves have checked linear equations, zero integrated
-stress trace, remainder estimates and one-cutoff weighted energy gain.
-
-**The full existence theorem is still open.** Lemma 1 needs the positive defect
-and the full limiting weak equation. Lemma 3 needs its smoothing construction;
-Lemma 4 needs strict positivity, cutoff mass and finite assembly. The actual
-iteration in Lemma 5 is not yet constructed. The checked final-limit implication
-takes a converging source subsolution sequence as an explicit input. No new
-numbered paper lemma is declared complete by the larger audit count.
-
-The original TeX/PDF and all pins are unchanged. The exact mathematical
-statement differences, replacement arguments and remaining inputs are recorded
-in the correspondence report. The localized Fatou inequality, rational-direction
-positivity bridge, finite polarization combinations and full-test Galerkin
-residual convergence are now included in the verified 757-target snapshot.
-The next batch requests 775 reports: 18 DRAFT additions connect the actual
-measure comparison, kernel reconstruction, positive defect and linear limits.
-They remain outside the verified count until their complete build and audit pass.
-
-[Verification record and original evidence](docs/VERIFICATION.md).
-
-- [Current status](STATUS.md)
-- [TeX–Lean correspondence and differences](docs/TEX_LEAN_CORRESPONDENCE.md)
-- [Mathematical dependency plan](docs/PLAN.md)
-- [Proposed faithful Euler definitions](docs/SPECIFICATION_PLAN.md)
-- [Agreed development workflow](docs/WORKFLOW.md)
-- [Exact manuscript baseline](paper/BASELINE.json)
+The actual localized torus waves have checked linear equations, zero integrated
+stress trace, remainder estimates, one-cutoff energy gain and eventual actual
+positivity after the source leading quarter-margin. This supporting result
+has constants fixed before frequency; finite assembly remains open.
 
 ## Verification
 
-Lean compilation runs through GitHub Actions on the author's Mac ARM64 runner.
-The project pins Lean and mathlib. The normal workflow builds the completed
-library and Solution, builds Challenge separately, and audits actual proof
-dependencies. Build and axiom failures are fatal; artifact uploads are best-effort
-because the runner initially could not resolve the artifact endpoint. The job
-logs retain the verification output. The deliberate statement holes in Challenge are not proofs.
+The full library/Solution build, separate Challenge build and all **789
+transitive axiom checks** passed at
+[`4be9ecb3b3822e7f391ea4286946027804856093`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4be9ecb3b3822e7f391ea4286946027804856093),
+[Mac ARM64 run 49134301770](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49134301770),
+job `151144401457`, at 16:33:07 UTC / 17:33:07 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 789-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-subsolution-existence`.
 
-Challenge and Solution deliberately repeat the selected theorem names in
-separate compilation environments; neither imports the other. The main library
-does not import Challenge. All custom mathematical content of the current
-Challenge is written directly in the statement using standard mathlib objects.
+## Continuation
 
-The manual Linux workflow runs the sandboxed Palomar Comparator with independent
-kernels. It is an additional check, not a registry submission. Eventual
-submission uses <https://submit.palomar-registry.org/> and an exact public commit.
+The next gate requests **822 reports**, adding 33 DRAFT targets:
+TimeTranslationTests (11), SubsolutionRestart (5), FrozenStressMargin (2),
+CutoffMass (2), SmoothingKernel (9) and SubsolutionSlack (4).
+They construct source test translations, finite-time trace cancellation,
+actual restart/splicing, positive trace slack with weighted approximation,
+a normalized smoothing kernel, local frozen margins and half-mass cutoffs.
+These 33 remain outside the verified count until the complete gate passes.
+Correspondence E78–E81/G27–G28 records their exact statements and differences.
 
-## Attribution and release
+- [Current status](STATUS.md)
+- [TeX–Lean correspondence](docs/TEX_LEAN_CORRESPONDENCE.md)
+- [Proof plan](docs/PLAN.md)
+- [Verification record](docs/VERIFICATION.md)
+- [Agreed workflow](docs/WORKFLOW.md)
+- [Source baseline](paper/BASELINE.json)
 
-The original paper is retained unchanged under `paper/`; its authorship is
-distinct from formalization contributions. Initial Lean development is
-AI-assisted under Josef Demmel's direction. Review and automation details are
-recorded in `formalization.yaml`. No human review of the new Lean code is
-claimed. The release licence will be finalized before public release.
+All Lean/Lake execution uses the Mac Actions runner. Source TeX/PDF bytes
+and dependency pins are unchanged. Challenge's eight deliberate statement
+holes remain separately compiled and excluded from proof-completion claims.
+Counts include supporting declarations and instances, not manuscript results.
+All work remains in draft PR #1. Comparator, remaining manuscript coverage,
+author review, licensing and final Palomar checks remain later steps.
+No merge, public release or registration has occurred.
 
-The dependency pins and Comparator script are adapted from
+The reference paper's authorship is distinct from AI-assisted formalization
+under Josef Demmel's direction. No human review of generated Lean is claimed.
+The pinned template material is adapted from
 [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406),
-whose reusable material is licensed under Apache-2.0; see
-[third-party notices](THIRD_PARTY_NOTICES.md).
+under Apache-2.0; see [third-party notices](THIRD_PARTY_NOTICES.md).

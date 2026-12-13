@@ -1,0 +1,32 @@
+{
+  "commit": "4be9ecb3b3822e7f391ea4286946027804856093",
+  "tree": "9e229f9602f724e512a151065fc16c4dbc98fac9",
+  "run_id": 49134301770,
+  "job_id": 151144401457,
+  "conclusion": "success",
+  "audit_targets": 789,
+  "audit_completed_utc": "2026-12-13T16:33:07Z",
+  "audit_completed_berlin": "2026-12-13T17:33:07+01:00",
+  "artifact_id": 16685041076,
+  "artifact_sha256": "d5175bd2652abcfba349aae61bfef121fa5824cc569226d9b4337095410ffeca",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemma1 complete and source-reviewed under the recorded smooth-lift/extension conventions, including genuine Borel moment pairings, arbitrary solenoidal L2 data, generalized energy, initial trace, signed singular moments, actual positive defect and original test equation. Lemma2 remains complete. G26 actual-wave positivity is conditional on the source leading margin. Lemmas3/4/5 and Theorem1 remain open.",
+  "files": {
+    "axioms.json": {
+      "bytes": 105434,
+      "sha256": "8d04324f081e9058872c1c8821b0fa7bbe4afa309300ccfc7038b67a50643a75"
+    },
+    "job.log": {
+      "bytes": 473085,
+      "sha256": "e1f18d30b1c3bb8e6eb42241c0f482c1f60a7f9b16c4eacd9354159962575627"
+    },
+    "axioms.txt": {
+      "bytes": 92396,
+      "sha256": "f3cc94c45dc0291f16087c9ea4c51c547f12fb4155c8e03b948c2492ddcfc4e2"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "570dcc130b563838bebd46384944d641826946351c95830f8d57497fccdbd3e5"
+    }
+  }
+}

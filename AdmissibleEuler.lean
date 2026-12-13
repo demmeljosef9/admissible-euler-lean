@@ -99,3 +99,9 @@ public import AdmissibleEuler.GalerkinNonlinearLimit
 public import AdmissibleEuler.GalerkinLimitEquation
 public import AdmissibleEuler.GalerkinSubsolution
 public import AdmissibleEuler.PeriodizedWavePositivity
+public import AdmissibleEuler.TimeTranslationTests
+public import AdmissibleEuler.SubsolutionRestart
+public import AdmissibleEuler.FrozenStressMargin
+public import AdmissibleEuler.CutoffMass
+public import AdmissibleEuler.SmoothingKernel
+public import AdmissibleEuler.SubsolutionSlack
