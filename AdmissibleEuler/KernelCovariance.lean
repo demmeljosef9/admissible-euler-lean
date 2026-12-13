@@ -123,7 +123,6 @@ theorem integrated_covariance_nonneg (k g u : X → ℝ) {N : ℝ} (hN : 0 ≤ N
     integral_sub hcenter (hcross.const_mul (2 * h)), integral_const_mul,
     integral_const_mul, hmass, hcrossEq,
     centered_sq_integral k u hk hku hku2 hmass] at hpos
-  dsimp only [m] at hpos
   linarith
 
 end AdmissibleEuler.KernelCovariance

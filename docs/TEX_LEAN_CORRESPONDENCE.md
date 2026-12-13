@@ -1005,3 +1005,18 @@ restricted-measure sum integrability and typed subtype inequalities. The moving
 equation removed two trailing tactics and uses actual a.e. integrability
 congruence. No public statement, source constant, witness or proof option is
 changed. The complete checked count remains 1067 until the full1171 gate passes.
+
+### 1171-target second elaboration pass
+
+Run `49153018211`, job `151204017157`, at
+`07c7fb4b792aab72ebf4a1e23708ef8e9367985c` compiled the full weighted vector
+kernel and its bound, trace normalization, the actual moment trace formulas,
+and the moving-subsolution equation. The remaining three failed modules need
+only elaboration/API repairs: the scalar covariance proof removes a redundant
+`dsimp`; spatial correction continuity uses explicit intermediate parameter
+maps and its zero-mass proof uses a typed integral-commutation equality;
+joint moving integrability uses the pinned product quasi-measure-preservation
+namespace, explicit indicator membership, a typed measurable composition and
+typed derivative cutoff identities. No public statement, analytical hypothesis,
+source constant, witness or proof option is changed. The complete checked count
+remains 1067 until the full1171 gate passes.

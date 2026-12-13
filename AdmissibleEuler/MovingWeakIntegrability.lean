@@ -90,7 +90,7 @@ theorem quasiMeasurePreserving_sourceTime (a : ℝ) {h : ℝ} (hh : 0 ≤ h) :
       (fun q : ℝ × (ℝ × SpatialVector d) => affineTimeChange a (1 + h * q.2.1) q.1)
       ((volume.restrict (Ici a)).prod (smoothingKernelVolume d))
       (volume.restrict (Ici a)) := by
-  apply Measure.QuasiMeasurePreserving.prod_of_left (sourceTime_continuous a h).measurable
+  apply MeasureTheory.QuasiMeasurePreserving.prod_of_left (sourceTime_continuous a h).measurable
   filter_upwards [kernel_support_ae (d := d)] with p hp
   have hτ : 0 < p.1 := (smoothingKernel_tsupport_inside d hp).1.1
   have hc : 0 < 1 + h * p.1 :=
@@ -111,7 +111,10 @@ private theorem integrable_of_time_cutoff {f : SampleDomain d → ℝ} (a T C : 
   apply (hm.comp_fst (smoothingKernelVolume d)).mono' hf
   filter_upwards [hbound, joint_support_ae (d := d) a] with q hq hsupport
   by_cases ht : q.1 ≤ T
-  · simpa only [m, indicator_of_mem ⟨hsupport.1, ht⟩] using hq ht
+  · have hmem : q.1 ∈ Icc a T := ⟨hsupport.1, ht⟩
+    change ‖f q‖ ≤ (Icc a T).indicator (fun _ => C) q.1
+    rw [indicator_of_mem hmem]
+    exact hq ht
   · have hout : q.1 ∉ Icc a T := fun hmem => ht hmem.2
     rw [hzero q (le_of_lt (lt_of_not_ge ht)), norm_zero]
     simp only [m, indicator_of_notMem hout, le_refl]
@@ -132,8 +135,11 @@ private theorem sampledVelocity_aestronglyMeasurable
         (Ici_subset_Ici.mpr ha))
   have hu : AEStronglyMeasurable (fun q : SampleDomain d => (v (sourceTime a h q) : VelocityL2 d))
       ((volume.restrict (Ici a)).prod (smoothingKernelVolume d)) := by
-    simpa only [Function.comp_def] using
-      hv.comp_quasiMeasurePreserving (quasiMeasurePreserving_sourceTime (d := d) a hh)
+    change AEStronglyMeasurable
+      ((fun s : ℝ => (v s : VelocityL2 d)) ∘
+        (fun q : ℝ × (ℝ × SpatialVector d) => affineTimeChange a (1 + h * q.2.1) q.1))
+      ((volume.restrict (Ici a)).prod (smoothingKernelVolume d))
+    exact hv.comp_quasiMeasurePreserving (quasiMeasurePreserving_sourceTime (d := d) a hh)
   have hcomp := (torusVelocityTranslation_joint_continuous (d := d)).comp_aestronglyMeasurable
     ((spatialShift_continuous a h).aestronglyMeasurable.prodMk hu)
   exact hcomp
@@ -339,7 +345,9 @@ private theorem principalTerm_integrable
     change (1 + h * q.2.1) * inner ℝ (EuclideanSpace.single i (1 : ℝ))
       (spatialDerivative (φ q.1) (x - spatialShift a h q)
         (EuclideanSpace.single j (1 : ℝ))) = 0
-    rw [hT q.1 ht _, ContinuousLinearMap.zero_apply, inner_zero_right, mul_zero]
+    have hzero : spatialDerivative (φ q.1) (x - spatialShift a h q) = 0 :=
+      hT q.1 ht (x - spatialShift a h q)
+    rw [hzero, ContinuousLinearMap.zero_apply, inner_zero_right, mul_zero]
   have hi (i j : Fin d) : Integrable
       (fun q : SampleDomain d => signedMeasurePairing (V (sourceTime a h q) i j)
         (principalTest a h φ hφ i j q))
@@ -367,7 +375,8 @@ private theorem driftTerm_integrable
     apply ContinuousMap.ext
     intro x
     change spatialDerivative (φ q.1) x (h • q.2.2) = 0
-    rw [hT q.1 ht x, ContinuousLinearMap.zero_apply]
+    have hzero : spatialDerivative (φ q.1) x = 0 := hT q.1 ht x
+    rw [hzero, ContinuousLinearMap.zero_apply]
   have hi := inner_sample_test_integrable hsub ha hh (driftTest h φ hφ)
     (driftTest_continuous h φ hφ) T hz
   apply hi.congr

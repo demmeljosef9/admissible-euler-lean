@@ -141,8 +141,10 @@ theorem spatialVelocityCorrection_continuous_of_weak_bounded
   intro j
   change Continuous (fun p => inner ℝ (u p)
     (spatialVelocityCorrectionTestL2 (r p) (x p) i j))
-  have ht : Continuous (fun p => spatialVelocityCorrectionTestL2 (r p) (x p) i j) :=
-    (spatialVelocityCorrectionTestL2_continuous i j).comp (hr.prodMk hx)
+  have hargs : Continuous (fun p : X => (r p, x p)) := hr.prodMk hx
+  have hcomp := (spatialVelocityCorrectionTestL2_continuous (d := d) i j).comp hargs
+  have ht : Continuous (fun p => spatialVelocityCorrectionTestL2 (r p) (x p) i j) := by
+    simpa only [Function.comp_def] using hcomp
   exact inner_continuous_of_weak_bounded (H := VelocityL2 d) (u := u)
     (b := fun p => spatialVelocityCorrectionTestL2 (r p) (x p) i j) hu ht hC
 
@@ -152,7 +154,8 @@ theorem spatialVelocityCorrection_continuous (u : VelocityL2 d) (r : Ioi (0 : �
     Continuous (spatialVelocityCorrection u r) := by
   have hp : Continuous (fun x : Torus d => (u, (r, x))) :=
     continuous_const.prodMk (continuous_const.prodMk continuous_id)
-  exact (spatialVelocityCorrection_joint_continuous (d := d)).comp hp
+  have hcomp := (spatialVelocityCorrection_joint_continuous (d := d)).comp hp
+  simpa only [Function.comp_def] using hcomp
 
 /-- The same correction bundled as an actual continuous matrix field. -/
 def spatialVelocityCorrectionMap (r : Ioi (0 : ℝ)) (u : VelocityL2 d) :
@@ -205,8 +208,11 @@ theorem spatialVelocityCorrection_symmetric (u : VelocityL2 d)
 
 private theorem correctionTest_integrable (r : Ioi (0 : ℝ)) (i j : Fin d) :
     Integrable (fun x : Torus d => spatialVelocityCorrectionTest r x i j) (torusVolume d) := by
-  have hc : Continuous (fun x : Torus d => spatialVelocityCorrectionTest r x i j) :=
-    (correctionTest_continuous i j).comp (continuous_const.prodMk continuous_id)
+  have hargs : Continuous (fun x : Torus d => (r, x)) :=
+    continuous_const.prodMk continuous_id
+  have hcomp := (correctionTest_continuous (d := d) i j).comp hargs
+  have hc : Continuous (fun x : Torus d => spatialVelocityCorrectionTest r x i j) := by
+    simpa only [Function.comp_def] using hcomp
   exact integrableOn_univ.mp (hc.continuousOn.integrableOn_compact isCompact_univ)
 
 private theorem weightedKernel_coordinate_integral_center (r : Ioi (0 : ℝ))
@@ -261,7 +267,12 @@ theorem spatialVelocityCorrection_coordinate_integral_eq_zero (u : VelocityL2 d)
       correctionTest_integral_eq_zero, map_zero]
   change (∫ x : Torus d, (innerSL ℝ u) (spatialVelocityCorrectionTestL2 r x i j)
     ∂torusVolume d) = 0
-  rw [(innerSL ℝ u).integral_comp_comm hL, hLpZero, map_zero]
+  have htest : Integrable (fun x : Torus d => spatialVelocityCorrectionTestL2 r x i j)
+      (torusVolume d) := hL
+  calc
+    _ = (innerSL ℝ u) (∫ x : Torus d, spatialVelocityCorrectionTestL2 r x i j
+        ∂torusVolume d) := (innerSL ℝ u).integral_comp_comm htest
+    _ = 0 := by rw [hLpZero, map_zero]
 
 /-- The literal matrix trace is genuinely integrable by its finite diagonal sum. -/
 theorem spatialVelocityCorrection_trace_integrable (u : VelocityL2 d)
