@@ -101,10 +101,13 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.GalerkinMomentLowerBound \
-              AdmissibleEuler.RationalMeasurePositivity \
-              AdmissibleEuler.PolarizationCombination \
-              AdmissibleEuler.GalerkinFullTestEquation
+              AdmissibleEuler.VelocityQuadraticMeasure \
+              AdmissibleEuler.WeightedTimeTest \
+              AdmissibleEuler.GalerkinMomentOrder \
+              AdmissibleEuler.GalerkinLinearLimit \
+              AdmissibleEuler.WeightedKernelTest \
+              AdmissibleEuler.PolarizationKernelCombination \
+              AdmissibleEuler.GalerkinDefectPositivity
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

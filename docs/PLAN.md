@@ -54,7 +54,7 @@ The next seven modules connect these checked ingredients: actual velocity
 quadratic-measure identification, bounded weighted time tests, product-measure
 order, linear equation limits, weighted kernel integration, finite kernel
 combination reconstruction and the actual positive defect. Their 18 targets
-are prepared but uncompiled. The final nonlinear signed-moment passage is
+are included in the requested 775-target batch but remain uncompiled. The final nonlinear signed-moment passage is
 being developed separately. Compile these candidates before declaring any
 additional source field or numbered result complete.
 

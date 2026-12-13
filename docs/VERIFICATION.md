@@ -1,3 +1,29 @@
+# Eighteen actual-limit candidates: 13 December
+
+The complete 757-target evidence was saved, independently parsed and committed
+before expanding the audit list. The next batch requests **775 reports**:
+VelocityQuadraticMeasure (3), WeightedTimeTest (3), GalerkinMomentOrder (1),
+GalerkinLinearLimit (2), WeightedKernelTest (2), PolarizationKernelCombination
+(4 theorems + 2 finiteness instances) and GalerkinDefectPositivity (1).
+
+These candidates connect the existing constructions without changing them.
+They identify the genuine velocity quadratic measure, form bounded weighted
+tests preserving time zero, pass the linear equation terms, compare actual
+product measures, reconstruct positive kernel combinations and assemble the
+actual signed positive defect on one common time-null set. Singular spatial
+moments and the same common index map, velocity and moment family are retained.
+Root source review and independent review cover the scalar and signed-measure
+identities, compact clamp, Fubini/integrability distinction and countable
+exceptional-set passage. All 18 additions remain uncompiled DRAFT work.
+
+The focused list checks these seven modules before the unchanged full
+library/Solution, separate Challenge and complete axiom gates. Correspondence
+E68–E74 records every statement/proof difference and remaining construction
+input. Lemma 1's nonlinear limiting equation remains open. The TeX/PDF and
+pins are unchanged; no local Lean/Lake process ran.
+
+---
+
 # Complete 757-target verification: 13 December
 
 [Run 49129507014](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49129507014)

@@ -51,10 +51,10 @@ no heartbeat, transparency or replacement norm was introduced.
 
 ## Prepared next work
 
-Seven further modules are prepared for integration: VelocityQuadraticMeasure,
+The next build requests **775 reports**, adding 18 DRAFT targets in: VelocityQuadraticMeasure,
 WeightedTimeTest, GalerkinMomentOrder, GalerkinLinearLimit, WeightedKernelTest,
-PolarizationKernelCombination and GalerkinDefectPositivity. Their 18 candidate
-proof targets remain outside the checked count. They identify the actual
+PolarizationKernelCombination and GalerkinDefectPositivity. These 18 candidate
+proof targets remain outside the verified 757 count until the full gate passes. They identify the actual
 velocity tensor, construct bounded weighted source tests, combine the Fatou
 and polarization limits, pass the linear equation terms, reconstruct finite
 kernel combinations and assemble the actual a.e. positive defect. The final

@@ -1,4 +1,4 @@
-version: "v0.28"
+version: "v0.29"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -49,7 +49,8 @@ status:
     The final admissible representative implication is checked for a supplied
     converging subsolution sequence. Lemma 1 still requires actual defect
     positivity and the nonlinear limiting equation. Seven further modules
-    with 18 candidate targets are prepared for integration but uncompiled.
+    with 18 candidate targets now request a 775-report gate but remain DRAFT
+    until that complete build and audit pass.
     Lemmas 3, 4 and 5 still require restart/smoothing, finite wave assembly
     and iteration witnesses. Theorem 1 and remaining manuscript coverage are
     open. No zero-mean assumption is added. Source differences are recorded in

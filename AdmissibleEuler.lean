@@ -88,3 +88,10 @@ public import AdmissibleEuler.GalerkinMomentLowerBound
 public import AdmissibleEuler.RationalMeasurePositivity
 public import AdmissibleEuler.PolarizationCombination
 public import AdmissibleEuler.GalerkinFullTestEquation
+import AdmissibleEuler.VelocityQuadraticMeasure
+import AdmissibleEuler.WeightedTimeTest
+import AdmissibleEuler.GalerkinMomentOrder
+import AdmissibleEuler.GalerkinLinearLimit
+import AdmissibleEuler.WeightedKernelTest
+import AdmissibleEuler.PolarizationKernelCombination
+import AdmissibleEuler.GalerkinDefectPositivity

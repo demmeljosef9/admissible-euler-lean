@@ -38,8 +38,9 @@ statement differences, replacement arguments and remaining inputs are recorded
 in the correspondence report. The localized Fatou inequality, rational-direction
 positivity bridge, finite polarization combinations and full-test Galerkin
 residual convergence are now included in the verified 757-target snapshot.
-The next construction modules remain candidates until their own complete
-build and axiom audit pass.
+The next batch requests 775 reports: 18 DRAFT additions connect the actual
+measure comparison, kernel reconstruction, positive defect and linear limits.
+They remain outside the verified count until their complete build and audit pass.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 
