@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the fourth completed compiler-repair cycle.
+Updated: 13 December 2026, after the fifth completed compiler-repair cycle.
 
 ## Verified checkpoint
 
@@ -92,21 +92,18 @@ compiled FourierTestApproximation and PeriodizedWaveEnergy. Previous repair
 runs compiled SpatialAdvection, HilbertPathLimit, WeakQuadratic, ChartVolume,
 PeriodizedWave and PeriodizedWaveEstimates.
 
-Only GalerkinEvolution remains blocked at this dependency layer. Its raw
-diagnostic log confirms the inherited normed/module structures exist, but
-`ContinuousAdd` synthesis fails and the operator layer then fails or times out.
-The optional diagnostic step's GitHub conclusion was misleading because of
-continue-on-error; the actual diagnostics are preserved in
-`docs/verification/2026-12-13-galerkin-diagnostic`. They are not a success claim.
+Run `49100828179` at `3361c3cc4d22d3caf08635a61ef438ecb182e3d1`,
+job `151038312840`, then compiled the Galerkin representative and bilinear-map
+constructions. Only two proof errors remain in GalerkinEvolution: concrete
+specialization of the generic smoothness lemma and an inner-product negation
+rewrite. The next repair explicitly supplies their Hilbert space and real
+scalar arguments, with unchanged statements and witnesses.
 
-The next repair explicitly projects continuity of addition from the already
-available topological additive-group instance. It fixes the scalar field and
-all source/target spaces in both finite-dimensional conversion calls. These
-are the same representatives and actual bilinear map, with no replaced norm,
-topology, operation, assumption or witness. The new named continuity proof is
-included in the 729-target audit. A repeated Mac-only diagnostic tests that
-specific correction; its raw compiler result, not its optional step status,
-will determine whether the instance issue is resolved.
+The raw diagnostic confirmed the continuity-of-addition projection now works;
+unused broad operator-instance searches still failed. The temporary diagnostic
+step and source are retired. Actual theorem builds, not optional diagnostic
+labels, determine the next result. The preserved earlier diagnostic identifies
+why the explicit inherited continuity proof was added to the 729-target audit.
 
 No heartbeat or transparency override is introduced. Descendants of actual
 failures remain NOT CHECKED. Full library/Solution, separate Challenge and every

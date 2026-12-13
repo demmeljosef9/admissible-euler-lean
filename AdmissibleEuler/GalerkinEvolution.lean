@@ -278,7 +278,8 @@ private theorem contDiff_neg_bilinear_diagonal
 /-- Smoothness is obtained from the constructed continuous bilinear map. -/
 theorem galerkinVectorField_contDiff (d N : ℕ) :
     ContDiff ℝ ∞ (galerkinVectorField d N) := by
-  exact contDiff_neg_bilinear_diagonal (galerkinAdvection d N)
+  exact (contDiff_neg_bilinear_diagonal (H := GalerkinSpace d N)
+    (galerkinAdvection d N) :)
 
 /-- The actual finite-test Euler identity. The minus sign of the projected
 advection becomes the positive quadratic weak-form integral by periodic
@@ -290,7 +291,8 @@ theorem inner_galerkinVectorField_eq_integral {d N : ℕ}
         spatialDerivative (galerkinRepresentative d N w) x
           (galerkinRepresentative d N u x)⟫_ℝ ∂torusVolume d := by
   change ⟪w, -(galerkinAdvection d N u u)⟫_ℝ = _
-  rw [inner_neg_right, inner_galerkinAdvection_eq_integral,
+  rw [inner_neg_right (𝕜 := ℝ) w (galerkinAdvection d N u u),
+    inner_galerkinAdvection_eq_integral,
     integral_spatialAdvection_skew
       (galerkinRepresentative d N u) (galerkinRepresentative d N u)
       (galerkinRepresentative d N w)

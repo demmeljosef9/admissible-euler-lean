@@ -445,7 +445,7 @@ compiler/audit result. Counts exclude work in progress not yet frozen and record
 | E42 | Lemma 1, energy-based global ODE continuation / `EnergyConservingODE.lean` | Four theorem candidates derive boundedness of compactly supported continuous maps, global Lipschitz regularity of C¹ compactly supported maps, conservation of squared norm, and actual global evolution for every finite-dimensional C¹ field satisfying pointwise inner-product cancellation. | A smooth cutoff equal to one on a ball strictly larger than the initial energy sphere is constructed. Its global trajectory from E40 conserves norm and remains in the unchanged region, hence solves the original field at every real time. The Galerkin field/cancellation are supplied in E45. Real two-sided time is a supporting generalization; the source uses nonnegative time. DRAFT in the current integration batch. |
 | E43 | Lemma 1, testing Galerkin evolution with its velocity / `SpatialAdvection.lean` | Seven theorem candidates define genuine spatial advection, prove its continuity and periodic norm/inner-product chain rules, derive skew-adjointness by actual integration by parts, and transfer exact energy cancellation to the actual L² classes. | Uses the same Euclidean derivative, inner product and normalized torus volume as D1/D2. Spatial integrability is derived before splitting the product derivative. Smoothness and pointwise divergence freedom are inputs for the Galerkin representative, not extra assumptions on initial data. No projection or evolution is assumed. DRAFT in the current integration batch. |
 | E44 | Lemma 1, Fourier/Leray Galerkin spaces / `GalerkinSpaces.lean` | Twenty-one theorem candidates and three finite-dimensionality instances construct transverse finite coefficient submodules, real-linear synthesis into H, actual smooth representatives, nested subspaces, orthogonal projections, best approximation, norm/energy contraction and strong convergence to the identity. | Replaces the source spherical cutoff by symmetric integer frequency boxes. Their cofinality among finite frequency sets is proved, and frequency zero is retained. Complex coefficients synthesize real fields by real parts; the true transverse equations supply divergence freedom. Finite dimensionality and density are derived, not supplied as abstract hypotheses. DRAFT in the current integration batch. |
-| E45 | Lemma 1, genuine global Galerkin trajectory / `GalerkinEvolution.lean` | Twenty theorem candidates and two audited projections of the existing normed structures construct the unique smooth representative map of each finite H space, actual projected bilinear advection and its smooth quadratic vector field, finite-test/scalar derivative identities, energy cancellation, and a single global trajectory with projected initial value and exact energy equality and ceiling. | The continuous representative choice is proved linear by injectivity of the actual continuous-field L² embedding; finite dimensionality supplies its continuity. The equation uses actual ambient-to-H and H-to-finite-space orthogonal projections. E42 supplies globality from the derived cancellation. Strong continuity of the trajectory does not impose strong continuity on the eventual rough limit. Uniform test bounds, common subsequences and the full subsolution limit remain separate. DRAFT in the current integration batch. |
+| E45 | Lemma 1, genuine global Galerkin trajectory / `GalerkinEvolution.lean` | Twenty theorem candidates and one audited inherited continuity-of-addition proof construct the unique smooth representative map of each finite H space, actual projected bilinear advection and its smooth quadratic vector field, finite-test/scalar derivative identities, energy cancellation, and a single global trajectory with projected initial value and exact energy equality and ceiling. | The continuous representative choice is proved linear by injectivity of the actual continuous-field L² embedding; finite dimensionality supplies its continuity. The equation uses actual ambient-to-H and H-to-finite-space orthogonal projections. E42 supplies globality from the derived cancellation. Strong continuity of the trajectory does not impose strong continuity on the eventual rough limit. Uniform test bounds, common subsequences and the full subsolution limit remain separate. DRAFT in the current integration batch. |
 | E46 | Lemma 1, simultaneous scalar Arzelà–Ascoli extraction / `ScalarCompactness.lean` | Three theorem candidates derive compact closure of actual continuous scalar families from equicontinuity/pointwise bounds, and one strictly increasing subsequence for countably many such families, uniformly on every compact set; family-specific Lipschitz bounds provide a corollary. | Uses the actual compact-open topology on a locally compact second-countable domain and a countable product of compact closures, replacing a written diagonal construction. Each limit is one continuous function on the whole domain. The common subsequence is shared across tests and compact intervals. Actual Galerkin bounds and Hilbert-valued reconstruction remain to be supplied. DRAFT in the current integration batch. |
 | E47 | Lemma 1, positive directional moments and signed recovery / `MatrixMeasurePolarization.lean` | Eight theorem candidates construct positive finite quadratic directional measures of a genuinely PSD matrix of signed measures, identify their evaluations and exact conversion back, recover every signed entry by polarization, and derive trace/mass bounds and a fixed-direction compact-space subsequence. | Arbitrary measurable spaces for the algebra and positivity; the existing torus PSD meaning is recovered on specialization. Singular measure parts are preserved. The pair-direction ceiling is 4 times the trace, including coincident indices; this harmless auxiliary constant replaces no source energy ceiling. Simultaneous extraction is E48; positivity of a reconstructed limit and disintegration remain open. DRAFT in the current integration batch. |
 | E48 | Lemma 1, common moment subsequence / `MatrixMeasureExtraction.lean` | Three theorem candidates extract one strictly increasing subsequence for a finite family of actual tight finite positive measures while retaining all mass bounds; specialize to every basis and pair-direction measure of the same trace-bounded PSD matrix sequence on compact metric space. | Finite induction composes strictly increasing subsequences and carries earlier convergences along each refinement. It supplies the common witness missing from separate direction extractions. Compact spatial tightness is derived; weighted space-time tightness, signed-limit positivity and disintegration remain separate. DRAFT in the current integration batch. |
@@ -474,58 +474,22 @@ axiom evidence. All other continuation entries remain DRAFT despite source/API
 review; none silently closes a numbered source result. Exact source/proof
 relationships and remaining construction inputs are stated in each row.
 
-**Compiler recovery, 13 December 2026.** Recovered logs of the 718-target run
-identified two normalization errors. E43's squared-norm derivative uses the
-natural scalar action by two; `nsmul_eq_mul` and the numeral cast expose the
-same real multiplication. E50's final weak-convergence argument now exposes
-the definitionally equal scalar dual-evaluation target before applying Riesz.
-No statement, assumption, constant, witness or mathematical proof argument
-changed. Both repairs remain subject to the next full compiler and axiom gate.
-
-The next run, `49096475725`, compiled those two repairs and reached five
-independent failing modules. The follow-up repairs preserve their theorem
-statements and defining formulas. Public definitions now expose the proof
-witnesses they actually use; three local structure projections reuse the
-existing norms. Product-volume instances, finite sums, unapplied function
-operations, derivative compositions and Fourier convolution evaluations are
-made explicit. No source hypothesis or constant changes, and no global
-heartbeat override is used. Nine exposed supporting proofs and three standard
-structure projections add 12 explicit audit reports; this is audit/visibility
-coverage, not a new numbered mathematical result.
-
-Run `49098131757` compiled WeakQuadratic and ChartVolume. Its remaining
-GalerkinEvolution, PeriodizedWave and FourierTestApproximation diagnostics
-led only to elaboration repairs: generic private derivative helpers,
-subalgebra-carrier normalization and the proved normalized-Haar measure
-identity. The redundant Galerkin base-space seminormed projection is removed;
-the inherited Hilbert norm and existing operator projection are retained.
-There are now two standard projections and nine exposed supporting proof
-reports beyond the original 718 targets, giving 729 requests. The same Haar
-normalization is applied to E60's convolution calculation. All source
-statements, constants, quantifiers and construction witnesses are unchanged.
-The full compiler/axiom gate is still pending; this is not new source coverage.
-
-Run `49099213313` compiled G21's actual torus waves and G23's pointwise
-estimates. The next repair constructs E45's same continuous representative
-directly from its existing linear map and finite-dimensional continuity,
-and infers its same bilinear conversion before matching concrete structures.
-The failed operator projection is removed as well, leaving 728 requested
-reports (nine exposed proof witnesses and one matrix structure beyond 718).
-E56/E60's Haar negation invariance is proved explicitly through the circle
-negation homomorphism and the product measure. G24's sole reached diagnostic
-is repaired by function-product normalization. No mathematical statement,
-formula, norm, witness, hypothesis or source constant changes. The temporary
-Mac-only instance diagnostic creates no proof-completion claim.
-
-Run `49100085054` compiled E56's full Fourier-test approximation and G24's
-actual one-cutoff wave energy. Its raw diagnostic still failed to infer
-continuous addition on the Galerkin subtype, despite the available topological
-additive-group structure. The next repair explicitly projects that existing
-property as `galerkinSpaceContinuousAdd` and fixes the real scalar/domain
-parameters of the finite-dimensional conversions. The 729th requested report
-is this proposition-only instance. No norm, operation, topology, construction,
-source assumption, conclusion or constant changes. The optional diagnostic
-step label was not compiler success; raw errors and exit code are preserved.
+**Compiler repairs, 13 December 2026.** These preserve all mathematical
+statements, construction witnesses, norms, hypotheses and source constants.
+Nine existing supporting proof witnesses are exposed because public definitions
+use them. One local projection selects the existing elementwise matrix norm;
+`galerkinSpaceContinuousAdd` projects the inherited topological additive-group
+proof. The two attempted Galerkin norm-structure overrides were removed.
+Finite-dimensional conversions and derivative specializations specify their
+actual scalar/space parameters; torus negation invariance is proved explicitly
+from the circle Haar measures and their product. Function-product and scalar
+normalizations expose definitionally equal expressions. These are elaboration
+and visibility repairs, not new mathematical differences or source coverage.
+The current request is 729 explicit reports. Individual module builds and raw
+diagnostic failures are recorded in [VERIFICATION.md](VERIFICATION.md); the
+fully audited checkpoint remains 448. The optional diagnostic's displayed step
+status was not treated as proof evidence, and that temporary job step is now
+retired after identifying the actual missing property.
 
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include

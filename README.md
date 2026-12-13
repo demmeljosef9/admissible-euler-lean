@@ -39,8 +39,8 @@ equation, complete smoothing and assembled perturbation remain open.
 Recovered logs led to focused compiler repairs. Eight further modules have
 now compiled individually, most recently FourierTestApproximation and
 PeriodizedWaveEnergy in run 49100085054. Only GalerkinEvolution remains blocked
-at the current dependency layer. Its actual diagnostic identified a missing
-inherited continuity-property instance; that specific repair is being checked.
+at the current dependency layer. Its representative and bilinear-map
+constructions now compile; two local proof elaboration repairs are being checked.
 Dependent Galerkin/moment modules remain unchecked. The complete build and
 audit are pending, and the last fully checked count remains 448.
 Exact scope and differences are recorded below.
