@@ -4,7 +4,6 @@ public import AdmissibleEuler.SpaceTimeCoordinates
 public import AdmissibleEuler.FrozenStressMargin
 public import AdmissibleEuler.PerpendicularDirection
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Omega
 
 /-!
 # One spectral partition adapted to the source background
@@ -109,7 +108,7 @@ theorem exists_adapted_spectral_partition
           (fun J K => Disjoint (openCell J) (openCell K)) ∧
         (⋃ J ∈ π.boxes, openCell J) =ᵐ[volume] closedCell (cylinderBox d a c hac) := by
   classical
-  letI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  letI : Nonempty (Fin d) := ⟨⟨0, lt_trans Nat.zero_lt_one hd⟩⟩
   let B : LocalizedStress.SpaceTime d → SpatialVector d := clampedLift a c b
   let A : LocalizedStress.SpaceTime d → Matrix (Fin d) (Fin d) ℝ := clampedLift a c W
   let R (p : LocalizedStress.SpaceTime d) := reynoldsStress (B p : Fin d → ℝ) (A p)

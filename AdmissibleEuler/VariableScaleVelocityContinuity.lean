@@ -45,6 +45,7 @@ private theorem inner_continuous_of_weak_and_strong
     Continuous (fun x => inner ℝ (u x) (b x)) := by
   apply continuous_iff_continuousAt.mpr
   intro x
+  change Tendsto (fun r => inner ℝ (u r) (b r)) (𝓝 x) (𝓝 (inner ℝ (u x) (b x)))
   have hfixed : Tendsto (fun r => inner ℝ (u r) (b x)) (𝓝 x)
       (𝓝 (inner ℝ (u x) (b x))) := by
     have heval : Continuous (fun z : WeakSpace ℝ H =>
@@ -120,7 +121,7 @@ private theorem variableScaleVelocitySample_inner_continuous_param
         (torusVelocityTranslation (-(torusProjection d ((h x * (t x - a x)) • p.2))) g)) := by
     funext x
     simp only [variableScaleVelocitySample, coe_torusSolenoidalTranslation]
-    rw [real_inner_comm g, torusVelocityTranslation_inner]
+    rw [← real_inner_comm g, torusVelocityTranslation_inner]
   rw [heq]
   exact hpair
 

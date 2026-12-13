@@ -773,6 +773,16 @@ following 42-target expansion. E84/G30 are CHECKED. Exact evidence is in
 
 ## Averaging/finite-wave verification and source-family continuation
 
+Run `49143871307` at `4d2f650b` compiled ScaledSpatialKernel,
+FiniteWavePositivity, TorusCylinderIntegral, PartitionCutoffs and
+WaveNormBridge. The continuity module had two folded-expression/rewrite
+diagnostics; these are repaired by exposing ContinuousAt as its Tendsto
+statement and orienting the inner-product symmetry rewrite explicitly.
+AdaptedSpectralPartition was blocked before elaboration by an unavailable
+tactic import, removed together with its unnecessary tactic use in the
+elementary dimension inequality. All 48 statements remain unchanged; the
+full checked count remains 905 pending the complete 953-target gate.
+
 Run `49143203711`, job `151172681139`, at
 `fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f` passed the complete
 library/Solution build, separate Challenge and all 905 explicit transitive
