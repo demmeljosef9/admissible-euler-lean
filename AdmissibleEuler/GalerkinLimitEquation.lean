@@ -117,7 +117,10 @@ theorem galerkin_weakEulerResidual_tendsto_subsolutionResidual {d : ℕ}
     (fun t _ => hweak t) φ hφ
   have hquadratic := galerkin_nonlinear_pairing_tendsto u₀ η ν hlim φ hφ
   have hinitial := galerkin_initial_pairing_tendsto u₀ η hη φ hφ
-  simpa only [hNsplit, hlimitSplit] using (htime.add hquadratic).add hinitial
+  change Tendsto _ atTop
+    (𝓝 (subsolutionResidual u₀ v (limitMatrixMoment ν E) φ hφ))
+  rw [hlimitSplit]
+  simpa only [hNsplit] using (htime.add hquadratic).add hinitial
 
 /-- The common Galerkin velocity and its actual reconstructed matrix
 moment satisfy the original subsolution equation. Divergence freedom is

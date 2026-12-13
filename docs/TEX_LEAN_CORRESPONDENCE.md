@@ -545,6 +545,15 @@ formulas. E76/E77 were skipped behind E75. The next 789-target gate also
 exposes the already-constructed Borel moment property in E77; no additional
 premise is added. The complete checked count remains 757 pending that gate.
 
+
+**Recovered candidates, second compiler pass.** Run `49133785024` at
+`d99c711c57be4f05cdb8a43e4741e8167774c20f` compiled E75 and all seven G26
+theorems. E76 had one final residual-expression rewrite mismatch caused by
+its local nonnegative energy abbreviation; the repaired proof explicitly
+exposes that same abbreviation before rewriting the residual split. No
+statement, term, witness or source hypothesis changes. E77 remains queued
+behind E76; the full 789-target audit has not yet passed.
+
 All construction rows E42–E63/G20–G25 now have complete compiler and
 transitive axiom evidence at the 744-target checkpoint. Their conditional
 hypotheses and remaining source obligations remain exactly as stated in each

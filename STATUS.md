@@ -68,7 +68,10 @@ until the complete build and audit pass. E68–E77/G26 record exact scope.
 Run 49133077086 compiled the actual positive defect. Four nonlinear-limit
 and five wave-positivity elaboration errors are repaired without changing
 their public statements. The source existence theorem now additionally
-exposes the constructed Borel measurable moment pairings.
+exposes the constructed Borel measurable moment pairings. Run 49133785024
+compiled the nonlinear limit and all seven wave-positivity targets. One
+residual-expression rewrite in the limiting equation is repaired; the
+complete 789-target gate remains pending.
 
 ## Next mathematical work
 
