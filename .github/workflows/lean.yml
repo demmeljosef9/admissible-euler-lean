@@ -112,7 +112,15 @@ jobs:
               AdmissibleEuler.WeakPerturbationStep \
               AdmissibleEuler.PairingIteration \
               AdmissibleEuler.SubsolutionSeparation \
-              AdmissibleEuler.Nonuniqueness
+              AdmissibleEuler.Nonuniqueness \
+              AdmissibleEuler.TorusC1Calculus \
+              AdmissibleEuler.TorusC1Advection \
+              AdmissibleEuler.C1SpaceTimeCalculus \
+              AdmissibleEuler.ClassicalEuler \
+              AdmissibleEuler.RelativeEnergyGronwall \
+              AdmissibleEuler.FixedTestEndpoint \
+              AdmissibleEuler.C1TestDensity \
+              AdmissibleEuler.WeakStrongPairing
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

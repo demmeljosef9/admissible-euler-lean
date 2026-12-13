@@ -1,0 +1,11 @@
+{
+  "repository": "demmeljosef9/admissible-euler-lean",
+  "commit": "f27a1d58836307eb3a8d8c8f6628e4056b059528",
+  "run_id": 49169305950,
+  "job_id": 151256126017,
+  "artifact_id": 16698942861,
+  "artifact_sha256": "fe79b9ead274c2c8785802bb65a77d843a02b6a37c06781c8cd5079bba9d8d6c",
+  "axiom_report_count": 1231,
+  "completed_utc": "2026-12-13T21:59:56Z",
+  "result": "success"
+}

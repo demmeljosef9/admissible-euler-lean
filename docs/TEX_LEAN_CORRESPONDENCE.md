@@ -126,7 +126,7 @@ or a literature citation from being mistaken for completion of an analytical ste
 | P4d | L4 Step D | Actual-wave uniform remainders, oscillatory energy/cross limits, finite mass sum and one common frequency yield strict positivity and exact assembled constants. | CHECKED/CLOSED within L4 |
 | P5 | L5 proof | Actual smoothing and actual localized perturbation give the same successor with original datum and ceiling. Signed-density positivity and the original equation precede exact contraction/increment arithmetic. Zero deficit is explicit. | CLOSED within L5 at the 1214-target gate |
 | P6 | Final proof of T1 | SubsolutionSequence constructs the actual recursion from the Galerkin state and true L5 successor. AdmissibleExistence discharges the step internally; the same weighted limit gives the actual representative, initial trace and all-time energy. U3 passes zero deficit to the same representative. | CLOSED within T1/U3 at the 1214-target gate |
-| U1 | Introduction, weak–strong uniqueness discussion | Nonuniqueness of admissible solutions for given data is equivalent to existence of a positive-deficit subsolution. The manuscript states this without a proof. | Forward implication CHECKED at 8f97a347, run 49167830688 (E134–E138); converse candidate E139–E145 awaiting the 1231-target gate. Full equivalence remains OPEN until that gate passes. |
+| U1 | Introduction, weak–strong uniqueness discussion | Nonuniqueness of admissible solutions for given data is equivalent to existence of a positive-deficit subsolution. The manuscript states this without a proof. | CLOSED under recorded conventions: both directions checked at f27a1d58, run 49169305950, 1231-target gate (E134–E145). |
 | U2 | Introduction, limitations | Extension to `ℝᵈ` with modifications. No whole-space theorem or proof is supplied. | OPEN; torus development does not establish this claim |
 | U3 | Introduction, limitations | The constructed solution has equality to initial energy almost everywhere. | CLOSED `exists_admissible_weak_euler_solution_energy_eq_ae` at `f717bdf1`, run 49160854068; no all-time equality or two-time monotonicity |
 | U4 | Introduction, weak–strong uniqueness discussion | A global smooth solution leaves the construction inactive; there is no conflict with uniqueness. | OPEN; requires the relevant uniqueness/zero-deficit argument |
@@ -1364,3 +1364,48 @@ showed that the pinned library names the norm triangle inequality
 `norm_add_le`. This exact API is already used by the checked PerturbationStep;
 the new scalar estimate now uses the same name. The only failure was this
 identifier, and no mathematical statement or argument changed.
+
+
+### Verified full U1 checkpoint: 1231 targets
+
+The complete library/Solution, separate Challenge and all 1231 explicit
+transitive axiom reports passed at `f27a1d58836307eb3a8d8c8f6628e4056b059528`,
+Mac run 49169305950, job 151256126017, at 21:59:56 UTC / 22:59:56 Berlin
+on 13 December 2026. Artifact 16698942861 has independently verified ZIP hash
+`fe79b9ead274c2c8785802bb65a77d843a02b6a37c06781c8cd5079bba9d8d6c`.
+Its exact source commit and every report match the unchanged 1231-name list,
+and the independently parsed report JSON equals the artifact JSON. Only
+propext, Classical.choice and Quot.sound occur. Unchanged evidence is in
+`docs/verification/2026-12-13-nonuniqueness`.
+
+E139–E145 are now CHECKED, and full U1 is CLOSED under recorded conventions.
+The earlier DRAFT and failed-compiler descriptions are historical. The final
+wrapper supplies every actual construction and retains arbitrary data, d>1,
+the exact initial-energy ceiling and a nonnegative distinctness witness.
+An independent AI review found no new hypothesis or quantifier mismatch.
+No human review or independent Comparator check of the new U1 statement is
+claimed. Primary-existence Comparator evidence remains at its own exact commit.
+
+## Genuine C1 weak–strong uniqueness groundwork
+
+The following modules are candidates only. Their analytic statements are
+needed by T2, but the full C1 test-density and moving-test bridges, strong
+energy identity and final weak–strong uniqueness theorem are not yet proved.
+No C-infinity or global-in-time strong-solution condition replaces source C1.
+
+| ID | Source / Lean location | Statement and proof relationship | Verification |
+|---|---|---|---|
+| E146 | T2 periodic first-order calculus / `TorusC1Calculus` | Eleven actual spatial derivative, quotient-continuity, boundedness, product, integration-by-parts and solenoidal-membership results with precisely ContDiff R 1 periodic lifts. The existing smooth arguments use only first derivatives and are generalized without changing the derivative, measure or H definitions. No time extension is assumed. | DRAFT. |
+| E147 | T2 pressure and transport cancellation / `TorusC1Advection` | Ten C1 gradient/advection results with genuine integrability. Every rough velocity in the existing solenoidal space annihilates an actual C1 scalar gradient by closedness of its continuous L2 pairing kernel and checked smooth-solenoidal density. The actual norm-square chain rule gives self-advection cancellation and mixed U dot DU(v) cancellation; the latter needs only v in H, not div U. No C1 scalar density is assumed. | DRAFT. |
+| E148 | T2 time calculus / `C1SpaceTimeCalculus` | Twelve first-derivative and actual L2-path results plus two canonical embeddings for globally C1 periodic lifts. FTC in the continuous-map norm proves the actual L2 derivative. This helper is to be applied to interior cutoffs of a source finite-cylinder field; it is not a global regularity premise on that field. | DRAFT. |
+| E149 | T2 strong-solution representation / `ClassicalEuler` | Defines actual C1 regularity on Icc(0,T) times the Euclidean cover and the classical pointwise Euler equation on interior times, with divergence zero including endpoints. Pressure has C1 spatial slices on interior times; no pressure time derivative, energy or weak equation is assumed. Four bridges give endpoint spatial C1, joint cylinder continuity, the genuine H-valued representative and its norm-continuous path. Values outside the cylinder are arbitrary; ordinary endpoint time derivatives are never required. This is the proposed exact classical representation, not yet a proved T2 statement. | DRAFT; independent AI static/source review found no extra time-extension or energy premise. |
+| E150 | T2 scalar integral argument / `RelativeEnergyGronwall`: `eq_zero_of_nonneg_le_const_mul_integral` | A continuous nonnegative F on [0,T] with F(t) at most C times its own integral from zero must vanish there. Only its integral primitive is differentiated; a clamped extension supplies FTC at endpoints without exterior assumptions. Apply pinned mathlib Gronwall, including T=0 and C=0. No differentiability or norm continuity of weak kinetic energy is assumed. | DRAFT. |
+| E151 | T2 fixed-test boundary identity / `FixedTestEndpoint` | Three results derive actual interval integrability and the weak Euler endpoint identity for every t>=0 against fixed smooth divergence-free spatial tests. The weighted class is used internally; its scalar primitive is identified at every endpoint via weak continuity, and actual quadratic integrals are transferred by a.e. equality. The original prescribed initial term is retained. | DRAFT. |
+| E152 | T2 finite-cylinder cutoff / `C1TestDensity` | One explicit cutoff field and nine preparation results turn a C1 closed-cylinder field into a global C1 field by an actual smooth compact cutoff supported strictly inside (0,T). Exterior regularity is unnecessary because the field is locally zero there. Product derivatives and divergence preservation are proved. The actual C-infinity density construction is a separate unfinished next step, not assumed or asserted in this module. | DRAFT; independent AI static/source review completed. |
+| E153 | T2 continuous relative-energy envelope / `WeakStrongPairing` | Four results prove continuity of the pairing of a uniformly norm-bounded weakly continuous path with a strongly continuous path (also on arbitrary subsets), and the exact canonical kinetic-energy difference identity and envelope bound. The first is a public generalized form of an existing checked private argument. No norm continuity of the weak path is inferred. | DRAFT. |
+
+Source T2 and U4 remain OPEN. The finite-cylinder pointwise classical-to-weak
+interpretation and the final initial trace/endpoint usage must be reviewed
+again at full assembly. The paper's immutable baseline and all dependency pins
+remain unchanged. The next Actions gate includes every new public theorem,
+definition and predicate in its explicit transitive axiom report list.

@@ -81,18 +81,18 @@ Licensing, final release metadata and registration remain later steps.
 No merge, public release or Palomar registration has occurred.
 
 The Comparator logs, result and exact commit are now preserved and verified.
-Keep source and dependency pins fixed. Continue the U1 nonuniqueness claim
-with the actual initial-trace and velocity-moment bridges, then the strict
-energy loss of the midpoint of two distinct admissible solutions.
+Keep source and dependency pins fixed. U1 is now complete at its separately recorded 1231-target checkpoint.
+Continue T2 with genuine C1 periodic calculus, finite-cylinder fields,
+C1 test approximation, the moving-test identity and relative energy.
 Any genuine proof change requires the full Mac build/audit again. Documentation
 and workflow-only commits do not change the already verified Lean statements.
 
 ## Remaining mathematical coverage
 
 The primary target is Theorem 1 and its full proof chain. Theorem 2
-(weak–strong uniqueness), U1 (nonuniqueness/positive-deficit equivalence),
-U2 (the whole-space extension) and U4 (inactivity for a global smooth solution)
-remain open. U3 is an existential a.e. assertion, not all-time energy equality
+(weak–strong uniqueness), U2 (the whole-space extension) and U4 (inactivity
+for a global smooth solution) remain open. U1 is now checked at the
+1231-target checkpoint described below. U3 is an existential a.e. assertion, not all-time energy equality
 or a two-time energy inequality.
 
 The formalization uses smooth periodic lifts and real-time extensions
@@ -103,3 +103,30 @@ final Euler predicate contains no auxiliary moment-family field. Replacement
 proofs include cofinal Fourier boxes, integrated weighted convergence and a
 sufficient finite dimension factor in the intermediate defect estimate.
 The immutable manuscript bytes and dependency pins are unchanged.
+
+## Verified nonuniqueness equivalence and active T2 work
+
+Both directions of U1 passed the complete build and all 1231 axiom checks
+at `f27a1d58836307eb3a8d8c8f6628e4056b059528`,
+[Mac run 49169305950](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49169305950),
+job `151256126017`, at 21:59:56 UTC / 22:59:56 Berlin on 13 December 2026.
+The artifact hash, exact source commit and every report were independently
+verified. Evidence: `docs/verification/2026-12-13-nonuniqueness`.
+
+`AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution` proves
+that, for every d>1 and arbitrary solenoidal L2 datum, admissible nonuniqueness
+is equivalent to a positive-deficit subsolution with exactly the same datum
+and initial-energy ceiling. Distinctness is at a nonnegative time. The
+converse constructs two actual iterations while retaining a separating smooth
+test pairing. No analytic or iteration premise remains. The source comparison
+was independently AI-reviewed. The earlier independent Comparator evidence
+applies to the primary-existence snapshot, not to the new U1 theorem.
+
+The active T2 candidates provide genuine C1 torus calculus, pressure/transport
+cancellations, a finite closed-cylinder classical Euler predicate, fixed-test
+endpoint identities, continuous weak/strong pairings, and scalar Gronwall.
+C1 cutoff preparation handles arbitrary exterior time extensions. These
+candidates await their own Actions gate. The full C1 test-density, moving-test,
+strong-energy and weak–strong uniqueness proof remain unfinished. T2/U2/U4
+are not counted complete, and no global C1 extension or C-infinity premise
+has been added to the source strong solution.
