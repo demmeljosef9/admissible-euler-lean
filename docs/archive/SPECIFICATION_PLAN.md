@@ -1,3 +1,8 @@
+> Historical document preserved from commit `2b83a98214e7aa7f8c993409a0e79d6f97877aa1`.
+> Its dated statuses describe development at the time. Current mathematical coverage
+> is in [CORRESPONDENCE.md](../../CORRESPONDENCE.md); current checks are in
+> [docs/VERIFICATION.md](../VERIFICATION.md). Relative evidence links have been adjusted.
+
 # Spatial foundation and proposed interface for Definition 1
 
 **Spatial/measure-energy foundation CHECKED; test and solenoidal continuation CHECKED.**

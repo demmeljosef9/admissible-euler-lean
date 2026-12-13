@@ -1,249 +1,195 @@
-version: "v0.35"
+version: v0.35
 project:
-  name: "Admissible Euler in Lean"
-  description: >-
-    Lean proof of the primary global existence theorem for admissible weak
-    incompressible Euler solutions on the torus, including its complete
-    Lemmas 1-5 proof chain and the constructed solution's a.e. energy equality.
-    The nonuniqueness criterion U1 is also complete. Theorem 2 is excluded
-    at the user's request; informal whole-space/inactivity claims are unformalized.
+  name: Admissible Euler in Lean
+  description: |-
+    Lean proof of global admissible weak Euler existence on the unit torus,
+    including the complete Lemmas 1–5 construction, same-solution a.e. energy
+    equality, and the introductory nonuniqueness criterion. Theorem 2 is excluded
+    at the user's request. CORRESPONDENCE.md records exact scope and proof differences.
   authors:
-    - "Josef Demmel"
-  license: "LicenseRef-Pending-Release-Decision"
+  - Josef Demmel
+  license: LicenseRef-Pending-Release-Decision
   responsible_maintainers:
-    - "Josef Demmel"
+  - Josef Demmel
 classification:
-  arxiv: ["math.AP"]
-  msc2020: ["35Q31", "35A01", "35D30", "76B03"]
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35Q31
+  - 35A01
+  - 35D30
+  - 76B03
 sources:
-  - title: "Global existence of admissible weak solutions for the incompressible Euler equations"
-    authors: ["Josef Demmel", "Emil Wiedemann"]
-    id: "arXiv:2612.15427v1"
-    type: "article"
-    location: "https://arxiv.org/abs/2612.15427v1"
-    relationship: "formalizes"
-    note: "Exact supplied TeX and PDF are recorded in paper/BASELINE.json; current coverage is partial."
-    license: "unknown"
+- title: Global existence of admissible weak solutions for the incompressible Euler equations
+  authors:
+  - Josef Demmel
+  - Emil Wiedemann
+  id: arXiv:2612.15427v1
+  type: article
+  location: https://arxiv.org/abs/2612.15427v1
+  relationship: formalizes
+  note: Exact supplied TeX and PDF are recorded in paper/BASELINE.json. Theorem 1, Lemmas 1–5 and two
+    introductory claims are formalized; Theorem 2 is excluded and the whole-space/inactivity remarks are
+    not formalized.
+  license: unknown
 related_formalizations: []
 status:
-  scope: >-
-    The full 1214-target snapshot f717bdf1cb9f4120224603fbbd564d4500a03600
-    passed Mac run 49160854068: library/Solution, separate Challenge and every
-    explicit transitive axiom report. Artifact hash, exact commit and all
-    reports were independently checked against the unchanged audit. Evidence
-    is in docs/verification/2026-12-13-main-existence. Primary Theorem 1,
-    Lemmas 1-5 and same-solution a.e. energy equality U3 are complete and
-    independently AI source-reviewed under recorded conventions. The actual
-    Galerkin state, smoothing, oscillation, successor, sequence, weighted limit
-    and representative are constructed. No analytic premise remains in the
-    final existence statements. Arbitrary solenoidal L2 data and means, every
-    d>1, original tests, exact initial trace and all-time energy are retained.
-    The eight forward U1 declarations passed the full 1222-target gate at
-    8f97a3475942628cf155e0e11365f579c8851bdd, run 49167830688, with independently
-    verified artifact and all axiom reports. Both U1 directions passed the
-    1231-target gate at f27a1d58836307eb3a8d8c8f6628e4056b059528, run 49169305950.
-    Theorem 2 is excluded at the user's explicit request on 13 December 2026.
-    Its unfinished C1 drafts are preserved in history at d8113d0e and removed
-    from the active proof tree. U2/U4 remain outside proved claims.
-    The standalone Challenge has thirteen explicit
-    canonical definitions and nine compared theorem targets. All nine deliberate
-    Challenge holes are separate and excluded. Official Comparator passed at
-    0eb54e0216270a03e1b87a3f2562936b2fe587de in Linux run 49161681914;
-    con-ron, Nanoda and Lean's default kernel accepted the exported proofs.
-    Artifact hash and exact commit were independently verified; unchanged
-    evidence is in docs/verification/2026-12-13-comparator.
-    Source bytes and pins are unchanged.
-    No merge, release, registration or human code review is claimed.
+  scope: |-
+    Theorem 1, Lemmas 1–5, same-solution a.e. energy equality and both directions
+    of the nonuniqueness criterion are proved under the explicit test and moment
+    conventions in CORRESPONDENCE.md. Arbitrary solenoidal Euclidean L2 data and
+    means, every d>1, the prescribed initial trace and the every-time energy
+    bound are retained. The final existence theorem has no unproved analytic
+    construction premise. The complete library/Solution, separate Challenge and
+    1231-target transitive axiom audit passed at f27a1d58836307eb3a8d8c8f6628e4056b059528
+    in Mac run 49169305950; the identical active proof tree passed again at
+    561164a7c89d38e8e748f3d0e33bcd455ca1dc08 in run 49171383223. The independent
+    Comparator and kernel check at 0eb54e0216270a03e1b87a3f2562936b2fe587de,
+    run 49161681914, covers the nine configured primary-existence/supporting
+    theorem targets and thirteen definitions, not the later nonuniqueness theorem.
+    Nine deliberate Challenge holes are separate from Solution proof completion.
+    Theorem 2 is excluded; its drafts remain in history at d8113d0e. The
+    whole-space and global-smooth-solution inactivity remarks are not formalized.
+    The documentation cleanup changes no proof source, pins or manuscript bytes.
+    Human author review, release licensing and Palomar registration remain later steps.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
 automation:
   methods:
-    - method: "agent"
-      models: ["GPT-6 Astra Pro"]
-      framework: "ChatGPT"
-      tool_setup: "AI-assisted code generation and review; Lean compilation through GitHub Actions on the user's Mac."
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "subscription-based; not tracked separately"
-      hardware: "Mac ARM64 runner; specifications not otherwise recorded"
-      prompting_notes: "Preserve the paper's claims, track every mathematical TeX–Lean difference, and target eventual Palomar registration."
-  spend_usd: "subscription-based; not tracked separately"
-  notes: "Human project direction by Josef Demmel. No human statement review of the generated Lean has yet been recorded."
+  - method: agent
+    models:
+    - GPT-6 Astra Pro
+    framework: ChatGPT
+    tool_setup: AI-assisted code generation and review; Lean compilation through GitHub Actions on the
+      user's Mac.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based; not tracked separately
+    hardware: Mac ARM64 runner; specifications not otherwise recorded
+    prompting_notes: Preserve the paper's claims, track every mathematical TeX–Lean difference, and target
+      eventual Palomar registration.
+  spend_usd: subscription-based; not tracked separately
+  notes: Human project direction by Josef Demmel. No human statement review of the generated Lean has
+    yet been recorded.
 fidelity:
-  divergences: >-
-    The matrix, torus/L2, time-bound, derivative and measure-defect arguments are
-    checked. Smooth tests, spatial integrability and the closed solenoidal
-    Hilbert space are checked. The identities are
-    stated for arbitrary index types, with finiteness for trace and quadratic forms;
-    they specialize to the paper's real d-by-d matrices. The frozen-background
-    identity cancels an added/subtracted reference stress. The positivity proof
-    derives a unit eigenpair by choosing a maximal eigenvalue internally; its
-    public interface exposes positivity and the trace/cardinality bound rather
-    than a maximality certificate. The spatial energy is defined by the Hilbert norm and identified with the
-    integral, with squared-norm integrability derived. The time-bound proof
-    uses a relative-neighborhood contradiction instead of a sequence and liminf;
-    the initial endpoint is retained. Spatial derivatives are defined through
-    Euclidean lifts and their representative independence is proved separately
-    from actual differentiability under smoothness. Continuity and compact bounds
-    descend through the actual open quotient map. Matrix-valued moments use actual
-    finite signed measures; full setwise positive semidefiniteness allows singular
-    moments. Integrability of tensor densities and their trace-energy identity
-    are proved before deriving the measure-defect energy bound. This helper
-    omits unused PDE and weak-measurability hypotheses; its actual D2/H
-    specialization is now checked and closes Lemma 2, including time zero. Smooth tests use a real-time extension and an upper cutoff allowing nonzero
-    initial values. Derivative bounds and spatial integrability are derived.
-    H is the closed intersection of distributional-test kernels, with no
-    zero-mean condition. Time-integrability and compact-support bridges are checked; remaining
-    test-class conventions remain explicit; full main-theorem assembly is now checked at the 1214-target gate.
-    The checked development derives compact
-    norm bounds and strong measurability from weak continuity, proves actual
-    velocity-space separability and weak-topology equivalence, and supplies
-    quadratic time-integral bounds and genuine signed-measure test pairings.
-    Matrix-valued smoothness in the localized stress calculus uses the existing
-    elementwise nested-Pi norm; no operator-norm identification is asserted.
-    The checked Galerkin construction uses symmetric integer frequency boxes
-    instead of spherical cutoffs, retaining the zero mode. A common weighted
-    product-measure extraction replaces separate finite-time extractions.
-    Actual disintegration is rebased from the trace time marginal through
-    bounded Radon–Nikodym densities, and symmetric polarization retains
-    singular spatial moments and the exact trace ceiling. Smooth test
-    approximation uses normalized positive trigonometric peak powers in place
-    of sharp truncation, with actual derivative convergence and one common
-    finite Galerkin space for all nonnegative slices. L2 time differentiation
-    is derived via a continuous-field primitive, including time zero.
-    The actual periodized one-cutoff wave has explicit frequency-independent
-    remainder constants and a derived weighted energy limit; assembled source
-    positivity and exact gain constants are now established by the full Lemma 4. These constructions now feed the complete Lemma 1 witness. Its actual
-    Borel moment pairings avoid a representative conversion for these witnesses. The directional
-    velocity kernel is measured through actual indicator-direction L2 maps
-    and weak lower semicontinuity, avoiding a joint representative. Product
-    measure order is transferred to kernels using a capped RN density and
-    uniqueness on one common time-null set. The finite-mode weak equation
-    retains the projected initial datum; its spectral cutoff precedes all
-    source tests and times. The stress remainder uses the existing elementwise
-    matrix norm and genuine Euclidean vector norms.
-    The checked auxiliary moment signatures explicitly retain the intended
-    measurability, representative, energy and common-limit hypotheses used
-    in their proofs; these inputs are supplied by the actual construction.
-    The checked lower-bound proof integrates spatial weak lower
-    semicontinuity using Fatou on the same velocity kernel; only approximants
-    use joint fields. Positive/negative coefficients recover arbitrary
-    directional squares from the same finite family. Rational whole-measure
-    inequalities are intersected before introducing arbitrary spatial sets.
-    The checked full-test residual is approximated before taking the moment
-    limit, with one time cutoff and exact projected initial data.
-    See docs/TEX_LEAN_CORRESPONDENCE.md.
+  divergences: |-
+    The paper is interpreted using the product quotient torus, Euclidean-valued
+    L2 classes, periodic Euclidean lifts for smooth tests, and smooth real-time
+    test extensions restricted to nonnegative time. Derivative independence,
+    compact-support equivalence on the half-line, distributional kernel membership,
+    H/ambient weak-topology equivalence, integrability and the initial trace are
+    proved. Equivalence with independently defined manifold or one-sided test
+    conventions is not asserted. Generic matrix-measure moments use a.e.-measurable
+    continuous-test pairings; the general conversion to a pointwise Borel-family
+    predicate is not proved. Lemma 1 explicitly returns the stronger Borel
+    pairings. Final existence and a.e.-energy statements contain no moment premise.
+    The nonuniqueness criterion uses the explicit generic subsolution convention.
+
+    The Galerkin proof uses symmetric frequency boxes retaining zero, dense
+    finite-mode compactness estimates, weighted positive moment extraction and
+    disintegration, and positive trigonometric full-test approximation. It retains
+    the exact trace ceiling, one common subsequence and common exceptional time set.
+    Lemma 2 replaces the good-time sequence argument by lower semicontinuity and
+    a positive-measure neighborhood contradiction. Lemmas 3 and 5 allow every
+    permitted energy ceiling and specialize directly to the source initial energy.
+    Smoothing preserves both prefix fields and proves convergence directly in
+    weighted L2 through Jensen, the cross pairing and polarization. The h^2 I
+    covariance correction and every quantitative conclusion of Lemmas 3–5 retain
+    their source constants. The localized-wave proof obtains its quadratic-form
+    margin by compactness, constructs actual tagged cells/cutoffs/periodization,
+    and selects one common frequency without rational-direction assumptions.
+
+    The final defect residual bound uses 2 d^2 C exp(T) D instead of the sharper
+    source operator-norm constant; C is a derived derivative-entry bound independent
+    of the iteration index, so the same error-to-zero conclusion follows. Closed
+    constraints pass through an a.e. strongly convergent subsequence of the same
+    weighted limit; the nonlinear equation passes by continuity of tested
+    quadratic integrals. Density, bounded-functional extension and Riesz
+    representation construct the actual weakly continuous representative. The
+    nonuniqueness equivalence supplies the paper's omitted proof by midpoint and
+    pairing-preserving iterations. A.e. energy equality is for the same constructed
+    solution, not all-time equality or a two-time inequality. No source-statement
+    correction is proposed. See CORRESPONDENCE.md for exact modules and effects.
 review:
-  status: "Independent AI source correspondence review; Theorem 1, Lemmas 1-5, U3 and U1 complete; 1231 declarations compiled and axiom-audited"
+  status: Independent AI source comparison; Theorem 1, Lemmas 1–5 and the two introductory claims proved
+    and axiom-audited; human author review pending
   reviewers: []
-  notes: "All 1231 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. The final primary source inventory review is recorded; T2 is excluded by the user; U2/U4 are not formalized. U1 passed run 49169305950. Official Comparator and three kernel checks passed at 0eb54e02, run 49161681914. Human author review remains pending."
+  notes: |-
+    All 1231 audited declarations use only propext, Classical.choice and Quot.sound.
+    No custom axiom or sorryAx occurs in their proof dependencies. The readable
+    CORRESPONDENCE.md was reviewed against the actual statements and main proof
+    chains by independent AI reviewers; definitions, common witnesses, constants,
+    source-time distinctness and verification coverage were checked. The independent
+    Comparator result applies only to its recorded primary-existence snapshot.
+    Historical compiler entries and superseded plans are archived under docs/archive/.
 alignment:
-  namespace: "AdmissibleEuler"
+  namespace: AdmissibleEuler
   statements:
-    - source: "Introduction weak–strong uniqueness discussion, U1: nonuniqueness criterion"
-      lean: "AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution"
-      module: "AdmissibleEuler.Nonuniqueness"
-      status: "complete and AI source-reviewed at f27a1d58836307eb3a8d8c8f6628e4056b059528, run 49169305950"
-      note: "Both directions, every d>1 and arbitrary solenoidal L2 datum, exact initial-energy ceiling and distinctness at a nonnegative time. Actual subsolutions and both solution iterations are constructed; no analytic existence premise remains. E134–E145 record the proof and source relationship."
-    - source: "Theorem 1, main-thm: complete global admissible existence"
-      lean: "AdmissibleEuler.exists_admissible_weak_euler_solution"
-      module: "AdmissibleEuler.AdmissibleExistence"
-      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
-      note: "Arbitrary actual solenoidal L2 datum and mean, every d>1, exact initial trace, original tests and every-time energy; actual sequence/limit/representative constructed. R6/R7/R9 conventions explicit."
-    - source: "Lemma 3, deficite-smoothing: complete common-witness smoothing"
-      lean: "AdmissibleEuler.IsSubsolution.exists_smoothing"
-      module: "AdmissibleEuler.Smoothing"
-      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
-      note: "All seven conclusions, original prefix, actual continuous representatives and exact constants. General permitted E specializes to initial energy. No analytic premise remains."
-    - source: "Lemma 5, convex-integration-step: complete actual successor"
-      lean: "AdmissibleEuler.IsSubsolution.exists_perturbation_step"
-      module: "AdmissibleEuler.ConvexIntegrationStep"
-      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
-      note: "Same original datum and ceiling; exact deficit rate 1-1/(128d) and increment 3 sqrt(D). Includes zero deficit. All smoothing/oscillation inputs discharged."
-    - source: "Introduction limitations, U3: a.e. energy equality of constructed solution"
-      lean: "AdmissibleEuler.exists_admissible_weak_euler_solution_energy_eq_ae"
-      module: "AdmissibleEuler.AdmissibleEnergyEquality"
-      status: "complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
-      note: "One same admissible solution with exact initial trace and equality to initial energy a.e.; no all-time equality or two-time inequality."
-    - source: "Theorem 1 and U3: explicit standalone statement"
-      lean: "AdmissibleEuler.main_existence_specification"
-      module: "Solution"
-      status: "compiled and axiom-audited at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
-      note: "Explicit ambient Euclidean L2 datum, distributional divergence, weak continuity, original equation with genuine integrability, initial equality, all-time energy and a.e. equality. Nine theorems and thirteen definitions passed official Comparator at 0eb54e0216270a03e1b87a3f2562936b2fe587de, run 49161681914, including con-ron, Nanoda and Lean default kernel replay."
-    - source: "Lemma 4, local-oscillations: full construction"
-      lean: "AdmissibleEuler.exists_local_oscillation"
-      module: "AdmissibleEuler.LocalOscillation"
-      status: "complete and AI source-reviewed at 4e0c183b793017768902937b922a372af6381f0a, run 49147387885"
-      note: "Same actual z,Z satisfy all source conclusions and exact constants. Continuous background only on the closed positive-time cylinder; d>1. Actual partition, cutoffs, mass and frequency are constructed. All-time equations and genuine weighted integrability strengthen the conclusion."
-    - source: "Lemma 1, existence-sub: actual subsolution existence"
-      lean: "AdmissibleEuler.exists_subsolution_measurable_moment"
-      module: "AdmissibleEuler.GalerkinSubsolution"
-      status: "complete and source-reviewed at 4be9ecb3b3822e7f391ea4286946027804856093, run 49134301770"
-      note: "Same witnesses for all source fields; arbitrary data/energy, exact initial trace, original tests, singular moments and stronger Borel pairings. Generalizes to every natural dimension under shared smooth-lift/extension conventions."
-    - source: "Lemma 4, Step A, equation reynoldscorr"
-      lean: "AdmissibleEuler.stress_cancellation"
-      module: "Solution"
-      status: "checked supporting result at c69a214514caa1ef1a8b9d3e77249b2029e0c374"
-      note: "Exact algebraic identity with symmetric part and stress expanded; supporting result only."
-    - source: "Lemma 4, Step A, positive-definiteness assertion after reynoldscorr"
-      lean: "AdmissibleEuler.rank_one_perturbation_posDef"
-      module: "Solution"
-      status: "checked supporting result at c69a214514caa1ef1a8b9d3e77249b2029e0c374"
-      note: "Conditional helper for any supplied unit eigenvector in the half-eigenvalue range; the following target also supplies an eigenpair."
-    - source: "Lemma 4, Step A, spectral selection and positivity; trace bound used in Step D"
-      lean: "AdmissibleEuler.exists_positive_stress_perturbation"
-      module: "Solution"
-      status: "checked supporting result at c69a214514caa1ef1a8b9d3e77249b2029e0c374"
-      note: "Constructs a unit eigenpair from positive definiteness, with positive eigenvalue and trace/card bound, and positivity for every allowed amplitude."
-    - source: "Introduction before Definition 1: kinetic energy on the torus"
-      lean: "AdmissibleEuler.euclidean_torus_energy_formula"
-      module: "Solution"
-      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
-      note: "Actual product torus measure and Euclidean-valued L2; integrability is derived in the supporting module."
-    - source: "Lemma 4, Step C: choice of a perpendicular unit direction"
-      lean: "AdmissibleEuler.unit_perpendicular_exists"
-      module: "Solution"
-      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
-      note: "Retains d>1 and the unit-length premise for n; no PDE localization conclusion."
-    - source: "Lemma 2: extension of the almost-everywhere energy bound to all times"
-      lean: "AdmissibleEuler.weak_energy_bound_all_times"
-      module: "Solution"
-      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
-      note: "Actual weak continuity on the half-line implies the all-time bound, including zero; the separate measure-defect export derives the a.e. bound; the actual subsolution specialization is now checked at 4d43128631555f00461ff4882d67fe75143d5fd3."
-    - source: "Definition 1: interpretation of spatial derivatives on the torus"
-      lean: "AdmissibleEuler.torus_lift_derivative_independent"
-      module: "Solution"
-      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
-      note: "Derivative of a torus lift is invariant across representatives; actual derivative under smoothness is proved separately in TorusDerivative."
-    - source: "Definition 2(ii)-(iii) and Lemma 2: energy bound from the positive measure defect"
-      lean: "AdmissibleEuler.measure_defect_energy_bound_all_times"
-      module: "Solution"
-      status: "checked at aecf9b172c1ec5abd7a02b9c51bda975f17c4da2"
-      note: "Actual matrix signed measures and integrable velocity tensor; source's separate a.e. measure-positivity and trace hypotheses imply the every-time energy bound through ambient weak L2 continuity. The actual solenoidal subsolution specialization is now checked and closes Lemma 2."
-    - source: "Lemma 2, properties-sub: every-time energy bound for every subsolution"
-      lean: "AdmissibleEuler.IsSubsolution.kineticEnergy_le"
-      module: "AdmissibleEuler.Subsolution"
-      status: "complete and source-reviewed at 4d43128631555f00461ff4882d67fe75143d5fd3, run 48946400403"
-      note: "Same actual path and source energy ceiling, singular moments allowed, all t≥0 including zero. Generalizes to every natural dimension. A relative-neighborhood argument replaces the source sequence/liminf step; actual energy-integral and weak-H-inclusion bridges are proved."
-    - source: "Lemma 1: common velocity and moment subsequence"
-      lean: "AdmissibleEuler.exists_common_galerkin_velocity_and_moment_limits"
-      module: "AdmissibleEuler.GalerkinCommonLimit"
-      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
-      note: "Same velocity, moment family and index map; prescribed initial datum, all-time energy and compact-time weak convergence. Defect positivity and the full equation are subsequently discharged in the checked GalerkinSubsolution construction."
-    - source: "Lemma 1: exact half-trace bound of the limiting moment"
-      lean: "AdmissibleEuler.limitMatrixMoment_trace_bound"
-      module: "AdmissibleEuler.MatrixMomentLimit"
-      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
-      note: "Same common-limit family and actual disintegration; exact budget, one common null set and spatial singularities retained."
-    - source: "Lemma 1: finite-mode weak Galerkin equation"
-      lean: "AdmissibleEuler.exists_galerkin_cutoff_regularized_weakEquation"
-      module: "AdmissibleEuler.GalerkinWeakEquation"
-      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
-      note: "One cutoff before data/test/time; exact projected initial datum retained. Full-test approximation and the limiting passage are subsequently discharged in the checked GalerkinSubsolution construction."
-    - source: "Lemma 4, Step D: actual localized-wave stress remainder"
-      lean: "AdmissibleEuler.PeriodizedStressEstimates.stress_remainder_norm_le"
-      module: "AdmissibleEuler.PeriodizedStressEstimates"
-      status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
-      note: "Same actual wave and potential; explicit constants fixed before frequency. Elementwise matrix norm is used; actual one-cutoff positivity and finite assembly equations/energy are subsequently checked; source family selection and final Lemma 4 are subsequently checked at the 991-target gate."
-acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."
+  - source: 'Theorem 1, main-thm: complete global admissible existence'
+    lean: AdmissibleEuler.exists_admissible_weak_euler_solution
+    module: AdmissibleEuler.AdmissibleExistence
+    status: complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600,
+      run 49160854068
+    note: Arbitrary actual solenoidal L2 datum and mean, every d>1, exact initial trace, original tests
+      and every-time energy; actual sequence/limit/representative constructed. Periodic-lift/smooth-extension
+      tests and a.e. moment measurability are explicit in CORRESPONDENCE.md.
+  - source: 'Lemma 3, deficite-smoothing: complete common-witness smoothing'
+    lean: AdmissibleEuler.IsSubsolution.exists_smoothing
+    module: AdmissibleEuler.Smoothing
+    status: complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600,
+      run 49160854068
+    note: All seven conclusions, original prefix, actual continuous representatives and exact constants.
+      General permitted E specializes to initial energy. No analytic premise remains.
+  - source: 'Lemma 5, convex-integration-step: complete actual successor'
+    lean: AdmissibleEuler.IsSubsolution.exists_perturbation_step
+    module: AdmissibleEuler.ConvexIntegrationStep
+    status: complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600,
+      run 49160854068
+    note: Same original datum and ceiling; exact deficit rate 1-1/(128d) and increment 3 sqrt(D). Includes
+      zero deficit. All smoothing/oscillation inputs discharged.
+  - source: 'Introduction limitations, U3: a.e. energy equality of constructed solution'
+    lean: AdmissibleEuler.exists_admissible_weak_euler_solution_energy_eq_ae
+    module: AdmissibleEuler.AdmissibleEnergyEquality
+    status: complete and independently AI source-reviewed at f717bdf1cb9f4120224603fbbd564d4500a03600,
+      run 49160854068
+    note: One same admissible solution with exact initial trace and equality to initial energy a.e.; no
+      all-time equality or two-time inequality.
+  - source: 'Theorem 1 and U3: explicit standalone statement'
+    lean: AdmissibleEuler.main_existence_specification
+    module: Solution
+    status: compiled and axiom-audited at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068
+    note: Explicit ambient Euclidean L2 datum, distributional divergence, weak continuity, original equation
+      with genuine integrability, initial equality, all-time energy and a.e. equality. Nine theorems and
+      thirteen definitions passed official Comparator at 0eb54e0216270a03e1b87a3f2562936b2fe587de, run
+      49161681914, including con-ron, Nanoda and Lean default kernel replay.
+  - source: 'Lemma 4, local-oscillations: full construction'
+    lean: AdmissibleEuler.exists_local_oscillation
+    module: AdmissibleEuler.LocalOscillation
+    status: complete and AI source-reviewed at 4e0c183b793017768902937b922a372af6381f0a, run 49147387885
+    note: Same actual z,Z satisfy all source conclusions and exact constants. Continuous background only
+      on the closed positive-time cylinder; d>1. Actual partition, cutoffs, mass and frequency are constructed.
+      All-time equations and genuine weighted integrability strengthen the conclusion.
+  - source: 'Lemma 1, existence-sub: actual subsolution existence'
+    lean: AdmissibleEuler.exists_subsolution_measurable_moment
+    module: AdmissibleEuler.GalerkinSubsolution
+    status: complete and source-reviewed at 4be9ecb3b3822e7f391ea4286946027804856093, run 49134301770
+    note: Same witnesses for all source fields; arbitrary data/energy, exact initial trace, original tests,
+      singular moments and stronger Borel pairings. Generalizes to every natural dimension under shared
+      smooth-lift/extension conventions.
+  - source: 'Lemma 2, properties-sub: every-time energy bound for every subsolution'
+    lean: AdmissibleEuler.IsSubsolution.kineticEnergy_le
+    module: AdmissibleEuler.Subsolution
+    status: complete and source-reviewed at 4d43128631555f00461ff4882d67fe75143d5fd3, run 48946400403
+    note: Same actual path and source energy ceiling, singular moments allowed, all t≥0 including zero.
+      Generalizes to every natural dimension. A relative-neighborhood argument replaces the source sequence/liminf
+      step; actual energy-integral and weak-H-inclusion bridges are proved.
+  - source: 'Introduction weak–strong uniqueness discussion, U1: nonuniqueness criterion'
+    lean: AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution
+    module: AdmissibleEuler.Nonuniqueness
+    status: complete and AI source-reviewed at f27a1d58836307eb3a8d8c8f6628e4056b059528, run 49169305950
+    note: Both directions for every d>1 and arbitrary solenoidal L2 datum, exact initial-energy ceiling
+      and distinctness at a nonnegative time. Actual subsolutions and both solution iterations are constructed.
+      The generic moment-measurability convention is explicit in CORRESPONDENCE.md Section 3.4; Section
+      5.2 records the omitted proof.
+acknowledgements: Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md.

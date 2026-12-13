@@ -1,3 +1,8 @@
+> Historical document preserved from commit `2b83a98214e7aa7f8c993409a0e79d6f97877aa1`.
+> Its dated statuses describe development at the time. Current mathematical coverage
+> is in [CORRESPONDENCE.md](../../CORRESPONDENCE.md); current checks are in
+> [docs/VERIFICATION.md](../VERIFICATION.md). Relative evidence links have been adjusted.
+
 # Completed proof scope and review plan
 
 The active requested mathematical scope is complete: Theorem 1, its full

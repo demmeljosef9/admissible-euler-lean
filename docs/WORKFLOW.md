@@ -1,6 +1,9 @@
 # Admissible Euler: Lean formalization workflow
 
-Updated: 11 December 2026. Status: active development with the supplied manuscript and repository. Checked results and remaining work are recorded in STATUS.md and the correspondence report.
+The current mathematical scope is recorded in [CORRESPONDENCE.md](../CORRESPONDENCE.md),
+and the development checkpoint in [STATUS.md](../STATUS.md). Historical plans
+and compilation records are in [archive/](archive/). This document specifies
+the contribution and verification workflow.
 
 ## 1. Goal and completion standard
 
@@ -35,7 +38,7 @@ Use the official [Palomar starter](https://github.com/PalomarRegistry/PalomarTem
 | `AdmissibleEuler/` | Mathematical definitions, auxiliary lemmas, and proofs used by the Solution. |
 | `comparator.json` | The declarations to be checked against the Challenge. |
 | `formalization.yaml` | Structured sources, attribution, automation, scope, correspondence, and review information. |
-| `TEX_LEAN_CORRESPONDENCE.md` | The complete readable comparison and difference record. |
+| `CORRESPONDENCE.md` | The current mathematical comparison, statement map and proof differences. |
 | `AGENTS.md` | Instructions implementing this workflow. |
 | `STATUS.md` | Current dependencies, completed mathematical steps, remaining problems, and next action. |
 
@@ -53,7 +56,7 @@ Use Lean's `module` system from the beginning. Current limits are 1,000 lines an
 
 ## 4. The TeX–Lean correspondence record
 
-Maintain `TEX_LEAN_CORRESPONDENCE.md` throughout development. Update it in the same commit as each relevant mathematical change. Every principal paper result has an entry, including results that remain open. Every advertised Lean result has a source reference or is identified as an additional result.
+Maintain `CORRESPONDENCE.md` throughout development. Update it in the same commit as each relevant mathematical change. Every principal paper result has an entry, including results that remain open. Every advertised Lean result has a source reference or is identified as an additional result.
 
 ### Shared conventions
 
