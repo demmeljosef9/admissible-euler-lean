@@ -4,15 +4,15 @@ Updated: 13 December 2026.
 
 ## Verified checkpoint
 
-The full library/Solution build, separate Challenge build and all **836
+The full library/Solution build, separate Challenge build and all **863
 transitive axiom checks** passed at
-[`3471cf75db895b3ce11aa695e022190d1941b3fa`](https://github.com/demmeljosef9/admissible-euler-lean/tree/3471cf75db895b3ce11aa695e022190d1941b3fa),
-[Mac ARM64 run 49139788747](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49139788747),
-job `151161795714`, at 17:23:10 UTC / 18:23:10 Berlin on 13 December 2026.
+[`51267a23ee89d4358fb55e7b04f29c5925dac0de`](https://github.com/demmeljosef9/admissible-euler-lean/tree/51267a23ee89d4358fb55e7b04f29c5925dac0de),
+[Mac ARM64 run 49141396359](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49141396359),
+job `151166928713`, at 17:37:31 UTC / 18:37:31 Berlin on 13 December 2026.
 Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
 The downloaded artifact SHA-256 was verified and every saved report was
-independently parsed against the unchanged 836-name list before expansion.
-Exact evidence: `docs/verification/2026-12-13-restart-and-localization`.
+independently parsed against the unchanged 863-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-translations-and-cells`.
 
 ## Mathematical status
 
@@ -40,24 +40,28 @@ has constants fixed before frequency; finite assembly remains open.
 
 ## Candidate continuation
 
-The 47 continuation targets are now checked, including the actual finite-time
-restart/splice, positive trace-slack blend, normalized smoothing kernel,
-affine time substitution, general periodization integral, frozen stress
-margins, half-mass cutoff construction and finite adapted coordinate cuboids.
-Source correspondence E78–E83/G27–G29 records the precise scope.
+The translation and actual space-time coordinate bridges are now checked.
+They preserve the original solenoidal Hilbert space, arbitrary mean, Euclidean
+norm, and exact volume normalization, with all geometric conclusions for the
+same finite partition. Source correspondence E84/G30 records their scope.
 
-The next gate requests **863 reports**, adding 27 DRAFT targets:
-TorusL2Translation (18) and SpaceTimeCoordinates (9). They implement the actual
-jointly continuous isometric translation action on solenoidal torus L² and
-transport the same adapted partition to Euclidean space-time with exact volume
-normalization. The concrete outer chart is identified with the source cylinder.
-These 27 are outside the verified count until the complete gate passes.
-The actual Bochner smoothing average and background cross-term limit are
-being developed separately and are not imported or included in this count.
+The next gate requests **905 reports**, adding 42 DRAFT targets:
+SmoothingKernelMoments (8), VariableScaleVelocity (9),
+PeriodizedWaveCrossTerm (8), FiniteWaveAssembly (10),
+FiniteWaveEquations (2) and FiniteWaveGain (5).
+These define the actual solenoidal Bochner average and prove its source
+formula, energy ceiling and activation trace; construct the kernel's exact
+moments; derive the source-cylinder cross-term limit; and combine actual
+finite waves with their equations, additive energy and simultaneous gain and
+cross bound at one common frequency. The finite family is still supplied:
+its spectral/cutoff selection and background-deficit lower bound remain open.
+All 42 are outside the verified count until the complete gate passes.
+Weak continuity of the average and finite-wave positivity/support are being
+developed separately and are not imported or included in this count.
 
 ## Next mathematical work
 
-1. Compile and audit the 27 translation/coordinate candidates and resolve exact diagnostics.
+1. Compile and audit the 42 averaging/assembly candidates and resolve exact diagnostics.
 2. Construct variable-scale smoothing of the actual velocity and signed moments;
    prove its corrected equation, strict positivity, normalized trace, weighted
    convergence and all seven conclusions of Lemma 3 simultaneously.

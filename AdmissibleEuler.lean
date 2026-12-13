@@ -110,3 +110,9 @@ public import AdmissibleEuler.AdaptiveCuboids
 public import AdmissibleEuler.PeriodizationIntegral
 public import AdmissibleEuler.TorusL2Translation
 public import AdmissibleEuler.SpaceTimeCoordinates
+public import AdmissibleEuler.SmoothingKernelMoments
+public import AdmissibleEuler.VariableScaleVelocity
+public import AdmissibleEuler.PeriodizedWaveCrossTerm
+public import AdmissibleEuler.FiniteWaveAssembly
+public import AdmissibleEuler.FiniteWaveEquations
+public import AdmissibleEuler.FiniteWaveGain

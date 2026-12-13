@@ -1,3 +1,35 @@
+# Complete translation and actual-cell verification: 13 December
+
+The full library/Solution build, separate Challenge build and all **863
+transitive axiom checks** passed at
+[`51267a23ee89d4358fb55e7b04f29c5925dac0de`](https://github.com/demmeljosef9/admissible-euler-lean/tree/51267a23ee89d4358fb55e7b04f29c5925dac0de),
+[Mac ARM64 run 49141396359](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49141396359),
+job `151166928713`, at 17:37:31 UTC / 18:37:31 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 863-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-translations-and-cells`.
+
+Artifact `16687214659` has verified SHA-256
+`f11733a3bcf5bb87f56c67f0fdbe1838692c09157e2f66c0626c2dc52212229f`.
+The artifact commit and all 863 unique reports exactly match the independent
+parser applied to the unchanged audit list. Evidence includes the raw job log,
+axiom reports, tested commit and per-file checksums. E84/G30 are CHECKED.
+
+Runs 49140358476, 49140674398 and 49141076036 isolated the translation-map
+coercion and explicit coordinate-bound elaboration errors. The repairs
+preserved every public statement, volume, norm and source hypothesis. No
+source bytes, dependency pins, heartbeat or transparency settings changed.
+
+The audit was expanded only after saving and independently verifying this
+evidence. The next 42 DRAFT targets request the full 905-target gate for
+actual kernel moments and velocity averaging, the local-cylinder cross-term
+limit, and finite-wave regularity/equations/energy/common-frequency bounds.
+These remain supporting construction results; Lemmas 3–5 and Theorem 1
+are not complete. Lemmas 1 and 2 remain complete under the recorded conventions.
+
+---
+
 # Complete restart and localization verification: 13 December
 
 The full library/Solution build, separate Challenge build and all **836

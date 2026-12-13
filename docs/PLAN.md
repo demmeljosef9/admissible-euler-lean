@@ -17,11 +17,11 @@ together. Challenge's intentional holes are never proof completions.
 
 ## Verified mathematical checkpoint
 
-The complete 836-target checkpoint at
-`3471cf75db895b3ce11aa695e022190d1941b3fa`, run `49139788747`, passed
+The complete 863-target checkpoint at
+`51267a23ee89d4358fb55e7b04f29c5925dac0de`, run `49141396359`, passed
 the library/Solution build, separate Challenge and every transitive axiom
 check. Downloaded evidence is independently hashed and parsed in
-`verification/2026-12-13-restart-and-localization`.
+`verification/2026-12-13-translations-and-cells`.
 
 **Lemmas 1 and 2 are complete and source-reviewed.** The same actual
 Galerkin limit witnesses give arbitrary initial solenoidal L² data,
@@ -48,20 +48,24 @@ constants are fixed before frequency. Finite assembly remains open.
 
 ## Immediate compilation checkpoint
 
-The 47 continuation targets are now checked, including the actual finite-time
-restart/splice, positive trace-slack blend, normalized smoothing kernel,
-affine time substitution, general periodization integral, frozen stress
-margins, half-mass cutoff construction and finite adapted coordinate cuboids.
-Source correspondence E78–E83/G27–G29 records the precise scope.
+The translation and actual space-time coordinate bridges are now checked.
+They preserve the original solenoidal Hilbert space, arbitrary mean, Euclidean
+norm, and exact volume normalization, with all geometric conclusions for the
+same finite partition. Source correspondence E84/G30 records their scope.
 
-The next gate requests **863 reports**, adding 27 DRAFT targets:
-TorusL2Translation (18) and SpaceTimeCoordinates (9). They implement the actual
-jointly continuous isometric translation action on solenoidal torus L² and
-transport the same adapted partition to Euclidean space-time with exact volume
-normalization. The concrete outer chart is identified with the source cylinder.
-These 27 are outside the verified count until the complete gate passes.
-The actual Bochner smoothing average and background cross-term limit are
-being developed separately and are not imported or included in this count.
+The next gate requests **905 reports**, adding 42 DRAFT targets:
+SmoothingKernelMoments (8), VariableScaleVelocity (9),
+PeriodizedWaveCrossTerm (8), FiniteWaveAssembly (10),
+FiniteWaveEquations (2) and FiniteWaveGain (5).
+These define the actual solenoidal Bochner average and prove its source
+formula, energy ceiling and activation trace; construct the kernel's exact
+moments; derive the source-cylinder cross-term limit; and combine actual
+finite waves with their equations, additive energy and simultaneous gain and
+cross bound at one common frequency. The finite family is still supplied:
+its spectral/cutoff selection and background-deficit lower bound remain open.
+All 42 are outside the verified count until the complete gate passes.
+Weak continuity of the average and finite-wave positivity/support are being
+developed separately and are not imported or included in this count.
 
 Read exact diagnostics before changing a pending proof. Keep the statements,
 source constants and witnesses fixed during elaboration repairs. After the
