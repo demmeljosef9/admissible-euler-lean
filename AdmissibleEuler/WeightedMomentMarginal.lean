@@ -44,13 +44,13 @@ theorem finiteMeasure_le_of_weak_limits
     (hμ : Tendsto μs atTop (𝓝 μ)) (hν : Tendsto νs atTop (𝓝 ν))
     (hle : ∀ n, (μs n : Measure X) ≤ (νs n : Measure X)) :
     (μ : Measure X) ≤ (ν : Measure X) := by
-  have htest (g : X →ᵇ ℝ≥0) :
+  have htest (g : BoundedContinuousFunction X ℝ≥0) :
       (∫⁻ x, (g x : ℝ≥0∞) ∂(μ : Measure X)) ≤
         ∫⁻ x, (g x : ℝ≥0∞) ∂(ν : Measure X) :=
     le_of_tendsto_of_tendsto
       (FiniteMeasure.tendsto_iff_forall_lintegral_tendsto.mp hμ g)
       (FiniteMeasure.tendsto_iff_forall_lintegral_tendsto.mp hν g)
-      (Eventually.of_forall fun n => lintegral_mono_measure (hle n))
+      (Eventually.of_forall fun n => lintegral_mono' (hle n) le_rfl)
   have hclosed (K : Set X) (hK : IsClosed K) :
       (μ : Measure X) K ≤ (ν : Measure X) K :=
     le_of_tendsto_of_tendsto
@@ -156,6 +156,8 @@ theorem weightedDirectionalMeasure_le_weightedTrace {d : ℕ}
           ∂weightedTimeVolume.prod (torusVolume d) := by
       apply lintegral_mono
       intro p
+      change ENNReal.ofReal ((inner ℝ a (f p)) ^ 2) ≤
+        ENNReal.ofReal (‖a‖ ^ 2) * ENNReal.ofReal (‖f p‖ ^ 2)
       rw [← ENNReal.ofReal_mul (sq_nonneg ‖a‖)]
       apply ENNReal.ofReal_le_ofReal
       have hsq := (sq_le_sq₀ (norm_nonneg (inner ℝ a (f p)))
@@ -180,7 +182,7 @@ private theorem spatialPolarizationDirection_norm_sq_le_four {d : ℕ}
       calc
         _ ≤ ‖EuclideanSpace.single p.1 (1 : ℝ)‖ + ‖EuclideanSpace.single p.2 (1 : ℝ)‖ :=
           norm_add_le _ _
-        _ = 2 := by simp
+        _ = 2 := by norm_num
     nlinarith [norm_nonneg (EuclideanSpace.single p.1 (1 : ℝ) + EuclideanSpace.single p.2 1)]
 
 /-- The complete finite polarization family is dominated by four times

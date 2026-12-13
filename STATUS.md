@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after recovering the first 744-target compiler result.
+Updated: 13 December 2026, after the third 744-target compiler result.
 
 ## Verified checkpoint
 
@@ -89,46 +89,36 @@ reflect visibility/instance repairs, not additional manuscript results.
 
 ## Current compiler repair
 
-The Mac accepted the saved checkpoint and completed
-[run 49105069855](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49105069855)
-at `d51d826fdeb4ab1319e1e0f7095e7cf20efa3bbf`, job `151051698633`.
-The build ran on 13 December at 11:47–11:50 UTC / 12:47–12:50 Berlin;
-its log was recovered when work resumed at 14:25 UTC / 15:25 Berlin.
+[Run 49122263434](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49122263434)
+at `0f1b23951a5443889728795bff6af17e95943ebb`, job `151106023521`,
+completed normally with failure at 14:38 UTC / 15:38 Berlin on 13 December.
+WeightedMomentTightness, GalerkinCommonLimit and GalerkinTestFunctions now
+compile. Sixteen new modules have compiled individually during recovery.
+The same finite-measure constructor and ambient derivative proofs resolved
+the previous two blockers, preserving the common witnesses and time zero.
 
-GalerkinVelocityLimit, WeakLpLimit and PeriodizedStressEstimates compiled.
-PeriodizedWave rebuilt with the actual stress-decomposition wrapper, and
-PeriodizedWaveEstimates rebuilt successfully too. Thirteen new modules have
-now compiled individually during recovery. The complete build remains blocked
-by exactly two reported errors at this dependency layer:
+The build reached three new failing modules. The next local repairs are:
 
-- WeightedMomentTightness: its bundled finite-measure mass proof needs an
-  explicit unfolding of the same underlying measure.
-- GalerkinTestFunctions: the last derivative-identification proof has an
-  elaboration timeout when composing the Galerkin-valued derivative. The next
-  proof composes the same projection/inclusions directly on the ambient L² path.
+- WeightedMomentMarginal: use the explicit bounded-continuous-function type
+  and pinned integral-order API, expose the pointwise density expression,
+  and finish the numerical basis-vector norm calculation.
+- VelocityMomentKernel: prove the indicator bound over an abstract normed
+  codomain before specializing to the same actual directional operator.
+- GalerkinWeakEquation: correct one inner-product rewrite direction and close
+  the terminal zero-function equality by reflexivity.
 
-Run [49121740953](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49121740953)
-at `ff11300d58b74bcd6185cef20279356ed8ec068f`, job `151104396789`,
-completed at 14:31 UTC / 15:31 Berlin. It removed the derivative timeout and
-reported two explicit conversion mismatches. The finite-measure proof now
-uses the pinned `FiniteMeasure.toMeasure_mk` constructor bridge. The derivative
-proof carries its generic derivative directly into half-line uniqueness,
-avoiding an intermediate concrete annotation with a different inherited
-additive/module instance path. The same canonical operations are retained.
+The identical scoped-notation repair is applied to KernelOrder. All public
+statements, defining formulas, exact energy/trace constants and audit targets
+are unchanged; no new hypothesis, norm instance or setting override is added.
+MomentDisintegration, MatrixMomentLimit and KernelOrder remain unchecked.
+Full library/Solution, separate Challenge and every one of the 744 requested
+axiom reports still must pass. All 296 additions beyond the fully checked 448
+remain DRAFT. The unchanged manuscript passed its hash check, and no Lean/Lake
+process has run in ChatGPT scratch.
 
-These repairs preserve the public statements, actual witnesses, energy
-constants and endpoint zero. No new audit target, hypothesis, norm instance
-or heartbeat/transparency override is introduced. Descendants of those failed
-targets remain NOT CHECKED. Full library/Solution, separate Challenge and every
-one of the 744 requested axiom reports still must pass; all 296 additions beyond
-the fully checked 448 remain DRAFT. The unchanged manuscript passed its hash
-check, and no Lean/Lake process has run in ChatGPT scratch.
-
-The earlier queued job was superseded normally by the saved checkpoint; the
-subsequent Mac run supplies actual compiler feedback. Historical queue and
-Abandoned-job observations remain in the verification record, with no claimed
-cause. Further module expansion is held until the concrete errors in the
-current batch are resolved.
+The Mac is accepting jobs. Historical queue and Abandoned-job observations
+remain in the verification record, with no claimed cause. Further module
+expansion is held until the current batch has full compiler and axiom evidence.
 
 ## Next mathematical work
 

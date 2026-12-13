@@ -101,12 +101,9 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.WeightedMomentTightness \
-              AdmissibleEuler.GalerkinCommonLimit \
               AdmissibleEuler.WeightedMomentMarginal \
               AdmissibleEuler.MomentDisintegration \
               AdmissibleEuler.MatrixMomentLimit \
-              AdmissibleEuler.GalerkinTestFunctions \
               AdmissibleEuler.VelocityMomentKernel \
               AdmissibleEuler.KernelOrder \
               AdmissibleEuler.GalerkinWeakEquation

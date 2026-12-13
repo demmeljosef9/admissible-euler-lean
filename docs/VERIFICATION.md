@@ -1,3 +1,32 @@
+# Third 744-target compiler result: 13 December
+
+[Run 49122263434](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49122263434)
+at `0f1b23951a5443889728795bff6af17e95943ebb`, job `151106023521`,
+completed normally with failure at 14:38 UTC / 15:38 Berlin. The full raw log
+was recovered. WeightedMomentTightness built in 15 seconds, GalerkinCommonLimit
+in 30 seconds and GalerkinTestFunctions in 21 seconds. This confirms the
+explicit measure-constructor and ambient-derivative repairs. Sixteen new
+modules have now built individually during recovery.
+
+Three newly reached modules report errors. WeightedMomentMarginal needs the
+explicit bounded-continuous-function type, pinned `lintegral_mono'` API,
+pointwise density normalization and a numerical norm calculation. The first
+VelocityMomentKernel failure is elaboration of the indicator-constant MemLp
+proof; its next version proves that bound abstractly before specializing to
+the same directional operator. GalerkinWeakEquation needs one reversed
+inner-product rewrite and reflexivity for its terminal zero function. The
+same scoped-notation correction is also applied to downstream KernelOrder.
+These are proof-only repairs: all public headers, defining formulas, common
+witnesses, constants and the 744-target audit list are preserved. No additional
+assumption, private public-definition witness or setting override is used.
+
+MomentDisintegration, MatrixMomentLimit and KernelOrder remain unchecked.
+The full library/Solution gate, separate Challenge and complete axiom audit
+have not passed; the fully verified count remains 448. No local Lean/Lake
+process ran and manuscript bytes and dependency pins are unchanged.
+
+---
+
 # Explicit conversion diagnostics: 13 December
 
 [Run 49121740953](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49121740953)

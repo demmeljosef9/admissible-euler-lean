@@ -558,6 +558,19 @@ in ordinary equalities. This aligns the existing inherited instance paths;
 no additive/module structure, norm, public statement or source hypothesis
 is replaced. The repairs remain pending compiler verification.
 
+Run 49122263434 compiles E52, E53 and E60, preserving their common
+velocity/moment subsequence and endpoint-zero conclusions. The next repairs
+address newly reached E57, E61 and E63 diagnostics. E57 and E62 spell out the
+bounded-continuous-function type rather than depending on its scoped notation;
+E57 uses the pinned integral-order API and exposes the same pointwise density
+before normalization. E61 proves the unchanged indicator-field bound with a
+local abstract helper before specializing its codomain. E63 reverses one
+inner-product identity and closes its terminal zero-function equality.
+All public headers, actual fields, exact trace/energy constants and audit
+names remain unchanged. No new assumption, declaration, norm instance or
+setting override is introduced. These repairs await compilation, and the
+full 744-target build/audit remains pending.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and

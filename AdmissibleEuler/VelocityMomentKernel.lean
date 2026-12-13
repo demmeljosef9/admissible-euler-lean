@@ -43,9 +43,17 @@ def indicatorDirectionalL2 {d : ℕ} (s : Set (Torus d))
     (hs : MeasurableSet s) (a : SpatialVector d) :
     VelocityL2 d →L[ℝ] Lp ℝ 2 (torusVolume d) := by
   classical
-  exact WeakQuadratic.scalarAction
+  -- Keep the indicator-bound proof abstract before specializing its codomain.
+  have hbounded {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F]
+      (μ : Measure X) (r : Set X) (hr : MeasurableSet r) (c : F) :
+      MemLp (r.indicator (fun _ : X => c)) (∞ : ℝ≥0∞) μ := by
+    have hc : MemLp (fun _ : X => c) (∞ : ℝ≥0∞) μ :=
+      memLp_top_const (μ := μ) c
+    exact MemLp.indicator (p := ∞) (μ := μ) (f := fun _ : X => c) hr hc
+  exact WeakQuadratic.scalarAction (X := Torus d) (H := SpatialVector d)
+    (μ := torusVolume d)
     (s.indicator (fun _ : Torus d => (innerSL ℝ a : SpatialVector d →L[ℝ] ℝ)))
-    (MemLp.indicator hs (memLp_top_const (μ := torusVolume d) (innerSL ℝ a)))
+    (hbounded (torusVolume d) s hs (innerSL ℝ a : SpatialVector d →L[ℝ] ℝ))
 
 /-- The positive spatial measure defined by the square of one actual
 directional L² component. -/

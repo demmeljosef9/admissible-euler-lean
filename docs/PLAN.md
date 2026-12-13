@@ -45,13 +45,12 @@ converging subsolution sequence are now checked.
 ## Immediate compiler cycle
 
 The 448-target base is verified. Compile and audit the current 744-target
-integration next. Thirteen new modules have compiled individually, most
-recently GalerkinVelocityLimit, WeakLpLimit and PeriodizedStressEstimates in
-run 49105069855. The only reported failures at the next dependency layer are
-WeightedMomentTightness and GalerkinTestFunctions. Repair their explicit
-finite-measure coercion and ambient L² derivative composition, preserving the
-same paths, measures, constants and endpoint-zero conclusion. The current
-section-hypothesis interfaces in E52/E57/E59 remain unchanged.
+integration next. Sixteen new modules have compiled individually, most
+recently WeightedMomentTightness, GalerkinCommonLimit and GalerkinTestFunctions
+in run 49122263434. Repair the newly reached WeightedMomentMarginal,
+VelocityMomentKernel and GalerkinWeakEquation errors, then their descendants.
+Preserve the same paths, measures, constants and endpoint-zero conclusion.
+The current section-hypothesis interfaces in E52/E57/E59 remain unchanged.
 
 The focused sequence retains the unresolved targets and the full
 library/Solution gate covers every module. The 15 follow-on reports remain

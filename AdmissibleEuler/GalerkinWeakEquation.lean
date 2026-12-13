@@ -94,7 +94,7 @@ theorem galerkin_testPairing_hasDerivAt {d N : ℕ}
           inner ℝ ((galerkinVelocity d N u₀ t : VelocityL2 d) x)
             (spatialDerivative (φ t) x
               ((galerkinVelocity d N u₀ t : VelocityL2 d) x)) ∂torusVolume d := by
-    rw [real_inner_comm (galerkinVectorField d N (galerkinTrajectory d N u₀ t))
+    rw [← real_inner_comm (galerkinVectorField d N (galerkinTrajectory d N u₀ t))
       (projectedSmoothTest N φ hφ.1.1 t), inner_galerkinVectorField_eq_integral,
       projectedSmoothTest_representative_of_mem φ hφ t ht hmem]
     change (∫ x : Torus d,
@@ -167,6 +167,7 @@ theorem galerkin_weakEulerResidual_eq_zero_of_mem {d N : ℕ}
     apply integral_eq_zero_of_ae
     filter_upwards with x
     rw [hzero B (le_max_left T₀ T₁) x, inner_zero_right]
+    rfl
   have hPzero : P 0 = ∫ x : Torus d,
       inner ℝ ((galerkinProjection d N u₀ : VelocityL2 d) x) (φ 0 x) ∂torusVolume d := by
     rw [hP 0, galerkinVelocity_zero]

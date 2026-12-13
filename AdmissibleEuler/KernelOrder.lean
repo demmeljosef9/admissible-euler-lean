@@ -33,7 +33,7 @@ extend the test inequalities to every measurable set. -/
 theorem finiteMeasure_le_of_forall_lintegral_le
     {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
     (μ ν : FiniteMeasure X)
-    (htest : ∀ g : X →ᵇ ℝ≥0,
+    (htest : ∀ g : BoundedContinuousFunction X ℝ≥0,
       (∫⁻ x, (g x : ℝ≥0∞) ∂(μ : Measure X)) ≤
         ∫⁻ x, (g x : ℝ≥0∞) ∂(ν : Measure X)) :
     (μ : Measure X) ≤ (ν : Measure X) := by

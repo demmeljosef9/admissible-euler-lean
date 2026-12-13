@@ -68,8 +68,9 @@ status:
     density kernel, one-common-null-set kernel order bridge and same-wave
     stress remainder estimate. These 15 follow-on reports were prepared while
     run 49103517568 remained unassigned. The four stress-remainder theorems
-    subsequently compiled in run 49105069855; the other new modules remain
-    blocked by dependencies. No complete 744-target audit has yet run.
+    subsequently compiled in run 49105069855. The velocity kernel and finite
+    weak equation were reached in run 49122263434 and require local repairs;
+    KernelOrder remains blocked. No complete 744-target audit has yet run.
     Correspondence E42–E63/G20–G25
     records their exact scope, proof changes and assumptions.
     The last 532-target attempt was interrupted with its build still marked
@@ -83,12 +84,14 @@ status:
     run 49101330632, and GalerkinTrajectories in run 49101841679.
     Run 49105069855 then compiled GalerkinVelocityLimit, WeakLpLimit and
     PeriodizedStressEstimates, with the actual stress-decomposition wrapper.
-    Only two reported errors remain at the next dependency layer: a finite
-    measure-bundle coercion and the final ambient derivative identification.
-    Run 49121740953 removed the timeout and exposed explicit conversion
-    mismatches. The next repair uses FiniteMeasure.toMeasure_mk and carries
-    the generic derivative directly into half-line uniqueness, preserving
-    the same inherited operations and source conclusions. The intended measurability, slice identification
+    Run 49121740953 removed a derivative timeout and exposed two conversion
+    mismatches. Their repairs compiled in run 49122263434, together with
+    WeightedMomentTightness, GalerkinCommonLimit and GalerkinTestFunctions.
+    Sixteen new modules have built individually. The next repairs address
+    newly reached WeightedMomentMarginal, VelocityMomentKernel and
+    GalerkinWeakEquation errors; their headers, fields, constants and audit
+    targets are unchanged. The full 744-target build and audit remain pending.
+    The intended measurability, slice identification
     and energy hypotheses are now explicit in WeightedMomentTightness;
     WeightedMomentMarginal and MatrixMomentLimit explicitly retain the same
     common-limit hypothesis. E52/E57/E59 record these DRAFT auxiliary signature
