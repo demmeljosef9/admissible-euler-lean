@@ -1187,3 +1187,12 @@ make lambda/product reduction, fixed-time continuity and pointwise sum
 integrability explicit in the actual kernel pairing equation. The normalized
 moment pairing itself produced no error. Public hypotheses, formula signs,
 source-time Jacobians and actual fields are unchanged.
+
+### Final assembly compiler pass 1214d
+
+Commit `abf8f7cb5f7426ef4ec209d58ede05002b1218ff`, run 49160531710
+(job 151228109851), compiled the unconditional actual tail equation E125.
+The full gate is blocked at E127 by three positive-time extension rewrites:
+the source membership proof and its literal strict inequality need explicit
+identification before reducing the dependent branch. No analytic hypothesis
+or source conclusion is changed. L5/T1/U3 descendants remain untested.

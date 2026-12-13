@@ -67,7 +67,7 @@ private theorem smoothingTailExtension_continuousOn
       (fun p : (Ioi a ×ˢ (univ : Set (Torus d))) =>
         f ⟨p.val.1, p.property.1⟩ p.val.2) := by
     funext p
-    simp only [smoothingTailExtension, dif_pos p.property.1]
+    exact congrFun (smoothingTailExtension_eq a f p.val.1 p.property.1) p.val.2
   change Continuous (fun p : (Ioi a ×ˢ (univ : Set (Torus d))) =>
     smoothingTailExtension a f p.val.1 p.val.2)
   rw [heq]
@@ -166,12 +166,18 @@ theorem IsSubsolution.exists_smoothing
     rw [smoothingTailExtension_eq a (variableScaleNormalizedMoment E blend B a h) t ht]
     exact variableScaleMomentSplice_eq_density E blend B a h ⟨t, ht⟩
   · intro t ht x
-    simpa only [A, smoothingTailExtension, dif_pos ht] using
-      hblend.variableScaleNormalizedMoment_symmetric a h ⟨t, ht⟩ x
+    change (smoothingTailExtension a (variableScaleNormalizedMoment E blend B a h) t x).transpose =
+      smoothingTailExtension a (variableScaleNormalizedMoment E blend B a h) t x
+    rw [smoothingTailExtension_eq a (variableScaleNormalizedMoment E blend B a h) t ht]
+    exact hblend.variableScaleNormalizedMoment_symmetric a h ⟨t, ht⟩ x
   · intro t ht x
-    simpa only [f, A, smoothingTailExtension, dif_pos ht, reynoldsStress] using
-      hblend.variableScaleNormalizedMoment_posDef hd0 a ha.le h ⟨t, ht⟩ slack
-        hslack htrace hsmall x
+    change (reynoldsStress
+      (fun i => smoothingTailExtension a (variableScaleVelocityField blend a h) t x i)
+      (smoothingTailExtension a (variableScaleNormalizedMoment E blend B a h) t x)).PosDef
+    rw [smoothingTailExtension_eq a (variableScaleVelocityField blend a h) t ht,
+      smoothingTailExtension_eq a (variableScaleNormalizedMoment E blend B a h) t ht]
+    exact hblend.variableScaleNormalizedMoment_posDef hd0 a ha.le h ⟨t, ht⟩ slack
+      hslack htrace hsmall x
   · intro t ht
     change (1 / 2 : ℝ) *
       (∫ x : Torus d,
