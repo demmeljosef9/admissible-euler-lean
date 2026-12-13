@@ -1156,3 +1156,15 @@ defect-to-zero bound replacing the source sharper intermediate constant.
 The actual L1 witness has Borel pairings; no general Borel conversion is
 asserted for every recursive moment family. The final Euler predicate has no
 moment-family field. AI review does not assert human author review.
+
+### Final assembly compiler pass 1214a
+
+Commit `3445cef9333270041583467a5a5fe8b27df176a2`, run 49158865354
+(job 151222767095), compiled E118/E119/E123/E124/E126/E129 individually.
+The full gate did not pass: E117 needed the existing GeometricIteration
+import and explicit unfolding of its actual weighted oscillation; E120
+needed the Bochner integral explicitly typed in continuous matrix fields
+before coercion to functions. These repairs change no statement, norm,
+integrability premise or source meaning. Descendants were not checked.
+The next preflight skips already compiled independent modules, while the
+full library/Solution, separate Challenge and all 1214 audit targets remain.

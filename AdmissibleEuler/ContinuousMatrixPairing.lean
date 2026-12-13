@@ -97,7 +97,8 @@ theorem matrixDensity_pairing_integral {X : Type*} [MeasurableSpace X]
     (hA : Integrable A μ) (F : MatrixTestField d) :
     Integrable (fun s => matrixMeasurePairing
       (SmoothLinearWeakEquation.matrixDensity (A s)) F) μ ∧
-    matrixMeasurePairing (SmoothLinearWeakEquation.matrixDensity (∫ s, A s ∂μ)) F =
+    matrixMeasurePairing (SmoothLinearWeakEquation.matrixDensity
+      (∫ s, A s ∂μ : C(Torus d, Matrix (Fin d) (Fin d) ℝ))) F =
       ∫ s, matrixMeasurePairing (SmoothLinearWeakEquation.matrixDensity (A s)) F ∂μ := by
   have heq : (fun s => matrixDensityPairingCLM F (A s)) =
       (fun s => matrixMeasurePairing (SmoothLinearWeakEquation.matrixDensity (A s)) F) := by

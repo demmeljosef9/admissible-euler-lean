@@ -102,18 +102,12 @@ jobs:
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
               AdmissibleEuler.LocalizedWeightedPerturbation \
-              AdmissibleEuler.SpatialMomentTranslationPairing \
-              AdmissibleEuler.VariableScaleVelocityPairing \
               AdmissibleEuler.ContinuousMatrixPairing \
               AdmissibleEuler.SpatialVelocityCorrectionPairing \
               AdmissibleEuler.VariableScaleCorrectionPairing \
-              AdmissibleEuler.VariableScalePrincipalPairing \
-              AdmissibleEuler.VariableScaleSubsolution \
               AdmissibleEuler.VariableScaleWeakEquation \
-              AdmissibleEuler.SmoothingDeficitInterval \
               AdmissibleEuler.Smoothing \
               AdmissibleEuler.LocalPerturbationSuccessor \
-              AdmissibleEuler.SubsolutionSequence \
               AdmissibleEuler.ConvexIntegrationStep \
               AdmissibleEuler.AdmissibleExistence \
               AdmissibleEuler.AdmissibleEnergyEquality

@@ -3,6 +3,7 @@ module
 public import AdmissibleEuler.SmoothSubsolutionPerturbation
 public import AdmissibleEuler.WaveNormBridge
 public import AdmissibleEuler.WeightedPairing
+public import AdmissibleEuler.GeometricIteration
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -84,7 +85,7 @@ theorem weightedOscillation_inner
     inner ℝ (weightedPathL2 u hu) (weightedOscillation z hz hi) =
       ∫ t in Icc a c, ∫ x : Torus d,
         Real.exp (-t) * inner ℝ (f t x) (z t x) ∂torusVolume d := by
-  rw [weightedPathL2_inner_eq_integral]
+  rw [weightedOscillation, weightedPathL2_inner_eq_integral]
   let F : ℝ → ℝ := fun t => timeWeight t * inner ℝ (u t) (smoothTestL2 z hz t)
   have hout (t : ℝ) (ht : t ∉ Ioo a c) : F t = 0 := by
     simp only [F, smoothPath_zero_of_notMem z hz (Ioo a c) hs t ht,
