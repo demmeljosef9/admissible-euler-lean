@@ -218,10 +218,19 @@ theorem variableScaleMomentIntegrand_integrable {d : ℕ}
     (hB : ∀ᵐ s ∂volume.restrict (Ici (0 : ℝ)), (ν s).variation.real univ ≤ B)
     (t : Ioi a) (x : Torus d) :
     IntegrableOn (variableScaleMomentIntegrand a h ν t x) (Ici (0 : ℝ)) := by
-  obtain ⟨bound, hb, hdom⟩ := variableScaleMomentIntegrand_local_domination a h ν B hB (t, x)
+  obtain ⟨bound, hb, hdom⟩ := variableScaleMomentIntegrand_local_domination (d := d) a h ν B hB (t, x)
   exact Integrable.mono' hb
     (variableScaleMomentIntegrand_aemeasurable a h ν hν t x).aestronglyMeasurable
-    (mem_of_mem_nhds hdom)
+    hdom.self_of_nhds
+
+private theorem variableScaleMomentIntegrand_continuous_param {d : ℕ}
+    (a : ℝ) (h : Ioi (0 : ℝ)) (ν : ℝ → SignedMeasure (Torus d)) (s : ℝ) :
+    Continuous (fun q : Ioi a × Torus d => variableScaleMomentIntegrand a h ν q.1 q.2 s) := by
+  simp_rw [variableScaleMomentIntegrand_eq_pairing]
+  have ht : Continuous (fun q : Ioi a × Torus d => variableScaleMomentTest a h q s) :=
+    (variableScaleMomentTest_continuous (d := d) a h).comp
+      (continuous_id.prodMk continuous_const)
+  exact (signedMeasurePairing (ν s)).continuous.comp ht
 
 /-- The principal moment entry is jointly continuous in time and space,
 despite allowing arbitrary singular input measures and only weak time
@@ -234,21 +243,18 @@ theorem variableScaleMomentEntry_continuous {d : ℕ}
     Continuous (fun p : Ioi a × Torus d => variableScaleMomentEntry a h ν p.1 p.2) := by
   apply continuous_iff_continuousAt.mpr
   intro p
-  obtain ⟨bound, hb, hdom⟩ := variableScaleMomentIntegrand_local_domination a h ν B hB p
-  change ContinuousAt (fun q : Ioi a × Torus d =>
-    ∫ s in Ici (0 : ℝ), variableScaleMomentIntegrand a h ν q.1 q.2 s) p
-  apply continuousAt_of_dominated
-    (Eventually.of_forall fun q =>
-      (variableScaleMomentIntegrand_aemeasurable a h ν hν q.1 q.2).aestronglyMeasurable)
-    hdom hb
-  apply Eventually.of_forall
-  intro s
-  have hc : Continuous (fun q : Ioi a × Torus d =>
-      signedMeasurePairing (ν s) (variableScaleMomentTest a h q s)) :=
-    (signedMeasurePairing (ν s)).continuous.comp
-      ((variableScaleMomentTest_continuous (d := d) a h).comp
-        (continuous_id.prodMk continuous_const))
-  simpa only [variableScaleMomentIntegrand_eq_pairing] using hc.continuousAt
+  obtain ⟨bound, hb, hdom⟩ := variableScaleMomentIntegrand_local_domination (d := d) a h ν B hB p
+  have hm : ∀ᶠ q : Ioi a × Torus d in 𝓝 p,
+      AEStronglyMeasurable (fun s => variableScaleMomentIntegrand a h ν q.1 q.2 s)
+        (volume.restrict (Ici (0 : ℝ))) :=
+    Eventually.of_forall fun q =>
+      (variableScaleMomentIntegrand_aemeasurable (d := d) a h ν hν q.1 q.2).aestronglyMeasurable
+  have hc : ∀ᵐ s ∂volume.restrict (Ici (0 : ℝ)),
+      ContinuousAt (fun q : Ioi a × Torus d => variableScaleMomentIntegrand a h ν q.1 q.2 s) p :=
+    Eventually.of_forall fun s =>
+      (variableScaleMomentIntegrand_continuous_param (d := d) a h ν s).continuousAt
+  unfold variableScaleMomentEntry
+  exact continuousAt_of_dominated hm hdom hb hc
 
 /-- The existing source positivity and trace hypotheses give the uniform
 a.e. entry variation bound required by the actual smoothing construction. -/
@@ -269,7 +275,7 @@ theorem IsSubsolution.variableScaleMomentIntegrand_integrable {d : ℕ}
     (a : ℝ) (h : Ioi (0 : ℝ)) (t : Ioi a) (x : Torus d) (i j : Fin d) :
     IntegrableOn (variableScaleMomentIntegrand a h (fun s => V s i j) t x)
       (Ici (0 : ℝ)) :=
-  variableScaleMomentIntegrand_integrable a h _ (hV.weakly_measurable i j)
+  AdmissibleEuler.variableScaleMomentIntegrand_integrable (d := d) a h _ (hV.weakly_measurable i j)
     (2 * E) (hV.moment_entry_variation_bound i j) t x
 
 /-- The actual principal smoothed moment of every existing subsolution is
@@ -283,7 +289,7 @@ theorem IsSubsolution.variableScalePrincipalMoment_continuous {d : ℕ}
   intro i
   apply continuous_pi
   intro j
-  exact variableScaleMomentEntry_continuous a h _ (hV.weakly_measurable i j)
+  exact variableScaleMomentEntry_continuous (d := d) a h _ (hV.weakly_measurable i j)
     (2 * E) (hV.moment_entry_variation_bound i j)
 
 end AdmissibleEuler

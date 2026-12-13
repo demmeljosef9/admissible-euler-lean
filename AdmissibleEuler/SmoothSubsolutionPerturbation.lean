@@ -154,7 +154,12 @@ theorem residual_add
     _ = subsolutionResidual u₀ v V φ hφ +
         subsolutionResidual (0 : SolenoidalL2 d) (velocityPath z hz hdiv)
           (fun t => matrixDensity (Z t)) φ hφ := by
-      dsimp [f, g, subsolutionResidual, velocityPath]
+      change (∫ t in Ici (0 : ℝ), f t) + (∫ t in Ici (0 : ℝ), g t) +
+          (∫ x : Torus d, inner ℝ ((u₀ : VelocityL2 d) x) (φ 0 x) ∂torusVolume d) =
+        ((∫ t in Ici (0 : ℝ), f t) +
+          ∫ x : Torus d, inner ℝ ((u₀ : VelocityL2 d) x) (φ 0 x) ∂torusVolume d) +
+        ((∫ t in Ici (0 : ℝ), g t) +
+          ∫ x : Torus d, inner ℝ ((0 : VelocityL2 d) x) (φ 0 x) ∂torusVolume d)
       rw [hInitialZero]
       ring
 

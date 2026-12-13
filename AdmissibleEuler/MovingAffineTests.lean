@@ -5,6 +5,7 @@ public import AdmissibleEuler.TorusL2Translation
 public import AdmissibleEuler.TimeTranslationTests
 public import AdmissibleEuler.SpatialAdvection
 public import AdmissibleEuler.FourierTestApproximation
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -74,9 +75,21 @@ theorem spatialDerivative_movingAffineTest
     spatialDerivative (movingAffineTest φ a c b s) y =
       spatialDerivative (φ (affineTimeChange a c⁻¹ s))
         (y - torusProjection d ((affineTimeChange a c⁻¹ s - a) • b)) := by
-  simpa only [movingAffineTest, sub_eq_add_neg, add_comm] using
-    spatialDerivative_torusTranslate (φ (affineTimeChange a c⁻¹ s))
-      (-torusProjection d ((affineTimeChange a c⁻¹ s - a) • b)) y
+  let f : Torus d → F := φ (affineTimeChange a c⁻¹ s)
+  let q : Torus d := torusProjection d ((affineTimeChange a c⁻¹ s - a) • b)
+  change spatialDerivative (fun x => f (x - q)) y = spatialDerivative f (y - q)
+  have hshift : (fun x : Torus d => f (x - q)) = (fun x => f (-q + x)) := by
+    funext x
+    congr 1
+    abel
+  have hpoint : -q + y = y - q := by abel
+  rw [hshift, spatialDerivative_torusTranslate, hpoint]
+
+private theorem hasDerivAt_const_sub_smul
+    (f : ℝ → ℝ) {s f' : ℝ} (hf : HasDerivAt f f' s) (a : ℝ) (x b : F) :
+    HasDerivAt (fun r : ℝ => x - (f r - a) • b) (-(f' • b)) s := by
+  simpa only [Pi.sub_apply, zero_sub] using
+    (hasDerivAt_const s x).sub ((hf.sub_const a).smul_const b)
 
 /-- The genuine chain rule for the same inverse moving test. The full
 descended space-time derivative is evaluated on the actual affine tangent
@@ -93,9 +106,8 @@ theorem hasDerivAt_movingAffineTest
   let X : ℝ → SpatialVector d := fun r => torusRepresentative y - (T r - a) • b
   let G : ℝ × SpatialVector d → F := fun p => φ p.1 (torusProjection d p.2)
   have hT : HasDerivAt T c⁻¹ s := hasDerivAt_affineTimeChange a c⁻¹ s
-  have hX : HasDerivAt X (-(c⁻¹ • b)) s := by
-    simpa only [X, zero_sub] using
-      (hasDerivAt_const s (torusRepresentative y)).sub ((hT.sub_const a).smul_const b)
+  have hX : HasDerivAt X (-(c⁻¹ • b)) s :=
+    hasDerivAt_const_sub_smul T hT a (torusRepresentative y) b
   have hG : HasFDerivAt G (fderiv ℝ G (T s, X s)) (T s, X s) :=
     ((hφ.differentiable (by simp)) (T s, X s)).hasFDerivAt
   have hder := hG.comp_hasDerivAt s (hT.prodMk hX)
@@ -109,7 +121,11 @@ theorem hasDerivAt_movingAffineTest
   have hvalue : (fderiv ℝ G (T s, X s)) (c⁻¹, -(c⁻¹ • b)) =
       c⁻¹ • (timeDerivative φ (T s) (y - torusProjection d ((T s - a) • b)) -
         spatialDerivative (φ (T s)) (y - torusProjection d ((T s - a) • b)) b) := by
-    rw [hfull, hdir, map_sub, map_smul, map_smul,
+    rw [hfull, hdir, map_sub,
+      map_smul (spaceTimeDerivative φ (T s) (y - torusProjection d ((T s - a) • b)))
+        c⁻¹ ((1 : ℝ), (0 : SpatialVector d)),
+      map_smul (spaceTimeDerivative φ (T s) (y - torusProjection d ((T s - a) • b)))
+        c⁻¹ ((0 : ℝ), b),
       spaceTimeDerivative_time_apply φ hφ,
       spaceTimeDerivative_spatial_apply φ hφ, smul_sub]
   rw [hvalue] at hder
@@ -145,8 +161,9 @@ theorem movingAffineTest_hasUpperTimeCutoff
         affineTimeChange_inv a (inv_ne_zero hc.ne') T
     have hTs : T ≤ affineTimeChange a c⁻¹ s := by
       rw [← hinv]
-      exact add_le_add_left
-        (mul_le_mul_of_nonneg_left (sub_le_sub_right hs' a) (inv_nonneg.mpr hc.le)) a
+      change a + c⁻¹ * (affineTimeChange a c T - a) ≤ a + c⁻¹ * (s - a)
+      have hmul := mul_le_mul_of_nonneg_left (sub_le_sub_right hs' a) (inv_nonneg.mpr hc.le)
+      linarith
     exact hzero (affineTimeChange a c⁻¹ s) hTs _
 
 /-- A test which vanishes through activation still vanishes through the

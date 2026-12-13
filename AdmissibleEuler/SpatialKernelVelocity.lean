@@ -125,22 +125,29 @@ theorem spatialKernelVelocity_continuous_of_weak_bounded
   apply (PiLp.continuous_toLp 2 (fun _ : Fin d => ℝ)).comp
   apply continuous_pi
   intro i
-  exact inner_continuous_weak_bounded_strong hu
-    ((spatialKernelVelocityTestL2_continuous i).comp (hr.prodMk hx)) hC
+  have ht : Continuous (fun p : X => spatialKernelVelocityTestL2 (r p) (x p) i) :=
+    (spatialKernelVelocityTestL2_continuous (d := d) i).comp (hr.prodMk hx)
+  exact inner_continuous_weak_bounded_strong (H := VelocityL2 d) (u := u)
+    (b := fun p => spatialKernelVelocityTestL2 (r p) (x p) i) hu ht hC
+
+private theorem spatialKernelVelocity_continuous (r : Ioi (0 : ℝ)) (u : VelocityL2 d) :
+    Continuous (spatialKernelVelocity u r) := by
+  have hp : Continuous (fun x : Torus d => (u, (r, x))) :=
+    continuous_const.prodMk (continuous_const.prodMk continuous_id)
+  exact (spatialKernelVelocity_joint_continuous (d := d)).comp hp
 
 /-- The same pointwise field as a continuous spatial function. -/
 def spatialKernelVelocityMap (r : Ioi (0 : ℝ)) (u : VelocityL2 d) :
     C(Torus d, SpatialVector d) where
   toFun := spatialKernelVelocity u r
-  continuous_toFun := spatialKernelVelocity_joint_continuous.comp
-    (continuous_const.prodMk (continuous_const.prodMk continuous_id))
+  continuous_toFun := spatialKernelVelocity_continuous r u
 
 /-- Joint pointwise continuity on the compact torus gives continuity in
 the uniform norm of continuous representatives. -/
 theorem spatialKernelVelocityMap_continuous (r : Ioi (0 : ℝ)) :
     Continuous (spatialKernelVelocityMap (d := d) r) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact spatialKernelVelocity_joint_continuous.comp
+  exact (spatialKernelVelocity_joint_continuous (d := d)).comp
     (continuous_fst.prodMk (continuous_const.prodMk continuous_snd))
 
 /-- The actual `L²` class represented by the continuous kernel field. -/
@@ -197,8 +204,11 @@ private theorem torusSpatialVelocityAverage_continuous (r : Ioi (0 : ℝ)) :
     Continuous (torusSpatialVelocityAverage (d := d) r) := by
   apply continuous_iff_continuousAt.mpr
   intro u₀
+  have hopen : IsOpen {u : VelocityL2 d | ‖u‖ < ‖u₀‖ + 1} :=
+    isOpen_lt continuous_norm continuous_const
+  have hpoint : ‖u₀‖ < ‖u₀‖ + 1 := by linarith
   have hnear : ∀ᶠ u : VelocityL2 d in 𝓝 u₀, ‖u‖ < ‖u₀‖ + 1 :=
-    (isOpen_lt continuous_norm continuous_const).mem_nhds (by linarith)
+    hopen.mem_nhds hpoint
   change ContinuousAt (fun u : VelocityL2 d =>
     ∫ y : Torus d, periodizedSpatialKernel d (r : ℝ) y • torusVelocityTranslation y u
       ∂torusVolume d) u₀
@@ -259,7 +269,9 @@ private theorem spatialKernelVelocity_continuousField_coordinate
       apply Eventually.of_forall
       intro y
       have hsub : (x + y) - x = y := by abel
-      rw [translatedSpatialKernel, hsub, add_comm x y]
+      change periodizedSpatialKernel d (r : ℝ) ((x + y) - x) * f (x + y) i =
+        periodizedSpatialKernel d (r : ℝ) y * f (y + x) i
+      rw [hsub, add_comm x y]
 
 private theorem spatialKernelVelocityL2_eq_torusAverage_continuousField
     (r : Ioi (0 : ℝ)) (f : C(Torus d, SpatialVector d)) :
@@ -301,7 +313,8 @@ private theorem spatialKernelVelocityL2_eq_torusAverage
     spatialKernelVelocityL2 r u = torusSpatialVelocityAverage r u := by
   have hd : DenseRange (ContinuousMap.toLp (E := SpatialVector d) 2 (torusVolume d) ℝ) :=
     ContinuousMap.toLp_denseRange (SpatialVector d) (torusVolume d) ℝ (by norm_num)
-  apply hd.induction_on u
+  apply hd.induction_on
+    (p := fun w : VelocityL2 d => spatialKernelVelocityL2 r w = torusSpatialVelocityAverage r w) u
   · exact isClosed_eq (spatialKernelVelocityL2_continuous r)
       (torusSpatialVelocityAverage_continuous r)
   · intro f
@@ -317,18 +330,25 @@ normalized spatial bump. -/
 def spatialTranslationAverage (r : ℝ) (u : VelocityL2 d) : VelocityL2 d :=
   ∫ z : SpatialVector d, spatialTranslationIntegrand r u z
 
+private theorem spatialTranslationIntegrand_continuous (r : ℝ) (u : VelocityL2 d) :
+    Continuous (spatialTranslationIntegrand r u) := by
+  have hb : ContDiff ℝ ∞ ((smoothingSpatialBump d).normed
+      (volume : Measure (SpatialVector d))) := (smoothingSpatialBump d).contDiff_normed
+  have hp : Continuous (fun z : SpatialVector d => (r • z, u)) :=
+    (continuous_id.const_smul r).prodMk continuous_const
+  have ht : Continuous (fun z : SpatialVector d =>
+      torusVelocityTranslation (torusProjection d (r • z)) u) :=
+    (torusVelocityTranslation_spatial_joint_continuous (d := d)).comp hp
+  unfold spatialTranslationIntegrand
+  exact hb.continuous.smul ht
+
 /-- Strong continuity of torus translations and the compact bump prove
 genuine Bochner integrability before any averaging identity is used. -/
 theorem spatialTranslationIntegrand_integrable (r : ℝ) (u : VelocityL2 d) :
     Integrable (spatialTranslationIntegrand r u) (volume : Measure (SpatialVector d)) := by
-  have hb : ContDiff ℝ ∞ ((smoothingSpatialBump d).normed
-      (volume : Measure (SpatialVector d))) := (smoothingSpatialBump d).contDiff_normed
-  have ht : Continuous (fun z : SpatialVector d =>
-      torusVelocityTranslation (torusProjection d (r • z)) u) :=
-    torusVelocityTranslation_spatial_joint_continuous.comp
-      ((continuous_id.const_smul r).prodMk continuous_const)
   have hm : AEStronglyMeasurable (spatialTranslationIntegrand r u)
-      (volume : Measure (SpatialVector d)) := (hb.continuous.smul ht).aestronglyMeasurable
+      (volume : Measure (SpatialVector d)) :=
+    (spatialTranslationIntegrand_continuous r u).aestronglyMeasurable
   refine ((smoothingSpatialBump d).integrable_normed.mul_const ‖u‖).mono' hm ?_
   apply Eventually.of_forall
   intro z

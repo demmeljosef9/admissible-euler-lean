@@ -35,7 +35,7 @@ open MeasureTheory Filter Set
 
 private theorem exp_integrable (a : ℝ) :
     IntegrableOn (fun s : ℝ => Real.exp (-s)) (Ici a) :=
-  integrableOn_Ici_iff_integrableOn_Ioi.mpr (integrableOn_exp_neg_Ioi a)
+  Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi (integrableOn_exp_neg_Ioi a)
 
 private theorem exp_integral (a : ℝ) :
     (∫ s : ℝ in Ici a, Real.exp (-s)) = Real.exp (-a) := by
@@ -155,6 +155,8 @@ theorem integral_le_convex_bound (q : ℝ → ℝ) (a c B : ℝ) (hc : 1 ≤ c)
         ∫ s in Ici a, (Real.exp (-affineTimeChange a c⁻¹ s) - Real.exp (-s)) * B := by
     apply integral_mono_ae (hslowq.sub hfastq) ((hslow.sub hfast).mul_const B)
     filter_upwards [ae_restrict_mem measurableSet_Ici] with s hs
+    change Real.exp (-affineTimeChange a c⁻¹ s) * q s - Real.exp (-s) * q s ≤
+      (Real.exp (-affineTimeChange a c⁻¹ s) - Real.exp (-s)) * B
     calc
       _ = (Real.exp (-affineTimeChange a c⁻¹ s) - Real.exp (-s)) * q s := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (hbound s hs).2 (sub_nonneg.mpr (hweight s hs))
@@ -183,11 +185,11 @@ theorem integral_le_sharp_error (q : ℝ → ℝ) (a c B : ℝ) (hc : 1 ≤ c)
     apply integral_nonneg_of_ae
     filter_upwards [ae_restrict_mem measurableSet_Ici] with s hs
     exact mul_nonneg (Real.exp_pos _).le (hbound s hs).1
-  calc
-    _ ≤ c⁻¹ * (∫ s in Ici a, Real.exp (-s) * q s) +
-        B * (1 - c⁻¹) * Real.exp (-a) := integral_le_convex_bound q a c B hc hq hbound
-    _ ≤ _ := add_le_add_right
-      (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hinv hbase) _
+  have hscale : c⁻¹ * (∫ s in Ici a, Real.exp (-s) * q s) ≤
+      ∫ s in Ici a, Real.exp (-s) * q s := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hinv hbase
+  have hconvex := integral_le_convex_bound q a c B hc hq hbound
+  linarith
 
 /-- The source bounded-energy error estimate under positive time dilation.
 It concerns the actual affine source time and actual exponential integrals. -/
@@ -204,8 +206,9 @@ theorem integral_le_error (q : ℝ → ℝ) (a c B : ℝ) (hc : 1 ≤ c)
       _ ≤ c - 1 := by
         apply (div_le_iff₀ hc0).mpr
         nlinarith [sq_nonneg (c - 1)]
-  exact (integral_le_sharp_error q a c B hc hq hbound).trans
-    (add_le_add_left (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hfactor hB) (Real.exp_pos (-a)).le) _)
+  have herror : B * (1 - c⁻¹) * Real.exp (-a) ≤ B * (c - 1) * Real.exp (-a) :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hfactor hB) (Real.exp_pos (-a)).le
+  have hsharp := integral_le_sharp_error q a c B hc hq hbound
+  linarith
 
 end AdmissibleEuler.BoundedEnergyTimeAverage

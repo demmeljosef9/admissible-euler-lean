@@ -99,7 +99,8 @@ private theorem weightedCross_bound
   have hvn := norm_le_energy_sqrt (v t : VelocityL2 d) (hE t ht)
   have hwn := norm_le_energy_sqrt (variableScaleVelocitySplice v a h t : VelocityL2 d)
     (kineticEnergy_variableScaleVelocitySplice_le v a h hv hE t ht)
-  rw [norm_mul, Real.norm_eq_abs, abs_of_nonneg (Real.exp_pos (-t)).le]
+  have hw0 : 0 ≤ timeWeight t := (Real.exp_pos (-t)).le
+  rw [norm_mul, Real.norm_eq_abs, abs_of_nonneg hw0]
   apply mul_le_mul_of_nonneg_left _ (Real.exp_pos (-t)).le
   calc
     _ ≤ ‖(v t : VelocityL2 d)‖ * ‖(variableScaleVelocitySplice v a h t : VelocityL2 d)‖ :=

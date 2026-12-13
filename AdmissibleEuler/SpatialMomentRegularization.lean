@@ -111,6 +111,7 @@ private def testMeasureLinear (f : C(Torus d, ℝ)) : SignedMeasure (Torus d) �
   toFun ν := signedMeasurePairing ν f
   map_add' ν η := signedMeasurePairing_add_measure ν η f
   map_smul' c ν := by
+    change signedMeasurePairing (c • ν) f = c • signedMeasurePairing ν f
     simpa only [signedMeasurePairing_apply, smul_eq_mul] using
       (VectorMeasure.integral_smul_vectorMeasure (μ := ν)
         (B := ContinuousLinearMap.lsmul ℝ ℝ) (f : Torus d → ℝ) c)

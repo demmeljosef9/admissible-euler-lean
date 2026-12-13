@@ -43,7 +43,7 @@ private theorem source_norm_sq_le
 
 private theorem exp_tail_integrable (a : ℝ) :
     IntegrableOn (fun t : ℝ => Real.exp (-t)) (Ici a) :=
-  integrableOn_Ici_iff_integrableOn_Ioi.mpr (integrableOn_exp_neg_Ioi a)
+  Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi (integrableOn_exp_neg_Ioi a)
 
 private theorem kernel_time_ae (d : ℕ) :
     ∀ᵐ p ∂smoothingKernelVolume d, p.1 ∈ Ioo (0 : ℝ) 1 := by
