@@ -69,8 +69,12 @@ theorem galerkin_velocityDirectional_compProd_add_negative_le_positive
       (Ps n : Measure (ℝ × Torus d)) := by
     calc
       (Ns n : Measure (ℝ × Torus d)) ≤
-          (M n : Measure (ℝ × Torus d)) + (Ns n : Measure (ℝ × Torus d)) :=
-        le_add_of_nonneg_left zero_le
+          (M n : Measure (ℝ × Torus d)) + (Ns n : Measure (ℝ × Torus d)) := by
+        apply Measure.le_iff.mpr
+        intro s hs
+        rw [Measure.add_apply]
+        exact le_add_of_nonneg_left
+          (show (0 : ℝ≥0∞) ≤ (M n : Measure (ℝ × Torus d)) s from bot_le)
       _ = (Ps n : Measure (ℝ × Torus d)) := by
         simpa only [FiniteMeasure.toMeasure_add] using
           congrArg (fun μ : FiniteMeasure (ℝ × Torus d) =>

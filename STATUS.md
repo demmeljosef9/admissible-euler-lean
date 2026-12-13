@@ -49,23 +49,21 @@ retain the complete 744-target evidence. All elaboration repairs preserved
 the public statements, coefficients, constants, witnesses and endpoints;
 no heartbeat, transparency or replacement norm was introduced.
 
-## Prepared next work
+## Recovered candidate work
 
-The next build requests **775 reports**, adding 18 DRAFT targets in: VelocityQuadraticMeasure,
-WeightedTimeTest, GalerkinMomentOrder, GalerkinLinearLimit, WeightedKernelTest,
-PolarizationKernelCombination and GalerkinDefectPositivity. These 18 candidate
-proof targets remain outside the verified 757 count until the full gate passes. They identify the actual
-velocity tensor, construct bounded weighted source tests, combine the Fatou
-and polarization limits, pass the linear equation terms, reconstruct finite
-kernel combinations and assemble the actual a.e. positive defect. The final
-nonlinear signed-moment limit is being developed separately. No new numbered
-source result is yet declared complete.
+The branch at `0f6607b082d321ac9e2df078128ed1adaf9bd9a3` was recovered
+from the previous chat together with four unpublished proof drafts. Run
+49131824037 failed only on a measure-order elaboration in GalerkinMomentOrder;
+VelocityQuadraticMeasure compiled. The repair preserves every statement.
 
-The first 775-target run compiled WeightedTimeTest, GalerkinLinearLimit,
-WeightedKernelTest and PolarizationKernelCombination. Three elaboration
-errors in VelocityQuadraticMeasure/GalerkinMomentOrder are repaired without
-changing statements; the positive-defect module awaits those dependencies.
-The complete 775-target gate remains pending.
+The next build requests **788 reports**: the prior 18 candidate targets plus
+13 in GalerkinNonlinearLimit, GalerkinLimitEquation, GalerkinSubsolution and
+PeriodizedWavePositivity. The first three draft modules assemble an actual
+Lemma 1 witness, including its nonlinear weak equation and every source
+field, for arbitrary initial data and every permitted generalized energy.
+The wave module absorbs the actual remainders after the leading quarter-margin
+is supplied. These are recovered candidates, outside the verified 757 count
+until the complete build and audit pass. E68–E77/G26 record exact scope.
 
 ## Next mathematical work
 

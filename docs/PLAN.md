@@ -54,9 +54,12 @@ The next seven modules connect these checked ingredients: actual velocity
 quadratic-measure identification, bounded weighted time tests, product-measure
 order, linear equation limits, weighted kernel integration, finite kernel
 combination reconstruction and the actual positive defect. Their 18 targets
-are included in the requested 775-target batch but remain uncompiled. The final nonlinear signed-moment passage is
-being developed separately. Compile these candidates before declaring any
-additional source field or numbered result complete.
+are now joined by 13 recovered draft targets for the nonlinear moment limit,
+full limiting equation, actual Lemma 1 assembly and actual-wave positivity
+after a supplied leading margin. The requested 788-target batch remains
+outside the verified count until the complete build and audit pass. Compile
+these candidates before declaring any additional source field or numbered
+result complete.
 
 For the weak equation, approximate tests before taking the moment limit; this
 avoids a second approximation-continuity proof for singular limiting moments.

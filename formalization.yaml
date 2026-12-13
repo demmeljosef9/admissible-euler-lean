@@ -49,12 +49,15 @@ status:
     The final admissible representative implication is checked for a supplied
     converging subsolution sequence. Lemma 1 still requires actual defect
     positivity and the nonlinear limiting equation. Seven further modules
-    with 18 candidate targets now request a 775-report gate but remain DRAFT
-    until that complete build and audit pass.
+    with 18 candidate targets plus 13 recovered draft targets now request a
+    788-report gate. The additions assemble the nonlinear moment limit, full
+    limiting equation, every field of Lemma 1 and actual-wave remainder
+    absorption after an explicit leading margin. They remain DRAFT until
+    that complete build and audit pass.
     Lemmas 3, 4 and 5 still require restart/smoothing, finite wave assembly
     and iteration witnesses. Theorem 1 and remaining manuscript coverage are
     open. No zero-mean assumption is added. Source differences are recorded in
-    E42–E67/G20–G25. The TeX/PDF bytes and pins are unchanged, all Lean/Lake
+    E42–E77/G20–G26. The TeX/PDF bytes and pins are unchanged, all Lean/Lake
     execution uses the Mac Actions runner, and no merge, public release or
     Palomar registration has occurred. The development has no sorry;
     Challenge has eight deliberately separate statement holes.
@@ -139,9 +142,9 @@ fidelity:
     limit, with one time cutoff and exact projected initial data.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemma 2 complete; 744 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemma 2 complete; 757 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 744 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 757 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:

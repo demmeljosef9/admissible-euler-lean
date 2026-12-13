@@ -107,7 +107,11 @@ jobs:
               AdmissibleEuler.GalerkinLinearLimit \
               AdmissibleEuler.WeightedKernelTest \
               AdmissibleEuler.PolarizationKernelCombination \
-              AdmissibleEuler.GalerkinDefectPositivity
+              AdmissibleEuler.GalerkinDefectPositivity \
+              AdmissibleEuler.GalerkinNonlinearLimit \
+              AdmissibleEuler.GalerkinLimitEquation \
+              AdmissibleEuler.GalerkinSubsolution \
+              AdmissibleEuler.PeriodizedWavePositivity
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

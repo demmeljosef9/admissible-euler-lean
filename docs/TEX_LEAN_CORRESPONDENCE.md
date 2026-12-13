@@ -520,6 +520,21 @@ coefficients, constants and endpoint conditions are unchanged. E74 was skipped
 because its dependencies failed. The complete checked count remains 757;
 all 18 additions await the full 775-report gate.
 
+
+**Recovery and second E68–E74 compiler pass.** Run `49131824037` at
+`0f6607b082d321ac9e2df078128ed1adaf9bd9a3` compiled E68 but failed on the
+measure-order nonnegativity elaboration in E70. Its repair evaluates the
+measure inequality on measurable sets and uses nonnegativity in ENNReal.
+This changes no statement, witness, coefficient, constant or endpoint. E74
+still awaits its first successful build. The checked count remains 757.
+The following four unpublished drafts were recovered from the previous
+workspace and are now included in the requested 788-target candidate gate.
+
+| E75 | Lemma 1, final passage of the nonlinear term / `GalerkinNonlinearLimit.lean` | Two candidates derive temporal integrability of the actual signed limiting moment contraction and convergence of the original Galerkin nonlinear pairing. | Expands the source final weak-limit sentence using finite positive directional moment convergence, bounded exp(t)-weighted source derivatives, conditional-kernel Fubini/cancellation and the unchanged symmetric one-quarter polarization. Same index map and ν; no additional subsequence, positive-defect premise, spatial absolute continuity or limiting joint representative. Original smooth upper-cutoff tests, including nonzero values at zero, are retained. The hypotheses are supplied by the common Galerkin extraction; the theorem alone is an intermediate implication. DRAFT. |
+| E76 | Lemma 1, limiting weak equation / `GalerkinLimitEquation.lean` | Two candidates identify the full residual limit and obtain the exact source subsolution equation from its vanishing Galerkin residual. | Splits integrals only after integrability, combines E71 and E75 with E67, and uses uniqueness of a real limit. The same u₀, v, η and ν occur in all three terms. The strong projection limit removes P_Nu₀ at the final passage; all original tests and the initial endpoint remain. No positive-defect or energy premise enters this equation helper. DRAFT. |
+| E77 | Lemma 1, `existence-sub` / `GalerkinSubsolution.lean` | Two candidates construct every field of IsSubsolution at the initial kinetic energy, then at every Ebar≥E[u₀]. | All analytical premises of E74/E76 and the exact trace bound are discharged from one common extraction. The only input is arbitrary solenoidal L² data and the source energy inequality. Moments can be spatially singular, mean is unrestricted, the initial trace is exact, and the same v,V satisfy all fields. The construction generalizes to every natural dimension, hence implies the source statement for d>1. The source proof is expanded through weighted extraction, disintegration and explicit polarization; the larger energy ceiling changes only two inequalities. Candidate full Lemma 1, not yet checked or declared CLOSED. |
+| G26 | Lemma 4, Step D, absorption of actual-wave remainders / `PeriodizedWavePositivity.lean` | Seven candidates identify the actual leading wave with a bounded scalar amplitude, derive compact-sphere coercivity, an exact Reynolds remainder identity, pointwise and inverse-frequency quadratic bounds, and a common frequency threshold yielding actual stress at least Rbar/8 and positive definite on a compact set. | Uses the same actual velocity/stress and fixed cutoff constants. The final source-interface theorem takes the Step B scalar-amplitude quarter-margin and the original cutoff bound, then derives the required actual leading-wave margin for every frequency. Step B still must construct that scalar-amplitude margin on each cuboid. Background boundedness and reference coercivity are derived by compactness, with N₀=max(1,8C/η). Euclidean vector norms and the existing elementwise matrix norm stay distinct. No assembled Lemma 4, cutoff-mass or gain/cross-term claim is inferred. DRAFT. |
+
 All construction rows E42–E63/G20–G25 now have complete compiler and
 transitive axiom evidence at the 744-target checkpoint. Their conditional
 hypotheses and remaining source obligations remain exactly as stated in each
