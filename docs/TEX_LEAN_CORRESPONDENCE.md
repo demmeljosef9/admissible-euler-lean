@@ -126,7 +126,7 @@ or a literature citation from being mistaken for completion of an analytical ste
 | P4d | L4 Step D | Actual-wave uniform remainders, oscillatory energy/cross limits, finite mass sum and one common frequency yield strict positivity and exact assembled constants. | CHECKED/CLOSED within L4 |
 | P5 | L5 proof | Actual smoothing and actual localized perturbation give the same successor with original datum and ceiling. Signed-density positivity and the original equation precede exact contraction/increment arithmetic. Zero deficit is explicit. | CLOSED within L5 at the 1214-target gate |
 | P6 | Final proof of T1 | SubsolutionSequence constructs the actual recursion from the Galerkin state and true L5 successor. AdmissibleExistence discharges the step internally; the same weighted limit gives the actual representative, initial trace and all-time energy. U3 passes zero deficit to the same representative. | CLOSED within T1/U3 at the 1214-target gate |
-| U1 | Introduction, weak–strong uniqueness discussion | Nonuniqueness of admissible solutions for given data is equivalent to existence of a positive-deficit subsolution. The manuscript states this without a proof. | OPEN; scope explicitly tracked |
+| U1 | Introduction, weak–strong uniqueness discussion | Nonuniqueness of admissible solutions for given data is equivalent to existence of a positive-deficit subsolution. The manuscript states this without a proof. | Forward implication DRAFT in NonuniquenessDeficit (E134–E138); converse OPEN. Full equivalence remains OPEN. |
 | U2 | Introduction, limitations | Extension to `ℝᵈ` with modifications. No whole-space theorem or proof is supplied. | OPEN; torus development does not establish this claim |
 | U3 | Introduction, limitations | The constructed solution has equality to initial energy almost everywhere. | CLOSED `exists_admissible_weak_euler_solution_energy_eq_ae` at `f717bdf1`, run 49160854068; no all-time equality or two-time monotonicity |
 | U4 | Introduction, weak–strong uniqueness discussion | A global smooth solution leaves the construction inactive; there is no conflict with uniqueness. | OPEN; requires the relevant uniqueness/zero-deficit argument |
@@ -1263,3 +1263,24 @@ The next proof work addresses U1, starting with the actual initial trace and
 the tensor-moment subsolution of an arbitrary admissible weak solution.
 No source hypothesis, definition, dependency pin or manuscript byte changed
 in this verification checkpoint.
+
+## Nonuniqueness continuation: candidate forward implication
+
+The eight new declarations below are DRAFT until the new 1222-target Mac gate
+passes. The existing T1/L1–L5/U3 proof and its independent Comparator evidence
+remain valid at their explicitly recorded commits.
+
+| ID | Source / Lean location | Statement and proof relationship | Verification |
+|---|---|---|---|
+| E134 | D1 initial datum / `AdmissibleSubsolution`: `WeakPath.eq_on_Ici_of_weak_continuousOn_of_ae_eq`, `IsAdmissibleWeakEulerSolution.initial_eq` | Derive the exact initial trace for every actual admissible weak solution. The equation already includes the prescribed initial pairing. Its canonical weighted class has the proved representative with that initial trace; equality a.e. and weak continuity identify it with the original solution at every nonnegative time. No initial-equality hypothesis or positive-time norm continuity is added. A general Hilbert-space representative-uniqueness helper is stronger than the source instance. | DRAFT; uses the existing checked representative theorem, independently of the final existence theorem. |
+| E135 | D2 and U1 / `AdmissibleSubsolution`: `velocityMoment_weaklyMeasurable_of_weak_continuousOn` | Prove actual continuous-test a.e. measurability of `u ⊗ u dx` along every weakly continuous L2 path. Each scalar entry pairing is represented as the genuine quadratic integral of a continuous rank-one operator field; norm-continuity of that functional and derived a.e. strong measurability supply the result. No jointly measurable pointwise representative is assumed. The R9 auxiliary measurability convention is retained. | DRAFT. |
+| E136 | D1 to D2, implicit in U1 / `AdmissibleSubsolution`: `IsAdmissibleWeakEulerSolution.isSubsolution` | Every admissible weak solution is a subsolution with its same velocity, initial datum and initial-energy ceiling, using the actual tensor-density moment. Initial equality, moment measurability, trace bound and the exact residual identity are proved. The defect is zero as a matrix of signed measures. This is the source specialization, not a new condition on admissibility. | DRAFT. |
+| E137 | U1 strict convexity / `NonuniquenessDeficit`: `kineticEnergy_midpoint`, `eq_on_nonnegative_of_midpoint_deficit_eq_zero` | Exact Euclidean L2 identity: E((u+v)/2)=(E(u)+E(v))/2-||u-v||²/8. For two weakly continuous paths with one common ceiling, zero midpoint deficit forces equality a.e. by that identity and then at every nonnegative time by weak continuity. This stronger functional-analytic helper does not require the Euler equation. | DRAFT. |
+| E138 | U1 forward direction / `NonuniquenessDeficit`: `IsAdmissibleWeakEulerSolution.midpoint_positive_deficit`, `exists_positive_deficit_subsolution_of_nonunique` | Two admissible solutions with the same arbitrary datum and differing at some actual t≥0 yield the explicitly displayed midpoint velocity and midpoint tensor moment as one positive-deficit subsolution. The existing genuine convex-blend theorem supplies all D2 fields. Strict positivity follows by contradiction from E137 and deficit nonnegativity. Thus Lean implies the forward source implication under the recorded conventions. Dimensions are generalized to every natural d; specialize to d>1. Negative-time extensions cannot witness nonuniqueness. | DRAFT. The reverse implication, complete U1 equivalence, T2 and U4 are not proved or assumed here. |
+
+The source states U1 without a proof. This supplies one direction with an
+expanded strict-convexity argument and genuine initial/moment bridges. All
+witnesses are shared and the energy ceiling is exactly the original initial
+energy. No manuscript statement, source byte, dependency pin or primary
+existence declaration is changed. These candidates introduce no custom
+axiom, deliberate hole or placeholder analytical premise.

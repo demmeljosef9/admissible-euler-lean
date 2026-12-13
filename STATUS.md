@@ -86,3 +86,12 @@ The next mathematical continuation is U1: derive a positive-deficit subsolution
 from two admissible weak solutions that differ at a nonnegative time. The
 initial-trace and actual velocity-moment bridges must first be supplied.
 T2/U1/U2/U4 remain open until their own complete checked proofs exist.
+
+## Unverified continuation candidate
+
+`AdmissibleSubsolution` and `NonuniquenessDeficit` contain eight new candidate
+results: uniqueness of weak representatives, the initial trace of every
+admissible solution, tensor-moment measurability, its genuine subsolution,
+the exact midpoint energy identity, and the forward implication of U1.
+Compilation and the expanded 1222-target axiom audit are pending. The reverse
+U1 implication and full T2/U4 remain open. No candidate is counted as checked.

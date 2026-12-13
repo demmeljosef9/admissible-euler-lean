@@ -173,3 +173,5 @@ public import AdmissibleEuler.SubsolutionSequence
 public import AdmissibleEuler.ConvexIntegrationStep
 public import AdmissibleEuler.AdmissibleExistence
 public import AdmissibleEuler.AdmissibleEnergyEquality
+public import AdmissibleEuler.AdmissibleSubsolution
+public import AdmissibleEuler.NonuniquenessDeficit

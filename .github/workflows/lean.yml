@@ -104,7 +104,9 @@ jobs:
               AdmissibleEuler.Smoothing \
               AdmissibleEuler.ConvexIntegrationStep \
               AdmissibleEuler.AdmissibleExistence \
-              AdmissibleEuler.AdmissibleEnergyEquality
+              AdmissibleEuler.AdmissibleEnergyEquality \
+              AdmissibleEuler.AdmissibleSubsolution \
+              AdmissibleEuler.NonuniquenessDeficit
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt
