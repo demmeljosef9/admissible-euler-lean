@@ -852,3 +852,9 @@ to the set/trace integral lemmas, and expand probability mass through its
 standard measure-real definition. All mathematical types remain unchanged.
 The full 991-target build/audit is still required before marking Lemma 4
 complete or increasing the checked declaration count.
+
+Run `49147046521` at `89eacae3` compiled the actual Jensen module.
+The density proof had only a pointwise real-order elaboration and one
+redundant tactic after a completed trace identity. An explicit scalar
+inequality and removal of that trailing tactic repair them without any
+statement, constant, witness or option change. The full gate remains 991.

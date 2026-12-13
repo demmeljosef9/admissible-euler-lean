@@ -88,6 +88,7 @@ theorem matrixDensity_isPosSemidefMeasure
     rw [matrixDensity_quadratic_apply A hA a hs]
     apply integral_nonneg
     intro x
+    change 0 ≤ dotProduct a ((A x).mulVec a)
     simpa only [star_trivial] using (hpos x).dotProduct_mulVec_nonneg a
 
 /-- Pointwise symmetry gives symmetry of the same actual signed measures. -/
@@ -197,6 +198,5 @@ theorem reynolds_defect_trace_apply
   apply integral_congr_ae
   filter_upwards with x
   rw [reynoldsStress, Matrix.trace_sub, trace_outer_self, EuclideanSpace.real_norm_sq_eq]
-  simp only [dotProduct, pow_two]
 
 end AdmissibleEuler.MatrixDensityPositivity
