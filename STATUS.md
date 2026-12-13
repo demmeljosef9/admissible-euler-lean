@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the fifth 744-target compiler result.
+Updated: 13 December 2026, after the sixth 744-target compiler result.
 
 ## Verified checkpoint
 
@@ -95,12 +95,14 @@ completed normally with failure at 14:57 UTC / 15:57 Berlin on 13 December.
 MomentDisintegration, VelocityMomentKernel and KernelOrder now compile.
 Twenty-one new modules have compiled individually during recovery.
 
-Only MatrixMomentLimit reports errors in the focused build. Two redundant
-scalar-coercion rewrites are removed after the density formula already produces
-the desired equality; its real trace-mass estimate explicitly unfolds the
-same `Measure.real` and local energy notation. The actual signed matrix,
-common kernels, factor-four diagonal identity and exact half-trace ceiling
-are unchanged, as are all public statements and audit targets.
+Run [49124966728](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49124966728)
+at `7e8c57656d2f326174d4162cc14bc3438ec834c8`, job `151114540261`,
+completed at 15:01 UTC / 16:01 Berlin and confirms that MatrixMomentLimit is
+the only failing focused target. The remaining three goals expose scalar
+conversions between NNReal, ENNReal and real measure mass. The next revision
+uses the explicit pinned scalar identities. The actual signed matrix, common
+kernels, factor-four diagonal identity and exact half-trace ceiling are
+unchanged, as are all public statements and audit targets.
 
 Full library/Solution, separate Challenge and every one of the 744 requested
 axiom reports still must pass. All 296 additions beyond the fully checked 448

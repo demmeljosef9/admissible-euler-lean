@@ -586,6 +586,12 @@ and local energy abbreviation. The signed family, common kernels, diagonal
 factor four and exact half-trace ceiling are unchanged. Full verification
 of all 744 reports is still pending.
 
+Run 49124966728 shows that E59's remaining scalar actions and product
+casts need explicit NNReal/ENNReal identities; deleting the prior rewrites
+alone did not close the equalities. These conversion proofs preserve the
+same signed matrix, exact trace ceiling and public statements. No new
+mathematical difference or audit target is introduced.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and

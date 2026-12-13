@@ -129,6 +129,8 @@ private theorem kernel_ae_eq_four {d : ℕ}
         Measure.compProd_withDensity measurable_const
       _ = (4 : ℝ≥0) • (weightedTimeVolume ⊗ₘ η) := by
         rw [withDensity_const]
+        simpa only [ENNReal.coe_ofNat] using
+          (Measure.coe_nnreal_smul (4 : ℝ≥0) (weightedTimeVolume ⊗ₘ η))
   have hae := Kernel.ae_eq_of_compProd_eq (h.trans hξ.symm)
   filter_upwards [hae] with t ht
   calc
@@ -137,6 +139,7 @@ private theorem kernel_ae_eq_four {d : ℕ}
       dsimp only [ξ]
       rw [Kernel.withDensity_apply (f := fun _ _ => (4 : ℝ≥0∞)) η measurable_const,
         withDensity_const]
+      simpa only [ENNReal.coe_ofNat] using (Measure.coe_nnreal_smul (4 : ℝ≥0) (η t))
 
 section CommonLimit
 
@@ -228,7 +231,7 @@ theorem limitMatrixMoment_trace_bound :
       (limitPolarizationKernel ν E (Sum.inl i) t) Set.univ)] at hreal
     exact hreal
   have hmassreal : (limitTraceKernel ν E t).real Set.univ ≤ 2 * (E : ℝ) := by
-    simpa [Measure.real, E] using ENNReal.toReal_mono
+    simpa [Measure.real, E, NNReal.coe_mul, NNReal.coe_ofNat] using ENNReal.toReal_mono
       (ENNReal.coe_ne_top : ((2 * E : ℝ≥0) : ℝ≥0∞) ≠ ∞)
       (hmass t)
   rw [htrace]

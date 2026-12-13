@@ -1,3 +1,17 @@
+# Sixth 744-target compiler result: 13 December
+
+[Run 49124966728](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49124966728)
+at `7e8c57656d2f326174d4162cc14bc3438ec834c8`, job `151114540261`,
+completed normally with failure at 15:01 UTC / 16:01 Berlin. Its three remaining
+MatrixMomentLimit goals expose NNReal/ENNReal scalar actions and the NNReal
+product cast in the real trace bound. Removing the earlier rewrites was not
+sufficient: these equalities need explicit scalar-conversion identities.
+The next proof supplies them without changing any statement, construction,
+constant or audit target. Full verification remains pending; 448 is still the
+fully audited count. The raw log was recovered and no local Lean/Lake ran.
+
+---
+
 # Fifth 744-target compiler result: 13 December
 
 [Run 49124370140](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49124370140)

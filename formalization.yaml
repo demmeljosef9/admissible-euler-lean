@@ -91,8 +91,9 @@ status:
     WeightedMomentMarginal and GalerkinWeakEquation compiled in run 49123817866,
     followed by MomentDisintegration, VelocityMomentKernel and KernelOrder
     in run 49124370140. Twenty-one new modules have compiled individually.
-    Only MatrixMomentLimit reports focused errors; its next repair removes
-    redundant coercion rewrites and exposes the same real trace mass. Public
+    Only MatrixMomentLimit reports focused errors. Run 49124966728 exposes
+    the three remaining scalar-action and product-cast conversions; the next
+    proof uses explicit pinned identities for the same real trace mass. Public
     headers, fields, constants and audit targets are unchanged. The full
     744-target build/audit remains pending.
     The intended measurability, slice identification
