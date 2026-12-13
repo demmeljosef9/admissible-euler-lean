@@ -10,12 +10,12 @@ admissible weak solutions for the incompressible Euler equations**,
 bound at every nonnegative time, including zero. Its formal statement and
 proof differences have been reviewed against the supplied TeX.
 
-The current checked snapshot has **744 audited declarations**. The full
+The current checked snapshot has **757 audited declarations**. The full
 library/Solution build, separate Challenge build and all explicit transitive
 axiom reports passed at
-`13ad5c3f01636fe96d2e2d7193c740ef91edf95d`,
-[Mac run 49125820106](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49125820106).
-The audit completed on 13 December 2026 at 15:10:49 UTC / 16:10:49 Berlin.
+`0eb5fd2fd00c5c6578a19e67f47e140dc3ff0225`,
+[Mac run 49129507014](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49129507014).
+The audit completed on 13 December 2026 at 15:46:33 UTC / 16:46:33 Berlin.
 The saved reports contain only `propext`, `Classical.choice` and `Quot.sound`.
 
 The checked construction now includes genuine Galerkin evolution, one common
@@ -35,10 +35,11 @@ numbered paper lemma is declared complete by the larger audit count.
 
 The original TeX/PDF and all pins are unchanged. The exact mathematical
 statement differences, replacement arguments and remaining inputs are recorded
-in the correspondence report. The next batch requests 757 reports. Its 13 DRAFT additions cover the localized
-Fatou inequality, rational-direction positivity, finite polarization combinations
-and full-test Galerkin residual convergence; they remain separate from the
-verified 744-target snapshot until their full build and audit pass.
+in the correspondence report. The localized Fatou inequality, rational-direction
+positivity bridge, finite polarization combinations and full-test Galerkin
+residual convergence are now included in the verified 757-target snapshot.
+The next construction modules remain candidates until their own complete
+build and axiom audit pass.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
 

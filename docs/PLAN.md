@@ -23,8 +23,8 @@ included in proof-completion claims.
 
 ## Current dependencies
 
-The fully audited checkpoint contains 744 declarations at
-`13ad5c3f01636fe96d2e2d7193c740ef91edf95d`, run 49125820106. It includes
+The fully audited checkpoint contains 757 declarations at
+`0eb5fd2fd00c5c6578a19e67f47e140dc3ff0225`, run 49129507014. It includes
 Lemma 2, the actual spaces and analytical bridges, Galerkin evolution and one
 common velocity/moment subsequence, exact trace passage, conditional kernels
 and the signed matrix family, finite-mode test equations, and actual localized
@@ -45,25 +45,18 @@ perturbation constructions remain open.
 
 ## Next mathematical cycle
 
-Four candidates now implement the first parts of this cycle:
+The four follow-on modules are checked in the complete 757-target gate:
 GalerkinMomentLowerBound (2 reports), RationalMeasurePositivity (2),
-PolarizationCombination (7) and GalerkinFullTestEquation (2). The next audit
-requests 757 reports. The 13 additions remain DRAFT until full verification;
-the exact 744-target evidence is already saved independently.
+PolarizationCombination (7) and GalerkinFullTestEquation (2). The exact
+757-name reports were saved and independently parsed before further expansion.
 
-The full 744-target library/Solution, separate Challenge and axiom audit passed.
-Its exact reports are preserved before expanding the target list. Develop small
-coherent continuations from this checked base:
-
-1. Actual velocity-kernel Fatou inequality, with spatial weak L² lower
-   semicontinuity and the actual joint Galerkin field. No joint pointwise
-   representative of the limiting velocity is assumed.
-2. Positive/negative finite polarization combinations for the same common
-   moment limits. Transfer product-measure order to kernels and use countably
-   many rational directions to obtain one null set for defect positivity.
-3. Uniform full-test error for the actual Galerkin residual and its convergence
-   to zero. Then pass the same residual to the existing velocity and signed
-   moment witnesses, retaining the exact initial datum.
+The next seven modules connect these checked ingredients: actual velocity
+quadratic-measure identification, bounded weighted time tests, product-measure
+order, linear equation limits, weighted kernel integration, finite kernel
+combination reconstruction and the actual positive defect. Their 18 targets
+are prepared but uncompiled. The final nonlinear signed-moment passage is
+being developed separately. Compile these candidates before declaring any
+additional source field or numbered result complete.
 
 For the weak equation, approximate tests before taking the moment limit; this
 avoids a second approximation-continuity proof for singular limiting moments.

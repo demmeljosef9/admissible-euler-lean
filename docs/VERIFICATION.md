@@ -1,3 +1,34 @@
+# Complete 757-target verification: 13 December
+
+[Run 49129507014](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49129507014)
+at `0eb5fd2fd00c5c6578a19e67f47e140dc3ff0225`, job `151129032363`, **passed**.
+The full library/Solution build, separate Challenge build and all 757 explicit
+transitive axiom reports succeeded. The audit completed at 15:46:33 UTC /
+16:46:33 Berlin. Every dependency report contains only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+The complete log and reports were saved and independently parsed against the
+unchanged 757-name audit list before expanding it. Evidence is retained in
+`verification/2026-12-13-galerkin-tests/`: `job.log`, `axioms.txt`,
+`axioms.json` and `record.json`. Artifact `16682672865` has SHA-256
+`d5a030a5e6ffe8f49653d2cb2c34c6d5e8fe4efe7eabfeb4c34a0e0807534d34`.
+The saved UTF-8 job log is 275472 bytes with SHA-256
+`9c64acba51610e8a00f6e288325e33b3c442e1c3fb9a3808fbabcc5f7d7331b6`.
+
+The 13 additions prove localized Fatou for the actual velocity kernel,
+rational whole-measure positivity, exact finite positive/negative polarization
+combinations and full smooth-test Galerkin residual convergence. They retain
+the actual projected datum, original test class, common subsequence and
+moments. All preceding elaboration errors are resolved without changing any
+public statement or mathematical formula, adding options or replacing norms.
+
+Lemma 1 still requires the actual positive-defect assembly and the nonlinear
+limiting weak equation. The next seven modules are prepared but uncompiled;
+Lemma 2 remains the only complete numbered source lemma. The manuscript and
+pins are unchanged, and no Lean/Lake process ran locally.
+
+---
+
 # Second 757-target pass: 13 December
 
 [Run 49128994504](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49128994504)

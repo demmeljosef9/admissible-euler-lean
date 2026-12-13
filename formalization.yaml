@@ -1,4 +1,4 @@
-version: "v0.27"
+version: "v0.28"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -27,42 +27,36 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 744-target snapshot at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d passed Mac run 49125820106,
-    including the full library/Solution, separate Challenge and all explicit
-    transitive axiom reports. The exact evidence is saved in
-    docs/verification/2026-12-13-galerkin-waves and independently parsed against
-    the 744-name list. Lemma 2 is complete and source-reviewed, with the actual
-    same-path bound at every nonnegative time, including zero and singular
-    moments. No further numbered source result is declared complete.
-    Checked supporting work includes the actual torus, Euclidean L2 and
-    solenoidal spaces, weak Euler/subsolution definitions, genuine measure
-    pairings and integral bridges, weighted deficit and convergence, Fourier
-    density and the final admissible representative implication for a supplied
-    converging subsolution sequence. The 296 newly checked targets construct
-    actual Galerkin evolution with exact projected-data energy, one common
-    velocity/moment subsequence, exact summed trace passage, finite conditional
-    kernels, and a symmetric measurable signed matrix family with the exact
-    half-trace ceiling. They also prove finite-mode weak equations, smooth
-    finite-Fourier test approximation, the actual velocity-density kernel and
-    a common-null-set kernel order bridge. Actual localized torus waves have
-    checked linear equations, zero integrated stress trace, fixed-constant
-    velocity/stress remainders and one-cutoff weighted energy gain.
-    Lemma 1 still requires defect positivity and the full-test limiting equation.
-    Lemmas 3, 4 and 5 still require smoothing, finite wave assembly and actual
-    iteration witnesses. Theorem 1 and the remaining manuscript coverage remain
-    open. The source initial-data assumptions, common witnesses and constants
-    are preserved; no zero-mean hypothesis is added. Differences and proof
-    replacements are recorded in E42–E63/G20–G25 of the correspondence report.
-    The original manuscript bytes and dependency pins are unchanged. All
-    Lean/Lake execution used the self-hosted Mac through GitHub Actions.
-    The proof development has no sorry; Challenge has eight separate statement
-    holes. The next batch requests 757 reports, with 13 DRAFT additions in
-    GalerkinMomentLowerBound, RationalMeasurePositivity, PolarizationCombination
-    and GalerkinFullTestEquation. These expand the localized Fatou step, the
-    countable rational-direction positivity bridge, the exact finite positive
-    polarization combinations and the full-test Galerkin residual convergence.
-    They have source/API review but remain outside the verified 744 count until
-    the complete expanded build and audit pass. E64–E67 record their scope.
+    The 757-target snapshot at 0eb5fd2fd00c5c6578a19e67f47e140dc3ff0225 passed Mac
+    run 49129507014, including the full library/Solution, separate Challenge
+    and every explicit transitive axiom report. Only propext, Classical.choice
+    and Quot.sound occur. Exact evidence is saved in
+    docs/verification/2026-12-13-galerkin-tests and was independently parsed
+    against the unchanged 757-name list before further expansion. The earlier
+    744-target evidence is retained in docs/verification/2026-12-13-galerkin-waves.
+    Lemma 2 is complete and source-reviewed for the same actual subsolution
+    at every nonnegative time, including zero and singular moments. No further
+    numbered source result is declared complete. Checked supporting work
+    includes actual spaces and integrability, global Galerkin evolution,
+    common velocity/moment extraction, exact summed trace passage, finite
+    conditional kernels and a symmetric measurable signed matrix family.
+    The 13 newly checked targets add localized Fatou for the actual velocity
+    kernel, rational whole-measure positivity, exact positive/negative finite
+    polarization combinations and vanishing full smooth-test Galerkin residual.
+    They retain the projected initial datum and original source-test class.
+    Actual localized waves have checked linear equations, zero integrated
+    stress trace, velocity/stress remainders and one-cutoff weighted energy gain.
+    The final admissible representative implication is checked for a supplied
+    converging subsolution sequence. Lemma 1 still requires actual defect
+    positivity and the nonlinear limiting equation. Seven further modules
+    with 18 candidate targets are prepared for integration but uncompiled.
+    Lemmas 3, 4 and 5 still require restart/smoothing, finite wave assembly
+    and iteration witnesses. Theorem 1 and remaining manuscript coverage are
+    open. No zero-mean assumption is added. Source differences are recorded in
+    E42–E67/G20–G25. The TeX/PDF bytes and pins are unchanged, all Lean/Lake
+    execution uses the Mac Actions runner, and no merge, public release or
+    Palomar registration has occurred. The development has no sorry;
+    Challenge has eight deliberately separate statement holes.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
