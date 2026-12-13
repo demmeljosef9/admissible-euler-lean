@@ -1483,3 +1483,18 @@ strong-solution predicate, cutoff approximation or C1 auxiliary module remains
 in the active build. T1/L1–L5/U3/U1 and their original source meanings are
 unchanged. The active scope table and metadata distinguish the user's T2
 exclusion from U2/U4's unformalized explanatory claims.
+
+### Scope-cleanup verification
+
+Forward cleanup commit `561164a7c89d38e8e748f3d0e33bcd455ca1dc08` passed
+Mac run `49171383223`, job `151262755862`, with the complete library/Solution,
+separate Challenge and all 1231 explicit transitive axiom reports. GitHub
+records success by 22:18:29 UTC / 23:18:29 Berlin on 13 December 2026.
+All Lean sources, audit, dependency pins and workflows are byte-identical to
+the previously verified f27a1d58 snapshot, as confirmed by Git blob hashes.
+Only six documentation/metadata files and the seven original U1 evidence
+files differ. Thus the active proof claims remain exactly T1/L1–L5/U3/U1;
+this gate does not promote any excluded T2 draft or unformalized U2/U4 claim.
+Independent read-only review also confirmed the scope metadata, the 1231
+distinct audit names and all 179 active module imports. Human author review
+and release/registration are separate later steps.

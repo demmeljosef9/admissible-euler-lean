@@ -15,6 +15,21 @@ restored to this exact verified Lean snapshot; its unverified T2 continuation
 is retained only in history at d8113d0e. Earlier chronological checkpoints
 below retain their historical scope labels and counts.
 
+## Verified scope cleanup
+
+The forward cleanup commit `561164a7c89d38e8e748f3d0e33bcd455ca1dc08`
+passed [Mac run 49171383223](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49171383223),
+job `151262755862`: full library/Solution, separate Challenge and every
+1231-target transitive axiom report. The job log explicitly records
+`Axiom audit passed for 1231 declarations` at 22:18:18 UTC, and GitHub
+records overall success by 22:18:29 UTC / 23:18:29 Berlin on 13 December 2026.
+All Lean source, the audit, dependencies and workflows have exactly the same
+Git blob hashes as the verified f27a1d58 snapshot. The only tree differences
+are six documentation/metadata files and seven preserved U1 evidence files.
+The original f27a1d58 artifact remains the exact substantive proof evidence.
+No T2 candidate survives in the active code, and no new proof is asserted
+by the cleanup.
+
 ---
 
 ## Independent Comparator verification: 13 December 2026

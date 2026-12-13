@@ -76,6 +76,11 @@ Mac ARM64 runner; Comparator uses Linux. [PR #1](https://github.com/demmeljosef9
 remains draft. Licensing, final release review and Palomar registration remain
 later steps. No merge, release or registration has occurred.
 
-The active Lean tree, audit and ordinary workflow have been restored to the
-verified f27a1d58 proof snapshot by a forward commit. The scope-cleanup commit
-will receive its ordinary required CI gate. No further T2 development is active.
+The active Lean tree, audit and ordinary workflow were restored to the
+verified f27a1d58 proof snapshot by forward commit
+`561164a7c89d38e8e748f3d0e33bcd455ca1dc08`. Git blob comparison confirms
+that only documentation and preserved verification evidence differ.
+[Mac run 49171383223](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49171383223),
+job `151262755862`, passed the full library/Solution build, separate Challenge
+and all 1231 axiom checks; GitHub records success at 22:18:29 UTC / 23:18:29
+Berlin on 13 December 2026. No further T2 development is active.
