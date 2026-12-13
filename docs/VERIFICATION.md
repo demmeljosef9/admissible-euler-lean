@@ -1,3 +1,33 @@
+# Complete weighted-smoothing verification: 13 December
+
+The full library/Solution build, separate Challenge build and all **1067
+transitive axiom checks** passed at
+[`db20fcba644354375d363eaca0c88079609264fe`](https://github.com/demmeljosef9/admissible-euler-lean/tree/db20fcba644354375d363eaca0c88079609264fe),
+[Mac ARM64 run 49151369657](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49151369657),
+job `151198789601`, at 19:12:24 UTC / 20:12:24 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 1067-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-weighted-smoothing`.
+
+Artifact `16691014517` has independently verified SHA-256
+`12d010a3fc94ebe6503a60f5e1e40c662e076cc3a7d4f85d902d359894161369`.
+Its tested commit and all 1067 unique reports exactly match the unchanged
+audit list and independent parser output. E92-E101/G42-G43 are CHECKED.
+All 991 predecessor reports are retained. The final compiler repairs concern
+explicit functions, continuous-map zero/support and typed composition; public
+statements, constants, hypotheses, witnesses and proof options are unchanged.
+
+This verifies actual strong weighted convergence and arbitrary positive-scale
+selection, continuous actual velocity and signed principal-moment fields,
+spatial convolution identities, moving tests and smooth perturbation closure.
+It does not close the corrected moment equation or full Lemma 3. Only after
+independent verification was the audit expanded to the 104 new DRAFT targets
+in the 1171-target gate. Lemmas 1, 2 and 4 remain complete under recorded
+conventions. No human review, release or registration is claimed.
+
+---
+
 # Complete local oscillation verification: 13 December
 
 The full library/Solution build, separate Challenge build and all **991

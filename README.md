@@ -31,54 +31,32 @@ implication takes that sequence as an input.
 
 ## Verification
 
-The full library/Solution build, separate Challenge build and all **991
+The full library/Solution build, separate Challenge build and all **1067
 transitive axiom checks** passed at
-[`4e0c183b793017768902937b922a372af6381f0a`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4e0c183b793017768902937b922a372af6381f0a),
-[Mac ARM64 run 49147387885](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49147387885),
-job `151186130425`, at 18:34:40 UTC / 19:34:40 Berlin on 13 December 2026.
+[`db20fcba644354375d363eaca0c88079609264fe`](https://github.com/demmeljosef9/admissible-euler-lean/tree/db20fcba644354375d363eaca0c88079609264fe),
+[Mac ARM64 run 49151369657](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49151369657),
+job `151198789601`, at 19:12:24 UTC / 20:12:24 Berlin on 13 December 2026.
 Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
 The downloaded artifact SHA-256 was verified and every saved report was
-independently parsed against the unchanged 991-name list before expansion.
-Exact evidence: `docs/verification/2026-12-13-local-oscillation`.
+independently parsed against the unchanged 1067-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-weighted-smoothing`.
 
 ## Continuation
 
-The next gate requests **1067 reports**, adding 76 DRAFT targets in twelve
-modules. These construct bounded-energy affine-time estimates (5), the actual
-weighted smoothing bound (3), integrated weak cross-pairing continuity (7),
-the actual weighted polarization identity (6), and strong weighted convergence
-of the same velocity average (3). They also construct the continuous principal
-moment for singular measures (9), actual closure under a localized smooth
-perturbation (2), continuous compact-support periodization (4), the exact
-spatial kernel/L² translation-average identity (10), inverse moving-affine
-tests (11), singular spatial-moment mass and positivity (8), and the actual
-jointly continuous field representing the same variable-scale velocity (8).
+The next gate requests **1171 reports**, adding 104 DRAFT targets in fifteen
+modules. These construct the full-lattice vector correction kernel and its
+actual L2 translation average; the same time-averaged symmetric correction;
+source-time moment mass and trace bounds; literal corrected and normalized
+moments; spatial and time covariance with singular moment defects; and strict
+positivity of the actual normalized Reynolds field. They also justify the
+moving weak equation and genuine joint Fubini, and choose one actual restart,
+blend and smoothing scale with the source restriction and arbitrary weighted
+closeness. Exact statements and remaining links are in E102-E116.
 
-The weighted convergence proof expands the paper's approximation argument
-using the integrated weak cross pairing and a bounded-energy dilation estimate;
-it introduces no strong source-time continuity or jointly measurable pointwise
-representative. The principal moment is still only one component of the
-corrected moment. These 76 declarations remain outside the checked count
-until the complete gate passes. Exact statements and remaining dependencies
-are recorded in E92–E101/G42–G43.
-
-- [Current status](STATUS.md)
-- [TeX–Lean correspondence](docs/TEX_LEAN_CORRESPONDENCE.md)
-- [Proof plan](docs/PLAN.md)
-- [Verification record](docs/VERIFICATION.md)
-- [Agreed workflow](docs/WORKFLOW.md)
-- [Source baseline](paper/BASELINE.json)
-
-All Lean/Lake execution uses the Mac Actions runner. Source TeX/PDF bytes
-and dependency pins are unchanged. Challenge's eight deliberate statement
-holes remain separately compiled and excluded from proof-completion claims.
-Counts include supporting declarations and instances, not manuscript results.
-All work remains in draft PR #1. Comparator, remaining manuscript coverage,
-author review, licensing and final Palomar checks remain later steps.
-No merge, public release or registration has occurred.
-
-The reference paper's authorship is distinct from AI-assisted formalization
-under Josef Demmel's direction. No human review of generated Lean is claimed.
-The pinned template material is adapted from
-[PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406),
-under Apache-2.0; see [third-party notices](THIRD_PARTY_NOTICES.md).
+These drafts use the same actual fields and kernel throughout. They add no
+strong source continuity, pointwise time representative, density assumption
+or positive-dilation bound on unrestricted weighted L2. The corrected weak
+integrand still needs to be identified with the averaged moving equation and
+spliced to the original prefix. All seven source conclusions then need one
+common final witness. None of these 104 targets enters the checked count
+before the complete gate passes.

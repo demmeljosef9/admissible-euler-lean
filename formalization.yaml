@@ -1,4 +1,4 @@
-version: "v0.32"
+version: "v0.33"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -27,24 +27,24 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 991-target snapshot at 4e0c183b793017768902937b922a372af6381f0a passed
-    Mac run 49147387885: full library/Solution, separate Challenge and every
+    The 1067-target snapshot at db20fcba644354375d363eaca0c88079609264fe passed
+    Mac run 49151369657: full library/Solution, separate Challenge and every
     explicit transitive axiom check. Only propext, Classical.choice and
     Quot.sound occur. Artifact SHA-256 and reports were independently verified
-    before expansion; evidence is in docs/verification/2026-12-13-local-oscillation.
-    Lemmas 1, 2 and 4 are complete and AI-reviewed under recorded conventions.
-    The full local oscillation theorem constructs the same actual fields for
-    every conclusion, including exact 1/(32d) gain and 1/8 cross bound, with
-    only relative background continuity on the source cylinder. Actual kernel
-    continuity, density weak equation/positivity and Hilbert Jensen are checked.
-    The next 76 DRAFT declarations request a 1067-report gate for actual weighted
-    strong convergence, continuous velocity/moment representations, singular
-    spatial regularization, moving tests and smooth perturbation closure.
-    The actual corrected moment, full Lemma 3, Lemma 5 successor/iteration and
-    Theorem 1 remain open. No source continuity or density premise is strengthened.
-    Source bytes and pins are unchanged. All Lean/Lake execution uses the Mac
-    Actions runner. No merge, public release, registration or human code review
-    is claimed.
+    against the unchanged audit before expansion; evidence is in
+    docs/verification/2026-12-13-weighted-smoothing. Lemmas 1, 2 and 4 are
+    complete and AI-reviewed under recorded conventions. Actual weighted
+    strong approximation, the continuous representation of the same velocity,
+    singular principal-moment continuity, spatial regularization mass and
+    positivity, original moving tests and smooth perturbation closure are checked.
+    The next 104 DRAFT declarations request a 1171-report gate for actual
+    corrected/normalized moments, covariance/strict positivity, source-time
+    trace bounds, genuine moving-equation Fubini and common parameter choice.
+    The corrected equation identification and full Lemma 3, Lemma 5 successor,
+    actual iteration and Theorem 1 remain open. No source continuity or density
+    premise is strengthened. Source bytes and pins are unchanged. All Lean/Lake
+    execution uses the Mac Actions runner. No merge, public release,
+    registration or human code review is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -126,9 +126,9 @@ fidelity:
     limit, with one time cutoff and exact projected initial data.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemmas 1, 2 and 4 complete; 991 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemmas 1, 2 and 4 complete; 1067 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 991 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 1067 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:

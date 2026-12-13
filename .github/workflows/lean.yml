@@ -101,18 +101,21 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.BoundedEnergyTimeAverage \
-              AdmissibleEuler.VariableScaleWeightedBound \
-              AdmissibleEuler.VariableScaleWeightedCross \
-              AdmissibleEuler.WeightedPairing \
-              AdmissibleEuler.VariableScaleWeightedConvergence \
-              AdmissibleEuler.VariableScaleMoment \
-              AdmissibleEuler.SmoothSubsolutionPerturbation \
-              AdmissibleEuler.PeriodizationIntegral \
-              AdmissibleEuler.SpatialKernelVelocity \
-              AdmissibleEuler.MovingAffineTests \
-              AdmissibleEuler.SpatialMomentRegularization \
-              AdmissibleEuler.VariableScaleVelocityField
+              AdmissibleEuler.WeightedSpatialKernel \
+              AdmissibleEuler.WeightedSpatialKernelBound \
+              AdmissibleEuler.SpatialVelocityCorrection \
+              AdmissibleEuler.SpatialVelocityCorrectionAverage \
+              AdmissibleEuler.TraceNormalization \
+              AdmissibleEuler.KernelCovariance \
+              AdmissibleEuler.SpatialCovariance \
+              AdmissibleEuler.VariableScaleMomentTrace \
+              AdmissibleEuler.VariableScaleVelocityCorrection \
+              AdmissibleEuler.VariableScaleCorrectedMoment \
+              AdmissibleEuler.MatrixAverageCovariance \
+              AdmissibleEuler.VariableScaleCovariance \
+              AdmissibleEuler.MovingSubsolutionEquation \
+              AdmissibleEuler.MovingWeakIntegrability \
+              AdmissibleEuler.SmoothingPreparation
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

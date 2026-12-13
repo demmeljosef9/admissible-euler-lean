@@ -1,0 +1,32 @@
+{
+  "commit": "db20fcba644354375d363eaca0c88079609264fe",
+  "tree": "1d6fc4af4b80912a4f07539642e281e9e1932837",
+  "run_id": 49151369657,
+  "job_id": 151198789601,
+  "conclusion": "success",
+  "audit_targets": 1067,
+  "audit_completed_utc": "2026-12-13T19:12:24Z",
+  "audit_completed_berlin": "2026-12-13T20:12:24+01:00",
+  "artifact_id": 16691014517,
+  "artifact_sha256": "12d010a3fc94ebe6503a60f5e1e40c662e076cc3a7d4f85d902d359894161369",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemmas 1, 2 and 4 complete under recorded conventions. All prior991 retained. E92-E101/G42-G43 verified: actual strong weighted convergence and positive-scale selection, bounded-energy affine-time estimates, actual singular principal moment continuity, spatial regularization mass and positivity, full smooth-perturbation subsolution closure, inverse moving tests, all-radius spatial convolution/L2 identity and continuous representative of the same variable-scale velocity. Lemma3, Lemma5 and Theorem1 remain incomplete; next corrected moment/equation/covariance work is not included. Eight deliberate Challenge holes are separate and excluded.",
+  "files": {
+    "axioms.json": {
+      "bytes": 143716,
+      "sha256": "17dc0e23d2643962fca3062d7e014c20aa339a548268676258a3fc1d52093f1f"
+    },
+    "axioms.txt": {
+      "bytes": 126212,
+      "sha256": "ef7e8a41170ab77d76becc750e5ef35e48dbb931f856528f34c70927863a89a4"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "5e4d4c83fcdbaef6096e3e3eeda76ece05e5b8140f0c94f04f407a5db258e919"
+    },
+    "job.log": {
+      "bytes": 503945,
+      "sha256": "fab5ac36c026057ab7835a49b52667eadc609bc096d50cbaa088237ab07a8ac0"
+    }
+  }
+}
