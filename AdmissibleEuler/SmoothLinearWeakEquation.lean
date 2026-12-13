@@ -325,7 +325,9 @@ private theorem linearTerm_continuous
     Continuous (fun t => ∫ x : Torus d,
       inner ℝ ((smoothTestL2 z hz t : Torus d → SpatialVector d) x)
         (timeDerivative φ t x) ∂torusVolume d) := by
-  have hc := (smoothTestL2_continuous z hz).inner (smoothTestDerivativeL2_continuous φ hφ)
+  have hc : Continuous (fun t : ℝ =>
+      inner ℝ (smoothTestL2 z hz t) (smoothTestDerivativeL2 φ hφ t)) :=
+    (smoothTestL2_continuous z hz).inner (smoothTestDerivativeL2_continuous φ hφ)
   have heq : (fun t => inner ℝ (smoothTestL2 z hz t) (smoothTestDerivativeL2 φ hφ t)) =
       (fun t => ∫ x : Torus d,
         inner ℝ ((smoothTestL2 z hz t : Torus d → SpatialVector d) x)

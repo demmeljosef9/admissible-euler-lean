@@ -31,7 +31,7 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory Set Metric Function Filter TorusPeriodization
-open scoped BigOperators Topology
+open scoped BigOperators Topology ContDiff
 
 /-- The exact scaled bump is jointly continuous for positive radius and
 arbitrary Euclidean spatial argument. -/
@@ -47,8 +47,10 @@ theorem scaledSpatialKernel_positiveRadius_continuous (d : ℕ) :
   have hscale : Continuous (fun p : Ioi (0 : ℝ) × SpatialVector d =>
       (p.1 : ℝ)⁻¹ • p.2) :=
     continuous_smul.comp (hri.prodMk continuous_snd)
+  have hb : ContDiff ℝ ∞ ((smoothingSpatialBump d).normed (volume : Measure (SpatialVector d))) :=
+    (smoothingSpatialBump d).contDiff_normed
   unfold scaledSpatialKernel
-  exact hcoef.mul ((smoothingSpatialBump d).contDiff_normed.continuous.comp hscale)
+  exact hcoef.mul (hb.continuous.comp hscale)
 
 private theorem scaledSpatialKernel_translated_support_locallyFinite (d : ℕ) :
     LocallyFinite (fun n : Fin d → ℤ => Function.support

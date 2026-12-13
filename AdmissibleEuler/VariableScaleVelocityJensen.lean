@@ -114,17 +114,31 @@ private theorem probability_norm_sq_integral_le
   have hpair : Integrable (fun p => inner ℝ m (f p)) μ :=
     (innerSL ℝ m).integrable_comp hf
   have hmean : (∫ p, inner ℝ m (f p) ∂μ) = ‖m‖ ^ 2 := by
-    rw [(innerSL ℝ m).integral_comp_comm hf]
-    exact real_inner_self_eq_norm_sq m
+    have hc : (∫ p, inner ℝ m (f p) ∂μ) = inner ℝ m m := by
+      simpa only [innerSL_apply_apply] using (innerSL ℝ m).integral_comp_comm hf
+    simpa only [real_inner_self_eq_norm_sq] using hc
   have hnonneg : 0 ≤ ∫ p, ‖f p‖ ^ 2 - 2 * inner ℝ m (f p) + ‖m‖ ^ 2 ∂μ := by
     apply integral_nonneg
     intro p
+    change 0 ≤ ‖f p‖ ^ 2 - 2 * inner ℝ m (f p) + ‖m‖ ^ 2
     have h := sq_nonneg ‖m - f p‖
     rw [norm_sub_sq_real] at h
     linarith
-  rw [integral_add (hs.sub (hpair.const_mul 2)) (integrable_const _),
-    integral_sub hs (hpair.const_mul 2), integral_const_mul, hmean] at hnonneg
-  simp only [integral_const, measureReal_univ_eq_one, one_smul] at hnonneg
+  have hsubInt : Integrable (fun p => ‖f p‖ ^ 2 - 2 * inner ℝ m (f p)) μ :=
+    hs.sub (hpair.const_mul 2)
+  have hsub : (∫ p, ‖f p‖ ^ 2 - 2 * inner ℝ m (f p) ∂μ) =
+      (∫ p, ‖f p‖ ^ 2 ∂μ) - 2 * (∫ p, inner ℝ m (f p) ∂μ) := by
+    calc
+      _ = (∫ p, ‖f p‖ ^ 2 ∂μ) - (∫ p, 2 * inner ℝ m (f p) ∂μ) :=
+        integral_sub hs (hpair.const_mul 2)
+      _ = _ := by rw [integral_const_mul]
+  have hsum : (∫ p, ‖f p‖ ^ 2 - 2 * inner ℝ m (f p) + ‖m‖ ^ 2 ∂μ) =
+      (∫ p, ‖f p‖ ^ 2 ∂μ) - 2 * (∫ p, inner ℝ m (f p) ∂μ) + ‖m‖ ^ 2 := by
+    calc
+      _ = (∫ p, ‖f p‖ ^ 2 - 2 * inner ℝ m (f p) ∂μ) + (∫ _ : X, ‖m‖ ^ 2 ∂μ) :=
+        integral_add hsubInt (integrable_const _)
+      _ = _ := by rw [hsub]; simp only [integral_const, measureReal_univ_eq_one, one_smul]
+  rw [hsum, hmean] at hnonneg
   change ‖m‖ ^ 2 ≤ _
   linarith
 

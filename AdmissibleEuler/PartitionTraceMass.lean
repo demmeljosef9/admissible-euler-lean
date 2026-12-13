@@ -92,6 +92,94 @@ private theorem cell_mass_arithmetic {D eigenvalueBound ρ A B M : ℝ}
       apply (div_le_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 8) hD)).mpr
       nlinarith
 
+private theorem cell_weighted_trace_bound
+    (J : Box (Fin (d + 1))) (F : ℝ × Torus d → ℝ)
+    (hg : IntegrableOn (fun p : LocalizedStress.SpaceTime d =>
+      Real.exp (-p.1) * F (p.1, torusProjection d p.2)) (openCell J) volume)
+    (D trace eigenvalueBound ρ : ℝ) (hD : 0 < D)
+    (hEigenNonneg : 0 ≤ eigenvalueBound) (htrace : trace / D ≤ eigenvalueBound)
+    (hρ : ρ ^ 2 = eigenvalueBound / 2)
+    (χ : LocalizedStress.SpaceTime d → ℝ)
+    (hχ : ContDiff ℝ ∞ χ) (hs : HasCompactSupport χ)
+    (hsupport : tsupport χ ⊆ openCell J)
+    (hhalf : (1 / 2 : ℝ) * (∫ p in openCell J, Real.exp (-p.1)) ≤
+      ∫ p : LocalizedStress.SpaceTime d, Real.exp (-p.1) * ‖χ p‖ ^ 2)
+    (hcompare : ∀ p ∈ closedCell J,
+      (1 / 2 : ℝ) * F (p.1, torusProjection d p.2) ≤ trace) :
+    (1 / (8 * D)) * (∫ p in openCell J,
+      Real.exp (-p.1) * F (p.1, torusProjection d p.2)) ≤
+        ρ ^ 2 * (∫ p : LocalizedStress.SpaceTime d,
+          Real.exp (-p.1) * ‖χ p‖ ^ 2) := by
+  have hweight : IntegrableOn
+      (fun p : LocalizedStress.SpaceTime d => Real.exp (-p.1)) (openCell J) volume := by
+    have hc : Continuous (fun p : LocalizedStress.SpaceTime d => Real.exp (-p.1)) := by
+      fun_prop
+    exact (hc.continuousOn.integrableOn_compact
+      (openCell_properties J).2.2).mono_set subset_closure
+  have hcutoff : Integrable
+      (fun p : LocalizedStress.SpaceTime d => Real.exp (-p.1) * ‖χ p‖ ^ 2) volume :=
+    ChartVolume.weighted_norm_sq_integrable hχ.continuous hs
+  have hcutoffFull :
+      (∫ p in openCell J, Real.exp (-p.1) * ‖χ p‖ ^ 2) =
+        ∫ p : LocalizedStress.SpaceTime d, Real.exp (-p.1) * ‖χ p‖ ^ 2 := by
+    apply setIntegral_eq_integral_of_forall_compl_eq_zero
+    intro p hp
+    have hz : χ p = 0 := by
+      by_contra hne
+      exact hp (hsupport (subset_tsupport _ hne))
+    change Real.exp (-p.1) * ‖χ p‖ ^ 2 = 0
+    rw [hz, norm_zero, zero_pow (by decide : 2 ≠ 0), mul_zero]
+  have htrace' : trace ≤ eigenvalueBound * D := (div_le_iff₀ hD).mp htrace
+  have hpoint (p : LocalizedStress.SpaceTime d) (hp : p ∈ openCell J) :
+      F (p.1, torusProjection d p.2) ≤ 2 * D * eigenvalueBound := by
+    have h := hcompare p (Box.Ioo_subset_Icc J hp)
+    nlinarith
+  have hB : (∫ p in openCell J, Real.exp (-p.1) * F (p.1, torusProjection d p.2)) ≤
+      (∫ p in openCell J, Real.exp (-p.1)) * (2 * D * eigenvalueBound) := by
+    calc
+      _ ≤ ∫ p in openCell J, Real.exp (-p.1) * (2 * D * eigenvalueBound) := by
+        apply integral_mono_ae hg (hweight.mul_const (2 * D * eigenvalueBound))
+        filter_upwards [ae_restrict_mem (openCell_properties J).1.measurableSet] with p hp
+        exact mul_le_mul_of_nonneg_left (hpoint p hp) (Real.exp_pos _).le
+      _ = _ := integral_mul_const _ _
+  have hhalfCell : (1 / 2 : ℝ) * (∫ p in openCell J, Real.exp (-p.1)) ≤
+      ∫ p in openCell J, Real.exp (-p.1) * ‖χ p‖ ^ 2 := by
+    rw [hcutoffFull]
+    exact hhalf
+  have hbound := cell_mass_arithmetic hD hEigenNonneg hρ hB hhalfCell
+  rwa [hcutoffFull] at hbound
+
+private theorem sum_openCell_integral_eq_closedCell
+    {I : Box (Fin (d + 1))} (π : TaggedPrepartition I) (hπ : π.IsPartition)
+    (g : LocalizedStress.SpaceTime d → ℝ)
+    (hg : ∀ i : ↑π.boxes, IntegrableOn g (openCell i.val) volume) :
+    (∑ i : ↑π.boxes, ∫ p in openCell i.val, g p) = ∫ p in closedCell I, g p := by
+  classical
+  obtain ⟨hdisjoint, hcover⟩ := open_cells_disjoint_ae_cover π.toPrepartition hπ
+  have hdisjoint' : Pairwise (fun i j : ↑π.boxes =>
+      Disjoint (openCell i.val) (openCell j.val)) := by
+    intro i j hij
+    exact hdisjoint i.property j.property (fun heq => hij (Subtype.ext heq))
+  have hUnion : (⋃ i : ↑π.boxes, openCell i.val) =
+      ⋃ J ∈ π.boxes, openCell J := by
+    ext p
+    simp only [Set.mem_iUnion]
+    constructor
+    · rintro ⟨i, hi⟩
+      exact ⟨i.val, i.property, hi⟩
+    · rintro ⟨J, hJ, hp⟩
+      exact ⟨⟨J, hJ⟩, hp⟩
+  have hcover' : (⋃ i : ↑π.boxes, openCell i.val) =ᵐ[volume] closedCell I := by
+    rw [hUnion]
+    exact hcover
+  have hiUnion :
+      (∫ p in ⋃ i : ↑π.boxes, openCell i.val, g p) =
+        ∑ i : ↑π.boxes, ∫ p in openCell i.val, g p :=
+    integral_iUnion_fintype (μ := (volume : Measure (LocalizedStress.SpaceTime d)))
+      (f := g) (s := fun i : ↑π.boxes => openCell i.val)
+      (fun i => (openCell_properties i.val).1.measurableSet) hdisjoint' hg
+  exact hiUnion.symm.trans (setIntegral_congr_set hcover')
+
 /-- The actual fixed cutoff family carries at least `1/(8d)` of the source
 weighted trace integral. The supplied cutoffs and frozen numbers have the
 same native box index; no frequency or wave-energy conclusion is assumed. -/
@@ -128,81 +216,16 @@ theorem cutoffMass_ge_traceIntegral
     intro p hp
     exact (Box.le_iff_Icc.mp (π.toPrepartition.le_of_mem i.property))
       (Box.Ioo_subset_Icc i.val hp)
-  have hweight (i : ↑π.boxes) :
-      IntegrableOn (fun p : LocalizedStress.SpaceTime d => Real.exp (-p.1))
-        (openCell i.val) volume := by
-    have hc : Continuous (fun p : LocalizedStress.SpaceTime d => Real.exp (-p.1)) := by
-      fun_prop
-    exact (hc.continuousOn.integrableOn_compact
-      (openCell_properties i.val).2.2).mono_set subset_closure
-  have hcutoff (i : ↑π.boxes) : Integrable
-      (fun p : LocalizedStress.SpaceTime d => Real.exp (-p.1) * ‖χ i p‖ ^ 2) volume :=
-    ChartVolume.weighted_norm_sq_integrable (hχ i).continuous (hs i)
-  have hcellCutoff (i : ↑π.boxes) : IntegrableOn
-      (fun p : LocalizedStress.SpaceTime d => Real.exp (-p.1) * ‖χ i p‖ ^ 2)
-        (openCell i.val) volume := (hcutoff i).integrableOn
-  have hcutoffFull (i : ↑π.boxes) :
-      (∫ p in openCell i.val, Real.exp (-p.1) * ‖χ i p‖ ^ 2) =
-        ∫ p : LocalizedStress.SpaceTime d, Real.exp (-p.1) * ‖χ i p‖ ^ 2 := by
-    apply setIntegral_eq_integral_of_forall_compl_eq_zero
-    intro p hp
-    have hz : χ i p = 0 := by
-      by_contra hne
-      exact hp (hsupport i (subset_tsupport _ hne))
-    change Real.exp (-p.1) * ‖χ i p‖ ^ 2 = 0
-    rw [hz, norm_zero, zero_pow (by decide : 2 ≠ 0), mul_zero]
   have hcell (i : ↑π.boxes) :
       (1 / (8 * (d : ℝ))) * (∫ p in openCell i.val, g p) ≤
         (ρ i) ^ 2 * (∫ p : LocalizedStress.SpaceTime d,
-          Real.exp (-p.1) * ‖χ i p‖ ^ 2) := by
-    have htrace' : trace i ≤ eigenvalue i * (d : ℝ) :=
-      (div_le_iff₀ hdR).mp (htrace i)
-    have hpoint (p : LocalizedStress.SpaceTime d) (hp : p ∈ openCell i.val) :
-        F (p.1, torusProjection d p.2) ≤ 2 * (d : ℝ) * eigenvalue i := by
-      have h := hcompare i p (Box.Ioo_subset_Icc i.val hp)
-      nlinarith
-    have hB : (∫ p in openCell i.val, g p) ≤
-        (∫ p in openCell i.val, Real.exp (-p.1)) * (2 * (d : ℝ) * eigenvalue i) := by
-      calc
-        _ ≤ ∫ p in openCell i.val, Real.exp (-p.1) * (2 * (d : ℝ) * eigenvalue i) := by
-          apply integral_mono_ae (hg i)
-            ((hweight i).mul_const (2 * (d : ℝ) * eigenvalue i))
-          filter_upwards [ae_restrict_mem (openCell_properties i.val).1.measurableSet] with p hp
-          exact mul_le_mul_of_nonneg_left (hpoint p hp) (Real.exp_pos _).le
-        _ = _ := integral_mul_const _ _
-    have hhalfCell : (1 / 2 : ℝ) * (∫ p in openCell i.val, Real.exp (-p.1)) ≤
-        ∫ p in openCell i.val, Real.exp (-p.1) * ‖χ i p‖ ^ 2 := by
-      rw [hcutoffFull i]
-      exact hhalf i
-    have hbound := cell_mass_arithmetic hdR (hEigenNonneg i) (hρ i) hB hhalfCell
-    rwa [hcutoffFull i] at hbound
-  obtain ⟨hdisjoint, hcover⟩ := open_cells_disjoint_ae_cover π.toPrepartition hπ
-  have hdisjoint' : Pairwise (fun i j : ↑π.boxes =>
-      Disjoint (openCell i.val) (openCell j.val)) := by
-    intro i j hij
-    exact hdisjoint i.property j.property (fun heq => hij (Subtype.ext heq))
-  have hUnion : (⋃ i : ↑π.boxes, openCell i.val) =
-      ⋃ J ∈ π.boxes, openCell J := by
-    ext p
-    simp only [Set.mem_iUnion]
-    constructor
-    · rintro ⟨i, hi⟩
-      exact ⟨i.val, i.property, hi⟩
-    · rintro ⟨J, hJ, hp⟩
-      exact ⟨⟨J, hJ⟩, hp⟩
-  have hcover' : (⋃ i : ↑π.boxes, openCell i.val) =ᵐ[volume]
-      closedCell (cylinderBox d b c hbc) := by
-    rw [hUnion]
-    exact hcover
+          Real.exp (-p.1) * ‖χ i p‖ ^ 2) :=
+    cell_weighted_trace_bound i.val F (hg i) (d : ℝ) (trace i) (eigenvalue i) (ρ i)
+      hdR (hEigenNonneg i) (htrace i) (hρ i) (χ i) (hχ i) (hs i)
+      (hsupport i) (hhalf i) (hcompare i)
   have hsumIntegral : (∑ i : ↑π.boxes, ∫ p in openCell i.val, g p) =
-      ∫ t in Icc b c, ∫ y : Torus d, Real.exp (-t) * F (t, y) ∂torusVolume d := by
-    calc
-      _ = ∫ p in ⋃ i : ↑π.boxes, openCell i.val, g p :=
-        (integral_iUnion_fintype (fun i => (openCell_properties i.val).1.measurableSet)
-          hdisjoint' hg).symm
-      _ = ∫ p in closedCell (cylinderBox d b c hbc), g p :=
-        setIntegral_congr_set hcover'
-      _ = _ := hOuter
+      ∫ t in Icc b c, ∫ y : Torus d, Real.exp (-t) * F (t, y) ∂torusVolume d :=
+    (sum_openCell_integral_eq_closedCell π hπ g hg).trans hOuter
   have hsum : (∑ i : ↑π.boxes,
       (1 / (8 * (d : ℝ))) * (∫ p in openCell i.val, g p)) ≤
       FiniteWaveGain.cutoffMass χ ρ :=
