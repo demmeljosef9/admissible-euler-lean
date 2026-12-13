@@ -1356,3 +1356,11 @@ module and full audit were blocked by that compile failure. The converse
 remains DRAFT pending the complete gate. An independent AI source review of
 the final wrapper found no leaked successor premise or initial-energy/time
 mismatch.
+
+### Converse compiler pass 1231b
+
+Run 49169110219 at `ef3d6299fb69f3bd6347f265222a8802ccde8f96`
+showed that the pinned library names the norm triangle inequality
+`norm_add_le`. This exact API is already used by the checked PerturbationStep;
+the new scalar estimate now uses the same name. The only failure was this
+identifier, and no mathematical statement or argument changed.
