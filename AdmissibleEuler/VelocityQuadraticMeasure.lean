@@ -44,8 +44,9 @@ theorem matrixQuadraticSignedMeasure_sub
     (V W : Matrix (Fin d) (Fin d) (SignedMeasure X)) (a : Fin d → ℝ) :
     matrixQuadraticSignedMeasure (V - W) a =
       matrixQuadraticSignedMeasure V a - matrixQuadraticSignedMeasure W a := by
-  simp only [matrixQuadraticSignedMeasure, Pi.sub_apply, smul_sub,
-    Finset.sum_sub_distrib]
+  unfold matrixQuadraticSignedMeasure
+  change (∑ i, ∑ j, (a i * a j) • (V i j - W i j)) = _
+  simp only [smul_sub, Finset.sum_sub_distrib]
 
 /-- The positive directional velocity measure has exactly the real
 set mass of the quadratic signed combination of `velocityMoment u`.

@@ -1,3 +1,22 @@
+# First 775-target pass and unchanged-statement repairs: 13 December
+
+[Run 49130729341](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49130729341)
+at `fcc929930a42960a985ff7be1764211062576bda`, job `151132933885`, completed
+on the Mac runner. WeightedTimeTest, GalerkinLinearLimit, WeightedKernelTest
+and PolarizationKernelCombination compiled. VelocityQuadraticMeasure and
+GalerkinMomentOrder reported three elaboration errors in total; the dependent
+positive-defect module was skipped. The full library, Challenge and audit
+therefore have not passed for this batch.
+
+The repair exposes entrywise matrix subtraction and finite-measure addition
+by explicit type changes and removes one spurious argument to `zero_le`.
+Public statements, definitions, witnesses, constants and source endpoints
+are unchanged. No options, pins or manuscript bytes change. The full checked
+baseline remains 757 declarations. The raw failure log is retained in the
+working record; no Lean/Lake process ran locally.
+
+---
+
 # Eighteen actual-limit candidates: 13 December
 
 The complete 757-target evidence was saved, independently parsed and committed

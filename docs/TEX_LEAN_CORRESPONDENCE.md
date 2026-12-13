@@ -510,6 +510,16 @@ are unchanged. No new numbered source result is declared complete.
 | E73 | Lemma 1, polarization of the same disintegrated finite family / `PolarizationKernelCombination.lean` | Four candidate theorems and two finite-kernel property instances give positive/negative kernel combinations, exact slice and product formulas, and equality of their signed difference with the quadratic measure of the actual limitMatrixMoment. | Constant nonnegative withDensity weights implement the unchanged E66 coefficients. Exact product reconstruction uses the existing hlim and E[u₀]. The signed identity holds at every time for arbitrary ν/E and expands the symmetric one-quarter formula by reindexing one finite sum; it never equates the two ordered-pair kernels. The instances prove finiteness and introduce no alternative mathematical structure. Singular spatial measures remain allowed. DRAFT. |
 | E74 | Lemma 1, Definition 2(ii) for the constructed witnesses / `GalerkinDefectPositivity.lean` | One candidate proves the actual limitMatrixMoment minus velocityMoment of the same limiting path is a positive semidefinite measure a.e. on the nonnegative Lebesgue time half-line. | Combines E70 product order with E73 reconstruction and the checked common-null-set kernel order bridge. E68 identifies finite real spatial set masses with the actual signed quadratic defect. Only countably many rational directions are intersected before E65 gives all real directions and measurable sets on one common time set. The proved equivalence of weighted/Lebesgue null sets transfers the conclusion. Same u₀, v, index map, ν, weak convergence and energy ceiling; no new witnesses or source restrictions. This is the actual positive-defect field, but remains uncompiled and the full Lemma 1 equation is still open. DRAFT. |
 
+**E68–E74 first compiler pass.** Run `49130729341` at
+`fcc929930a42960a985ff7be1764211062576bda` compiled E69, E71, E72 and E73.
+E68 needs the entrywise matrix subtraction exposed before distributing the
+signed quadratic sum. E70 removes an inapplicable argument to `zero_le` and
+explicitly changes finite-measure addition to its underlying measure sum.
+These are proof elaboration repairs; all statements, witnesses, definitions,
+coefficients, constants and endpoint conditions are unchanged. E74 was skipped
+because its dependencies failed. The complete checked count remains 757;
+all 18 additions await the full 775-report gate.
+
 All construction rows E42–E63/G20–G25 now have complete compiler and
 transitive axiom evidence at the 744-target checkpoint. Their conditional
 hypotheses and remaining source obligations remain exactly as stated in each

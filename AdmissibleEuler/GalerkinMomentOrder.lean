@@ -70,7 +70,7 @@ theorem galerkin_velocityDirectional_compProd_add_negative_le_positive
     calc
       (Ns n : Measure (ℝ × Torus d)) ≤
           (M n : Measure (ℝ × Torus d)) + (Ns n : Measure (ℝ × Torus d)) :=
-        le_add_of_nonneg_left (zero_le _)
+        le_add_of_nonneg_left zero_le
       _ = (Ps n : Measure (ℝ × Torus d)) := by
         simpa only [FiniteMeasure.toMeasure_add] using
           congrArg (fun μ : FiniteMeasure (ℝ × Torus d) =>
@@ -84,7 +84,9 @@ theorem galerkin_velocityDirectional_compProd_add_negative_le_positive
     ⟨weightedTimeVolume ⊗ₘ velocityDirectionalKernel v hv a, inferInstance⟩
   suffices h : ((K + N : FiniteMeasure (ℝ × Torus d)) :
       Measure (ℝ × Torus d)) ≤ (P : Measure (ℝ × Torus d)) by
-    simpa only [FiniteMeasure.toMeasure_add, K, FiniteMeasure.toMeasure_mk, N, P] using h
+    change (K : Measure (ℝ × Torus d)) + (N : Measure (ℝ × Torus d)) ≤
+      (P : Measure (ℝ × Torus d)) at h
+    exact h
   apply finiteMeasure_le_of_forall_lintegral_le (K + N) P
   intro g
   let I : FiniteMeasure (ℝ × Torus d) → ℝ≥0∞ := fun μ =>

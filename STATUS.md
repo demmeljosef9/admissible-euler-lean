@@ -61,6 +61,12 @@ kernel combinations and assemble the actual a.e. positive defect. The final
 nonlinear signed-moment limit is being developed separately. No new numbered
 source result is yet declared complete.
 
+The first 775-target run compiled WeightedTimeTest, GalerkinLinearLimit,
+WeightedKernelTest and PolarizationKernelCombination. Three elaboration
+errors in VelocityQuadraticMeasure/GalerkinMomentOrder are repaired without
+changing statements; the positive-defect module awaits those dependencies.
+The complete 775-target gate remains pending.
+
 ## Next mathematical work
 
 1. Compile and audit the actual product order, kernel reconstruction and
