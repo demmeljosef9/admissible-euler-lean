@@ -1294,3 +1294,13 @@ products. The correction explicitly simplifies real conjugation and scalar
 multiplication. No statement, assumption, witness or norm changes. The
 NonuniquenessDeficit module and full 1222-target audit were not reached in
 that failed run; the new continuation remains DRAFT pending the next gate.
+
+### Nonuniqueness compiler pass 1222b
+
+Candidate `a81cf4c6f90db5e24537abc4de4b01b38f269b13`, Mac run 49167613290,
+compiled AdmissibleSubsolution, including the initial trace and genuine
+moment/subsolution bridge. NonuniquenessDeficit required an explicit lambda
+form for addition and scalar multiplication of weakly continuous functions.
+The correction unfolds those function operations before applying the weak
+linear-equivalence identities. Public theorem statements and mathematical
+arguments are unchanged. The full audit has not yet passed for this extension.

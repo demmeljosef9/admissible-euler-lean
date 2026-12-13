@@ -56,6 +56,9 @@ theorem eq_on_nonnegative_of_midpoint_deficit_eq_zero {d : ℕ}
   have hw : ContinuousOn (fun t => toWeakSpace ℝ (VelocityL2 d) (w t))
       (Ici (0 : ℝ)) := by
     have hc := (hu.const_smul (1 / 2 : ℝ)).add (hv.const_smul (1 / 2 : ℝ))
+    change ContinuousOn (fun t =>
+      (1 / 2 : ℝ) • toWeakSpace ℝ (VelocityL2 d) (u t) +
+        (1 / 2 : ℝ) • toWeakSpace ℝ (VelocityL2 d) (v t)) (Ici (0 : ℝ)) at hc
     simpa only [w, map_add, map_smul] using hc
   have hEw : ∀ t : ℝ, 0 ≤ t → kineticEnergy (w t) ≤ E := by
     intro t ht
