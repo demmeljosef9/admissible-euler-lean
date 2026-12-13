@@ -1409,3 +1409,32 @@ interpretation and the final initial trace/endpoint usage must be reviewed
 again at full assembly. The paper's immutable baseline and all dependency pins
 remain unchanged. The next Actions gate includes every new public theorem,
 definition and predicate in its explicit transitive axiom report list.
+
+
+### C1 groundwork compiler pass 1291a
+
+Candidate `a8ac355fb5c5071fc4b411ff0217a03794e5885e`, Mac run 49170020058,
+compiled TorusC1Calculus, TorusC1Advection, C1SpaceTimeCalculus, ClassicalEuler,
+RelativeEnergyGronwall, FixedTestEndpoint and WeakStrongPairing. C1TestDensity
+needed three explicit function reductions: unfold the composed time slice
+before the torus representative identity, and expose the lambda in the two
+zero-cutoff spatial derivative/divergence branches. These corrections change
+no hypotheses, witnesses, endpoint convention, regularity or estimates.
+The full audit was not reached, so E146–E153 remain candidate scope until a
+complete gate passes. The previously checked U1 result is unchanged.
+
+## Closed-cylinder derivatives and relative-energy algebra
+
+The next candidate gate has 1310 explicit axiom targets. The new modules below
+supply actual closed-interval derivative control and the spatial relative-energy
+identity, but do not assume or establish the missing moving C1 test identity.
+
+| ID | Source / Lean location | Statement and proof relationship | Verification |
+|---|---|---|---|
+| E154 | T2 closed-cylinder derivatives / `ClassicalDerivative` | Defines the genuine derivative within [0,T], proves its within derivative property and equality to ordinary timeDerivative on interior times. For T>0, the full closed cylinder has unique differentiability. Continuous fderivWithin, composed with actual time/spatial inclusions, yields joint closed-cylinder continuity of the within-time derivative and the existing spatial derivative. Compactness gives a nonnegative operator bound including endpoints. No external extension or higher derivative is assumed. | DRAFT; one definition and six public theorems. |
+| E155 | T2 source-time representative / `ClassicalPath` | Explicitly clamp real time into [0,T] and compose with the already constructed classical H-valued path. The resulting extension is norm continuous and agrees with the exact source field at every source time. This is a chosen continuous extension; no Euler equation or differentiability outside the source interval is claimed. Includes T=0. | DRAFT; two definitions and five public theorems. |
+| E156 | T2 relative-energy spatial identity / `ClassicalRelativeEnergy` | At each interior time, use the actual classical equation and proved C1 pressure/transport cancellations to identify the moving-test integrand with the quadratic form DU on the difference of rough and classical velocities. Prove all spatial integrability before splitting. The actual operator norm bounds the form by twice C times the canonical kinetic energy of that L2 difference. No norm-continuity or spatial regularity of the rough solenoidal velocity is assumed. The time moving-test identity remains a separate obligation. | DRAFT; five public theorems. |
+
+All original source statements and dependency pins are unchanged. T2/U2/U4
+remain OPEN, including the independent source review of the final assembled
+classical-to-weak and moving-test bridges.

@@ -189,3 +189,6 @@ public import AdmissibleEuler.RelativeEnergyGronwall
 public import AdmissibleEuler.FixedTestEndpoint
 public import AdmissibleEuler.C1TestDensity
 public import AdmissibleEuler.WeakStrongPairing
+public import AdmissibleEuler.ClassicalDerivative
+public import AdmissibleEuler.ClassicalPath
+public import AdmissibleEuler.ClassicalRelativeEnergy

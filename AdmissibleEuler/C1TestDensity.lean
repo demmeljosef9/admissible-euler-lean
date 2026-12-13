@@ -70,7 +70,7 @@ theorem contDiffAt_time_of_cylinder
     exact ⟨⟨hp.1.1.le, hp.1.2.le⟩, hp.2⟩
   have hs := (hU.contDiffAt hnhds).comp t
     (contDiffAt_id.prodMk contDiffAt_const)
-  simpa only [torusProjection_representative] using hs
+  simpa only [Function.comp_def, id_eq, torusProjection_representative] using hs
 
 private theorem cutoff_eventually_zero (χ : ℝ → ℝ) {t : ℝ}
     (ht : t ∉ tsupport χ) : χ =ᶠ[𝓝 t] (fun _ => 0) := by
@@ -179,7 +179,8 @@ theorem spatialDerivative_cutoffField
   · exact spatialDerivative_const_smul_c1 (U t)
       (contDiff_space_of_cylinder U T hU t ⟨(hs ht).1.le, (hs ht).2.le⟩) (χ t) x
   · have hzero : χ t = 0 := (cutoff_eventually_zero χ ht).eq_of_nhds
-    simp only [cutoffField, hzero, zero_smul, spatialDerivative_const]
+    change spatialDerivative (fun y => χ t • U t y) x = χ t • spatialDerivative (U t) x
+    simp only [hzero, zero_smul, spatialDerivative_const]
 
 end Cutoff
 
@@ -203,6 +204,7 @@ theorem spatialDivergence_cutoffField_eq_zero
         Finset.mul_sum]
     rw [htrace, hdiv t ⟨(hs ht).1.le, (hs ht).2.le⟩ x, mul_zero]
   · have hzero : χ t = 0 := (cutoff_eventually_zero χ ht).eq_of_nhds
-    simp only [cutoffField, hzero, zero_smul, spatialDivergence_const]
+    change spatialDivergence (fun y => χ t • U t y) x = 0
+    simp only [hzero, zero_smul, spatialDivergence_const]
 
 end AdmissibleEuler.C1TestDensity

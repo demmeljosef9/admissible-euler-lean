@@ -120,7 +120,10 @@ jobs:
               AdmissibleEuler.RelativeEnergyGronwall \
               AdmissibleEuler.FixedTestEndpoint \
               AdmissibleEuler.C1TestDensity \
-              AdmissibleEuler.WeakStrongPairing
+              AdmissibleEuler.WeakStrongPairing \
+              AdmissibleEuler.ClassicalDerivative \
+              AdmissibleEuler.ClassicalPath \
+              AdmissibleEuler.ClassicalRelativeEnergy
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt
