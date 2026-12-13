@@ -1438,3 +1438,27 @@ identity, but do not assume or establish the missing moving C1 test identity.
 All original source statements and dependency pins are unchanged. T2/U2/U4
 remain OPEN, including the independent source review of the final assembled
 classical-to-weak and moving-test bridges.
+
+
+## User scope decision: Theorem 2 excluded
+
+On 13 December 2026 the user explicitly instructed that Theorem 2 need not
+be formalized. T2 work stopped immediately. E146–E156 and the following two
+additional drafts are outside the requested active scope and are preserved
+in commit history only; their proof candidates are not counted as complete.
+The active code is restored by a forward commit to the verified U1 snapshot.
+No history rewrite or loss of the completed T1/L1–L5/U3/U1 proofs occurs.
+
+| ID | Paused source / Lean work | Exact relationship and status |
+|---|---|---|
+| E157 | T2 C1 approximation / `C1MollifiedTests` | Draft auxiliary normalized bump convolution of the actual periodic lift, with proposed smoothness, derivative commutation, compact support, uniform first-derivative approximation and divergence preservation. The final candidate asserts approximation of actual globally C1 compact interior tests by original smooth divergence-free tests. This was not compiled or audited before the user's scope decision and is not an established result. |
+| E158 | T2 classical energy / `ClassicalEnergy` | Draft conservation argument for the actual finite-cylinder classical path, using its interior pointwise equation, derived spatial integrability/cancellation and a dominated derivative of the actual energy integral, then source endpoint continuity. It introduces no assumed energy law or pressure time derivative, but compilation and source audit were not completed. Not counted as an established result. |
+
+T2 is excluded at the user's request rather than recorded as a blocker to the
+requested formalization. U2 remains the manuscript's informal whole-space
+extension claim without a supplied theorem/proof; it is not established by
+the torus code. U4's global-smooth-solution interpretation remains outside
+proved claims because its uniqueness premise was cited through T2 in the
+source. The verified substantive scope is T1, L1–L5, U3 and both directions
+of U1. This change in active scope is explicit; no unproved assertion is
+relabeled as a completed Lean theorem.
