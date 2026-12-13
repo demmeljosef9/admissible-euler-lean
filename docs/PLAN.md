@@ -45,14 +45,16 @@ converging subsolution sequence are now checked.
 ## Immediate compiler cycle
 
 The 448-target base is verified. Compile and audit the current 729-target
-integration next. Nine further modules have compiled individually, including
-FourierTestApproximation and PeriodizedWaveEnergy in run 49100085054. The only
-remaining failure at this dependency layer is now GalerkinTrajectories:
-GalerkinEvolution compiled in run 49101330632. A private generic derivative
-helper avoids expensive elaboration of the chosen trajectory's continuity
-proof. Its path, vector field and statement remain unchanged. The temporary
-broad diagnostic is retired; the normal build and explicit audit determine
-verification.
+integration next. Ten further modules have compiled individually, most recently
+GalerkinTrajectories in run 49101841679. The next layer exposed concrete
+errors in GalerkinVelocityLimit, WeightedMomentTightness, WeakLpLimit and
+GalerkinTestFunctions. Focused repairs preserve the actual paths, common
+subsequence, measures, constants and endpoint-zero conclusions. The moment
+interfaces now explicitly retain their intended section hypotheses, including
+the same common weak-limit hypothesis in WeightedMomentMarginal and
+MatrixMomentLimit; E52/E57/E59 document those DRAFT signature corrections.
+The next focused sequence contains the eight unresolved targets; the complete
+library/Solution gate still covers every module.
 
 The sequential driver skips only descendants of known failed targets,
 preserving independent diagnostics and failing the full gate whenever any

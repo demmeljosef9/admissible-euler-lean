@@ -145,6 +145,8 @@ variable {d : ℕ} (u₀ : SolenoidalL2 d) (η : ℕ → ℕ)
     (hlim : ∀ i, Tendsto (fun n => galerkinDirectionalMoment d (η n) u₀
       (spatialPolarizationDirection i)) atTop (𝓝 (ν i)))
 
+include hlim
+
 /-- The diagonal pair-direction identity survives in the same common
 family of genuine weak finite-measure limits. -/
 theorem polarizationLimit_pair_diagonal (i : Fin d) :
@@ -226,7 +228,7 @@ theorem limitMatrixMoment_trace_bound :
       (limitPolarizationKernel ν E (Sum.inl i) t) Set.univ)] at hreal
     exact hreal
   have hmassreal : (limitTraceKernel ν E t).real Set.univ ≤ 2 * (E : ℝ) := by
-    simpa using ENNReal.toReal_mono (ENNReal.coe_ne_top : (↑(2 * E) : ℝ≥0∞) ≠ ∞)
+    simpa using ENNReal.toReal_mono (ENNReal.coe_ne_top : ((2 * E : ℝ≥0) : ℝ≥0∞) ≠ ∞)
       (hmass t)
   rw [htrace]
   change (1 / 2 : ℝ) * (limitTraceKernel ν E t).real Set.univ ≤ (E : ℝ)

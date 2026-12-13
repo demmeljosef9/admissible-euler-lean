@@ -73,10 +73,14 @@ status:
     run 49098131757. PeriodizedWave and PeriodizedWaveEstimates compiled
     in run 49099213313. FourierTestApproximation and PeriodizedWaveEnergy
     compiled in run 49100085054. GalerkinEvolution then compiled in
-    run 49101330632. The next module, GalerkinTrajectories, has one root
-    continuity-proof elaboration timeout. A private generic derivative helper
-    now specializes to the same trajectory and vector field. No structure,
-    statement, assumption or witness changes.
+    run 49101330632, and GalerkinTrajectories in run 49101841679. Four
+    newly reached modules require focused composition, derivative, integral
+    and signature repairs. The intended measurability, slice identification
+    and energy hypotheses are now explicit in WeightedMomentTightness;
+    WeightedMomentMarginal and MatrixMomentLimit explicitly retain the same
+    common-limit hypothesis. E52/E57/E59 record these DRAFT auxiliary signature
+    completions. The actual Galerkin construction supplies their inputs;
+    the source initial-data assumptions, common witnesses and bounds do not change.
     Eleven reports beyond the original 718 cover nine exposed proof witnesses,
     the elementwise matrix norm structure and the inherited continuity proof.
     The optional diagnostic is retired; raw errors remain in the verification
@@ -146,6 +150,9 @@ fidelity:
     remainder constants and a derived weighted energy limit; assembled source
     positivity and gain constants remain open. These are recorded DRAFT
     proof constructions, not newly checked manuscript results.
+    Draft auxiliary moment signatures now explicitly retain the intended
+    measurability, representative, energy and common-limit hypotheses used
+    in their proofs; these inputs are supplied by the actual construction.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
   status: "AI-reviewed source correspondence; Lemma 2 complete; 448 declarations compiled and axiom-audited"

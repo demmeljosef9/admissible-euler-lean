@@ -474,8 +474,10 @@ axiom evidence. All other continuation entries remain DRAFT despite source/API
 review; none silently closes a numbered source result. Exact source/proof
 relationships and remaining construction inputs are stated in each row.
 
-**Compiler repairs, 13 December 2026.** These preserve all mathematical
-statements, construction witnesses, norms, hypotheses and source constants.
+**Compiler repairs, 13 December 2026.** The proof-shape repairs preserve the
+construction witnesses, norms and source constants. The DRAFT auxiliary
+signature corrections described below explicitly retain their intended inputs;
+they are not claimed to preserve the earlier incomplete formal signatures.
 Nine existing supporting proof witnesses are exposed because public definitions
 use them. One local projection selects the existing elementwise matrix norm;
 `galerkinSpaceContinuousAdd` projects the inherited topological additive-group
@@ -492,6 +494,38 @@ diagnostic failures are recorded in [VERIFICATION.md](VERIFICATION.md); the
 fully audited checkpoint remains 448. The optional diagnostic's displayed step
 status was not treated as proof evidence, and that temporary job step is now
 retired after identifying the actual missing property.
+
+**DRAFT moment interface completion (E52/E57/E59).** Run 49101841679
+exposed section hypotheses used only in proofs that Lean had omitted. E52 now
+includes `hf hrep hE`, retaining the explicit argument order
+`{d} u f E hf hrep hE a` in `weightedDirectionalMeasure_cylinder_le`,
+`weightedDirectional_square_integrable` and `weightedDirectionalMeasure_finite`.
+Here `hf` is measurability of the actual joint field, `hrep` identifies its slices
+with the supplied L² path, and `hE` is that path's energy ceiling. The finite
+measure constructor and mass bound use the same order. These assumptions were
+already part of the mathematical E52 description and are derived for the actual
+Galerkin fields; the earlier incomplete formal interfaces were not unconditional
+proved results. The coefficient remains exactly `2 * E * ‖a‖₊^2`.
+
+E57 and E59 now include `hlim`, retaining the shared explicit order
+`{d} u₀ η ν hlim` for the common moment limit. The affected E57 names are
+`polarizationLimit_trace_marginal_le`, `polarizationLimit_le_four_trace` and
+`polarizationLimit_time_marginal_absolutelyContinuous`. The affected E59 names
+are `polarizationLimit_pair_diagonal`,
+`limitPolarizationKernel_pair_diagonal_ae`, `limitMatrixMoment_diagonal_ae` and
+`limitMatrixMoment_trace_bound`. The same `ν`, conditional kernels, diagonal
+factor four and exact half-trace ceiling are retained. The hypothesis is the
+common convergence constructed in E53, not a new paper initial-data condition.
+These are conditional intermediate results until that construction and every
+subsolution field are checked; they do not close Lemma 1.
+
+E51's composed projection convergence and E55's actual weak continuous inclusion
+are normalized without changing their statements. E60 keeps all eleven public
+theorem headers and four defining formulas; private generic derivative helpers
+avoid unfolding the concrete spaces during elaboration. The same test, one
+index chosen before all times, and right-half-line derivative identification
+including zero are retained. All current repairs still require compiler and
+axiom verification.
 
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include

@@ -54,7 +54,7 @@ theorem velocity_directional_square_integral_le {d : ℕ}
   have hm := MemLp.const_inner (𝕜 := ℝ) a (Lp.memLp u)
   have hi : Integrable (fun x : Torus d => (inner ℝ a (u x)) ^ 2)
       (torusVolume d) := by
-    simpa only [pow_two] using hm.integrable_mul hm
+    simpa only [Pi.mul_def, pow_two] using hm.integrable_mul hm
   have hpoint (x : Torus d) :
       (inner ℝ a (u x)) ^ 2 ≤ ‖a‖ ^ 2 * ‖u x‖ ^ 2 := by
     have hsq := (sq_le_sq₀ (norm_nonneg (inner ℝ a (u x)))
@@ -80,27 +80,29 @@ variable {d : ℕ}
       (fun x : Torus d => f (t, x)) =ᵐ[torusVolume d] (u t : Torus d → SpatialVector d))
     (hE : ∀ᵐ t ∂weightedTimeVolume, kineticEnergy (u t) ≤ (E : ℝ))
 
+include hf hrep hE
+
 /-- Every measurable time cylinder has mass bounded by its exponential
 time mass times the source energy ceiling. This retains arbitrary spatial
 concentration and does not impose a pointwise velocity bound. -/
 theorem weightedDirectionalMeasure_cylinder_le (a : SpatialVector d)
     {s : Set ℝ} (hs : MeasurableSet s) :
     weightedDirectionalMeasure f a (s ×ˢ (Set.univ : Set (Torus d))) ≤
-      (↑(2 * E * ‖a‖₊ ^ 2) : ℝ≥0∞) * weightedTimeVolume s := by
+      ((2 * E * ‖a‖₊ ^ 2 : ℝ≥0) : ℝ≥0∞) * weightedTimeVolume s := by
   have hi : AEStronglyMeasurable (fun p => inner ℝ a (f p))
       (weightedTimeVolume.prod (torusVolume d)) :=
     aestronglyMeasurable_const.inner hf
   have hdensity : AEMeasurable (fun p => ENNReal.ofReal ((inner ℝ a (f p)) ^ 2))
       (weightedTimeVolume.prod (torusVolume d)) := by
-    simpa only [pow_two] using (hi.mul hi).aemeasurable.ennreal_ofReal
+    simpa only [Pi.mul_def, pow_two] using (hi.mul hi).aemeasurable.ennreal_ofReal
   have hslice : ∀ᵐ t ∂weightedTimeVolume,
       (∫⁻ x : Torus d, ENNReal.ofReal ((inner ℝ a (f (t, x))) ^ 2) ∂torusVolume d) ≤
-        (↑(2 * E * ‖a‖₊ ^ 2) : ℝ≥0∞) := by
+        ((2 * E * ‖a‖₊ ^ 2 : ℝ≥0) : ℝ≥0∞) := by
     filter_upwards [hrep, hE] with t ht htE
     have hm := MemLp.const_inner (𝕜 := ℝ) a (Lp.memLp (u t))
     have hint : Integrable (fun x : Torus d => (inner ℝ a (u t x)) ^ 2)
         (torusVolume d) := by
-      simpa only [pow_two] using hm.integrable_mul hm
+      simpa only [Pi.mul_def, pow_two] using hm.integrable_mul hm
     calc
       (∫⁻ x : Torus d, ENNReal.ofReal ((inner ℝ a (f (t, x))) ^ 2) ∂torusVolume d) =
           ∫⁻ x : Torus d, ENNReal.ofReal ((inner ℝ a (u t x)) ^ 2) ∂torusVolume d :=
@@ -114,7 +116,7 @@ theorem weightedDirectionalMeasure_cylinder_le (a : SpatialVector d)
         apply ENNReal.ofReal_le_ofReal
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left htE (by norm_num)) (sq_nonneg ‖a‖)
-      _ = (↑(2 * E * ‖a‖₊ ^ 2) : ℝ≥0∞) := by
+      _ = ((2 * E * ‖a‖₊ ^ 2 : ℝ≥0) : ℝ≥0∞) := by
         have hreal : ((2 * E * ‖a‖₊ ^ 2 : ℝ≥0) : ℝ) =
             2 * (E : ℝ) * ‖a‖ ^ 2 := by simp
         rw [← hreal, ENNReal.ofReal_coe_nnreal]
@@ -124,7 +126,7 @@ theorem weightedDirectionalMeasure_cylinder_le (a : SpatialVector d)
   calc
     (∫⁻ t in s, ∫⁻ x : Torus d,
         ENNReal.ofReal ((inner ℝ a (f (t, x))) ^ 2) ∂torusVolume d ∂weightedTimeVolume) ≤
-        ∫⁻ _t in s, (↑(2 * E * ‖a‖₊ ^ 2) : ℝ≥0∞) ∂weightedTimeVolume :=
+        ∫⁻ _t in s, ((2 * E * ‖a‖₊ ^ 2 : ℝ≥0) : ℝ≥0∞) ∂weightedTimeVolume :=
       lintegral_mono_ae (ae_restrict_of_ae hslice)
     _ = _ := by simp
 
@@ -139,8 +141,8 @@ theorem weightedDirectional_square_integrable (a : SpatialVector d) :
     aestronglyMeasurable_const.inner hf
   have hsquare : AEStronglyMeasurable (fun p => (inner ℝ a (f p)) ^ 2)
       (weightedTimeVolume.prod (torusVolume d)) := by
-    simpa only [pow_two] using hi.mul hi
-  apply (ENNReal.lintegral_ofReal_ne_top_iff_integrable hsquare
+    simpa only [Pi.mul_def, pow_two] using hi.mul hi
+  apply (MeasureTheory.lintegral_ofReal_ne_top_iff_integrable hsquare
     (Eventually.of_forall fun p => sq_nonneg (inner ℝ a (f p)))).mp
   have hbound := weightedDirectionalMeasure_cylinder_le u f E hf hrep hE a
     MeasurableSet.univ
@@ -203,7 +205,7 @@ theorem weightedDirectionalMeasure_tail_le {d : ℕ}
     (hE : ∀ᵐ t ∂weightedTimeVolume, kineticEnergy (u t) ≤ (E : ℝ))
     (a : SpatialVector d) {T : ℝ} (hT : 0 ≤ T) :
     weightedDirectionalMeasure f a (Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Torus d)))ᶜ ≤
-      (↑(2 * E * ‖a‖₊ ^ 2) : ℝ≥0∞) * ENNReal.ofReal (Real.exp (-T)) := by
+      ((2 * E * ‖a‖₊ ^ 2 : ℝ≥0) : ℝ≥0∞) * ENNReal.ofReal (Real.exp (-T)) := by
   have hset : (Icc (0 : ℝ) T ×ˢ (Set.univ : Set (Torus d)))ᶜ =
       (Icc (0 : ℝ) T)ᶜ ×ˢ (Set.univ : Set (Torus d)) := by
     ext p
@@ -244,7 +246,8 @@ theorem weightedDirectionalMeasures_isTight {d : ℕ}
         (C : ℝ≥0∞) * ENNReal.ofReal (Real.exp (-T)) :=
       weightedDirectionalMeasure_tail_le (u n) (f n) E (hf n) (hrep n) (hE n) a hT
     _ = ENNReal.ofReal ((C : ℝ) * Real.exp (-T)) := by
-      rw [ENNReal.ofReal_mul C.property, ENNReal.ofReal_coe_nnreal]
+      simpa only [ENNReal.ofReal_coe_nnreal] using
+        (ENNReal.ofReal_mul (p := (C : ℝ)) (q := Real.exp (-T)) C.property).symm
     _ ≤ ENNReal.ofReal ε.toReal := ENNReal.ofReal_le_ofReal hTsmall.le
     _ = ε := ENNReal.ofReal_toReal hεtop
 

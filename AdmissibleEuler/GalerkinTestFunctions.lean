@@ -40,6 +40,39 @@ namespace AdmissibleEuler
 open MeasureTheory Filter Set FourierTestApproximation
 open scoped BigOperators ContDiff Topology
 
+private theorem hasDerivAt_const_add_intervalIntegral_real
+    {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
+    (D : ℝ → H) (hD : Continuous D) (v : H) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => v + ∫ r in (0 : ℝ)..s, D r) (D t) t := by
+  have hInt : IntervalIntegrable D volume (0 : ℝ) t := hD.intervalIntegrable 0 t
+  have hder : HasDerivAt (fun s : ℝ => ∫ r in (0 : ℝ)..s, D r) (D t) t :=
+    intervalIntegral.integral_hasDerivAt_right hInt
+      (hD.aestronglyMeasurable (μ := volume)).stronglyMeasurableAtFilter hD.continuousAt
+  have h := (hasDerivAt_const t v).add hder
+  simpa only [Pi.add_def, zero_add] using h
+
+private theorem hasDerivAt_clm_comp_real
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : E →L[ℝ] F) {f : ℝ → E} {f' : E} {t : ℝ}
+    (hf : HasDerivAt f f' t) :
+    HasDerivAt (fun s : ℝ => L (f s)) (L f') t := by
+  have hL : HasFDerivAt (fun x : E => L x) L (f t) :=
+    ContinuousLinearMap.hasFDerivAt (𝕜 := ℝ) (E := E) (F := F) L
+  have h := (hL.comp_hasDerivAt t hf :)
+  simpa only [Function.comp_def] using h
+
+private theorem hasDerivAt_eq_on_Ici_real
+    {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    {f g : ℝ → H} {f' g' : H} {t : ℝ}
+    (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t)
+    (heq : ∀ s ∈ Set.Ici (0 : ℝ), g s = f s) (ht : 0 ≤ t) :
+    f' = g' := by
+  have hwithin : HasDerivWithinAt g f' (Set.Ici (0 : ℝ)) t :=
+    hf.hasDerivWithinAt.congr_of_mem heq ht
+  exact (hwithin.derivWithin (uniqueDiffOn_Ici 0 t ht)).symm.trans
+    (hg.hasDerivWithinAt.derivWithin (uniqueDiffOn_Ici 0 t ht))
+
 /-- The actual L²-valued path of a smooth space-time field. -/
 def smoothTestL2 {d : ℕ} (φ : ℝ → Torus d → SpatialVector d)
     (hφ : IsSmoothSpaceTime φ) (t : ℝ) : VelocityL2 d :=
@@ -64,8 +97,10 @@ theorem timeVectorField_hasDerivAt {d : ℕ}
   have hprimitive (s : ℝ) : F s = F 0 + ∫ r in (0 : ℝ)..s, D r := by
     apply ContinuousMap.ext
     intro x
+    have hD : IntervalIntegrable (D : ℝ → C(Torus d, SpatialVector d))
+        volume (0 : ℝ) s := D.continuous.intervalIntegrable 0 s
     have heval := (ContinuousMap.evalCLM ℝ x).intervalIntegral_comp_comm
-      (D.continuous.intervalIntegrable 0 s)
+      (μ := volume) hD
     have hpoint : Continuous (fun r : ℝ => timeDerivative φ r x) :=
       (timeDerivative_joint_continuous φ hφ).comp (continuous_id.prodMk continuous_const)
     have hfund := intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -77,11 +112,8 @@ theorem timeVectorField_hasDerivAt {d : ℕ}
     rw [← heval, hfund]
     abel
   have hder : HasDerivAt (fun s : ℝ => F 0 + ∫ r in (0 : ℝ)..s, D r) (D t) t := by
-    simpa only [zero_add] using (hasDerivAt_const t (F 0)).add
-      (intervalIntegral.integral_hasDerivAt_right
-        (D.continuous.intervalIntegrable 0 t)
-        D.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
-        D.continuous.continuousAt)
+    exact (hasDerivAt_const_add_intervalIntegral_real
+      (H := C(Torus d, SpatialVector d)) D D.continuous (F 0) t :)
   have heq : (fun s : ℝ => F 0 + ∫ r in (0 : ℝ)..s, D r) = F :=
     funext fun s => (hprimitive s).symm
   rw [heq] at hder
@@ -106,9 +138,14 @@ actual L² time differentiability, including at the initial time. -/
 theorem smoothTestL2_hasDerivAt {d : ℕ}
     (φ : ℝ → Torus d → SpatialVector d) (hφ : IsSmoothSpaceTime φ) (t : ℝ) :
     HasDerivAt (smoothTestL2 φ hφ) (smoothTestDerivativeL2 φ hφ t) t := by
-  have h := (ContinuousMap.toLp (E := SpatialVector d) 2 (torusVolume d) ℝ).hasFDerivAt.comp_hasDerivAt
-    t (timeVectorField_hasDerivAt φ hφ t)
-  simpa only [Function.comp_def] using h
+  change HasDerivAt
+    (fun s : ℝ => ContinuousMap.toLp 2 (torusVolume d) ℝ (timeVectorField φ hφ.continuous s))
+    (ContinuousMap.toLp 2 (torusVolume d) ℝ
+      (timeVectorField (timeDerivative φ) (timeDerivative_joint_continuous φ hφ) t)) t
+  exact (hasDerivAt_clm_comp_real
+    (E := C(Torus d, SpatialVector d)) (F := VelocityL2 d)
+    (ContinuousMap.toLp (E := SpatialVector d) 2 (torusVolume d) ℝ)
+    (timeVectorField_hasDerivAt φ hφ t) :)
 
 /-- The test at a nonnegative time, in the actual solenoidal Hilbert space.
 The membership proof uses periodic integration by parts. -/
@@ -204,10 +241,19 @@ private theorem convolution_eq_finite_modes {d : ℕ} (n : ℕ)
   have hInt (k : TorusFrequency d) : Integrable
       (fun y : Torus d => a k * (UnitAddTorus.mFourier k y * f (x - y)))
       (torusVolume d) := by
+    have hcont := ((continuous_const : Continuous (fun _ : Torus d => a k)).mul
+      ((UnitAddTorus.mFourier k).continuous.mul
+        (hf.comp ((continuous_const : Continuous (fun _ : Torus d => x)).sub
+          continuous_id))) :)
+    have heq : ((fun _ : Torus d => a k) *
+        ((UnitAddTorus.mFourier k : Torus d → ℂ) *
+          (f ∘ ((fun _ : Torus d => x) - id)))) =
+        (fun y : Torus d => a k * (UnitAddTorus.mFourier k y * f (x - y))) := by
+      funext y
+      rfl
+    rw [heq] at hcont
     simpa only [integrableOn_univ] using
-      (continuous_const.mul ((UnitAddTorus.mFourier k).continuous.mul
-        (hf.comp (continuous_const.sub continuous_id)))).continuousOn.integrableOn_compact
-        (μ := torusVolume d) isCompact_univ
+      hcont.continuousOn.integrableOn_compact (μ := torusVolume d) isCompact_univ
   calc
     _ = ∫ y : Torus d, ∑ k ∈ s, a k * (UnitAddTorus.mFourier k y * f (x - y))
         ∂torusVolume d := by
@@ -260,8 +306,10 @@ private theorem regularizedTest_fourier_formula {d : ℕ} (n : ℕ)
           filter_upwards with y
           change ((peakKernel d n y * (φ t (x - y)) i : ℝ) : ℂ) = _
           exact Complex.ofReal_mul _ _
-        _ = _ := convolution_eq_finite_modes n s a ha (fun y => (φ t y i : ℂ))
-          (L.continuous.comp ht) x
+        _ = _ := by
+          simpa only [torusFourierPolynomial_apply, c] using
+            convolution_eq_finite_modes n s a ha (fun y => (φ t y i : ℂ))
+              (L.continuous.comp ht) x
     simpa only [Complex.ofReal_re] using congrArg Complex.re hcomplex
   calc
     _ = ∑ i : Fin d, (regularizedTest n φ t x) i • EuclideanSpace.single i (1 : ℝ) := by
@@ -341,9 +389,10 @@ theorem projectedSmoothTest_hasDerivAt {d : ℕ} (N : ℕ)
     (φ : ℝ → Torus d → SpatialVector d) (hφ : IsSmoothSpaceTime φ) (t : ℝ) :
     HasDerivAt (projectedSmoothTest N φ hφ)
       (galerkinAmbientProjection d N (smoothTestDerivativeL2 φ hφ t)) t := by
-  have h := (galerkinAmbientProjection d N).hasFDerivAt.comp_hasDerivAt t
-    (smoothTestL2_hasDerivAt φ hφ t)
-  simpa only [Function.comp_def] using h
+  change HasDerivAt (fun s : ℝ => galerkinAmbientProjection d N (smoothTestL2 φ hφ s))
+    (galerkinAmbientProjection d N (smoothTestDerivativeL2 φ hφ t)) t
+  exact (hasDerivAt_clm_comp_real (E := VelocityL2 d) (F := GalerkinSpace d N)
+    (galerkinAmbientProjection d N) (smoothTestL2_hasDerivAt φ hφ t) :)
 
 /-- When the actual slice belongs to the finite space, the projection
 leaves that same L² class unchanged. -/
@@ -389,8 +438,8 @@ theorem projectedSmoothTest_derivative_coe {d N : ℕ}
       SolenoidalL2 d) : VelocityL2 d) = smoothTestDerivativeL2 φ hφ.1.1 t := by
   let L : GalerkinSpace d N →L[ℝ] VelocityL2 d :=
     (solenoidalSubspace d).subtypeL.comp (galerkinSubspace d N).subtypeL
-  have h := L.hasFDerivAt.comp_hasDerivAt t
-    (projectedSmoothTest_hasDerivAt N φ hφ.1.1 t)
+  have h := (hasDerivAt_clm_comp_real (E := GalerkinSpace d N) (F := VelocityL2 d)
+    L (projectedSmoothTest_hasDerivAt N φ hφ.1.1 t) :)
   have hpath : HasDerivAt
       (fun s : ℝ => ((projectedSmoothTest N φ hφ.1.1 s : SolenoidalL2 d) : VelocityL2 d))
       (((galerkinAmbientProjection d N (smoothTestDerivativeL2 φ hφ.1.1 t) :
@@ -400,10 +449,8 @@ theorem projectedSmoothTest_derivative_coe {d N : ℕ}
       ((projectedSmoothTest N φ hφ.1.1 s : SolenoidalL2 d) : VelocityL2 d) := by
     intro s hs
     exact (projectedSmoothTest_coe_of_mem φ hφ s hs (hmem s hs)).symm
-  have hwithin := hpath.hasDerivWithinAt.congr_of_mem heq ht
-  exact (hwithin.derivWithin (uniqueDiffOn_Ici 0 t ht)).symm.trans
-    ((smoothTestL2_hasDerivAt φ hφ.1.1 t).hasDerivWithinAt.derivWithin
-      (uniqueDiffOn_Ici 0 t ht))
+  exact (hasDerivAt_eq_on_Ici_real (H := VelocityL2 d) hpath
+    (smoothTestL2_hasDerivAt φ hφ.1.1 t) heq ht :)
 
 /-- One finite spectral cutoff suffices for the same regularized field and
 its actual time derivative on the entire nonnegative-time domain. These

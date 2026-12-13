@@ -57,11 +57,11 @@ theorem weak_toLp_tendsto_of_pairing_limits [IsFiniteMeasure μ]
   apply weak_tendsto_of_pairings
   intro G
   have hG : Integrable (fun x => M * ‖G x‖) μ :=
-    (MemLp.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2) G.memLp).norm.const_mul M
+    (MemLp.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2) (Lp.memLp G)).norm.const_mul M
   have hLim : Tendsto (fun n => ∫ x, ⟪u n x, G x⟫_ℝ ∂μ) atTop
       (𝓝 (∫ x, ⟪v x, G x⟫_ℝ ∂μ)) := by
     apply tendsto_integral_of_dominated_convergence (fun x => M * ‖G x‖)
-      (fun n => (hu n).aestronglyMeasurable.inner G.aestronglyMeasurable) hG
+      (fun n => (hu n).aestronglyMeasurable.inner (Lp.aestronglyMeasurable G)) hG
     · intro n
       filter_upwards [hBound n] with x hx
       exact (norm_inner_le_norm _ _).trans
@@ -102,7 +102,7 @@ used for the source deficit. No path-integrability premise is added. -/
 theorem galerkinVelocity_weighted_memLp (d N : ℕ) (u₀ : SolenoidalL2 d) :
     MemLp (fun t => (galerkinVelocity d N u₀ t : VelocityL2 d)) 2 weightedTimeVolume := by
   apply MemLp.of_bound
-    (((solenoidalSubspace d).subtype.continuous.comp
+    (((solenoidalSubspace d).subtypeL.continuous.comp
       (galerkinVelocity_continuous d N u₀)).aestronglyMeasurable) ‖u₀‖
   exact Eventually.of_forall (fun t => galerkinVelocity_norm_le d N u₀ t)
 
@@ -140,7 +140,7 @@ theorem galerkin_weighted_weak_limit {d : ℕ} (u₀ : SolenoidalL2 d)
     exact Eventually.of_forall (fun t => galerkinVelocity_norm_le d (φ n) u₀ t)
   · apply Eventually.of_forall
     intro t
-    exact (((WeakSpace.map (solenoidalSubspace d).subtype).continuous).tendsto
-      (toWeakSpace ℝ (SolenoidalL2 d) (v t))).comp (hWeak t)
+    exact (((solenoidalWeakInclusion d).continuous.tendsto
+      (toWeakSpace ℝ (SolenoidalL2 d) (v t))).comp (hWeak t) :)
 
 end AdmissibleEuler

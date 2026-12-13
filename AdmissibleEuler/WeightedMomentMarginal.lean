@@ -82,7 +82,7 @@ theorem weightedTraceMeasure_eq_sum {d : ℕ}
     have hi : AEStronglyMeasurable (fun p => inner ℝ (EuclideanSpace.single i 1) (f p))
         (weightedTimeVolume.prod (torusVolume d)) :=
       aestronglyMeasurable_const.inner hf
-    simpa only [pow_two] using (hi.mul hi).aemeasurable.ennreal_ofReal
+    simpa only [Pi.mul_def, pow_two] using (hi.mul hi).aemeasurable.ennreal_ofReal
   apply Measure.ext
   intro s hs
   rw [weightedTraceMeasure, withDensity_apply _ hs, Measure.finsetSum_apply]
@@ -105,13 +105,13 @@ theorem weightedTraceMeasure_cylinder_le {d : ℕ}
     (hE : ∀ᵐ t ∂weightedTimeVolume, kineticEnergy (u t) ≤ (E : ℝ))
     {s : Set ℝ} (hs : MeasurableSet s) :
     weightedTraceMeasure f (s ×ˢ (Set.univ : Set (Torus d))) ≤
-      (↑(2 * E) : ℝ≥0∞) * weightedTimeVolume s := by
+      ((2 * E : ℝ≥0) : ℝ≥0∞) * weightedTimeVolume s := by
   have hdensity : AEMeasurable (fun p => ENNReal.ofReal (‖f p‖ ^ 2))
       (weightedTimeVolume.prod (torusVolume d)) := by
-    simpa only [pow_two] using (hf.norm.mul hf.norm).aemeasurable.ennreal_ofReal
+    simpa only [Pi.mul_def, pow_two] using (hf.norm.mul hf.norm).aemeasurable.ennreal_ofReal
   have hslice : ∀ᵐ t ∂weightedTimeVolume,
       (∫⁻ x : Torus d, ENNReal.ofReal (‖f (t, x)‖ ^ 2) ∂torusVolume d) ≤
-        (↑(2 * E) : ℝ≥0∞) := by
+        ((2 * E : ℝ≥0) : ℝ≥0∞) := by
     filter_upwards [hrep, hE] with t ht htE
     have hnorm : (∫ x : Torus d, ‖u t x‖ ^ 2 ∂torusVolume d) =
         2 * kineticEnergy (u t) := by
@@ -127,7 +127,7 @@ theorem weightedTraceMeasure_cylinder_le {d : ℕ}
       _ = ENNReal.ofReal (2 * kineticEnergy (u t)) := by rw [hnorm]
       _ ≤ ENNReal.ofReal (2 * (E : ℝ)) :=
         ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left htE (by norm_num))
-      _ = (↑(2 * E) : ℝ≥0∞) := by
+      _ = ((2 * E : ℝ≥0) : ℝ≥0∞) := by
         have hreal : ((2 * E : ℝ≥0) : ℝ) = 2 * (E : ℝ) := by simp
         rw [← hreal, ENNReal.ofReal_coe_nnreal]
   rw [weightedTraceMeasure, withDensity_apply _ (hs.prod MeasurableSet.univ),
@@ -136,7 +136,7 @@ theorem weightedTraceMeasure_cylinder_le {d : ℕ}
   calc
     (∫⁻ t in s, ∫⁻ x : Torus d, ENNReal.ofReal (‖f (t, x)‖ ^ 2)
         ∂torusVolume d ∂weightedTimeVolume) ≤
-        ∫⁻ _t in s, (↑(2 * E) : ℝ≥0∞) ∂weightedTimeVolume :=
+        ∫⁻ _t in s, ((2 * E : ℝ≥0) : ℝ≥0∞) ∂weightedTimeVolume :=
       lintegral_mono_ae (ae_restrict_of_ae hslice)
     _ = _ := by simp
 
@@ -252,6 +252,8 @@ variable {d : ℕ} (u₀ : SolenoidalL2 d) (η : ℕ → ℕ)
     (ν : MatrixPolarizationIndex d → FiniteMeasure (ℝ × Torus d))
     (hlim : ∀ i, Tendsto (fun n => galerkinDirectionalMoment d (η n) u₀
       (spatialPolarizationDirection i)) atTop (𝓝 (ν i)))
+
+include hlim
 
 /-- The same common positive moment limit retains the exact trace
 marginal bound. In particular there is no dimension factor in its energy

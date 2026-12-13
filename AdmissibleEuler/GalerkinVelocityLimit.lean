@@ -55,7 +55,7 @@ theorem exists_galerkin_velocity_limit {d : ℕ} (u₀ : SolenoidalL2 d) :
   have hvzero : v 0 = u₀ := by
     apply WeakPath.initial_value_of_pairing_limits
       (fun n => galerkinVelocity d (φ n) u₀) v 0 u₀
-    · simpa only [galerkinVelocity_zero] using
+    · simpa only [galerkinVelocity_zero, Function.comp_def] using
         (galerkinProjection_tendsto u₀).comp hφ.tendsto_atTop
     · intro g
       exact (hvlim g {0} isCompact_singleton).tendsto_at (mem_singleton 0)

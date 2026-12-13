@@ -101,29 +101,13 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.ScalarCompactness \
-              AdmissibleEuler.SpatialAdvection \
-              AdmissibleEuler.EnergyConservingODE \
-              AdmissibleEuler.GalerkinSpaces \
-              AdmissibleEuler.GalerkinEvolution \
-              AdmissibleEuler.MatrixMeasurePolarization \
-              AdmissibleEuler.MatrixMeasureExtraction \
-              AdmissibleEuler.SpaceTimePeriodization \
-              AdmissibleEuler.GalerkinTrajectories \
-              AdmissibleEuler.HilbertPathLimit \
               AdmissibleEuler.GalerkinVelocityLimit \
               AdmissibleEuler.WeightedMomentTightness \
               AdmissibleEuler.GalerkinCommonLimit \
-              AdmissibleEuler.PeriodizedWave \
-              AdmissibleEuler.WeakQuadratic \
               AdmissibleEuler.WeakLpLimit \
-              AdmissibleEuler.FourierTestApproximation \
               AdmissibleEuler.WeightedMomentMarginal \
               AdmissibleEuler.MomentDisintegration \
               AdmissibleEuler.MatrixMomentLimit \
-              AdmissibleEuler.ChartVolume \
-              AdmissibleEuler.PeriodizedWaveEstimates \
-              AdmissibleEuler.PeriodizedWaveEnergy \
               AdmissibleEuler.GalerkinTestFunctions
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution

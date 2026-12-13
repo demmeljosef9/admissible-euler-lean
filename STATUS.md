@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the sixth completed compiler-repair cycle.
+Updated: 13 December 2026, after the seventh completed compiler-repair cycle.
 
 ## Verified checkpoint
 
@@ -92,21 +92,28 @@ compiled FourierTestApproximation and PeriodizedWaveEnergy. Previous repair
 runs compiled SpatialAdvection, HilbertPathLimit, WeakQuadratic, ChartVolume,
 PeriodizedWave and PeriodizedWaveEstimates.
 
-Run [`49101330632`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49101330632)
-at `8261ef05511692c27dd9f56202465a1e4b269602`, job `151039903270`,
-compiled the full GalerkinEvolution module in 21 seconds. The next module,
-GalerkinTrajectories, has one root timeout in its continuity proof; two later
-errors depend on that declaration. Its remaining candidates produced no
-independent diagnostic. The next repair derives continuity in a private
-generic derivative helper and specializes to the same chosen trajectory,
-preventing backward elaboration from unfolding the global ODE construction.
-The theorem statement, path, vector field and witnesses are unchanged.
+Run [`49101841679`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49101841679)
+at `f2137249333e6007d9f57a67fc6811fa8c151c50`, job `151041518482`,
+compiled GalerkinTrajectories in 20 seconds. Ten new modules have now compiled
+individually during recovery. Four newly reached modules reported errors:
+GalerkinVelocityLimit, WeightedMomentTightness, WeakLpLimit and
+GalerkinTestFunctions. Their focused repairs are ready for compilation.
 
-The raw diagnostic confirmed the continuity-of-addition projection now works;
-unused broad operator-instance searches still failed. The temporary diagnostic
-step and source are retired. Actual theorem builds, not optional diagnostic
-labels, determine the next result. The preserved earlier diagnostic identifies
-why the explicit inherited continuity proof was added to the 729-target audit.
+The velocity and weighted-L² repairs expose the actual composed functions and
+continuous inclusion. The moment repair makes previously omitted section
+hypotheses explicit: measurability, equality to the actual slice L² class and
+the energy ceiling. The identical common-limit hypothesis omission is repaired
+in WeightedMomentMarginal and MatrixMomentLimit. These are corrections to
+DRAFT auxiliary signatures, recorded precisely in E52/E57/E59; the Galerkin
+construction already supplies the hypotheses, with the same measures and exact
+trace bound. The test-function repair uses typed derivative helpers and actual
+integrability; its one index for all nonnegative slices and its endpoint-zero
+conclusion are unchanged. Focused peer reviews found no concrete blocker.
+
+The next sequential diagnostic list contains the eight unresolved targets.
+Previously built targets remain dependencies of the full library/Solution gate.
+The temporary instance diagnostic is retired; its original raw failures remain
+preserved. No successful full audit is inferred from individual module builds.
 
 No heartbeat or transparency override is introduced. Descendants of actual
 failures remain NOT CHECKED. Full library/Solution, separate Challenge and every

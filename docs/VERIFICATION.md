@@ -1,3 +1,26 @@
+# Seventh completed repair cycle: 13 December
+
+[Run 49101841679](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49101841679)
+at `f2137249333e6007d9f57a67fc6811fa8c151c50`, job `151041518482`,
+compiled GalerkinTrajectories in 20 seconds and completed normally with failure.
+The new errors are in GalerkinVelocityLimit (composition normalization),
+WeightedMomentTightness (omitted section hypotheses, function products and
+coercion/API annotations), WeakLpLimit (Lp and continuous-inclusion interfaces),
+and GalerkinTestFunctions (typed integration/differentiation and endpoint
+identification). Descendants blocked by an actual failure remain NOT CHECKED.
+
+The next candidate repairs these four modules and the exact repeated
+common-limit hypothesis omission in WeightedMomentMarginal and MatrixMomentLimit.
+E52/E57/E59 explicitly record the corrected DRAFT auxiliary interfaces.
+The actual paths, finite measures, common subsequence, exact constants,
+finite-mode index and time-zero conclusion are unchanged. Focused source/API
+peer reviews found no concrete blocker. No new public declaration or audit
+target is added. Only eight unresolved targets need separate diagnostic builds;
+the full library/Solution, separate Challenge and all 729 axiom reports still
+must pass. The fully verified checkpoint remains 448.
+
+---
+
 # Sixth completed repair cycle: 13 December
 
 [Run 49101330632](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49101330632)
