@@ -1,0 +1,32 @@
+{
+  "commit": "4e0c183b793017768902937b922a372af6381f0a",
+  "tree": "960c415d90ab74d90bcc44ee3cc573b03075eaef",
+  "run_id": 49147387885,
+  "job_id": 151186130425,
+  "conclusion": "success",
+  "audit_targets": 991,
+  "audit_completed_utc": "2026-12-13T18:34:40Z",
+  "audit_completed_berlin": "2026-12-13T19:34:40+01:00",
+  "artifact_id": 16690357333,
+  "artifact_sha256": "199c35b3b2ecab7a3a3c95c880b00d687bf24fc07f7cda5441707e3f9db5c8fb",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemmas 1, 2 and 4 complete under recorded conventions. All prior 953 retained. G39/G40/E89/G41/E90/E91 verified: actual partition trace mass and full same-witness local oscillation theorem with exact constants 1/(32d) and 1/8; joint positive-radius kernel continuity; actual smooth density weak equation; actual Reynolds-density measure positivity; actual Hilbert-space Jensen estimate. Lemma 3, Lemma 5 and Theorem 1 remain incomplete. The eight deliberate Challenge holes are separate and excluded.",
+  "files": {
+    "axioms.json": {
+      "bytes": 133013,
+      "sha256": "63d45c18a521956b740288c31c6ff82a399aea97f4e98df8e12acb9e78b3f621"
+    },
+    "axioms.txt": {
+      "bytes": 116705,
+      "sha256": "c7fc85d79f27b7b154556615cc334a691554167aedfa2f47e32ba38b113e46e2"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "df8b527ff5378ae76aecc1d8e902827d558232163c7a6df42dd8d312f95b4197"
+    },
+    "job.log": {
+      "bytes": 452618,
+      "sha256": "4bd9be428b34680cb59ee580eb066ee7a8c5411ac05e8ca3c6b85e39a3c3b0c4"
+    }
+  }
+}

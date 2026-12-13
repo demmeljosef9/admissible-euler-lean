@@ -17,63 +17,59 @@ together. Challenge's intentional holes are never proof completions.
 
 ## Verified mathematical checkpoint
 
-The complete 953-target checkpoint at
-`45846c62f60fe0296374ebd7c4b88971948bb84d`, run `49145067659`, passed
-the library/Solution build, separate Challenge and every transitive axiom
-check. Downloaded evidence is independently hashed and parsed in
-`verification/2026-12-13-spectral-family`.
+The full library/Solution build, separate Challenge build and all **991
+transitive axiom checks** passed at
+[`4e0c183b793017768902937b922a372af6381f0a`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4e0c183b793017768902937b922a372af6381f0a),
+[Mac ARM64 run 49147387885](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49147387885),
+job `151186130425`, at 18:34:40 UTC / 19:34:40 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 991-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-local-oscillation`.
 
-**Lemmas 1 and 2 are complete and source-reviewed.** The same actual
-Galerkin limit witnesses give arbitrary initial solenoidal L² data,
-weak continuity, exact initial trace, original tests, symmetric possibly
-singular moments, genuinely Borel moment pairings, positive defect and
-the exact trace ceiling for every permitted generalized energy. No mean
-restriction is introduced. Lemma 2 gives the velocity energy bound at every
-nonnegative time. The all-natural-dimension generalization and expanded
-construction are recorded under E42–E77 and conventions R1–R9.
+**Lemmas 1, 2 and 4 are complete and AI-reviewed for source correspondence.**
+Lemma 1 constructs one actual velocity and symmetric matrix moment for arbitrary
+solenoidal L² data and every permitted generalized energy, with the original
+weak equation, exact initial trace, weak continuity, positive measure defect
+and exact trace ceiling. Singular moments and nonzero means are retained;
+the actual witnesses have Borel moment pairings. Lemma 2 gives the energy bound
+at every nonnegative time, including zero. The natural-dimension generalization
+and smooth-lift/real-time-extension convention are recorded in the ledger.
 
-The completed construction uses symmetric frequency boxes, actual finite
-ODEs, energy-preserving Galerkin fields, one common extracted subsequence,
-weighted directional measure tightness, disintegration, symmetric
-polarization, full-test approximation, defect order and the full limiting
-equation. All corresponding analytical hypotheses are discharged for the
-same witnesses. The alternative one-sided/manifold test convention in R6
-is not claimed equivalent; the established smooth-lift/extension convention
-is the one used throughout.
+`exists_local_oscillation` now supplies the full source Lemma 4: one pair of
+actual smooth compactly supported perturbations, both linear equations, zero
+integrated trace, strict remaining Reynolds positivity, the exact `1/(32d)`
+weighted energy gain and `1/8` cross bound. One adapted spectral partition,
+its cutoff family and its proved trace-mass estimate precede one common
+frequency. Background continuity is required only on the source closed cylinder.
+No family, mass estimate or frequency-existence conclusion is assumed.
 
-The actual localized torus waves also have checked linear equations,
-zero integrated stress trace, remainder bounds, one-cutoff energy gain and
-eventual positive stress after the source leading quarter-margin. Their
-constants are fixed before frequency. Finite assembly, actual spectral cells,
-cutoffs and positivity are checked; the final source wrapper is a pending draft.
+**The main existence theorem remains open.** Lemma 3 still needs the actual
+corrected smoothing moment, its equation, covariance/positivity and trace
+normalization, with all seven conclusions for the same witnesses. Lemma 5
+and the actual iterating sequence then remain. The checked final-limit
+implication takes that sequence as an input.
 
 ## Immediate compilation checkpoint
 
-The actual smoothing velocity now has checked weak continuity, activation
-splicing and the weak zero-scale limit. The actual scaled spatial kernel is
-normalized at every positive radius, including overlapping periodizations.
-The source background now supplies one actual adapted spectral partition,
-its amplitude margins and one cutoff family. Finite-wave support, positivity,
-the exact cylinder-volume identity and the source weighted-norm bridge are
-also checked. E87/E88/G34–G38 record their exact scope.
+The next gate requests **1067 reports**, adding 76 DRAFT targets in twelve
+modules. These construct bounded-energy affine-time estimates (5), the actual
+weighted smoothing bound (3), integrated weak cross-pairing continuity (7),
+the actual weighted polarization identity (6), and strong weighted convergence
+of the same velocity average (3). They also construct the continuous principal
+moment for singular measures (9), actual closure under a localized smooth
+perturbation (2), continuous compact-support periodization (4), the exact
+spatial kernel/L² translation-average identity (10), inverse moving-affine
+tests (11), singular spatial-moment mass and positivity (8), and the actual
+jointly continuous field representing the same variable-scale velocity (8).
 
-The next gate requests **991 reports**, adding 38 DRAFT targets:
-PartitionTraceMass (3), LocalOscillation (1), ScaledSpatialKernelContinuity (6),
-SmoothLinearWeakEquation (10 theorems and one local existing-structure instance),
-MatrixDensityPositivity (10), and VariableScaleVelocityJensen (six theorems
-and one probability-measure instance).
-The first two construct the exact trace-mass estimate and the full source
-Lemma 4 witnesses with constants 1/(32d) and 1/8. The other modules establish
-joint smoothing-kernel continuity, the actual signed-density linear weak
-equation, measure positivity from continuous pointwise Reynolds positivity,
-and the actual Hilbert-space Jensen estimate. These 38 declarations remain
-outside the verified count until the complete gate passes. Lemma 4 remains
-DRAFT until that gate verifies its final witness theorem.
-
-Read exact diagnostics before changing a pending proof. Keep the statements,
-source constants and witnesses fixed during elaboration repairs. After the
-full gate passes, verify and save its artifact and audit before adding more
-targets. Partial module compilation does not increase the complete count.
+The weighted convergence proof expands the paper's approximation argument
+using the integrated weak cross pairing and a bounded-energy dilation estimate;
+it introduces no strong source-time continuity or jointly measurable pointwise
+representative. The principal moment is still only one component of the
+corrected moment. These 76 declarations remain outside the checked count
+until the complete gate passes. Exact statements and remaining dependencies
+are recorded in E92–E101/G42–G43.
 
 ## Lemma 3: actual variable-scale smoothing
 
@@ -135,7 +131,7 @@ and one compact tail interval carrying at least D/2. Existing
 WeightedStability and ActivationTime support the final scalar estimates.
 The full Lemma 3 remains OPEN until these actual witnesses are constructed.
 
-## Lemma 4: finite assembly of actual waves
+## Lemma 4: completed finite assembly of actual waves
 
 FrozenStressMargin chooses one neighborhood for every permitted scalar wave
 amplitude and direction, together with the half-trace comparison. CutoffMass
@@ -145,7 +141,7 @@ many cells subordinate to relative neighborhoods of the closed coordinate box.
 Tags are in their closed cells; cutoff supports lie in disjoint open interiors.
 The interiors cover the closed box a.e.; boundaries receive zero perturbation.
 
-The next assembly steps are:
+The completed assembly follows these steps:
 
 1. Transport the native Fin(d+1) coordinate box to actual time × Euclidean
    spatial space, then to the torus. The pinned
@@ -179,8 +175,9 @@ Native partition source: pinned
 `Mathlib/Analysis/BoxIntegral/Partition/SubboxInduction.lean`.
 Null boundaries: `Partition/Measure.lean`, specifically
 `Box.coe_ae_eq_Icc` and `Box.Ioo_ae_eq_Icc`.
-The full Lemma 4 remains OPEN until this same finite family satisfies all
-source conclusions.
+The full Lemma 4 is CHECKED at the 991-target gate. The same constructed
+finite family satisfies every source conclusion; the final public theorem is
+`AdmissibleEuler.exists_local_oscillation` (G40).
 
 ## Lemma 5 and the final Euler solution
 

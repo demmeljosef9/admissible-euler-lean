@@ -10,7 +10,7 @@ import Mathlib.Tactic.Linarith
 
 The smoothing radius in source Lemma 3 is `h (t-a)`, so its support need
 not remain within one spatial chart on the infinite time interval. The
-integral of an actual periodized smooth compactly supported field is its
+integral of an actual periodized continuous compactly supported field is its
 whole Euclidean integral, even when integer translates overlap.
 
 We use the genuine coordinate Lebesgue measure, its fundamental cube,
@@ -98,6 +98,33 @@ section Integrals
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
+/-- Local finiteness makes the actual lattice sum continuous already for
+continuous compactly supported input. No differentiability is needed. -/
+theorem periodicSum_continuous {f : SpatialVector d → F}
+    (hf : Continuous f) (hs : HasCompactSupport f) : Continuous (periodicSum f) := by
+  apply continuous_iff_continuousAt.mpr
+  intro x
+  obtain ⟨S, heq⟩ := finsum_eventually_eq_sum (translated_support_locallyFinite hs) x
+  have hsum : Continuous (fun y : SpatialVector d =>
+      ∑ n ∈ S, f (y + integerShift d n)) :=
+    continuous_finsetSum S (fun n _ => hf.comp (continuous_id.add continuous_const))
+  exact hsum.continuousAt.congr_of_eventuallyEq heq
+
+/-- The continuous lattice sum descends through the actual open quotient;
+no continuity of the chosen representative is required. -/
+theorem periodize_continuous_of_continuous {f : SpatialVector d → F}
+    (hf : Continuous f) (hs : HasCompactSupport f) : Continuous (periodize f) := by
+  apply (torusProjection_isOpenQuotientMap d).continuous_comp_iff.mp
+  simpa only [Function.comp_def, periodize_projection] using periodicSum_continuous hf hs
+
+/-- Continuous compactly supported input has a genuinely integrable torus
+periodization, including Hilbert-valued translation averages. -/
+theorem integrable_periodize_of_continuous {f : SpatialVector d → F}
+    (hf : Continuous f) (hs : HasCompactSupport f) :
+    Integrable (periodize f) (torusVolume d) := by
+  exact integrableOn_univ.mp
+    ((periodize_continuous_of_continuous hf hs).continuousOn.integrableOn_compact isCompact_univ)
+
 /-- The actual descended field is genuinely integrable on the compact
 torus. Its support is allowed to meet arbitrarily many lattice cells. -/
 theorem integrable_periodize {f : SpatialVector d → F}
@@ -107,7 +134,7 @@ theorem integrable_periodize {f : SpatialVector d → F}
     ((periodize_continuous hf hs).continuousOn.integrableOn_compact isCompact_univ)
 
 private theorem integral_periodicSum_cube {f : SpatialVector d → F}
-    (hf : ContDiff ℝ ∞ f) (hs : HasCompactSupport f) :
+    (hf : Continuous f) (hs : HasCompactSupport f) :
     (∫ x in fundamentalCube d, periodicSum f (WithLp.toLp 2 x) ∂coordinateVolume d) =
       ∫ x : Fin d → ℝ, f (WithLp.toLp 2 x) ∂coordinateVolume d := by
   classical
@@ -131,7 +158,7 @@ private theorem integral_periodicSum_cube {f : SpatialVector d → F}
     by_contra hnS
     exact hn (hzero n hnS x hx)
   have hfi : Integrable f (volume : Measure (SpatialVector d)) :=
-    hf.continuous.integrable_of_hasCompactSupport hs
+    hf.integrable_of_hasCompactSupport hs
   have hcoord : Integrable (fun x : Fin d → ℝ => f (WithLp.toLp 2 x))
       (coordinateVolume d) := ChartVolume.integrable_coordinateToSpatial f hfi
   have hshift (n : Fin d → ℤ) :
@@ -158,6 +185,27 @@ private theorem integral_periodicSum_cube {f : SpatialVector d → F}
         ((cube_isFundamentalDomain d).integral_eq_tsum''
           (fun x : Fin d → ℝ => f (WithLp.toLp 2 x)) hcoord).symm
 
+/-- The actual periodization integral equals the full Euclidean integral
+for continuous compactly supported input. This includes continuous L²-valued
+translation maps and permits overlapping translates at every radius. -/
+theorem integral_periodize_eq_of_continuous {f : SpatialVector d → F}
+    (hf : Continuous f) (hs : HasCompactSupport f) :
+    (∫ y : Torus d, periodize f y ∂torusVolume d) =
+      ∫ x : SpatialVector d, f x := by
+  have hfi : Integrable f (volume : Measure (SpatialVector d)) :=
+    hf.integrable_of_hasCompactSupport hs
+  calc
+    _ = ∫ x in fundamentalCube d, periodize f (torusCoordinateProjection d x)
+        ∂coordinateVolume d :=
+      (integral_fundamentalCube_lift (periodize f)
+        (integrable_periodize_of_continuous hf hs)).symm
+    _ = ∫ x in fundamentalCube d, periodicSum f (WithLp.toLp 2 x)
+        ∂coordinateVolume d := by
+      simp only [torusCoordinateProjection_eq, periodize_projection]
+    _ = ∫ x : Fin d → ℝ, f (WithLp.toLp 2 x) ∂coordinateVolume d :=
+      integral_periodicSum_cube hf hs
+    _ = ∫ x : SpatialVector d, f x := ChartVolume.integral_coordinateToSpatial f hfi
+
 /-- Integrating the actual torus periodization gives exactly the whole
 Euclidean integral. Overlap between integer translates is permitted, so
 the statement applies to the growing radius in source Lemma 3. -/
@@ -175,7 +223,7 @@ theorem integral_periodize_eq {f : SpatialVector d → F}
         ∂coordinateVolume d := by
       simp only [torusCoordinateProjection_eq, periodize_projection]
     _ = ∫ x : Fin d → ℝ, f (WithLp.toLp 2 x) ∂coordinateVolume d :=
-      integral_periodicSum_cube hf hs
+      integral_periodicSum_cube hf.continuous hs
     _ = ∫ x : SpatialVector d, f x := ChartVolume.integral_coordinateToSpatial f hfi
 
 end Integrals

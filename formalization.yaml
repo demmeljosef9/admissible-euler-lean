@@ -1,11 +1,11 @@
-version: "v0.31"
+version: "v0.32"
 project:
   name: "Admissible Euler in Lean"
   description: >-
     In-progress formalization of global existence of admissible weak solutions
     to incompressible Euler on the torus. The full existence theorem remains the target. Current checked coverage includes
-    Lemmas 1 and 2 with actual subsolution existence and all-time energy conclusions, supporting
-    matrix and differential arguments in Lemma 4, genuine measure and integral
+    Lemmas 1 and 2 with actual subsolution existence and all-time energy conclusions,
+    the full same-witness local oscillation construction in Lemma 4, genuine measure and integral
     bridges, and conditional weighted convergence arguments. The main existence theorem remains open.
   authors:
     - "Josef Demmel"
@@ -27,21 +27,21 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 953-target snapshot at 45846c62f60fe0296374ebd7c4b88971948bb84d passed
-    Mac run 49145067659: full library/Solution, separate Challenge and every
+    The 991-target snapshot at 4e0c183b793017768902937b922a372af6381f0a passed
+    Mac run 49147387885: full library/Solution, separate Challenge and every
     explicit transitive axiom check. Only propext, Classical.choice and
     Quot.sound occur. Artifact SHA-256 and reports were independently verified
-    before expansion; evidence is in docs/verification/2026-12-13-spectral-family.
-    Lemmas 1 and 2 are complete and source-reviewed under the recorded conventions.
-    The actual averaged velocity has weak continuity, activation splicing and
-    the weak zero-scale limit. Full-lattice spatial kernels at every positive
-    radius, actual adapted spectral cells and cutoffs, finite-wave positivity,
-    exact cylinder integration and the weighted-norm bridge are checked.
-    The next 38 DRAFT targets request a 991-report gate: actual trace-mass and
-    full Lemma 4 witness assembly, joint kernel continuity, signed-density weak
-    equation and positivity, and actual Hilbert Jensen. The full Lemma 4 remains
-    DRAFT pending this gate. Variable-scale moment smoothing, the full Lemma 3,
-    the actual Lemma 5 successor and Theorem 1 remain open.
+    before expansion; evidence is in docs/verification/2026-12-13-local-oscillation.
+    Lemmas 1, 2 and 4 are complete and AI-reviewed under recorded conventions.
+    The full local oscillation theorem constructs the same actual fields for
+    every conclusion, including exact 1/(32d) gain and 1/8 cross bound, with
+    only relative background continuity on the source cylinder. Actual kernel
+    continuity, density weak equation/positivity and Hilbert Jensen are checked.
+    The next 76 DRAFT declarations request a 1067-report gate for actual weighted
+    strong convergence, continuous velocity/moment representations, singular
+    spatial regularization, moving tests and smooth perturbation closure.
+    The actual corrected moment, full Lemma 3, Lemma 5 successor/iteration and
+    Theorem 1 remain open. No source continuity or density premise is strengthened.
     Source bytes and pins are unchanged. All Lean/Lake execution uses the Mac
     Actions runner. No merge, public release, registration or human code review
     is claimed.
@@ -105,7 +105,7 @@ fidelity:
     is derived via a continuous-field primitive, including time zero.
     The actual periodized one-cutoff wave has explicit frequency-independent
     remainder constants and a derived weighted energy limit; assembled source
-    positivity and gain constants remain open. These constructions now feed the complete Lemma 1 witness. Its actual
+    positivity and exact gain constants are now established by the full Lemma 4. These constructions now feed the complete Lemma 1 witness. Its actual
     Borel moment pairings avoid a representative conversion for these witnesses. The directional
     velocity kernel is measured through actual indicator-direction L2 maps
     and weak lower semicontinuity, avoiding a joint representative. Product
@@ -126,12 +126,17 @@ fidelity:
     limit, with one time cutoff and exact projected initial data.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemmas 1 and 2 complete; 953 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemmas 1, 2 and 4 complete; 991 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 953 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 991 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
+    - source: "Lemma 4, local-oscillations: full construction"
+      lean: "AdmissibleEuler.exists_local_oscillation"
+      module: "AdmissibleEuler.LocalOscillation"
+      status: "complete and AI source-reviewed at 4e0c183b793017768902937b922a372af6381f0a, run 49147387885"
+      note: "Same actual z,Z satisfy all source conclusions and exact constants. Continuous background only on the closed positive-time cylinder; d>1. Actual partition, cutoffs, mass and frequency are constructed. All-time equations and genuine weighted integrability strengthen the conclusion."
     - source: "Lemma 1, existence-sub: actual subsolution existence"
       lean: "AdmissibleEuler.exists_subsolution_measurable_moment"
       module: "AdmissibleEuler.GalerkinSubsolution"
@@ -201,5 +206,5 @@ alignment:
       lean: "AdmissibleEuler.PeriodizedStressEstimates.stress_remainder_norm_le"
       module: "AdmissibleEuler.PeriodizedStressEstimates"
       status: "checked at 13ad5c3f01636fe96d2e2d7193c740ef91edf95d, run 49125820106"
-      note: "Same actual wave and potential; explicit constants fixed before frequency. Elementwise matrix norm is used; actual one-cutoff positivity and finite assembly equations/energy are subsequently checked; source family selection and final Lemma 4 remain open."
+      note: "Same actual wave and potential; explicit constants fixed before frequency. Elementwise matrix norm is used; actual one-cutoff positivity and finite assembly equations/energy are subsequently checked; source family selection and final Lemma 4 are subsequently checked at the 991-target gate."
 acknowledgements: "Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md."

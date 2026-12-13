@@ -1,3 +1,35 @@
+# Complete local oscillation verification: 13 December
+
+The full library/Solution build, separate Challenge build and all **991
+transitive axiom checks** passed at
+[`4e0c183b793017768902937b922a372af6381f0a`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4e0c183b793017768902937b922a372af6381f0a),
+[Mac ARM64 run 49147387885](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49147387885),
+job `151186130425`, at 18:34:40 UTC / 19:34:40 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 991-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-local-oscillation`.
+
+Artifact `16690357333` has independently verified SHA-256
+`199c35b3b2ecab7a3a3c95c880b00d687bf24fc07f7cda5441707e3f9db5c8fb`.
+Its tested commit and all 991 unique reports exactly match the unchanged
+audit list and independent parser output. G39/G40/E89/G41/E90/E91 are CHECKED.
+The full source Lemma 4 theorem has an allowed transitive axiom report.
+
+The preceding compiler passes isolated expression normalization, scalar
+continuity/structure inference, a probability-mass lemma spelling and one
+cumulative elaboration heartbeat. Splitting the latter into private proofs
+resolved it without increasing any heartbeat/transparency option. Public
+mathematical statements, exact constants, source hypotheses and witnesses
+remained unchanged. Full pass 49147387885 includes every predecessor target.
+
+Only after independently verifying this evidence was the audit expanded to
+76 further DRAFT targets in the 1067-target gate. Lemmas 1, 2 and 4 are
+complete under the recorded conventions. Lemmas 3/5 and Theorem 1 remain
+open; no human review is claimed.
+
+---
+
 # Complete spectral-family verification: 13 December
 
 The full library/Solution build, separate Challenge build and all **953

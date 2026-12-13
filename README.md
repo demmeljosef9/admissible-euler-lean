@@ -6,64 +6,61 @@ admissible weak solutions for the incompressible Euler equations**,
 
 ## Current scope
 
-**Lemmas 1 and 2 are complete and source-reviewed.**
-`exists_subsolution_measurable_moment` constructs one velocity and matrix
-moment for arbitrary solenoidal L² data and every generalized energy at
-least its initial energy. The same witnesses satisfy weak continuity, exact
-initial trace, symmetry, genuinely Borel measurable moment pairings, the
-full original test equation, a.e. positive defect and exact half-trace ceiling.
-Singular moments and nonzero mean are retained. The two simpler existence
-wrappers are checked. The natural-dimension generalization and expanded
-weighted Galerkin/disintegration proof are recorded in E42–E77, under the
-shared smooth-lift/extension convention. Lemma 2 gives the energy bound at
-every nonnegative time, including zero.
+**Lemmas 1, 2 and 4 are complete and AI-reviewed for source correspondence.**
+Lemma 1 constructs one actual velocity and symmetric matrix moment for arbitrary
+solenoidal L² data and every permitted generalized energy, with the original
+weak equation, exact initial trace, weak continuity, positive measure defect
+and exact trace ceiling. Singular moments and nonzero means are retained;
+the actual witnesses have Borel moment pairings. Lemma 2 gives the energy bound
+at every nonnegative time, including zero. The natural-dimension generalization
+and smooth-lift/real-time-extension convention are recorded in the ledger.
 
-**The main existence theorem remains open.** Lemmas 3–5 still require
-variable-scale smoothing, the final finite-family construction and actual iteration witnesses.
-The checked final-limit implication takes the converging subsolution sequence
-as an input; construction of that sequence is not yet complete.
+`exists_local_oscillation` now supplies the full source Lemma 4: one pair of
+actual smooth compactly supported perturbations, both linear equations, zero
+integrated trace, strict remaining Reynolds positivity, the exact `1/(32d)`
+weighted energy gain and `1/8` cross bound. One adapted spectral partition,
+its cutoff family and its proved trace-mass estimate precede one common
+frequency. Background continuity is required only on the source closed cylinder.
+No family, mass estimate or frequency-existence conclusion is assumed.
 
-The actual finite torus waves have checked linear equations, zero integrated
-stress trace, energy/cross estimates, support and eventual strict positivity.
-The background now supplies an actual adapted spectral partition and one
-cutoff family, with all constants fixed before frequency. The final trace-mass
-summation and full same-witness Lemma 4 construction are drafted and await
-compilation; they are not yet counted as completed source results.
+**The main existence theorem remains open.** Lemma 3 still needs the actual
+corrected smoothing moment, its equation, covariance/positivity and trace
+normalization, with all seven conclusions for the same witnesses. Lemma 5
+and the actual iterating sequence then remain. The checked final-limit
+implication takes that sequence as an input.
 
 ## Verification
 
-The full library/Solution build, separate Challenge build and all **953
+The full library/Solution build, separate Challenge build and all **991
 transitive axiom checks** passed at
-[`45846c62f60fe0296374ebd7c4b88971948bb84d`](https://github.com/demmeljosef9/admissible-euler-lean/tree/45846c62f60fe0296374ebd7c4b88971948bb84d),
-[Mac ARM64 run 49145067659](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49145067659),
-job `151178714340`, at 18:12:56 UTC / 19:12:56 Berlin on 13 December 2026.
+[`4e0c183b793017768902937b922a372af6381f0a`](https://github.com/demmeljosef9/admissible-euler-lean/tree/4e0c183b793017768902937b922a372af6381f0a),
+[Mac ARM64 run 49147387885](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49147387885),
+job `151186130425`, at 18:34:40 UTC / 19:34:40 Berlin on 13 December 2026.
 Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
 The downloaded artifact SHA-256 was verified and every saved report was
-independently parsed against the unchanged 953-name list before expansion.
-Exact evidence: `docs/verification/2026-12-13-spectral-family`.
+independently parsed against the unchanged 991-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-local-oscillation`.
 
 ## Continuation
 
-The actual smoothing velocity now has checked weak continuity, activation
-splicing and the weak zero-scale limit. The actual scaled spatial kernel is
-normalized at every positive radius, including overlapping periodizations.
-The source background now supplies one actual adapted spectral partition,
-its amplitude margins and one cutoff family. Finite-wave support, positivity,
-the exact cylinder-volume identity and the source weighted-norm bridge are
-also checked. E87/E88/G34–G38 record their exact scope.
+The next gate requests **1067 reports**, adding 76 DRAFT targets in twelve
+modules. These construct bounded-energy affine-time estimates (5), the actual
+weighted smoothing bound (3), integrated weak cross-pairing continuity (7),
+the actual weighted polarization identity (6), and strong weighted convergence
+of the same velocity average (3). They also construct the continuous principal
+moment for singular measures (9), actual closure under a localized smooth
+perturbation (2), continuous compact-support periodization (4), the exact
+spatial kernel/L² translation-average identity (10), inverse moving-affine
+tests (11), singular spatial-moment mass and positivity (8), and the actual
+jointly continuous field representing the same variable-scale velocity (8).
 
-The next gate requests **991 reports**, adding 38 DRAFT targets:
-PartitionTraceMass (3), LocalOscillation (1), ScaledSpatialKernelContinuity (6),
-SmoothLinearWeakEquation (10 theorems and one local existing-structure instance),
-MatrixDensityPositivity (10), and VariableScaleVelocityJensen (six theorems
-and one probability-measure instance).
-The first two construct the exact trace-mass estimate and the full source
-Lemma 4 witnesses with constants 1/(32d) and 1/8. The other modules establish
-joint smoothing-kernel continuity, the actual signed-density linear weak
-equation, measure positivity from continuous pointwise Reynolds positivity,
-and the actual Hilbert-space Jensen estimate. These 38 declarations remain
-outside the verified count until the complete gate passes. Lemma 4 remains
-DRAFT until that gate verifies its final witness theorem.
+The weighted convergence proof expands the paper's approximation argument
+using the integrated weak cross pairing and a bounded-energy dilation estimate;
+it introduces no strong source-time continuity or jointly measurable pointwise
+representative. The principal moment is still only one component of the
+corrected moment. These 76 declarations remain outside the checked count
+until the complete gate passes. Exact statements and remaining dependencies
+are recorded in E92–E101/G42–G43.
 
 - [Current status](STATUS.md)
 - [TeX–Lean correspondence](docs/TEX_LEAN_CORRESPONDENCE.md)
