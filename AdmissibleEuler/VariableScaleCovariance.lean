@@ -45,6 +45,16 @@ local instance covarianceMatrixSeminormedAddCommGroup (d : ℕ) :
     SeminormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ) :=
   (inferInstance : NormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ)).toSeminormedAddCommGroup
 
+-- Select the continuous extended norm already carried by the same finite
+-- product topology and elementwise supremum norm.
+local instance covarianceMatrixContinuousENorm (d : ℕ) :
+    ContinuousENorm (Matrix (Fin d) (Fin d) ℝ) :=
+  inferInstanceAs (ContinuousENorm (Fin d → Fin d → ℝ))
+
+local instance covarianceMatrixPseudoMetrizableSpace (d : ℕ) :
+    TopologicalSpace.PseudoMetrizableSpace (Matrix (Fin d) (Fin d) ℝ) :=
+  inferInstanceAs (TopologicalSpace.PseudoMetrizableSpace (Fin d → Fin d → ℝ))
+
 /-- The literal normalized time factor of the fixed source product kernel. -/
 def smoothingTimeKernelVolume : Measure ℝ :=
   (volume : Measure ℝ).withDensity

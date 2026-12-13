@@ -51,6 +51,10 @@ local instance correctionMatrixContinuousENorm (d : ℕ) :
     ContinuousENorm (Matrix (Fin d) (Fin d) ℝ) :=
   inferInstanceAs (ContinuousENorm (Fin d → Fin d → ℝ))
 
+local instance correctionMatrixPseudoMetrizableSpace (d : ℕ) :
+    TopologicalSpace.PseudoMetrizableSpace (Matrix (Fin d) (Fin d) ℝ) :=
+  inferInstanceAs (TopologicalSpace.PseudoMetrizableSpace (Fin d → Fin d → ℝ))
+
 local instance correctionMapNormedAddCommGroup (d : ℕ) :
     NormedAddCommGroup C(Torus d, Matrix (Fin d) (Fin d) ℝ) :=
   inferInstanceAs (NormedAddCommGroup C(Torus d, Fin d → Fin d → ℝ))
@@ -58,6 +62,10 @@ local instance correctionMapNormedAddCommGroup (d : ℕ) :
 local instance correctionMapContinuousENorm (d : ℕ) :
     ContinuousENorm C(Torus d, Matrix (Fin d) (Fin d) ℝ) :=
   inferInstanceAs (ContinuousENorm C(Torus d, Fin d → Fin d → ℝ))
+
+local instance correctionMapNormedSpace (d : ℕ) :
+    NormedSpace ℝ C(Torus d, Matrix (Fin d) (Fin d) ℝ) :=
+  inferInstanceAs (NormedSpace ℝ C(Torus d, Fin d → Fin d → ℝ))
 
 /-- The spatial correction at the same actual source time and radius as
 the principal moment, bundled as a continuous matrix field. -/
@@ -229,6 +237,10 @@ theorem variableScaleVelocityCorrection_joint_continuous
   have hc := heval.comp hp
   simpa only [Function.comp_def, variableScaleVelocityCorrection] using hc
 
+private def correctionEvalCLM (x : Torus d) :
+    C(Torus d, Matrix (Fin d) (Fin d) ℝ) →L[ℝ] Matrix (Fin d) (Fin d) ℝ :=
+  ContinuousMap.evalCLM ℝ x
+
 /-- Evaluation commutes with the genuine Banach-valued time average and
 gives the explicit pointwise correction formula. -/
 theorem variableScaleVelocityCorrection_eq_time_integral
@@ -240,8 +252,10 @@ theorem variableScaleVelocityCorrection_eq_time_integral
       ∫ τ : ℝ, smoothingTimeBump.normed volume τ •
         spatialVelocityCorrection
           (v (max 0 ((t : ℝ) + variableScaleMomentRadius a h t * τ)) : VelocityL2 d)
-          (variableScaleMomentRadius a h t) x :=
-  ContinuousMap.integral_apply
+          (variableScaleMomentRadius a h t) x := by
+  change (∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ) x =
+    ∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ x
+  exact ContinuousMap.integral_apply
     (variableScaleVelocityCorrectionIntegrand_integrable v a h hv hE t) x
 
 /-- On the source parameter region the clamp disappears from the actual
@@ -280,8 +294,10 @@ theorem variableScaleVelocityCorrection_source_time_integral
         add_nonneg (ha.trans t.property.le)
           (mul_nonneg (variableScaleMomentRadius a h t).property.le hτ.le)
       simp only [max_eq_right hs]
-  have hG : Integrable G (volume : Measure ℝ) :=
-    (ContinuousMap.evalCLM ℝ x).integrable_comp
+  have hG : Integrable G (volume : Measure ℝ) := by
+    change Integrable (fun τ : ℝ =>
+      correctionEvalCLM x (variableScaleVelocityCorrectionIntegrand v a h t τ)) volume
+    exact (correctionEvalCLM x).integrable_comp
       (variableScaleVelocityCorrectionIntegrand_integrable v a h hv hE t)
   refine ⟨hG.congr (Eventually.of_forall heq), ?_⟩
   calc
@@ -338,8 +354,12 @@ private theorem correction_coordinate_time_integral
       ∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ x i j := by
   have hi := variableScaleVelocityCorrectionIntegrand_integrable v a h hv hE t
   have heval := ContinuousMap.integral_apply hi x
-  have hentry := (correctionEntryCLM i j).integral_comp_comm
-    ((ContinuousMap.evalCLM ℝ x).integrable_comp hi)
+  have hxi : Integrable
+      (fun τ : ℝ => variableScaleVelocityCorrectionIntegrand v a h t τ x) volume := by
+    change Integrable (fun τ : ℝ =>
+      correctionEvalCLM x (variableScaleVelocityCorrectionIntegrand v a h t τ)) volume
+    exact (correctionEvalCLM x).integrable_comp hi
+  have hentry := (correctionEntryCLM i j).integral_comp_comm hxi
   calc
     _ = (∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ x) i j :=
       congrArg (fun M : Matrix (Fin d) (Fin d) ℝ => M i j) heval
@@ -407,7 +427,8 @@ private theorem correction_matrix_integral_eq_zero
       (variableScaleMomentRadius a h t) x ∂torusVolume d) = 0
     rw [integral_smul, spatialCorrection_matrix_integral_eq_zero, smul_zero]
   change (∫ x : Torus d,
-    (∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ) x ∂torusVolume d) = 0
+    (∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ) x ∂torusVolume d) =
+      (0 : Matrix (Fin d) (Fin d) ℝ)
   calc
     _ = ∫ x : Torus d, (∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ x)
         ∂torusVolume d :=
