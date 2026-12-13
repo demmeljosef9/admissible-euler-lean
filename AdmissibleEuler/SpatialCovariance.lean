@@ -195,7 +195,15 @@ private theorem velocity_covariance_quadratic_nonneg (u : VelocityL2 d)
   have hm := spatialKernelVelocity_inner_integral u r x ξ
   simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial] at hm
   rw [hm]
-  dsimp only [k, g, f] at hscalar
+  change 0 ≤
+    (∫ y : Torus d, translatedSpatialKernel d (r : ℝ) x y *
+      inner ℝ ξ (u y) ^ 2 ∂torusVolume d) -
+      2 * h * (∫ y : Torus d,
+        inner ℝ ξ (translatedWeightedSpatialKernel d (r : ℝ) x y) *
+          inner ℝ ξ (u y) ∂torusVolume d) + h ^ 2 * ‖ξ‖ ^ 2 -
+      (∫ y : Torus d, translatedSpatialKernel d (r : ℝ) x y *
+        inner ℝ ξ (u y) ∂torusVolume d) ^ 2 at hscalar
+  simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, pow_two] at hscalar ⊢
   nlinarith
 
 /-- The actual spatially regularized velocity tensor and weighted-vector

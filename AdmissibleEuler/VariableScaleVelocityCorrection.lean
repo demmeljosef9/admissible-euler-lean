@@ -2,6 +2,7 @@ module
 
 public import AdmissibleEuler.SpatialVelocityCorrection
 public import AdmissibleEuler.VariableScaleMoment
+public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic.Linarith
 
@@ -33,9 +34,15 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory Set Filter
-open scoped Topology ContDiff BigOperators
+open scoped Topology ContDiff BigOperators Matrix.Norms.Elementwise
 
 variable {d : ℕ}
+
+-- Select the seminormed structure inherited from the existing elementwise
+-- matrix norm, as in SmoothLinearWeakEquation, for the Bochner integrals.
+local instance correctionMatrixSeminormedAddCommGroup (d : ℕ) :
+    SeminormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ) :=
+  (inferInstance : NormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ)).toSeminormedAddCommGroup
 
 /-- The spatial correction at the same actual source time and radius as
 the principal moment, bundled as a continuous matrix field. -/
@@ -69,9 +76,8 @@ private theorem correction_clamped_source_weak_continuous
     Continuous (fun p => toWeakSpace ℝ (VelocityL2 d) (v (max 0 (s p)) : VelocityL2 d)) := by
   have hc : Continuous (fun p => (⟨max 0 (s p), le_max_left _ _⟩ : Ici (0 : ℝ))) :=
     (continuous_const.max hs).subtype_mk (fun p => le_max_left (0 : ℝ) (s p))
-  have hcomp := (continuousOn_iff_continuous_restrict.mp
+  exact (continuousOn_iff_continuous_restrict.mp
     (solenoidal_weak_continuousOn_inclusion hv)).comp hc
-  simpa only [Function.comp_def] using hcomp
 
 private theorem correction_clamped_source_norm_le
     (v : ℝ → SolenoidalL2 d) {E : ℝ}
@@ -114,12 +120,6 @@ private theorem correction_time_bump_continuous :
     smoothingTimeBump.contDiff_normed
   exact hb.continuous
 
-private theorem correction_time_bump_hasCompactSupport :
-    HasCompactSupport (smoothingTimeBump.normed (volume : Measure ℝ)) := by
-  change IsCompact (tsupport (smoothingTimeBump.normed (volume : Measure ℝ)))
-  rw [smoothingTimeBump.tsupport_normed_eq]
-  exact isCompact_closedBall _ _
-
 private theorem correction_time_bump_nonzero_mem {τ : ℝ}
     (hτ : smoothingTimeBump.normed (volume : Measure ℝ) τ ≠ 0) :
     τ ∈ Ioo (0 : ℝ) 1 := by
@@ -139,6 +139,17 @@ private theorem correction_integrand_joint_continuous
   exact (correction_time_bump_continuous.comp continuous_snd).smul
     (variableScaleVelocityCorrectionSpatialMap_joint_continuous v a h hv hE)
 
+private theorem correctionIntegrand_eq_zero_of_bump
+    (v : ℝ → SolenoidalL2 d) (a : ℝ) (h : Ioi (0 : ℝ)) (t : Ioi a) (τ : ℝ)
+    (hzero : smoothingTimeBump.normed volume τ = 0) :
+    variableScaleVelocityCorrectionIntegrand v a h t τ = 0 := by
+  apply ContinuousMap.ext
+  intro x
+  change smoothingTimeBump.normed volume τ •
+    variableScaleVelocityCorrectionSpatialMap v a h t τ x = 0
+  rw [hzero]
+  exact zero_smul ℝ _
+
 /-- The continuous-map-valued source time integrand is genuinely Bochner
 integrable, using the actual compact time bump. -/
 theorem variableScaleVelocityCorrectionIntegrand_integrable
@@ -150,8 +161,16 @@ theorem variableScaleVelocityCorrectionIntegrand_integrable
   have hc0 := (correction_integrand_joint_continuous v a h hv hE).comp hp
   have hc : Continuous (variableScaleVelocityCorrectionIntegrand v a h t) := by
     simpa only [Function.comp_def] using hc0
-  have hs : HasCompactSupport (variableScaleVelocityCorrectionIntegrand v a h t) :=
-    correction_time_bump_hasCompactSupport.smul_right
+  have hs : HasCompactSupport (variableScaleVelocityCorrectionIntegrand v a h t) := by
+    apply HasCompactSupport.of_support_subset_isCompact
+      (isCompact_Icc : IsCompact (Icc (0 : ℝ) 1))
+    intro τ hτ
+    by_contra hn
+    have hzero : smoothingTimeBump.normed volume τ = 0 := by
+      by_contra hb
+      have hm := correction_time_bump_nonzero_mem hb
+      exact hn ⟨hm.1.le, hm.2.le⟩
+    exact hτ (correctionIntegrand_eq_zero_of_bump v a h t τ hzero)
   exact hc.integrable_of_hasCompactSupport hs
 
 /-- The actual correction average is continuous in the uniform norm on
@@ -177,7 +196,7 @@ theorem variableScaleVelocityCorrectionMap_continuous
       by_contra hn
       have hm := correction_time_bump_nonzero_mem hn
       exact hτ ⟨hm.1.le, hm.2.le⟩
-    simp only [variableScaleVelocityCorrectionIntegrand, hzero, zero_smul]
+    exact correctionIntegrand_eq_zero_of_bump v a h t τ hzero
   rw [heq]
   exact hc
 
@@ -287,9 +306,9 @@ theorem variableScaleVelocityCorrection_prod_integrable
       (fun p : ℝ × Torus d => variableScaleVelocityCorrectionIntegrand v a h t p.1 p.2) := by
     simpa only [Function.comp_def] using hc0
   have hi := variableScaleVelocityCorrectionIntegrand_integrable v a h hv hE t
-  apply (hi.norm.comp_fst (torusVolume d)).mono' hc.aestronglyMeasurable
-  exact Eventually.of_forall fun p =>
-    (variableScaleVelocityCorrectionIntegrand v a h t p.1).norm_coe_le_norm p.2
+  exact (hi.norm.comp_fst (torusVolume d)).mono' hc.aestronglyMeasurable
+    (Eventually.of_forall fun p =>
+      (variableScaleVelocityCorrectionIntegrand v a h t p.1).norm_coe_le_norm p.2)
 
 private def correctionEntryCLM (i j : Fin d) : Matrix (Fin d) (Fin d) ℝ →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj j : (Fin d → ℝ) →L[ℝ] ℝ).comp

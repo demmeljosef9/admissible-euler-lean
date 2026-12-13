@@ -101,21 +101,11 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.WeightedSpatialKernel \
-              AdmissibleEuler.WeightedSpatialKernelBound \
-              AdmissibleEuler.SpatialVelocityCorrection \
               AdmissibleEuler.SpatialVelocityCorrectionAverage \
-              AdmissibleEuler.TraceNormalization \
-              AdmissibleEuler.KernelCovariance \
               AdmissibleEuler.SpatialCovariance \
-              AdmissibleEuler.VariableScaleMomentTrace \
               AdmissibleEuler.VariableScaleVelocityCorrection \
               AdmissibleEuler.VariableScaleCorrectedMoment \
-              AdmissibleEuler.MatrixAverageCovariance \
-              AdmissibleEuler.VariableScaleCovariance \
-              AdmissibleEuler.MovingSubsolutionEquation \
-              AdmissibleEuler.MovingWeakIntegrability \
-              AdmissibleEuler.SmoothingPreparation
+              AdmissibleEuler.VariableScaleCovariance
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

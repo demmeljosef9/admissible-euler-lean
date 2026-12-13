@@ -78,7 +78,8 @@ private theorem weightedVelocityField_continuous (u : VelocityL2 d)
     (r : Ioi (0 : ℝ)) (i : Fin d) : Continuous (weightedVelocityField u r i) := by
   have hp : Continuous (fun x : Torus d => (u, (r, x))) :=
     continuous_const.prodMk (continuous_const.prodMk continuous_id)
-  exact (weightedVelocityField_joint_continuous (d := d) i).comp hp
+  have hcomp := (weightedVelocityField_joint_continuous (d := d) i).comp hp
+  simpa only [Function.comp_def] using hcomp
 
 private def weightedVelocityMap (r : Ioi (0 : ℝ)) (i : Fin d) (u : VelocityL2 d) :
     C(Torus d, SpatialVector d) where
@@ -88,9 +89,11 @@ private def weightedVelocityMap (r : Ioi (0 : ℝ)) (i : Fin d) (u : VelocityL2 
 private theorem weightedVelocityMap_continuous (r : Ioi (0 : ℝ)) (i : Fin d) :
     Continuous (weightedVelocityMap (d := d) r i) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
+  change Continuous (fun p : VelocityL2 d × Torus d => weightedVelocityField p.1 r i p.2)
   have hp : Continuous (fun p : VelocityL2 d × Torus d => (p.1, (r, p.2))) :=
     continuous_fst.prodMk (continuous_const.prodMk continuous_snd)
-  exact (weightedVelocityField_joint_continuous (d := d) i).comp hp
+  have hcomp := (weightedVelocityField_joint_continuous (d := d) i).comp hp
+  simpa only [Function.comp_def] using hcomp
 
 private def weightedVelocityL2 (r : Ioi (0 : ℝ)) (i : Fin d) (u : VelocityL2 d) : VelocityL2 d :=
   ContinuousMap.toLp 2 (torusVolume d) ℝ (weightedVelocityMap r i u)
@@ -242,8 +245,12 @@ private theorem weightedVelocityL2_eq_torusAverage_continuousField
     rw [hEval]
     change _ = (EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ)
       (∫ y : Torus d, G y x ∂torusVolume d)
-    rw [← hCoord]
-    exact weightedVelocity_continuousField_coordinate r f x i j
+    calc
+      _ = ∫ y : Torus d, periodizedWeightedSpatialKernel d (r : ℝ) y i * f (y + x) j
+          ∂torusVolume d := weightedVelocity_continuousField_coordinate r f x i j
+      _ = ∫ y : Torus d, (EuclideanSpace.proj j : SpatialVector d →L[ℝ] ℝ) (G y x)
+          ∂torusVolume d := rfl
+      _ = _ := hCoord
   unfold weightedVelocityL2 torusWeightedAverage
   rw [hField, ← (ContinuousMap.toLp (E := SpatialVector d) 2 (torusVolume d) ℝ).integral_comp_comm hI]
   apply integral_congr_ae
@@ -292,10 +299,15 @@ private theorem weightedSpatialTranslationIntegrand_continuous
       (volume : Measure (SpatialVector d))) := (smoothingSpatialBump d).contDiff_normed
   have hp : Continuous (fun z : SpatialVector d => (r • z, u)) :=
     (continuous_id.const_smul r).prodMk continuous_const
+  have hcomp := (torusVelocityTranslation_spatial_joint_continuous (d := d)).comp hp
   have ht : Continuous (fun z : SpatialVector d =>
-      torusVelocityTranslation (torusProjection d (r • z)) u) :=
-    (torusVelocityTranslation_spatial_joint_continuous (d := d)).comp hp
-  exact (hb.continuous.mul (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).continuous).smul ht
+      torusVelocityTranslation (torusProjection d (r • z)) u) := by
+    simpa only [Function.comp_def] using hcomp
+  have hc : Continuous (fun z : SpatialVector d =>
+      (smoothingSpatialBump d).normed volume z * z i) :=
+    hb.continuous.mul (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).continuous
+  have hsmul := hc.smul ht
+  simpa only [weightedSpatialTranslationIntegrand] using hsmul
 
 /-- The source weighted translation average is genuinely Bochner integrable
 for every real spatial scale, from compact support and strong translations. -/
@@ -324,8 +336,7 @@ private theorem weightedKernel_coordinate_hasCompactSupport (r : Ioi (0 : ℝ)) 
   intro q hq hz
   apply hq
   change weightedSpatialKernel d (r : ℝ) q = 0 at hz
-  rw [hz]
-  rfl
+  exact congrArg (fun z : SpatialVector d => z i) hz
 
 private theorem scaledWeightedIntegrand_continuous
     (r : Ioi (0 : ℝ)) (u : VelocityL2 d) (i : Fin d) :

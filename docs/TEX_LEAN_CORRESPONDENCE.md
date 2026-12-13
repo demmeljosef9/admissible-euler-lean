@@ -1020,3 +1020,21 @@ namespace, explicit indicator membership, a typed measurable composition and
 typed derivative cutoff identities. No public statement, analytical hypothesis,
 source constant, witness or proof option is changed. The complete checked count
 remains 1067 until the full1171 gate passes.
+
+### 1171-target third elaboration pass
+
+Run `49153651371`, job `151206050382`, at
+`cd45f14b01ef9dff8bc558e810ff078c530614ae` compiled the actual continuous
+spatial velocity correction, the integrated scalar covariance, and genuine
+moving-kernel product integrability/Fubini. Their descendants now receive
+first-pass diagnostics. The translation-average proof stages continuity and
+uses explicitly typed projection-integral equalities. Spatial covariance
+normalizes the actual continuous-kernel applications and Euclidean inner
+products before its final scalar inequality. The time-averaged correction
+uses mathlib's existing local elementwise matrix norm, as do the project's
+other matrix Bochner integrals; the velocity norm remains Euclidean. Its
+continuity/support proofs use the already checked typed composition patterns.
+No mathematical statement, hypothesis, witness or source constant changes.
+The targeted preflight now selects only the five still-unverified modules;
+the subsequent full library/Solution, separate Challenge and1171-name audit
+gates are unchanged. The checked count remains1067 until all gates pass.
