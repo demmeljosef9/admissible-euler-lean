@@ -110,7 +110,7 @@ theorem velocityMoment_weaklyMeasurable_of_weak_continuousOn {d : ℕ}
     simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smulRight_apply,
       innerSL_apply_apply, real_inner_smul_right,
       EuclideanSpace.inner_single_left, EuclideanSpace.inner_single_right]
-    ring
+    simp [mul_comm, mul_left_comm, mul_assoc]
   have hmeas := quadraticIntegral_aestronglyMeasurable (fun _ : ℝ => A) u
     continuous_const (WeakPath.aestronglyMeasurable_restrict_of_weak_continuousOn
       (μ := volume) measurableSet_Ici hu)

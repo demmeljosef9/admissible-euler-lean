@@ -1284,3 +1284,13 @@ witnesses are shared and the energy ceiling is exactly the original initial
 energy. No manuscript statement, source byte, dependency pin or primary
 existence declaration is changed. These candidates introduce no custom
 axiom, deliberate hole or placeholder analytical premise.
+
+### Nonuniqueness compiler pass 1222a
+
+Candidate `8b49c14cd75327563459ed36088802667bb277b5`, Mac run 49167391766,
+reached the new AdmissibleSubsolution module. Its tensor-test identity left
+real conjugations unreduced after expanding the Euclidean coordinate inner
+products. The correction explicitly simplifies real conjugation and scalar
+multiplication. No statement, assumption, witness or norm changes. The
+NonuniquenessDeficit module and full 1222-target audit were not reached in
+that failed run; the new continuation remains DRAFT pending the next gate.
