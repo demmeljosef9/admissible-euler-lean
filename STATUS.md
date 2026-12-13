@@ -4,15 +4,15 @@ Updated: 13 December 2026.
 
 ## Verified checkpoint
 
-The full library/Solution build, separate Challenge build and all **905
+The full library/Solution build, separate Challenge build and all **953
 transitive axiom checks** passed at
-[`fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f`](https://github.com/demmeljosef9/admissible-euler-lean/tree/fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f),
-[Mac ARM64 run 49143203711](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49143203711),
-job `151172681139`, at 17:55:35 UTC / 18:55:35 Berlin on 13 December 2026.
+[`45846c62f60fe0296374ebd7c4b88971948bb84d`](https://github.com/demmeljosef9/admissible-euler-lean/tree/45846c62f60fe0296374ebd7c4b88971948bb84d),
+[Mac ARM64 run 49145067659](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49145067659),
+job `151178714340`, at 18:12:56 UTC / 19:12:56 Berlin on 13 December 2026.
 Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
 The downloaded artifact SHA-256 was verified and every saved report was
-independently parsed against the unchanged 905-name list before expansion.
-Exact evidence: `docs/verification/2026-12-13-averaging-and-finite-waves`.
+independently parsed against the unchanged 953-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-spectral-family`.
 
 ## Mathematical status
 
@@ -33,42 +33,44 @@ variable-scale smoothing, the final finite-family construction and actual iterat
 The checked final-limit implication takes the converging subsolution sequence
 as an input; construction of that sequence is not yet complete.
 
-The actual localized torus waves have checked linear equations, zero integrated
-stress trace, remainder estimates, one-cutoff energy gain and eventual actual
-positivity after the source leading quarter-margin. This supporting result
-has constants fixed before frequency. The finite assembly now has checked
-regularity, linear equations and energy/cross estimates for supplied cutoffs;
-selection from the background and the full Lemma 4 conclusion remain open.
+The actual finite torus waves have checked linear equations, zero integrated
+stress trace, energy/cross estimates, support and eventual strict positivity.
+The background now supplies an actual adapted spectral partition and one
+cutoff family, with all constants fixed before frequency. The final trace-mass
+summation and full same-witness Lemma 4 construction are drafted and await
+compilation; they are not yet counted as completed source results.
 
 ## Candidate continuation
 
-The actual kernel moments and solenoidal Bochner average are now checked,
-including its source formula, energy ceiling and exact activation trace.
-The checked finite waves have both linear equations, zero integrated stress
-trace, exact energy additivity and simultaneous gain/cross bounds at one
-common frequency. Source correspondence E85/E86/G31–G33 records their scope.
-The finite family is still supplied to those checked statements.
+The actual smoothing velocity now has checked weak continuity, activation
+splicing and the weak zero-scale limit. The actual scaled spatial kernel is
+normalized at every positive radius, including overlapping periodizations.
+The source background now supplies one actual adapted spectral partition,
+its amplitude margins and one cutoff family. Finite-wave support, positivity,
+the exact cylinder-volume identity and the source weighted-norm bridge are
+also checked. E87/E88/G34–G38 record their exact scope.
 
-The next gate requests **953 reports**, adding 48 DRAFT targets:
-VariableScaleVelocityContinuity (7), ScaledSpatialKernel (18),
-FiniteWavePositivity (9), TorusCylinderIntegral (8), PartitionCutoffs (1),
-AdaptedSpectralPartition (1), and WaveNormBridge (4).
-These prove weak continuity and activation splicing of the actual average;
-construct the normalized spatial kernel for every positive radius; derive
-finite-wave support and positivity; select actual adapted spectral cells and
-one cutoff family; and connect actual cylinder integrals and wave energy to
-the source torus measure and weighted L² norm. All 48 remain outside the
-verified count until the complete gate passes. The finite trace-mass estimate
-and final same-witness Lemma 4 assembly are the next construction steps.
+The next gate requests **991 reports**, adding 38 DRAFT targets:
+PartitionTraceMass (3), LocalOscillation (1), ScaledSpatialKernelContinuity (6),
+SmoothLinearWeakEquation (10 theorems and one local existing-structure instance),
+MatrixDensityPositivity (10), and VariableScaleVelocityJensen (six theorems
+and one probability-measure instance).
+The first two construct the exact trace-mass estimate and the full source
+Lemma 4 witnesses with constants 1/(32d) and 1/8. The other modules establish
+joint smoothing-kernel continuity, the actual signed-density linear weak
+equation, measure positivity from continuous pointwise Reynolds positivity,
+and the actual Hilbert-space Jensen estimate. These 38 declarations remain
+outside the verified count until the complete gate passes. Lemma 4 remains
+DRAFT until that gate verifies its final witness theorem.
 
 ## Next mathematical work
 
-1. Compile and audit the 48 smoothing/finite-family candidates and resolve exact diagnostics.
+1. Compile and audit the 38 full-Lemma-4 and smoothing/density candidates, preserving statements during repairs.
 2. Construct variable-scale smoothing of the actual velocity and signed moments;
    prove its corrected equation, strict positivity, normalized trace, weighted
    convergence and all seven conclusions of Lemma 3 simultaneously.
-3. Select finitely many cuboids, combine the actual cutoffs/waves and prove
-   Lemma 4's exact energy gain and cross-term constants.
+3. Verify the drafted trace-mass summation and full Lemma 4 witness construction
+   with its exact energy gain and cross-term constants.
 4. Construct Lemma 5's successor with rate `1−1/(128d)` and increment `3√D`,
    iterate, and discharge all inputs to the checked final representative theorem.
 

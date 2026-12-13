@@ -124,3 +124,10 @@ public import AdmissibleEuler.TorusCylinderIntegral
 public import AdmissibleEuler.PartitionCutoffs
 public import AdmissibleEuler.AdaptedSpectralPartition
 public import AdmissibleEuler.WaveNormBridge
+
+public import AdmissibleEuler.PartitionTraceMass
+public import AdmissibleEuler.LocalOscillation
+public import AdmissibleEuler.ScaledSpatialKernelContinuity
+public import AdmissibleEuler.SmoothLinearWeakEquation
+public import AdmissibleEuler.MatrixDensityPositivity
+public import AdmissibleEuler.VariableScaleVelocityJensen

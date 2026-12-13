@@ -1,0 +1,32 @@
+{
+  "commit": "45846c62f60fe0296374ebd7c4b88971948bb84d",
+  "tree": "ea0337da5a042e0e623418ea9c2a73bbe1d48106",
+  "run_id": 49145067659,
+  "job_id": 151178714340,
+  "conclusion": "success",
+  "audit_targets": 953,
+  "audit_completed_utc": "2026-12-13T18:12:56Z",
+  "audit_completed_berlin": "2026-12-13T19:12:56+01:00",
+  "artifact_id": 16689925051,
+  "artifact_sha256": "9c68ac45cdaca1e41db514aee10d1202fe95e5425db00d1fc389d1008a1588e1",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemmas 1 and 2 complete under recorded conventions; all prior 905 retained. E87/E88/G34-G38 verified: actual weak continuity/activation/zero-scale limit of the Bochner velocity average; scaled and fully periodized kernel at all positive radii; actual finite-wave support and positivity; exact cylinder integral and volume transport; one actual cutoff family; one actual adapted spectral partition with margins and trace comparison; exact wave/source weighted-norm bridge. Trace-mass summation and final Lemma 4 witness assembly are separate uncompiled drafts. Lemmas 3/4/5 and Theorem 1 are not complete.",
+  "files": {
+    "axioms.json": {
+      "bytes": 127556,
+      "sha256": "4600551a9e6218b96edec2b3094abb8164b4991cb234b87820833d612c7b2781"
+    },
+    "axioms.txt": {
+      "bytes": 111836,
+      "sha256": "91e82d8277c979d3d30c3dc8ac8f077a4e0d59f3dc0c5c56ce0e4b077fb3c836"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "1b371f064dccbc3fa00361aa6d0664f0bf45d7d26405ea495895b4f31e5d17c7"
+    },
+    "job.log": {
+      "bytes": 403427,
+      "sha256": "c856887abdb1462414df8cf67c7605bb42404a1d4785b0daae90333e02a28fd1"
+    }
+  }
+}

@@ -1,3 +1,37 @@
+# Complete spectral-family verification: 13 December
+
+The full library/Solution build, separate Challenge build and all **953
+transitive axiom checks** passed at
+[`45846c62f60fe0296374ebd7c4b88971948bb84d`](https://github.com/demmeljosef9/admissible-euler-lean/tree/45846c62f60fe0296374ebd7c4b88971948bb84d),
+[Mac ARM64 run 49145067659](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49145067659),
+job `151178714340`, at 18:12:56 UTC / 19:12:56 Berlin on 13 December 2026.
+Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+The downloaded artifact SHA-256 was verified and every saved report was
+independently parsed against the unchanged 953-name list before expansion.
+Exact evidence: `docs/verification/2026-12-13-spectral-family`.
+
+Artifact `16689925051` has independently verified SHA-256
+`9c68ac45cdaca1e41db514aee10d1202fe95e5425db00d1fc389d1008a1588e1`.
+Its tested commit and all 953 unique reports exactly match the unchanged
+audit list and independent parser output. E87/E88/G34–G38 are CHECKED.
+Runs 49143871307 and 49144422027 isolated two folded-expression repairs,
+an unavailable tactic import and a reserved local proof identifier. Their
+repairs changed no public mathematical statements or source assumptions.
+
+The full 905-target predecessor at `fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f`,
+run `49143203711`, was independently verified at 17:55:35 UTC / 18:55:35 Berlin.
+Its artifact `16688128890` has SHA-256
+`f605d8a1ef565b01144004d5b7145bef3ccc243140ef9711a64e5dee4aa6dbd6`;
+exact saved evidence is in `verification/2026-12-13-averaging-and-finite-waves`.
+
+Only after verifying the 953-target evidence was the audit expanded to the
+38 new candidates in the 991-target gate. They include the full source
+Lemma 4 witness construction, which remains DRAFT until that gate passes.
+Lemmas 1 and 2 remain complete under the recorded conventions; Lemmas 3–5
+and Theorem 1 are not yet complete. No human review is claimed.
+
+---
+
 # Complete translation and actual-cell verification: 13 December
 
 The full library/Solution build, separate Challenge build and all **863

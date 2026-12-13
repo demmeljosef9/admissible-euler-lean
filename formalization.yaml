@@ -1,4 +1,4 @@
-version: "v0.30"
+version: "v0.31"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -27,21 +27,21 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The 905-target snapshot at fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f passed
-    Mac run 49143203711: full library/Solution, separate Challenge and every
+    The 953-target snapshot at 45846c62f60fe0296374ebd7c4b88971948bb84d passed
+    Mac run 49145067659: full library/Solution, separate Challenge and every
     explicit transitive axiom check. Only propext, Classical.choice and
     Quot.sound occur. Artifact SHA-256 and reports were independently verified
-    before expansion; evidence is in docs/verification/2026-12-13-averaging-and-finite-waves.
+    before expansion; evidence is in docs/verification/2026-12-13-spectral-family.
     Lemmas 1 and 2 are complete and source-reviewed under the recorded conventions.
-    The actual kernel moments and Bochner velocity average with its source formula,
-    energy ceiling and activation trace are checked. Actual finite waves have
-    checked equations, trace, nonoverlap, energy additivity and common-frequency
-    energy/cross bounds for supplied families. The next 48 DRAFT targets request
-    a 953-report gate: weak average continuity, actual spatial kernels at every
-    positive radius, finite-wave positivity/support, exact cylinder integration,
-    adapted spectral partitions, actual cutoffs and the weighted-norm bridge.
-    The trace-mass estimate and final Lemma 4 assembly remain open, as do
-    variable-scale moment smoothing and the full Lemmas 3-5 and Theorem 1.
+    The actual averaged velocity has weak continuity, activation splicing and
+    the weak zero-scale limit. Full-lattice spatial kernels at every positive
+    radius, actual adapted spectral cells and cutoffs, finite-wave positivity,
+    exact cylinder integration and the weighted-norm bridge are checked.
+    The next 38 DRAFT targets request a 991-report gate: actual trace-mass and
+    full Lemma 4 witness assembly, joint kernel continuity, signed-density weak
+    equation and positivity, and actual Hilbert Jensen. The full Lemma 4 remains
+    DRAFT pending this gate. Variable-scale moment smoothing, the full Lemma 3,
+    the actual Lemma 5 successor and Theorem 1 remain open.
     Source bytes and pins are unchanged. All Lean/Lake execution uses the Mac
     Actions runner. No merge, public release, registration or human code review
     is claimed.
@@ -126,9 +126,9 @@ fidelity:
     limit, with one time cutoff and exact projected initial data.
     See docs/TEX_LEAN_CORRESPONDENCE.md.
 review:
-  status: "AI-reviewed source correspondence; Lemmas 1 and 2 complete; 905 declarations compiled and axiom-audited"
+  status: "AI-reviewed source correspondence; Lemmas 1 and 2 complete; 953 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 905 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
+  notes: "All 953 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. Author review, the independent Comparator check and the final full manuscript comparison remain open."
 alignment:
   namespace: "AdmissibleEuler"
   statements:

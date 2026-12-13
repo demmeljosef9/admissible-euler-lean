@@ -17,11 +17,11 @@ together. Challenge's intentional holes are never proof completions.
 
 ## Verified mathematical checkpoint
 
-The complete 905-target checkpoint at
-`fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f`, run `49143203711`, passed
+The complete 953-target checkpoint at
+`45846c62f60fe0296374ebd7c4b88971948bb84d`, run `49145067659`, passed
 the library/Solution build, separate Challenge and every transitive axiom
 check. Downloaded evidence is independently hashed and parsed in
-`verification/2026-12-13-averaging-and-finite-waves`.
+`verification/2026-12-13-spectral-family`.
 
 **Lemmas 1 and 2 are complete and source-reviewed.** The same actual
 Galerkin limit witnesses give arbitrary initial solenoidal L² data,
@@ -44,28 +44,31 @@ is the one used throughout.
 The actual localized torus waves also have checked linear equations,
 zero integrated stress trace, remainder bounds, one-cutoff energy gain and
 eventual positive stress after the source leading quarter-margin. Their
-constants are fixed before frequency. Finite assembly remains open.
+constants are fixed before frequency. Finite assembly, actual spectral cells,
+cutoffs and positivity are checked; the final source wrapper is a pending draft.
 
 ## Immediate compilation checkpoint
 
-The actual kernel moments and solenoidal Bochner average are now checked,
-including its source formula, energy ceiling and exact activation trace.
-The checked finite waves have both linear equations, zero integrated stress
-trace, exact energy additivity and simultaneous gain/cross bounds at one
-common frequency. Source correspondence E85/E86/G31–G33 records their scope.
-The finite family is still supplied to those checked statements.
+The actual smoothing velocity now has checked weak continuity, activation
+splicing and the weak zero-scale limit. The actual scaled spatial kernel is
+normalized at every positive radius, including overlapping periodizations.
+The source background now supplies one actual adapted spectral partition,
+its amplitude margins and one cutoff family. Finite-wave support, positivity,
+the exact cylinder-volume identity and the source weighted-norm bridge are
+also checked. E87/E88/G34–G38 record their exact scope.
 
-The next gate requests **953 reports**, adding 48 DRAFT targets:
-VariableScaleVelocityContinuity (7), ScaledSpatialKernel (18),
-FiniteWavePositivity (9), TorusCylinderIntegral (8), PartitionCutoffs (1),
-AdaptedSpectralPartition (1), and WaveNormBridge (4).
-These prove weak continuity and activation splicing of the actual average;
-construct the normalized spatial kernel for every positive radius; derive
-finite-wave support and positivity; select actual adapted spectral cells and
-one cutoff family; and connect actual cylinder integrals and wave energy to
-the source torus measure and weighted L² norm. All 48 remain outside the
-verified count until the complete gate passes. The finite trace-mass estimate
-and final same-witness Lemma 4 assembly are the next construction steps.
+The next gate requests **991 reports**, adding 38 DRAFT targets:
+PartitionTraceMass (3), LocalOscillation (1), ScaledSpatialKernelContinuity (6),
+SmoothLinearWeakEquation (10 theorems and one local existing-structure instance),
+MatrixDensityPositivity (10), and VariableScaleVelocityJensen (six theorems
+and one probability-measure instance).
+The first two construct the exact trace-mass estimate and the full source
+Lemma 4 witnesses with constants 1/(32d) and 1/8. The other modules establish
+joint smoothing-kernel continuity, the actual signed-density linear weak
+equation, measure positivity from continuous pointwise Reynolds positivity,
+and the actual Hilbert-space Jensen estimate. These 38 declarations remain
+outside the verified count until the complete gate passes. Lemma 4 remains
+DRAFT until that gate verifies its final witness theorem.
 
 Read exact diagnostics before changing a pending proof. Keep the statements,
 source constants and witnesses fixed during elaboration repairs. After the
@@ -117,7 +120,11 @@ representations:
    obtain pointwise positivity. Spatial kernel reflection eliminates its first
    moment. Prove the trace slack, add the isotropic trace correction and choose
    h to make the stress strictly positive.
-7. Prove weighted L² approximation by local L² convergence and uniformly
+7. Prove weighted L² approximation using the actual Jensen bound and the
+   bounded-energy affine-time exponential-weight estimate, then combine with
+   integrated weak cross-pairing convergence. This avoids pointwise spatial
+   representatives and does not assert dilation boundedness on arbitrary
+   exponentially weighted L². The alternative route uses local L² convergence and uniformly
    bounded-energy tails, or faithfully expand the source differentiation
    argument. Positive time dilation is not a bounded operator on all of the
    exponentially weighted L² space, so that assertion cannot be used.
