@@ -39,9 +39,12 @@ private theorem integral_quarter_combination
     (∫ x, (1 / 4 : ℝ) * (A x + B x - 2 * C x - 2 * D x) ∂μ) =
       (1 / 4 : ℝ) * ((∫ x, A x ∂μ) + (∫ x, B x ∂μ) -
         2 * (∫ x, C x ∂μ) - 2 * (∫ x, D x ∂μ)) := by
+  have hAB : Integrable (fun x => A x + B x) μ := hA.add hB
+  have hABC : Integrable (fun x => A x + B x - 2 * C x) μ :=
+    hAB.sub (hC.const_mul 2)
   rw [integral_const_mul,
-    integral_sub ((hA.add hB).sub (hC.const_mul 2)) (hD.const_mul 2),
-    integral_sub (hA.add hB) (hC.const_mul 2), integral_add hA hB]
+    integral_sub hABC (hD.const_mul 2),
+    integral_sub hAB (hC.const_mul 2), integral_add hA hB]
   simp only [integral_const_mul]
 
 private theorem directional_test_integrable {d : ℕ} (u : VelocityL2 d)
@@ -308,7 +311,8 @@ private theorem matrix_entry_pairing_limit {d : ℕ}
   have hsum := (hconv (Sum.inr (i, j))).add (hconv (Sum.inr (j, i)))
   have hsub := hsum.sub ((hconv (Sum.inl i)).const_mul 2)
   have h := (hsub.sub ((hconv (Sum.inl j)).const_mul 2)).const_mul (1 / 4 : ℝ)
-  simpa only [hNintegral, hVintegral] using h
+  rw [← hVintegral] at h
+  simpa only [hNintegral] using h
 
 private theorem nonlinear_pairing_limit {d : ℕ}
     (u₀ : SolenoidalL2 d) (η : ℕ → ℕ)
@@ -339,7 +343,8 @@ private theorem nonlinear_pairing_limit {d : ℕ}
     intro t ht x
     change operatorTestField (spatialDerivative (φ t))
       (spatialDerivative_continuous (φ t) (hφ.1.contDiff_space t)) i j x = 0
-    rw [operatorTestField_apply, hzero t ht x]
+    have hz : spatialDerivative (φ t) x = 0 := hzero t ht x
+    rw [operatorTestField_apply, hz]
     simp
   let P : ℕ → Fin d → Fin d → ℝ → ℝ := fun n i j t =>
     ∫ x, b i j t x *
@@ -415,7 +420,8 @@ private theorem nonlinear_pairing_limit {d : ℕ}
   refine ⟨htarget, ?_⟩
   have h := tendsto_finsetSum Finset.univ fun i _ =>
     tendsto_finsetSum Finset.univ fun j _ => hconv i j
-  simpa only [hNintegral, hVintegral] using h
+  rw [← hVintegral] at h
+  simpa only [hNintegral] using h
 
 /-- The actual reconstructed moment has an integrable source nonlinear
 test pairing. This is obtained directly from its finite conditional

@@ -77,8 +77,9 @@ theorem posDef_uniform_quadratic_lower
   have hnorm : ‖ξ‖ ≠ 0 := norm_ne_zero_iff.mpr hξ
   let u : SpatialVector d := ‖ξ‖⁻¹ • ξ
   have hu : u ∈ Metric.sphere (0 : SpatialVector d) 1 := by
-    simpa only [Metric.mem_sphere, dist_zero_right, u] using
-      (norm_smul_inv_norm (𝕜 := ℝ) hξ)
+    rw [Metric.mem_sphere, dist_zero_right]
+    dsimp only [u]
+    rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hnorm]
   have hrestore : ‖ξ‖ • u = ξ := by
     dsimp only [u]
     rw [smul_smul, mul_inv_cancel₀ hnorm, one_smul]
@@ -87,8 +88,7 @@ theorem posDef_uniform_quadratic_lower
       mul_le_mul_of_nonneg_right (hunit u hu) (sq_nonneg ‖ξ‖)
     _ = dotProduct (‖ξ‖ • u : SpatialVector d)
         (R.mulVec (‖ξ‖ • u : SpatialVector d)) := by
-      rw [quadratic_smul]
-      ring
+      exact (mul_comm _ _).trans (quadratic_smul R ‖ξ‖ u).symm
     _ = dotProduct ξ (R.mulVec ξ) := by rw [hrestore]
 
 /-- The actual perturbed Reynolds stress minus the stress of the actual
@@ -200,7 +200,7 @@ private theorem structured_quadratic_abs_le (v e k m ξ : SpatialVector d) :
         (dotProduct ξ ((LocalizedStress.symmetricTensor v e).mulVec ξ))
         (dotProduct ξ ((LocalizedStress.symmetricTensor k m).mulVec ξ))
       simp only [Real.norm_eq_abs] at h₁ h₂
-      exact h₁.trans (add_le_add_right h₂ _)
+      exact h₁.trans (add_le_add h₂ le_rfl)
     _ ≤ (2 * ‖v‖ * ‖e‖ * ‖ξ‖ ^ 2 + 2 * ‖k‖ * ‖m‖ * ‖ξ‖ ^ 2) +
         ‖e‖ ^ 2 * ‖ξ‖ ^ 2 :=
       add_le_add (add_le_add (symmetricTensor_quadratic_abs_le v e ξ)
@@ -311,7 +311,7 @@ private theorem isHermitian_of_transpose_eq
     {M : Matrix (Fin d) (Fin d) ℝ} (hM : M.transpose = M) : M.IsHermitian := by
   apply Matrix.IsHermitian.ext
   intro i j
-  simpa only [star_trivial] using
+  simpa only [star_trivial, Matrix.transpose_apply] using
     congrArg (fun A : Matrix (Fin d) (Fin d) ℝ => A i j) hM
 
 private theorem reynoldsStress_isHermitian (b : Fin d → ℝ)
@@ -444,7 +444,7 @@ theorem leadingVelocity_eq_smul_of_cutoff_bound
         mul_le_mul (mul_le_mul_of_nonneg_left (hcut (t, x)) hρ)
           (Real.abs_cos_le_one _) (abs_nonneg _) (mul_nonneg hρ zero_le_one)
       _ = ρ := by ring
-  · simpa only [torusProjection_representative] using
+  · simpa only [x, r, torusProjection_representative] using
       PeriodizedWaveEstimates.leadingVelocity_projection_eq hchart ρ N n k w t x
         (PeriodizedWaveEstimates.representative_mem_spatialChart y)
 

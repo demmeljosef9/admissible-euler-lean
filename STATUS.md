@@ -56,14 +56,19 @@ from the previous chat together with four unpublished proof drafts. Run
 49131824037 failed only on a measure-order elaboration in GalerkinMomentOrder;
 VelocityQuadraticMeasure compiled. The repair preserves every statement.
 
-The next build requests **788 reports**: the prior 18 candidate targets plus
-13 in GalerkinNonlinearLimit, GalerkinLimitEquation, GalerkinSubsolution and
+The next build requests **789 reports**: the prior 18 candidate targets plus
+14 in GalerkinNonlinearLimit, GalerkinLimitEquation, GalerkinSubsolution and
 PeriodizedWavePositivity. The first three draft modules assemble an actual
 Lemma 1 witness, including its nonlinear weak equation and every source
 field, for arbitrary initial data and every permitted generalized energy.
 The wave module absorbs the actual remainders after the leading quarter-margin
 is supplied. These are recovered candidates, outside the verified 757 count
 until the complete build and audit pass. E68–E77/G26 record exact scope.
+
+Run 49133077086 compiled the actual positive defect. Four nonlinear-limit
+and five wave-positivity elaboration errors are repaired without changing
+their public statements. The source existence theorem now additionally
+exposes the constructed Borel measurable moment pairings.
 
 ## Next mathematical work
 

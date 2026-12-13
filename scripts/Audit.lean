@@ -798,3 +798,4 @@ import Solution
 #print axioms AdmissibleEuler.PeriodizedWavePositivity.exists_frequency_reynolds_posDef
 #print axioms AdmissibleEuler.PeriodizedWavePositivity.leadingVelocity_eq_smul_of_cutoff_bound
 #print axioms AdmissibleEuler.PeriodizedWavePositivity.exists_frequency_reynolds_posDef_of_amplitude_margin
+#print axioms AdmissibleEuler.exists_subsolution_measurable_moment

@@ -54,9 +54,9 @@ The next seven modules connect these checked ingredients: actual velocity
 quadratic-measure identification, bounded weighted time tests, product-measure
 order, linear equation limits, weighted kernel integration, finite kernel
 combination reconstruction and the actual positive defect. Their 18 targets
-are now joined by 13 recovered draft targets for the nonlinear moment limit,
+are now joined by 14 recovered draft targets for the nonlinear moment limit,
 full limiting equation, actual Lemma 1 assembly and actual-wave positivity
-after a supplied leading margin. The requested 788-target batch remains
+after a supplied leading margin. The requested 789-target batch remains
 outside the verified count until the complete build and audit pass. Compile
 these candidates before declaring any additional source field or numbered
 result complete.
