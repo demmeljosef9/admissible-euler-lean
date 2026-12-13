@@ -1,4 +1,4 @@
-version: "v0.21"
+version: "v0.22"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -47,7 +47,7 @@ status:
     implication are now checked, including the exact initial value and all-time
     bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
     ODEs and finite-measure subsequences are checked as well. The next batch
-    requests 730 reports, with 282 DRAFT targets from EnergyConservingODE,
+    requests 729 reports, with 281 DRAFT targets from EnergyConservingODE,
     SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
     MatrixMeasureExtraction, SpaceTimePeriodization, ScalarCompactness,
     GalerkinTrajectories, HilbertPathLimit, GalerkinVelocityLimit,
@@ -69,9 +69,12 @@ status:
     running; it supplies no new verification claim. The 718-target recovery
     job later ran and its logs were recovered on 13 December. Concrete
     scalar-action and weak-dual evaluation normalization repairs compiled
-    in run 49096475725. The next candidate repairs five further failing
-    modules with unchanged mathematical statements and adds 12 explicit
-    reports for exposed proof witnesses and standard norm-structure projections. Compilation remains on the Mac; independent
+    in run 49096475725. WeakQuadratic and ChartVolume then compiled in
+    run 49098131757. The next candidate repairs the three remaining modules
+    at this dependency layer with unchanged statements and witnesses. Removing
+    the redundant Galerkin base-space projection leaves 11 extra reports for
+    exposed proof witnesses and standard norm structures. Compilation remains
+    on the Mac; independent
     targets run sequentially and descendants of actual failures are explicitly
     marked unchecked, with all full verification gates still required.
     The proof environment has no sorry; Challenge has eight separate statement holes.

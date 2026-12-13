@@ -1,3 +1,31 @@
+# Second completed repair cycle and next 729-report candidate: 13 December
+
+[Run 49098131757](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49098131757)
+at `0b7a360a11a9cdec0b268c36dde03dd791608172`, job `151029771884`,
+completed normally with compiler failures. WeakQuadratic compiled in 11 seconds
+and ChartVolume in 9 seconds. The earlier SpatialAdvection and HilbertPathLimit
+repairs remain built. No full library/Solution, Challenge or axiom success is
+inferred from these individual module results.
+
+The remaining failures at this layer are GalerkinEvolution, PeriodizedWave and
+FourierTestApproximation. The next candidate preserves all public theorem
+statements and construction witnesses. It removes the redundant Galerkin
+base-space seminormed projection, leaving the inherited Hilbert structure and
+ordinary operator projection. Private generic bilinear/inner-derivative and
+periodic-derivative contraction helpers avoid the failing concrete elaboration.
+Fourier membership targets its established subalgebra carrier; the existing
+normalized-Haar product identity supplies negation invariance. The latter
+repair is propagated to the identical downstream GalerkinTestFunctions use.
+
+There are no new public theorem statements and no heartbeat or transparency
+overrides. The deleted redundant instance reduces the requested audit from
+730 to **729 reports**, with **281** beyond the fully verified 448. Focused
+independent source/API review found no concrete blocker. Compilation and the
+complete transitive audit are still pending; the manuscript's main theorem
+remains open.
+
+---
+
 # Completed repair cycle and next 730-report candidate: 13 December
 
 [Run 49096475725](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49096475725)

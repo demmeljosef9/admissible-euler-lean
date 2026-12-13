@@ -157,8 +157,7 @@ private theorem convolution_mFourier {d : ℕ} (k : TorusFrequency d)
       (volume : Measure (AddCircle (1 : ℝ))))).IsAddLeftInvariant
     infer_instance
   letI : (torusVolume d).IsNegInvariant := by
-    change (Measure.pi (fun _ : Fin d =>
-      (volume : Measure (AddCircle (1 : ℝ))))).IsNegInvariant
+    rw [torusVolume_eq_fourierProduct]
     infer_instance
   calc
     _ = ∫ y : Torus d, UnitAddTorus.mFourier k (x - y) * f y ∂torusVolume d := by

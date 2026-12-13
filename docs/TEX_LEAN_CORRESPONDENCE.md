@@ -493,6 +493,18 @@ heartbeat override is used. Nine exposed supporting proofs and three standard
 structure projections add 12 explicit audit reports; this is audit/visibility
 coverage, not a new numbered mathematical result.
 
+Run `49098131757` compiled WeakQuadratic and ChartVolume. Its remaining
+GalerkinEvolution, PeriodizedWave and FourierTestApproximation diagnostics
+led only to elaboration repairs: generic private derivative helpers,
+subalgebra-carrier normalization and the proved normalized-Haar measure
+identity. The redundant Galerkin base-space seminormed projection is removed;
+the inherited Hilbert norm and existing operator projection are retained.
+There are now two standard projections and nine exposed supporting proof
+reports beyond the original 718 targets, giving 729 requests. The same Haar
+normalization is applied to E60's convolution calculation. All source
+statements, constants, quantifiers and construction witnesses are unchanged.
+The full compiler/axiom gate is still pending; this is not new source coverage.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and

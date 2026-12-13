@@ -78,6 +78,19 @@ theorem periodize_smul_const (v : F) {f : LocalizedStress.SpaceTime d → ℝ}
   (finsum_smul'
     (SpaceTimePeriodization.periodicSum_hasFiniteSupport hs (t, torusRepresentative y)) v).symm
 
+/-- Contracting the derivative commutes with the finite translate sum.
+The abstract target keeps the derivative-space norm instances aligned. -/
+private theorem periodicSum_map_fderiv
+    (L : (LocalizedStress.SpaceTime d →L[ℝ] F) →+ G)
+    {f : LocalizedStress.SpaceTime d → F}
+    (hf : Differentiable ℝ f) (hs : HasCompactSupport f)
+    (p : LocalizedStress.SpaceTime d) :
+    L (fderiv ℝ (SpaceTimePeriodization.periodicSum f) p) =
+      SpaceTimePeriodization.periodicSum (fun q ↦ L (fderiv ℝ f q)) p := by
+  rw [SpaceTimePeriodization.fderiv_periodicSum hf hs]
+  exact (L.map_finsum
+    (SpaceTimePeriodization.periodicSum_hasFiniteSupport (hs.fderiv ℝ) p) :)
+
 end PeriodizationAlgebra
 
 /-- The actual matrix divergence on the torus, using the same column
@@ -123,12 +136,8 @@ theorem matrixDivergence_periodize
       SpaceTimePeriodization.periodize (LocalizedStress.matrixDivergence A) t y := by
   let p : LocalizedStress.SpaceTime d := (t, torusRepresentative y)
   have hDA : Differentiable ℝ A := hA.differentiable (by simp)
-  have hsDA : HasCompactSupport (fderiv ℝ A) := hs.fderiv ℝ
   have hP : Differentiable ℝ (SpaceTimePeriodization.periodicSum A) :=
     (SpaceTimePeriodization.periodicSum_contDiff hA hs).differentiable (by simp)
-  have hDsum : fderiv ℝ (SpaceTimePeriodization.periodicSum A) p =
-      SpaceTimePeriodization.periodicSum (fderiv ℝ A) p := by
-    exact (SpaceTimePeriodization.fderiv_periodicSum hDA hs p :)
   calc
     _ = jointMatrixDiv (fderiv ℝ (SpaceTimePeriodization.periodicSum A) p) := by
       ext i
@@ -144,11 +153,8 @@ theorem matrixDivergence_periodize
       exact (congrArg (fun M : Matrix (Fin d) (Fin d) ℝ ↦ M i j)
         (LocalizedStress.directionalDerivative_spatial_slice (hP p)
           (EuclideanSpace.single j (1 : ℝ))) :)
-    _ = jointMatrixDiv (SpaceTimePeriodization.periodicSum (fderiv ℝ A) p) := by
-      exact congrArg jointMatrixDiv hDsum
     _ = SpaceTimePeriodization.periodicSum (fun q ↦ jointMatrixDiv (fderiv ℝ A q)) p := by
-      exact (jointMatrixDiv.map_finsum
-        (SpaceTimePeriodization.periodicSum_hasFiniteSupport hsDA p) :)
+      exact (periodicSum_map_fderiv jointMatrixDiv hDA hs p :)
     _ = _ := by
       apply finsum_congr
       intro n

@@ -29,20 +29,19 @@ averaging. The actual smooth-H density, scalar primitives and final admissible
 representative implication for a supplied converging subsolution sequence are
 now checked. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
 ODEs and finite-measure subsequences are checked too. The current integration
-requests 730 reports; its 282 additions remain DRAFT. These include actual
+requests 729 reports; its 281 additions remain DRAFT. These include actual
 Galerkin trajectories and one common velocity/moment subsequence, exact trace
 passage and disintegration into a measurable symmetric signed matrix family,
 smooth finite-Fourier test approximation with actual L² differentiation, and
 localized torus waves with linear equations, zero integrated trace and the
 one-cutoff weighted energy gain. The limiting defect positivity and weak
 equation, complete smoothing and assembled perturbation remain open.
-The latest 532-target attempt was interrupted at the runner while the build
-step was still marked running. Its results are not counted as verified.
-The subsequent recovery job eventually ran, and its log was recovered on
-13 December. Both initial normalization repairs compiled in run 49096475725. The next
-round repairs the five independently reached failing modules; descendants
-of failed targets are explicitly marked unchecked. The complete build and audit remain pending, and the last fully
-checked count remains 448.
+The recovered job logs led to focused compiler repairs. SpatialAdvection and
+HilbertPathLimit compiled in run 49096475725; WeakQuadratic and ChartVolume
+compiled in run 49098131757. The next candidate repairs the three remaining
+modules at this dependency layer. Descendants of actual failures are explicitly
+marked unchecked. The complete build and audit remain pending, and the last
+fully checked count remains 448.
 Exact scope and differences are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).

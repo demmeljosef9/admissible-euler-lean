@@ -43,14 +43,8 @@ open scoped ContDiff InnerProductSpace
 product inherited from H and ambient L². -/
 abbrev GalerkinSpace (d N : ℕ) := ↥(galerkinSubspace d N)
 
--- Project the existing normed structures, as in QuadraticForm, to avoid
--- the nested seminormed-instance search diamond. These are the same
--- inherited Hilbert norm and ordinary operator norm.
-local instance galerkinSpaceSeminormedAddCommGroup (d N : ℕ) :
-    SeminormedAddCommGroup (GalerkinSpace d N) :=
-  (inferInstance : NormedAddCommGroup
-    (GalerkinSpace d N)).toSeminormedAddCommGroup
-
+-- Select only the operator structure, as in QuadraticForm. The base
+-- Galerkin subtype keeps its inherited Hilbert structure untouched.
 local instance galerkinOperatorSeminormedAddCommGroup (d N : ℕ) :
     SeminormedAddCommGroup (GalerkinSpace d N →L[ℝ] GalerkinSpace d N) :=
   (inferInstance : NormedAddCommGroup
@@ -264,10 +258,19 @@ theorem inner_galerkinAdvection_eq_integral {d N : ℕ}
 def galerkinVectorField (d N : ℕ) (u : GalerkinSpace d N) : GalerkinSpace d N :=
   -(galerkinAdvection d N u u)
 
+private theorem contDiff_neg_bilinear_diagonal
+    {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (B : H →L[ℝ] H →L[ℝ] H) :
+    ContDiff ℝ ∞ (fun u : H => -(B u u)) := by
+  have hB : ContDiff ℝ ∞ (fun u : H => B u) := B.contDiff
+  have hid : ContDiff ℝ ∞ (fun u : H => u) := contDiff_id
+  have hdiag : ContDiff ℝ ∞ (fun u : H => B u u) := hB.clm_apply hid
+  exact hdiag.neg
+
 /-- Smoothness is obtained from the constructed continuous bilinear map. -/
 theorem galerkinVectorField_contDiff (d N : ℕ) :
-    ContDiff ℝ ∞ (galerkinVectorField d N) :=
-  ((galerkinAdvection d N).contDiff.clm_apply contDiff_id).neg
+    ContDiff ℝ ∞ (galerkinVectorField d N) := by
+  exact contDiff_neg_bilinear_diagonal (galerkinAdvection d N)
 
 /-- The actual finite-test Euler identity. The minus sign of the projected
 advection becomes the positive quadratic weak-form integral by periodic
@@ -306,6 +309,13 @@ Fourier-space projection. -/
 theorem galerkinInitial_coe {d N : ℕ} (u₀ : SolenoidalL2 d) :
     (galerkinInitial d N u₀ : SolenoidalL2 d) = galerkinProjection d N u₀ := rfl
 
+private theorem hasDerivAt_const_inner_real
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {α : ℝ → H} {α' : H} {t : ℝ} (hα : HasDerivAt α α' t) (w : H) :
+    HasDerivAt (fun s : ℝ => ⟪w, α s⟫_ℝ) ⟪w, α'⟫_ℝ t := by
+  have h := (hasDerivAt_const t w).inner ℝ hα
+  simpa only [inner_zero_left, add_zero] using h
+
 /-- Along an actual Galerkin trajectory, pairing with any H element obeys
 the source scalar equation with the genuine finite-space projection of
 that test. No differentiability or smoothness of the original H test is
@@ -320,13 +330,7 @@ theorem galerkin_scalar_pairing_hasDerivAt {d N : ℕ}
         spatialDerivative (galerkinRepresentative d N (galerkinInitial d N g)) x
           (galerkinRepresentative d N (α t) x)⟫_ℝ ∂torusVolume d) t := by
   let w : GalerkinSpace d N := galerkinInitial d N g
-  let L : GalerkinSpace d N →L[ℝ] ℝ := innerSL ℝ w
-  have hL : HasFDerivAt L L (α t) := L.hasFDerivAt
-  have hαt : HasDerivAt α (galerkinVectorField d N (α t)) t := hα t
-  have hinner := hL.comp_hasDerivAt t hαt
-  have h : HasDerivAt (fun s : ℝ => ⟪w, α s⟫_ℝ)
-      ⟪w, galerkinVectorField d N (α t)⟫_ℝ t := by
-    simpa only [Function.comp_def, L, innerSL_apply_apply] using hinner
+  have h := hasDerivAt_const_inner_real (hα t) w
   have heq : (fun s : ℝ => ⟪w, α s⟫_ℝ) =
       fun s : ℝ => ⟪(α s : SolenoidalL2 d), g⟫_ℝ := by
     funext s

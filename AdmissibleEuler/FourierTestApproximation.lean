@@ -190,6 +190,7 @@ private theorem complexPeak_mem (d : ℕ) :
     exact A.sub_mem A.one_mem hhalf
   have hscale := A.toSubalgebra.toSubmodule.smul_mem
     ((((2 * d + 1 : ℝ)⁻¹ : ℝ) : ℂ)) hsum
+  change complexPeak d ∈ A.toSubalgebra
   simpa only [complexPeak] using A.sub_mem A.one_mem hscale
 
 private def complexKernel (d n : ℕ) : C(Torus d, ℂ) :=
@@ -738,8 +739,7 @@ private theorem convolution_mFourier {d : ℕ} (k : TorusFrequency d)
       (volume : Measure (AddCircle (1 : ℝ))))).IsAddLeftInvariant
     infer_instance
   letI : (torusVolume d).IsNegInvariant := by
-    change (Measure.pi (fun _ : Fin d =>
-      (volume : Measure (AddCircle (1 : ℝ))))).IsNegInvariant
+    rw [torusVolume_eq_fourierProduct]
     infer_instance
   calc
     _ = ∫ y : Torus d, UnitAddTorus.mFourier k (x - y) * f y ∂torusVolume d := by

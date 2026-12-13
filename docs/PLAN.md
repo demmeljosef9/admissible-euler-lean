@@ -28,7 +28,7 @@ completed source Lemma 2, actual weak Euler/subsolution definitions and their
 integral/measure bridges, weighted convergence, periodic integration by parts,
 Fourier approximation and generic representative reconstruction. The current
 actual Galerkin, disintegration, smooth-test and localized-wave batch
-requests 730 reports. Its 282 additions remain DRAFT. The actual smooth-H
+requests 729 reports. Its 281 additions remain DRAFT. The actual smooth-H
 density bridge and final admissible representative implication for a supplied
 converging subsolution sequence are now checked.
 
@@ -44,22 +44,21 @@ converging subsolution sequence are now checked.
 
 ## Immediate compiler cycle
 
-The 448-target base is verified. The 532-target repair attempt was interrupted
-at the runner, without a completed compiler/audit result. Compile and audit the
-current 730-target integration next. It includes the actual common Galerkin
-velocity/moment limit, disintegration, signed matrix family, smooth test paths
-and one-cutoff torus wave energy. New modules run sequentially
-with timing/memory diagnostics before the full library and separate audit gates.
-Preserve exact successful logs and distinguish interruptions from compiler
-errors. The 718-target job eventually ran, and its complete log was recovered
-on 13 December. The scalar-action and weak-dual evaluation repairs compiled. Continue
-with the actual module-visibility, measure, derivative and finite-Fourier
-diagnostics from the next completed run, 49096475725. The sequential
-driver skips only descendants of known failed targets, preserving independent
-diagnostics and failing the full gate whenever any target remains unchecked.
-Preserve this source checkpoint and hold further module expansion until its
-concrete compilation errors are resolved. The PR remains draft
-while the full existence theorem is open.
+The 448-target base is verified. Compile and audit the current 729-target
+integration next. It includes the actual common Galerkin velocity/moment limit,
+disintegration, signed matrix family, smooth test paths and one-cutoff torus
+wave energy. SpatialAdvection and HilbertPathLimit compiled in run 49096475725;
+WeakQuadratic and ChartVolume compiled in run 49098131757. The current repairs
+address the remaining GalerkinEvolution, PeriodizedWave and
+FourierTestApproximation diagnostics, preserving statements and witnesses.
+The redundant base-space projection is removed and its audit entry withdrawn.
+
+The sequential driver skips only descendants of known failed targets,
+preserving independent diagnostics and failing the full gate whenever any
+target remains unchecked. Full library/Solution, separate Challenge and every
+explicit audit report remain required. Preserve exact successful evidence and
+hold further module expansion until the concrete errors in this batch are
+resolved. The PR remains draft while the full existence theorem is open.
 
 ## Smooth solenoidal density and the final representative
 
