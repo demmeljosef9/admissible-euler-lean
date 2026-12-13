@@ -82,16 +82,20 @@ draft for review. AI source review is distinct from human author review.
 Licensing, final release metadata and registration remain later steps.
 No merge, public release or Palomar registration has occurred.
 
-The next mathematical continuation is U1: derive a positive-deficit subsolution
-from two admissible weak solutions that differ at a nonnegative time. The
-initial-trace and actual velocity-moment bridges must first be supplied.
-T2/U1/U2/U4 remain open until their own complete checked proofs exist.
+## Verified forward U1 and active converse
 
-## Unverified continuation candidate
+The forward implication of U1 and its initial-trace/tensor-moment bridges
+passed the full build and all 1222 axiom checks at
+`8f97a3475942628cf155e0e11365f579c8851bdd`,
+[Mac run 49167830688](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49167830688),
+job `151251395966`, at 21:45:13 UTC / 22:45:13 Berlin on 13 December 2026.
+Its artifact hash, exact source commit and every axiom report were independently
+verified. Evidence: `docs/verification/2026-12-13-nonuniqueness-forward`.
 
-`AdmissibleSubsolution` and `NonuniquenessDeficit` contain eight new candidate
-results: uniqueness of weak representatives, the initial trace of every
-admissible solution, tensor-moment measurability, its genuine subsolution,
-the exact midpoint energy identity, and the forward implication of U1.
-Compilation and the expanded 1222-target axiom audit are pending. The reverse
-U1 implication and full T2/U4 remain open. No candidate is counted as checked.
+The converse is implemented as nine new candidate declarations (E139–E145):
+arbitrary-small smoothing, small pairing for one local wave, a strengthened
+actual successor, summable pairing-preserving iteration, actual subsolution
+separation, and the final two-solution construction and equivalence.
+The 1231-target build/audit is pending. These candidates are not counted as
+checked. The next step is Actions compilation, any compiler corrections,
+and the exact full-gate artifact review. T2/U2/U4 remain open.

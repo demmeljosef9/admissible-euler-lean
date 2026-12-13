@@ -126,7 +126,7 @@ or a literature citation from being mistaken for completion of an analytical ste
 | P4d | L4 Step D | Actual-wave uniform remainders, oscillatory energy/cross limits, finite mass sum and one common frequency yield strict positivity and exact assembled constants. | CHECKED/CLOSED within L4 |
 | P5 | L5 proof | Actual smoothing and actual localized perturbation give the same successor with original datum and ceiling. Signed-density positivity and the original equation precede exact contraction/increment arithmetic. Zero deficit is explicit. | CLOSED within L5 at the 1214-target gate |
 | P6 | Final proof of T1 | SubsolutionSequence constructs the actual recursion from the Galerkin state and true L5 successor. AdmissibleExistence discharges the step internally; the same weighted limit gives the actual representative, initial trace and all-time energy. U3 passes zero deficit to the same representative. | CLOSED within T1/U3 at the 1214-target gate |
-| U1 | Introduction, weak–strong uniqueness discussion | Nonuniqueness of admissible solutions for given data is equivalent to existence of a positive-deficit subsolution. The manuscript states this without a proof. | Forward implication DRAFT in NonuniquenessDeficit (E134–E138); converse OPEN. Full equivalence remains OPEN. |
+| U1 | Introduction, weak–strong uniqueness discussion | Nonuniqueness of admissible solutions for given data is equivalent to existence of a positive-deficit subsolution. The manuscript states this without a proof. | Forward implication CHECKED at 8f97a347, run 49167830688 (E134–E138); converse candidate E139–E145 awaiting the 1231-target gate. Full equivalence remains OPEN until that gate passes. |
 | U2 | Introduction, limitations | Extension to `ℝᵈ` with modifications. No whole-space theorem or proof is supplied. | OPEN; torus development does not establish this claim |
 | U3 | Introduction, limitations | The constructed solution has equality to initial energy almost everywhere. | CLOSED `exists_admissible_weak_euler_solution_energy_eq_ae` at `f717bdf1`, run 49160854068; no all-time equality or two-time monotonicity |
 | U4 | Introduction, weak–strong uniqueness discussion | A global smooth solution leaves the construction inactive; there is no conflict with uniqueness. | OPEN; requires the relevant uniqueness/zero-deficit argument |
@@ -1304,3 +1304,43 @@ form for addition and scalar multiplication of weakly continuous functions.
 The correction unfolds those function operations before applying the weak
 linear-equivalence identities. Public theorem statements and mathematical
 arguments are unchanged. The full audit has not yet passed for this extension.
+
+
+### Verified forward checkpoint: 1222 targets
+
+The complete library/Solution, separate Challenge and all 1222 transitive
+axiom reports passed at `8f97a3475942628cf155e0e11365f579c8851bdd`, Mac run
+49167830688, job 151251395966, at 21:45:13 UTC / 22:45:13 Berlin on
+13 December 2026. Artifact 16698049656 has independently verified ZIP hash
+`35b6ab63c0550f3c3bf10af246025cd6ef4c017be26c4d57118330e3f39194a5`.
+Its exact source commit and every report match the unchanged 1222-name audit
+list, and the independently parsed report JSON equals the artifact JSON.
+Evidence is in `docs/verification/2026-12-13-nonuniqueness-forward`.
+E134–E138 are now CHECKED; the above DRAFT/compiler statuses are historical.
+An independent AI source review confirmed arbitrary data, exact initial-energy
+ceiling, shared midpoint witnesses, and distinctness on the nonnegative
+half-line. No added initial-trace assumption enters admissibility. The R9
+auxiliary measurability convention is inherited. No human review is claimed.
+
+## Converse nonuniqueness continuation: candidate equivalence
+
+The following nine declarations are DRAFT until the new 1231-target Mac gate
+passes. The forward implication is already checked at the preceding checkpoint.
+The source states U1 without a proof; these modules supply a complete proposed
+construction preserving a separating scalar pairing through the iteration.
+
+| ID | Source / Lean location | Statement and proof relationship | Verification |
+|---|---|---|---|
+| E139 | L3 construction and U1 / `WeakSmoothing`: `IsSubsolution.exists_smoothing_close` | Strengthens the checked smoothing theorem by arbitrary weighted L2 closeness, retaining all original outputs for the same witnesses. Use the minimum of the requested tolerance and the source tolerance in the already arbitrary-small smoothing construction. No original premise is strengthened and exact source constants are retained. Generalized ceiling E is unchanged. | DRAFT; independent AI static/source review found no discrepancy. |
+| E140 | L4 high-frequency choice and U1 / `WeakLocalOscillation`: `exists_local_oscillation_pairing_small` | For one prescribed continuous cylinder test and positive tolerance, the same actual wave has arbitrarily small test pairing in addition to every original L4 output. Intersect its eventual scalar-pairing smallness with the original frequency requirements. Actual product integrability and the interval identity are proved. No uniformity over all tests is asserted. | DRAFT; independent AI static/source review found no discrepancy. |
+| E141 | L5 construction and U1 / `WeakPerturbationStep`: `PairingPerturbation.exists_successor_of_smoothing_pairing`, `IsSubsolution.exists_perturbation_step_pairing` | One actual successor retains the source deficit contraction and 3 sqrt(D) distance while changing a fixed smooth weighted test pairing by at most any prescribed delta. The smoothing and wave consume half of that allowance each. The outer theorem constructs all smoothing/wave inputs; zero deficit uses the original pair. It has no analytical successor premise. | DRAFT. |
+| E142 | Iteration used for U1 / `PairingIteration`: `exists_admissible_solution_pairing_close_of_step` | Starting from any actual subsolution with initial-energy ceiling, recursively choose successors with scalar allowances epsilon/2 times 2^(-q). The actual weighted limit and its admissible representative preserve the pairing within epsilon. This intermediate theorem explicitly assumes a strengthened successor for one fixed weighted test; E144 discharges it with E141. It does not assert such successors for arbitrary weighted classes without that premise. | DRAFT; independent static API review completed. |
+| E143 | U1 separation / `SubsolutionSeparation`: `IsSubsolution.exists_pairing_separated_subsolutions` | A positive-deficit subsolution gives two actual subsolutions with the same datum and ceiling. Smooth once, add one genuine local wave, and use that wave itself as the smooth compactly supported test. The pairing gap is its squared weighted norm, strictly positive by the exact source gain and interval mass. All integrability and subsolution witnesses are constructed. | DRAFT. |
+| E144 | U1 reverse implication / `Nonuniqueness`: `IsSubsolution.exists_admissible_pairing_close`, `exists_nonunique_admissible_solutions_of_positive_deficit` | Discharge E142's successor premise using E141 for the actual smooth test from E143. Starting at the two separated subsolutions with tolerance one quarter of their pairing gap gives two admissible solutions with distinct weighted pairings. Equality at every nonnegative time would give equal weighted L2 classes, a contradiction. Both use the same arbitrary datum and exact initial-energy ceiling. No regularity or zero-mean hypothesis is added. | DRAFT. |
+| E145 | U1 equivalence / `Nonuniqueness`: `nonunique_iff_exists_positive_deficit_subsolution` | Combines checked midpoint implication E138 with the proposed converse E144. For every d>1 and arbitrary solenoidal L2 datum, the source nonuniqueness predicate on nonnegative time is equivalent to existence of one actual positive-deficit subsolution with the same datum and initial-energy ceiling. No intermediate construction premise remains. Under R6/R7/R9 conventions, both directions recover the source claim. | DRAFT; full U1 not yet counted complete. |
+
+The independently reviewed wrapper quantifiers preserve exactly the U1
+source time domain and energy ceiling. A.e. equality of weighted classes
+cannot hide an exclusively negative-time difference. T2/U2/U4 remain open.
+Manuscript bytes, pins, original source definitions and primary existence
+statements are unchanged. No custom axiom or proof placeholder is introduced.

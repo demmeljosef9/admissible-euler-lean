@@ -106,7 +106,13 @@ jobs:
               AdmissibleEuler.AdmissibleExistence \
               AdmissibleEuler.AdmissibleEnergyEquality \
               AdmissibleEuler.AdmissibleSubsolution \
-              AdmissibleEuler.NonuniquenessDeficit
+              AdmissibleEuler.NonuniquenessDeficit \
+              AdmissibleEuler.WeakSmoothing \
+              AdmissibleEuler.WeakLocalOscillation \
+              AdmissibleEuler.WeakPerturbationStep \
+              AdmissibleEuler.PairingIteration \
+              AdmissibleEuler.SubsolutionSeparation \
+              AdmissibleEuler.Nonuniqueness
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt

@@ -175,3 +175,9 @@ public import AdmissibleEuler.AdmissibleExistence
 public import AdmissibleEuler.AdmissibleEnergyEquality
 public import AdmissibleEuler.AdmissibleSubsolution
 public import AdmissibleEuler.NonuniquenessDeficit
+public import AdmissibleEuler.WeakSmoothing
+public import AdmissibleEuler.WeakLocalOscillation
+public import AdmissibleEuler.WeakPerturbationStep
+public import AdmissibleEuler.PairingIteration
+public import AdmissibleEuler.SubsolutionSeparation
+public import AdmissibleEuler.Nonuniqueness
