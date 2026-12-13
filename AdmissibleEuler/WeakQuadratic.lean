@@ -111,7 +111,8 @@ section Torus
 
 variable {d : ℕ}
 
-private def weightedDirectionOperator (b : Torus d → ℝ) (a : SpatialVector d)
+/-- The pointwise functional whose square is the localized directional energy. -/
+def weightedDirectionOperator (b : Torus d → ℝ) (a : SpatialVector d)
     (x : Torus d) : SpatialVector d →L[ℝ] ℝ :=
   Real.sqrt (b x) • innerSL ℝ a
 
@@ -120,7 +121,8 @@ private theorem weightedDirectionOperator_continuous (b : Torus d → ℝ)
     Continuous (weightedDirectionOperator b a) :=
   (Real.continuous_sqrt.comp hb).smul continuous_const
 
-private theorem weightedDirectionOperator_memLp (b : Torus d → ℝ)
+/-- Compactness makes the actual continuous functional field essentially bounded. -/
+theorem weightedDirectionOperator_memLp (b : Torus d → ℝ)
     (hb : Continuous b) (a : SpatialVector d) :
     MemLp (weightedDirectionOperator b a) ⊤ (torusVolume d) :=
   ContinuousMap.memLp (μ := torusVolume d) (p := ⊤) ℝ

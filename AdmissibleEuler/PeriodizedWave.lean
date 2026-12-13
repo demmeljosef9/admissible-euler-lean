@@ -31,6 +31,13 @@ open scoped BigOperators ContDiff Topology Matrix.Norms.Elementwise
 
 variable {d : ℕ}
 
+-- Keep the existing elementwise norm while selecting its seminormed
+-- structure through the normed one. This avoids the nested instance
+-- diamond for the matrix-valued derivative space.
+local instance matrixSeminormedAddCommGroup (d : ℕ) :
+    SeminormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ) :=
+  (inferInstance : NormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ)).toSeminormedAddCommGroup
+
 section PeriodizationAlgebra
 
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -96,13 +103,16 @@ private theorem jointMatrixDiv_fderiv
     {p : LocalizedStress.SpaceTime d} (hA : DifferentiableAt ℝ A p) :
     LocalizedStress.matrixDivergence A p = jointMatrixDiv (fderiv ℝ A p) := by
   ext i
+  change (∑ j : Fin d, directionalDerivative
+      ((0 : ℝ), EuclideanSpace.single j (1 : ℝ)) (fun q ↦ A q i j) p) =
+    ∑ j : Fin d, (fderiv ℝ A p ((0 : ℝ), EuclideanSpace.single j (1 : ℝ))) i j
   apply Finset.sum_congr rfl
   intro j _
   have hrow := hasFDerivAt_pi'.mp hA.hasFDerivAt i
   have hentry := hasFDerivAt_pi'.mp hrow j
   unfold directionalDerivative
-  rw [hentry.fderiv]
-  rfl
+  exact (congrArg (fun L : LocalizedStress.SpaceTime d →L[ℝ] ℝ ↦
+    L ((0 : ℝ), EuclideanSpace.single j (1 : ℝ))) hentry.fderiv :)
 
 /-- The actual matrix divergence commutes with joint periodization. Its
 entrywise convention is identified with the genuine joint Fréchet derivative. -/
@@ -112,31 +122,38 @@ theorem matrixDivergence_periodize
     matrixDivergence (SpaceTimePeriodization.periodize A t) y =
       SpaceTimePeriodization.periodize (LocalizedStress.matrixDivergence A) t y := by
   let p : LocalizedStress.SpaceTime d := (t, torusRepresentative y)
+  have hDA : Differentiable ℝ A := hA.differentiable (by simp)
+  have hsDA : HasCompactSupport (fderiv ℝ A) := hs.fderiv ℝ
   have hP : Differentiable ℝ (SpaceTimePeriodization.periodicSum A) :=
     (SpaceTimePeriodization.periodicSum_contDiff hA hs).differentiable (by simp)
+  have hDsum : fderiv ℝ (SpaceTimePeriodization.periodicSum A) p =
+      SpaceTimePeriodization.periodicSum (fderiv ℝ A) p := by
+    exact (SpaceTimePeriodization.fderiv_periodicSum hDA hs p :)
   calc
     _ = jointMatrixDiv (fderiv ℝ (SpaceTimePeriodization.periodicSum A) p) := by
       ext i
       change (∑ j : Fin d,
         (spatialDerivative (SpaceTimePeriodization.periodize A t) y
-          (EuclideanSpace.single j (1 : ℝ))) i j) = _
+          (EuclideanSpace.single j (1 : ℝ))) i j) =
+        ∑ j : Fin d, (fderiv ℝ (SpaceTimePeriodization.periodicSum A) p
+          ((0 : ℝ), EuclideanSpace.single j (1 : ℝ))) i j
       unfold spatialDerivative
       simp_rw [SpaceTimePeriodization.periodize_projection]
       apply Finset.sum_congr rfl
       intro j _
-      exact congrArg (fun M : Matrix (Fin d) (Fin d) ℝ ↦ M i j)
+      exact (congrArg (fun M : Matrix (Fin d) (Fin d) ℝ ↦ M i j)
         (LocalizedStress.directionalDerivative_spatial_slice (hP p)
-          (EuclideanSpace.single j (1 : ℝ)))
+          (EuclideanSpace.single j (1 : ℝ))) :)
     _ = jointMatrixDiv (SpaceTimePeriodization.periodicSum (fderiv ℝ A) p) := by
-      rw [SpaceTimePeriodization.fderiv_periodicSum (hA.differentiable (by simp)) hs]
-    _ = SpaceTimePeriodization.periodicSum (fun q ↦ jointMatrixDiv (fderiv ℝ A q)) p :=
-      jointMatrixDiv.map_finsum
-        (SpaceTimePeriodization.periodicSum_hasFiniteSupport (hs.fderiv ℝ) p)
+      exact congrArg jointMatrixDiv hDsum
+    _ = SpaceTimePeriodization.periodicSum (fun q ↦ jointMatrixDiv (fderiv ℝ A q)) p := by
+      exact (jointMatrixDiv.map_finsum
+        (SpaceTimePeriodization.periodicSum_hasFiniteSupport hsDA p) :)
     _ = _ := by
       apply finsum_congr
       intro n
       exact (jointMatrixDiv_fderiv
-        ((hA.differentiable (by simp)) (p + ((0 : ℝ), TorusPeriodization.integerShift d n)))).symm
+        (hDA (p + ((0 : ℝ), TorusPeriodization.integerShift d n)))).symm
 
 section SourceSupport
 
@@ -241,7 +258,8 @@ def stress (χ : LocalizedStress.SpaceTime d → ℝ) (ρ N : ℝ)
 private theorem source_hasCompactSupport {χ : LocalizedStress.SpaceTime d → ℝ}
     (hs : HasCompactSupport χ) (N : ℝ) (k w : SpatialVector d) :
     HasCompactSupport (WaveProfile.scalarSource χ N k w) := by
-  simpa only [WaveProfile.scalarSource, Pi.mul_apply] using
+  change HasCompactSupport (fun p ↦ χ p * Real.cos (WaveProfile.phase N k w p))
+  simpa only [Pi.mul_def] using
     (hs.mul_right (f' := fun p ↦ Real.cos (WaveProfile.phase N k w p)))
 
 /-- The constructed velocity is jointly smooth on the actual torus. -/
@@ -379,6 +397,7 @@ theorem stress_symmetric {χ : LocalizedStress.SpaceTime d → ℝ}
     funext p
     exact LocalizedStress.stress_symmetric w k (euclideanPotential χ ρ N n k w) p
   rw [heq]
+  rfl
 
 private theorem periodize_slice_continuous
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -414,11 +433,14 @@ private theorem coordinate_directionalDerivative
     {Q : LocalizedStress.SpaceTime d → SpatialVector d} (hQ : ContDiff ℝ ∞ Q)
     (v p : LocalizedStress.SpaceTime d) (i : Fin d) :
     directionalDerivative v (fun q ↦ Q q i) p = (directionalDerivative v Q p) i := by
-  have hd := (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).hasFDerivAt.comp p
-    (((hQ.differentiable (by simp)) p).hasFDerivAt)
-  unfold directionalDerivative
-  rw [hd.fderiv]
-  rfl
+  let L : SpatialVector d →L[ℝ] ℝ := EuclideanSpace.proj i
+  have hd : HasFDerivAt (fun q : LocalizedStress.SpaceTime d ↦ Q q i)
+      (L.comp (fderiv ℝ Q p)) p := by
+    change HasFDerivAt (L ∘ Q) (L.comp (fderiv ℝ Q p)) p
+    exact (L.hasFDerivAt.comp p (((hQ.differentiable (by simp)) p).hasFDerivAt) :)
+  change (fderiv ℝ (fun q : LocalizedStress.SpaceTime d ↦ Q q i) p) v =
+    (L.comp (fderiv ℝ Q p)) v
+  exact congrArg (fun A : LocalizedStress.SpaceTime d →L[ℝ] ℝ ↦ A v) hd.fderiv
 
 /-- The vector-valued spatial derivative also has zero actual Bochner mean.
 Integrability is derived from the smooth compactly supported construction. -/
@@ -638,8 +660,19 @@ private theorem integral_periodize_stress_entry_eq_zero
           w j * (∫ y : Torus d, SpaceTimePeriodization.periodize z t y i ∂torusVolume d)) -
         (k i * (∫ y : Torus d, SpaceTimePeriodization.periodize m t y j ∂torusVolume d) +
           k j * (∫ y : Torus d, SpaceTimePeriodization.periodize m t y i ∂torusVolume d)) := by
-      rw [integral_sub (((hzi j).const_mul (w i)).add ((hzi i).const_mul (w j)))
-        (((hmi j).const_mul (k i)).add ((hmi i).const_mul (k j))),
+      have hleft : Integrable (fun y : Torus d ↦
+          w i * SpaceTimePeriodization.periodize z t y j +
+            w j * SpaceTimePeriodization.periodize z t y i) (torusVolume d) := by
+        change Integrable ((fun y : Torus d ↦ w i * SpaceTimePeriodization.periodize z t y j) +
+          (fun y : Torus d ↦ w j * SpaceTimePeriodization.periodize z t y i)) (torusVolume d)
+        exact ((hzi j).const_mul (w i)).add ((hzi i).const_mul (w j))
+      have hright : Integrable (fun y : Torus d ↦
+          k i * SpaceTimePeriodization.periodize m t y j +
+            k j * SpaceTimePeriodization.periodize m t y i) (torusVolume d) := by
+        change Integrable ((fun y : Torus d ↦ k i * SpaceTimePeriodization.periodize m t y j) +
+          (fun y : Torus d ↦ k j * SpaceTimePeriodization.periodize m t y i)) (torusVolume d)
+        exact ((hmi j).const_mul (k i)).add ((hmi i).const_mul (k j))
+      rw [integral_sub hleft hright,
         integral_add ((hzi j).const_mul (w i)) ((hzi i).const_mul (w j)),
         integral_add ((hmi j).const_mul (k i)) ((hmi i).const_mul (k j)),
         integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul]
@@ -662,9 +695,12 @@ theorem stress_integral_trace_eq_zero {χ : LocalizedStress.SpaceTime d → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hs : HasCompactSupport χ)
     (ρ N : ℝ) (n k w : SpatialVector d) (t : ℝ) :
     (∫ y : Torus d, Matrix.trace (stress χ ρ N n k w t y) ∂torusVolume d) = 0 := by
-  have hZc : Continuous (stress χ ρ N n k w t) :=
-    (stress_isSmoothSpaceTime hχ hs ρ N n k w).continuous.comp
-      (continuous_const.prodMk continuous_id)
+  have hZjoint : Continuous (fun p : ℝ × Torus d ↦ stress χ ρ N n k w p.1 p.2) := by
+    exact ((stress_isSmoothSpaceTime hχ hs ρ N n k w).continuous :)
+  have hslice : Continuous (fun y : Torus d ↦ (t, y)) :=
+    continuous_const.prodMk continuous_id
+  have hZc : Continuous (stress χ ρ N n k w t) := by
+    simpa only [Function.comp_def] using (hZjoint.comp hslice :)
   have hi (i : Fin d) :
       Integrable (fun y : Torus d ↦ stress χ ρ N n k w t y i i) (torusVolume d) :=
     continuous_torus_integrable _

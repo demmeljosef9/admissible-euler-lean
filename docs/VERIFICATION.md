@@ -1,3 +1,34 @@
+# Completed repair cycle and next 730-report candidate: 13 December
+
+[Run 49096475725](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49096475725)
+at `9187c6c39f7ef9a078f836acade54a4400bb5254`, job `151024541012`,
+completed normally with compiler failures. The original two repairs passed:
+SpatialAdvection compiled in 6.2 seconds and HilbertPathLimit in 14 seconds.
+The dependency-aware sequential driver then reported independent diagnostics
+in GalerkinEvolution, PeriodizedWave, WeakQuadratic, FourierTestApproximation
+and ChartVolume; dependent targets were explicitly left unchecked. Artifact
+upload succeeded. The full integration and audit gates remain uncompleted.
+
+The next source candidate repairs the five files without changing theorem
+statements or defining formulas. Exposed definitions now use exposed supporting
+proof witnesses. Three local instances project the already used normed
+structures, preserving the actual Hilbert, operator and elementwise matrix
+norms. Explicit typed intermediate terms replace the elaboration bottlenecks;
+there is no global heartbeat increase. Measure-preserving products receive
+the existing SFinite instance, unapplied function operations are normalized,
+and the finite Fourier convolution uses the exact pinned integration and
+derivative APIs. The same observed visibility/support fixes are applied to
+WeightedMomentTightness and PeriodizedWaveEnergy.
+
+Nine supporting proofs and three standard structure projections are now
+explicitly audited, bringing the request to **730 reports**. This changes
+visibility and audit coverage; it closes no additional manuscript result.
+All **282** reports beyond the last fully checked 448 remain DRAFT until a
+complete build and audit succeeds. Independent source/API cross-reviews found
+no concrete blocker in the proposed repairs; compilation remains decisive.
+
+---
+
 # Recovered compiler output and focused repair: 13 December
 
 The 718-target checkpoint `c0a4f839fae855604c5a472b804f827c6bafbc4f` was

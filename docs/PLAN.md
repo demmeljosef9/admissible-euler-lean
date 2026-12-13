@@ -28,7 +28,7 @@ completed source Lemma 2, actual weak Euler/subsolution definitions and their
 integral/measure bridges, weighted convergence, periodic integration by parts,
 Fourier approximation and generic representative reconstruction. The current
 actual Galerkin, disintegration, smooth-test and localized-wave batch
-requests 718 reports. Its 270 additions remain DRAFT. The actual smooth-H
+requests 730 reports. Its 282 additions remain DRAFT. The actual smooth-H
 density bridge and final admissible representative implication for a supplied
 converging subsolution sequence are now checked.
 
@@ -46,14 +46,15 @@ converging subsolution sequence are now checked.
 
 The 448-target base is verified. The 532-target repair attempt was interrupted
 at the runner, without a completed compiler/audit result. Compile and audit the
-current 718-target integration next. It includes the actual common Galerkin
+current 730-target integration next. It includes the actual common Galerkin
 velocity/moment limit, disintegration, signed matrix family, smooth test paths
 and one-cutoff torus wave energy. New modules run sequentially
 with timing/memory diagnostics before the full library and separate audit gates.
 Preserve exact successful logs and distinguish interruptions from compiler
 errors. The 718-target job eventually ran, and its complete log was recovered
-on 13 December. Repair the identified scalar-action and weak-dual evaluation
-normalizations, then continue from actual compiler feedback. The sequential
+on 13 December. The scalar-action and weak-dual evaluation repairs compiled. Continue
+with the actual module-visibility, measure, derivative and finite-Fourier
+diagnostics from the next completed run, 49096475725. The sequential
 driver skips only descendants of known failed targets, preserving independent
 diagnostics and failing the full gate whenever any target remains unchecked.
 Preserve this source checkpoint and hold further module expansion until its

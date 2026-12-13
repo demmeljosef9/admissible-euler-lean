@@ -574,6 +574,7 @@ import Solution
 #print axioms AdmissibleEuler.velocity_directional_square_integral_le
 #print axioms AdmissibleEuler.weightedDirectionalMeasure_cylinder_le
 #print axioms AdmissibleEuler.weightedDirectional_square_integrable
+#print axioms AdmissibleEuler.weightedDirectionalMeasure_finite
 #print axioms AdmissibleEuler.weightedDirectionalFiniteMeasure_mass_le
 #print axioms AdmissibleEuler.weightedTimeVolume_compl_Icc
 #print axioms AdmissibleEuler.weightedDirectionalMeasure_tail_le
@@ -583,6 +584,7 @@ import Solution
 #print axioms AdmissibleEuler.exists_common_subsequence_galerkinMoments
 #print axioms AdmissibleEuler.exists_common_galerkin_velocity_and_moment_limits
 #print axioms AdmissibleEuler.PeriodizedWave.periodize_map
+#print axioms AdmissibleEuler.PeriodizedWave.matrixSeminormedAddCommGroup
 #print axioms AdmissibleEuler.PeriodizedWave.periodize_sub
 #print axioms AdmissibleEuler.PeriodizedWave.periodize_const_smul
 #print axioms AdmissibleEuler.PeriodizedWave.periodize_smul_const
@@ -615,6 +617,7 @@ import Solution
 #print axioms AdmissibleEuler.WeakQuadratic.scalarAction_coeFn_ae
 #print axioms AdmissibleEuler.WeakQuadratic.scalarAction_square_integrable
 #print axioms AdmissibleEuler.WeakQuadratic.scalarAction_norm_sq
+#print axioms AdmissibleEuler.WeakQuadratic.weightedDirectionOperator_memLp
 #print axioms AdmissibleEuler.WeakQuadratic.weighted_directional_integrable
 #print axioms AdmissibleEuler.WeakQuadratic.weightedDirectionalL2_norm_sq
 #print axioms AdmissibleEuler.WeakQuadratic.weighted_directional_integral_lowerSemicontinuous
@@ -728,3 +731,12 @@ import Solution
 #print axioms AdmissibleEuler.projectedSmoothTest_representative_of_mem
 #print axioms AdmissibleEuler.projectedSmoothTest_derivative_coe
 #print axioms AdmissibleEuler.exists_regularizedTest_galerkin_path
+#print axioms AdmissibleEuler.continuousToLp_injective
+#print axioms AdmissibleEuler.exists_galerkin_continuousRepresentative
+#print axioms AdmissibleEuler.selectedGalerkinRepresentative_spec
+#print axioms AdmissibleEuler.galerkinAdvectionField_add_left
+#print axioms AdmissibleEuler.galerkinAdvectionField_smul_left
+#print axioms AdmissibleEuler.galerkinAdvectionField_add_right
+#print axioms AdmissibleEuler.galerkinAdvectionField_smul_right
+#print axioms AdmissibleEuler.galerkinSpaceSeminormedAddCommGroup
+#print axioms AdmissibleEuler.galerkinOperatorSeminormedAddCommGroup

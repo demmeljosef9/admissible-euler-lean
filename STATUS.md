@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after recovering the 718-target compiler output.
+Updated: 13 December 2026, after the first completed compiler-repair cycle.
 
 ## Verified checkpoint
 
@@ -45,7 +45,7 @@ The original TeX and PDF are unchanged.
 
 ## Current integration batch
 
-The root imports and audit now request **718 targets**. The 270 additions
+The root imports and audit now request **730 targets**. The 282 additions
 since the verified checkpoint remain DRAFT until a complete build and audit pass:
 
 | Module | Candidates | Scope |
@@ -53,7 +53,7 @@ since the verified checkpoint remain DRAFT until a complete build and audit pass
 | EnergyConservingODE | 4 | Genuine finite-dimensional global evolution from C¹ regularity and pointwise energy cancellation. |
 | SpatialAdvection | 7 | Actual periodic advection, skew-adjointness and energy cancellation, including L² embeddings. |
 | GalerkinSpaces | 21 theorems + 3 instances | Actual finite transverse Fourier spaces, smooth representatives, nested projections and strong convergence. |
-| GalerkinEvolution | 13 | Constructed bilinear Euler vector field, scalar test identity and global projected-data trajectory with exact energy. |
+| GalerkinEvolution | 20 theorems + 2 standard instances | Constructed bilinear Euler vector field, scalar test identity and global projected-data trajectory with exact energy. |
 | MatrixMeasurePolarization | 8 | Positive finite directional measures, exact signed-entry recovery and trace mass bounds. |
 | MatrixMeasureExtraction | 3 | One common subsequence for all positive polarization measures. |
 | SpaceTimePeriodization | 22 | Joint smoothness, support, genuine derivative commutation and single-chart norm/integral transfer. |
@@ -61,10 +61,10 @@ since the verified checkpoint remain DRAFT until a complete build and audit pass
 | GalerkinTrajectories | 22 | The same chosen evolution, joint continuous field, dense finite-mode tests and uniform pairing bounds. |
 | HilbertPathLimit | 6 | Actual vector reconstruction, weak continuity, common-sequence convergence and initial-value transfer. |
 | GalerkinVelocityLimit | 1 | Actual Galerkin velocity limit with prescribed datum and every-time energy ceiling. |
-| WeightedMomentTightness | 10 | Product-density moments, exact exponential tails, tightness and actual Galerkin extraction. |
+| WeightedMomentTightness | 11 | Product-density moments, exact exponential tails, tightness and actual Galerkin extraction. |
 | GalerkinCommonLimit | 1 | One final subsequence for the same velocity and all polarization measures. |
-| PeriodizedWave | 27 | Actual compactly supported torus waves, linear equations, symmetry and zero integrated stress trace. |
-| WeakQuadratic | 9 | Actual weak lower semicontinuity of localized directional L² energy, with operator and integral identities. |
+| PeriodizedWave | 27 theorems + 1 standard instance | Actual compactly supported torus waves, linear equations, symmetry and zero integrated stress trace. |
+| WeakQuadratic | 10 | Actual weak lower semicontinuity of localized directional L² energy, with operator and integral identities. |
 | WeakLpLimit | 5 | Weak convergence of the same Galerkin sequence in the genuine weighted path Hilbert space. |
 | FourierTestApproximation | 31 | Finite Fourier test approximation, preserving smoothness, divergence and cutoff, with uniform field/time/spatial derivative convergence. |
 | WeightedMomentMarginal | 9 | Exact summed trace budget, weak-limit order and time-marginal absolute continuity, retaining spatial singularity. |
@@ -78,9 +78,27 @@ since the verified checkpoint remain DRAFT until a complete build and audit pass
 Their mathematical differences and unsupplied construction inputs are explicit
 in correspondence E42–E60/G20–G24. Source/API review is not compilation.
 The 119 additions after the previous 599-target batch are coherent, source-reviewed
-candidates. They close no further numbered source result before verification.
+candidates. This repair also adds explicit reports for nine exposed supporting
+proofs and three projections of existing normed structures. Those 12 reports
+reflect visibility/instance repairs, not additional manuscript results.
 
 ## Current compiler repair
+
+Run `49096475725` at `9187c6c39f7ef9a078f836acade54a4400bb5254`
+completed normally on 13 December. SpatialAdvection and HilbertPathLimit
+compiled, confirming the two initial repairs. Independent checks then reached
+errors in GalerkinEvolution, PeriodizedWave, WeakQuadratic,
+FourierTestApproximation and ChartVolume. Their descendants were marked
+NOT CHECKED instead of repeatedly rebuilding those failed dependencies.
+
+The next candidate contains reviewed repairs for all five files: supporting
+declarations are exposed where required by Lean's module system; existing
+normed structures supply explicit seminormed projections; actual product
+measures, function operations and derivative compositions are made explicit;
+the Fourier convolution proofs use the APIs at the fixed pin. Statements,
+defining formulas and source constants are unchanged. The same visibility
+and function-normalization repairs are propagated to two downstream uses.
+No global heartbeat increase or weaker proof assumption is introduced.
 
 The saved 718-target run `48955294704`, job `150571773910`, did start on
 12 December at 09:25 UTC / 10:25 Berlin. Its full log was recovered on
@@ -101,7 +119,7 @@ Sequential compilation now records actual failed targets and skips only their
 dependent targets, labelled NOT CHECKED, while continuing independent modules.
 This avoids rebuilding the same failed dependency several times in one job.
 Any failure or skipped dependent target still fails the build. The complete
-library/Solution, separate Challenge and 718-report audit remain required.
+library/Solution, separate Challenge and the complete explicit audit remain required.
 
 Run `48950661373` at `06b5fd152d0eb81cecd1eb5c5d873772d9e3a8ab`
 completed normally with compiler errors. EnergyConservingODE and GalerkinSpaces
@@ -153,7 +171,7 @@ completed formalization.
 
 ## Next mathematical work
 
-1. Recover the interrupted job output and compile/audit the current 718 targets.
+1. Recover the interrupted job output and compile/audit the current 730 targets.
 2. Verify the actual common velocity/moment limit, disintegration and signed
    family; complete defect positivity and the integrated finite-mode equation,
    then pass to the full smooth test class and assemble every field of Lemma 1.

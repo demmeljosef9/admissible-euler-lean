@@ -149,7 +149,7 @@ theorem weightedDirectional_square_integrable (a : SpatialVector d) :
     Measure.restrict_univ] at hbound
   exact (hbound.trans_lt ENNReal.coe_lt_top).ne
 
-private theorem weightedDirectionalMeasure_finite (a : SpatialVector d) :
+theorem weightedDirectionalMeasure_finite (a : SpatialVector d) :
     IsFiniteMeasure (weightedDirectionalMeasure f a) := by
   have hbound := weightedDirectionalMeasure_cylinder_le u f E hf hrep hE a
     MeasurableSet.univ

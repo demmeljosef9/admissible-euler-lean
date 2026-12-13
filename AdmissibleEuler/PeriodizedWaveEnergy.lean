@@ -136,7 +136,7 @@ private theorem weighted_norm_sq_integrable
   have hc : Continuous (fun p : ℝ × Torus d ↦ Real.exp (-p.1) * ‖f p‖ ^ 2) := by
     simpa only [Pi.mul_def] using hw.mul hnorm
   have hsupport : HasCompactSupport (fun p : ℝ × Torus d ↦ Real.exp (-p.1) * ‖f p‖ ^ 2) := by
-    simpa only [Pi.mul_apply] using
+    simpa only [Pi.mul_def] using
       (hsNorm.mul_left (f := fun p : ℝ × Torus d ↦ Real.exp (-p.1)))
   exact hc.integrable_of_hasCompactSupport hsupport
 

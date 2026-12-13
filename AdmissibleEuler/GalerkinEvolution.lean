@@ -43,7 +43,20 @@ open scoped ContDiff InnerProductSpace
 product inherited from H and ambient L². -/
 abbrev GalerkinSpace (d N : ℕ) := ↥(galerkinSubspace d N)
 
-private theorem continuousToLp_injective (d : ℕ) :
+-- Project the existing normed structures, as in QuadraticForm, to avoid
+-- the nested seminormed-instance search diamond. These are the same
+-- inherited Hilbert norm and ordinary operator norm.
+local instance galerkinSpaceSeminormedAddCommGroup (d N : ℕ) :
+    SeminormedAddCommGroup (GalerkinSpace d N) :=
+  (inferInstance : NormedAddCommGroup
+    (GalerkinSpace d N)).toSeminormedAddCommGroup
+
+local instance galerkinOperatorSeminormedAddCommGroup (d N : ℕ) :
+    SeminormedAddCommGroup (GalerkinSpace d N →L[ℝ] GalerkinSpace d N) :=
+  (inferInstance : NormedAddCommGroup
+    (GalerkinSpace d N →L[ℝ] GalerkinSpace d N)).toSeminormedAddCommGroup
+
+theorem continuousToLp_injective (d : ℕ) :
     Function.Injective
       (ContinuousMap.toLp 2 (torusVolume d) ℝ :
         C(Torus d, SpatialVector d) →L[ℝ] VelocityL2 d) := by
@@ -53,7 +66,7 @@ private theorem continuousToLp_injective (d : ℕ) :
     infer_instance
   exact ContinuousMap.toLp_injective (p := 2) (𝕜 := ℝ) (torusVolume d)
 
-private theorem exists_galerkin_continuousRepresentative {d N : ℕ}
+theorem exists_galerkin_continuousRepresentative {d N : ℕ}
     (u : GalerkinSpace d N) :
     ∃ g : C(Torus d, SpatialVector d),
       ContDiff ℝ ∞ (fun x : SpatialVector d => g (torusProjection d x)) ∧
@@ -63,11 +76,11 @@ private theorem exists_galerkin_continuousRepresentative {d N : ℕ}
   obtain ⟨g, hg, hdiv, hLp⟩ := (galerkinSubspace_le_smooth d N) u.property
   exact ⟨⟨g, continuous_of_contDiff_torusLift g hg⟩, hg, hdiv, hLp⟩
 
-private def selectedGalerkinRepresentative {d N : ℕ}
+def selectedGalerkinRepresentative {d N : ℕ}
     (u : GalerkinSpace d N) : C(Torus d, SpatialVector d) :=
   (exists_galerkin_continuousRepresentative u).choose
 
-private theorem selectedGalerkinRepresentative_spec {d N : ℕ}
+theorem selectedGalerkinRepresentative_spec {d N : ℕ}
     (u : GalerkinSpace d N) :
     ContDiff ℝ ∞ (fun x : SpatialVector d =>
       selectedGalerkinRepresentative u (torusProjection d x)) ∧
@@ -76,7 +89,7 @@ private theorem selectedGalerkinRepresentative_spec {d N : ℕ}
       ((u : SolenoidalL2 d) : VelocityL2 d) :=
   (exists_galerkin_continuousRepresentative u).choose_spec
 
-private def galerkinRepresentativeLinear (d N : ℕ) :
+def galerkinRepresentativeLinear (d N : ℕ) :
     GalerkinSpace d N →ₗ[ℝ] C(Torus d, SpatialVector d) where
   toFun := selectedGalerkinRepresentative
   map_add' u v := by
@@ -144,13 +157,13 @@ theorem inner_galerkinAmbientProjection {d N : ℕ}
   rw [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left,
     Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left]
 
-private def galerkinAdvectionField {d N : ℕ}
+def galerkinAdvectionField {d N : ℕ}
     (u v : GalerkinSpace d N) : C(Torus d, SpatialVector d) :=
   ⟨spatialAdvection (galerkinRepresentative d N u) (galerkinRepresentative d N v),
     spatialAdvection_continuous _ _ (galerkinRepresentative d N u).continuous
       (galerkinRepresentative_contDiff_lift v)⟩
 
-private theorem galerkinAdvectionField_add_left {d N : ℕ}
+theorem galerkinAdvectionField_add_left {d N : ℕ}
     (u v w : GalerkinSpace d N) :
     galerkinAdvectionField (u + v) w = galerkinAdvectionField u w +
       galerkinAdvectionField v w := by
@@ -162,7 +175,7 @@ private theorem galerkinAdvectionField_add_left {d N : ℕ}
       spatialDerivative (galerkinRepresentative d N w) y (galerkinRepresentative d N v y)
   rw [map_add, ContinuousMap.add_apply, map_add]
 
-private theorem galerkinAdvectionField_smul_left {d N : ℕ}
+theorem galerkinAdvectionField_smul_left {d N : ℕ}
     (c : ℝ) (u v : GalerkinSpace d N) :
     galerkinAdvectionField (c • u) v = c • galerkinAdvectionField u v := by
   apply ContinuousMap.ext
@@ -172,7 +185,7 @@ private theorem galerkinAdvectionField_smul_left {d N : ℕ}
     c • spatialDerivative (galerkinRepresentative d N v) y (galerkinRepresentative d N u y)
   rw [map_smul, ContinuousMap.smul_apply, map_smul]
 
-private theorem galerkinAdvectionField_add_right {d N : ℕ}
+theorem galerkinAdvectionField_add_right {d N : ℕ}
     (u v w : GalerkinSpace d N) :
     galerkinAdvectionField u (v + w) = galerkinAdvectionField u v +
       galerkinAdvectionField u w := by
@@ -191,7 +204,7 @@ private theorem galerkinAdvectionField_add_right {d N : ℕ}
     (galerkinRepresentative_contDiff_lift v) (galerkinRepresentative_contDiff_lift w)]
   rfl
 
-private theorem galerkinAdvectionField_smul_right {d N : ℕ}
+theorem galerkinAdvectionField_smul_right {d N : ℕ}
     (c : ℝ) (u v : GalerkinSpace d N) :
     galerkinAdvectionField u (c • v) = c • galerkinAdvectionField u v := by
   apply ContinuousMap.ext
@@ -207,7 +220,7 @@ private theorem galerkinAdvectionField_smul_right {d N : ℕ}
   rw [heq, spatialDerivative_const_smul _ (galerkinRepresentative_contDiff_lift v)]
   rfl
 
-private def galerkinAdvectionLinear (d N : ℕ) :
+def galerkinAdvectionLinear (d N : ℕ) :
     GalerkinSpace d N →ₗ[ℝ] GalerkinSpace d N →ₗ[ℝ] GalerkinSpace d N :=
   LinearMap.mk₂ ℝ
     (fun u v => galerkinAmbientProjection d N
@@ -307,16 +320,20 @@ theorem galerkin_scalar_pairing_hasDerivAt {d N : ℕ}
         spatialDerivative (galerkinRepresentative d N (galerkinInitial d N g)) x
           (galerkinRepresentative d N (α t) x)⟫_ℝ ∂torusVolume d) t := by
   let w : GalerkinSpace d N := galerkinInitial d N g
-  have hinner := (innerSL ℝ w).hasFDerivAt.comp_hasDerivAt t (hα t)
+  let L : GalerkinSpace d N →L[ℝ] ℝ := innerSL ℝ w
+  have hL : HasFDerivAt L L (α t) := L.hasFDerivAt
+  have hαt : HasDerivAt α (galerkinVectorField d N (α t)) t := hα t
+  have hinner := hL.comp_hasDerivAt t hαt
   have h : HasDerivAt (fun s : ℝ => ⟪w, α s⟫_ℝ)
       ⟪w, galerkinVectorField d N (α t)⟫_ℝ t := by
-    simpa only [Function.comp_def, innerSL_apply_apply] using hinner
+    simpa only [Function.comp_def, L, innerSL_apply_apply] using hinner
   have heq : (fun s : ℝ => ⟪w, α s⟫_ℝ) =
       fun s : ℝ => ⟪(α s : SolenoidalL2 d), g⟫_ℝ := by
     funext s
     calc
-      ⟪w, α s⟫_ℝ = ⟪g, (α s : SolenoidalL2 d)⟫_ℝ :=
-        Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right (α s) g
+      ⟪w, α s⟫_ℝ = ⟪g, (α s : SolenoidalL2 d)⟫_ℝ := by
+        change ⟪(galerkinSubspace d N).orthogonalProjectionOnto g, α s⟫_ℝ = _
+        exact Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right (α s) g
       _ = _ := real_inner_comm _ _
   rw [heq, inner_galerkinVectorField_eq_integral] at h
   exact h

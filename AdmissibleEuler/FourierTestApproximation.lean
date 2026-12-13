@@ -5,6 +5,7 @@ public import AdmissibleEuler.SmoothTests
 public import AdmissibleEuler.TorusIntegrationByParts
 public import Mathlib.MeasureTheory.Integral.PeakFunction
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
@@ -161,10 +162,9 @@ private theorem complexPeak_apply (d : ℕ) (y : Torus d) :
     complexPeak d y = (torusPeak d y : ℂ) := by
   have hreal (z : ℂ) : (1 / 2 : ℂ) * (z + conj z) = (z.re : ℂ) := by
     apply Complex.ext <;> simp <;> ring
-  change (1 : ℂ) - (((2 * d + 1 : ℝ)⁻¹ : ℝ) : ℂ) *
-    (∑ i : Fin d, (1 - (1 / 2 : ℂ) *
-      (UnitAddTorus.mFourier (Pi.single i (1 : ℤ)) y +
-        UnitAddTorus.mFourier (-Pi.single i (1 : ℤ)) y))) = _
+  simp only [complexPeak, ContinuousMap.sub_apply, ContinuousMap.one_apply,
+    ContinuousMap.smul_apply, ContinuousMap.sum_apply, ContinuousMap.add_apply,
+    smul_eq_mul]
   simp_rw [UnitAddTorus.mFourier_neg, hreal, UnitAddTorus.mFourier_single]
   simp only [torusPeak, Complex.ofReal_sub, Complex.ofReal_one,
     Complex.ofReal_div, Complex.ofReal_sum]
@@ -175,16 +175,22 @@ private theorem complexPeak_apply (d : ℕ) (y : Torus d) :
 private theorem complexPeak_mem (d : ℕ) :
     complexPeak d ∈ UnitAddTorus.mFourierSubalgebra (Fin d) := by
   let A := UnitAddTorus.mFourierSubalgebra (Fin d)
-  change complexPeak d ∈ A
-  apply A.sub_mem A.one_mem
-  apply A.toSubalgebra.toSubmodule.smul_mem
-  apply A.sum_mem
-  intro i _
-  apply A.sub_mem A.one_mem
-  apply A.toSubalgebra.toSubmodule.smul_mem
-  apply A.add_mem
-  · exact Algebra.subset_adjoin ⟨Pi.single i (1 : ℤ), rfl⟩
-  · exact Algebra.subset_adjoin ⟨-Pi.single i (1 : ℤ), rfl⟩
+  have hmode (k : TorusFrequency d) : UnitAddTorus.mFourier k ∈ A := by
+    change UnitAddTorus.mFourier k ∈
+      Algebra.adjoin ℂ (Set.range (UnitAddTorus.mFourier (d := Fin d)))
+    exact Algebra.subset_adjoin (Set.mem_range_self k)
+  have hsum : (∑ i : Fin d, (1 - (1 / 2 : ℂ) •
+      (UnitAddTorus.mFourier (Pi.single i (1 : ℤ)) +
+        UnitAddTorus.mFourier (-Pi.single i (1 : ℤ))))) ∈ A := by
+    apply A.sum_mem
+    intro i _
+    have hadd := A.add_mem (hmode (Pi.single i (1 : ℤ)))
+      (hmode (-Pi.single i (1 : ℤ)))
+    have hhalf := A.toSubalgebra.toSubmodule.smul_mem (1 / 2 : ℂ) hadd
+    exact A.sub_mem A.one_mem hhalf
+  have hscale := A.toSubalgebra.toSubmodule.smul_mem
+    ((((2 * d + 1 : ℝ)⁻¹ : ℝ) : ℂ)) hsum
+  simpa only [complexPeak] using A.sub_mem A.one_mem hscale
 
 private def complexKernel (d n : ℕ) : C(Torus d, ℂ) :=
   (((peakMass d n)⁻¹ : ℝ) : ℂ) • complexPeak d ^ n
@@ -237,7 +243,7 @@ theorem peakKernel_average_tendsto {d : ℕ} (g : Torus d → E) (hg : Continuou
     (fun y _ hy => by simpa only [torusPeak_zero] using torusPeak_lt_one hy)
     (fun y _ => (torusPeak_pos d y).le) (by rw [torusPeak_zero]; exact zero_lt_one)
     (by simp) hg.continuousOn
-  simpa only [integral_univ, peakKernel, peakMass, mul_smul, integral_smul] using h
+  simpa only [setIntegral_univ, peakKernel, peakMass, mul_smul, integral_smul] using h
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 
@@ -257,6 +263,8 @@ theorem peakKernel_convolution_tendstoUniformly {d : ℕ} (f : C(X × Torus d, E
       (fun n (p : X × Torus d) =>
         ∫ y : Torus d, peakKernel d n y • f (p.1, p.2 - y) ∂torusVolume d)
       f atTop := by
+  letI : SeminormedAddCommGroup C(X × Torus d, E) :=
+    (inferInstance : NormedAddCommGroup C(X × Torus d, E)).toSeminormedAddCommGroup
   let F : C(Torus d, C(X × Torus d, E)) := translationFamily f
   have hlim := peakKernel_average_tendsto F F.continuous
   have hzero : F 0 = f := by
@@ -267,9 +275,14 @@ theorem peakKernel_convolution_tendstoUniformly {d : ℕ} (f : C(X × Torus d, E
   have hUniform := ContinuousMap.tendsto_iff_tendstoUniformly.mp hlim
   have hInt (n : ℕ) : Integrable
       (fun y : Torus d => peakKernel d n y • F y) (torusVolume d) := by
+    have hcont := ((peakKernel_continuous d n).smul F.continuous :)
+    have heq : (peakKernel d n • (F : Torus d → C(X × Torus d, E))) =
+        (fun y : Torus d => peakKernel d n y • F y) := by
+      funext y
+      rfl
+    rw [heq] at hcont
     simpa only [integrableOn_univ] using
-      ((peakKernel_continuous d n).smul F.continuous).continuousOn.integrableOn_compact
-        (μ := torusVolume d) isCompact_univ
+      hcont.continuousOn.integrableOn_compact (μ := torusVolume d) isCompact_univ
   have heq (n : ℕ) (p : X × Torus d) :
       (∫ y : Torus d, peakKernel d n y • F y ∂torusVolume d) p =
         ∫ y : Torus d, peakKernel d n y • f (p.1, p.2 - y) ∂torusVolume d := by
@@ -340,7 +353,7 @@ private theorem shiftedLift_hasFDerivAt {d : ℕ} (φ : ℝ → Torus d → E)
     change fderiv ℝ (fun q : ℝ × SpatialVector d => φ q.1 (torusProjection d q.2))
       (p.1 - 0, p.2 - torusRepresentative y) = _
     rw [sub_zero, ← spaceTimeDerivative_projection, map_sub, torusProjection_representative]
-  simpa only [Function.comp_def, ContinuousLinearMap.comp_id, heq, hderiv] using h
+  simpa only [Function.comp_def, id_eq, ContinuousLinearMap.comp_id, heq, hderiv] using h
 
 /-- Spatial regularization with the actual normalized finite Fourier kernel.
 Only the spatial variable is convolved. -/
@@ -359,7 +372,7 @@ theorem regularizedTest_joint_continuous {d : ℕ} (n : ℕ) (φ : ℝ → Torus
     (μ := torusVolume d) (f := fun p : ℝ × Torus d =>
       fun y : Torus d => peakKernel d n y • φ p.1 (p.2 - y)) hF
     (isCompact_univ : IsCompact (Set.univ : Set (Torus d)))
-  simpa only [integral_univ, regularizedTest] using h
+  simpa only [setIntegral_univ, regularizedTest] using h
 
 /-- Differentiation of the regularized lift is justified by the actual
 compact-domain bound on its joint derivative. All Bochner integrability
@@ -387,11 +400,13 @@ theorem regularizedTest_hasFDerivAt {d : ℕ} (n : ℕ) (φ : ℝ → Torus d �
   have hFslice (q : ℝ × SpatialVector d) : Continuous (F q) := by
     have hpair : Continuous (fun y : Torus d => (q, y)) :=
       continuous_const.prodMk continuous_id
-    exact hF.comp hpair
+    have h := (hF.comp hpair :)
+    simpa only [Function.comp_def] using h
   have hF'slice (q : ℝ × SpatialVector d) : Continuous (F' q) := by
     have hpair : Continuous (fun y : Torus d => (q, y)) :=
       continuous_const.prodMk continuous_id
-    exact hF'.comp hpair
+    have h := (hF'.comp hpair :)
+    simpa only [Function.comp_def] using h
   obtain ⟨C, hC⟩ :=
     ((isCompact_closedBall p 1).prod
       (isCompact_univ : IsCompact (Set.univ : Set (Torus d)))).exists_bound_of_continuousOn
@@ -408,11 +423,15 @@ theorem regularizedTest_hasFDerivAt {d : ℕ} (n : ℕ) (φ : ℝ → Torus d �
     filter_upwards with y
     intro q _
     exact (shiftedLift_hasFDerivAt φ hφ y q).const_smul (peakKernel d n y)
-  exact hasFDerivAt_integral_of_dominated_of_fderiv_le
-    (Metric.closedBall_mem_nhds p zero_lt_one)
-    (Eventually.of_forall fun q => (hFslice q).aestronglyMeasurable)
-    hInt (hF'slice p).aestronglyMeasurable
-    hbound (integrable_const C) hdiff
+  have hresult : HasFDerivAt (fun q => ∫ y : Torus d, F q y ∂torusVolume d)
+      (∫ y : Torus d, F' p y ∂torusVolume d) p := by
+    exact hasFDerivAt_integral_of_dominated_of_fderiv_le
+      (F := F) (F' := F') (bound := fun _ => C)
+      (Metric.closedBall_mem_nhds p zero_lt_one)
+      (Eventually.of_forall fun q => (hFslice q).aestronglyMeasurable)
+      hInt (hF'slice p).aestronglyMeasurable
+      hbound (integrable_const C) hdiff
+  exact hresult
 
 end Differentiation
 
@@ -466,21 +485,24 @@ theorem regularizedTest_isSmoothVectorTest {d : ℕ} (n : ℕ)
 theorem spaceTimeDerivative_time_apply {d : ℕ} (φ : ℝ → Torus d → E)
     (hφ : IsSmoothSpaceTime φ) (t : ℝ) (x : Torus d) :
     spaceTimeDerivative φ t x (1, 0) = timeDerivative φ t x := by
-  have h := (((hφ.differentiable (by simp)) (t, torusRepresentative x)).hasFDerivAt)
-    .comp_hasDerivAt t ((hasDerivAt_id t).prodMk (hasDerivAt_const t (torusRepresentative x)))
+  have hf := ((hφ.differentiable (by simp)) (t, torusRepresentative x)).hasFDerivAt
+  have h := hf.comp_hasDerivAt t
+    ((hasDerivAt_id t).prodMk (hasDerivAt_const t (torusRepresentative x)))
   have h' : HasDerivAt (fun s : ℝ => φ s x) (spaceTimeDerivative φ t x (1, 0)) t := by
-    simpa only [Function.comp_def, torusProjection_representative] using h
+    simpa only [Function.comp_def, id_eq, spaceTimeDerivative,
+      torusProjection_representative] using h
   exact h'.deriv.symm
 
 theorem spaceTimeDerivative_spatial_apply {d : ℕ} (φ : ℝ → Torus d → E)
     (hφ : IsSmoothSpaceTime φ) (t : ℝ) (x : Torus d) (v : SpatialVector d) :
     spaceTimeDerivative φ t x (0, v) = spatialDerivative (φ t) x v := by
-  have h := (((hφ.differentiable (by simp)) (t, torusRepresentative x)).hasFDerivAt)
-    .comp (torusRepresentative x) (hasFDerivAt_prodMk_right (𝕜 := ℝ) t (torusRepresentative x))
+  have hf := ((hφ.differentiable (by simp)) (t, torusRepresentative x)).hasFDerivAt
+  have h := hf.comp (torusRepresentative x)
+    (hasFDerivAt_prodMk_right (𝕜 := ℝ) t (torusRepresentative x))
   have heq : fderiv ℝ (fun z : SpatialVector d => φ t (torusProjection d z))
       (torusRepresentative x) =
       (spaceTimeDerivative φ t x).comp (ContinuousLinearMap.inr ℝ ℝ (SpatialVector d)) := by
-    simpa only [Function.comp_def] using h.fderiv
+    simpa only [Function.comp_def, spaceTimeDerivative] using h.fderiv
   exact (congrArg (fun L : SpatialVector d →L[ℝ] E => L v) heq).symm
 
 /-- The full derivative of the regularized test is exactly the same
@@ -490,15 +512,24 @@ theorem spaceTimeDerivative_regularizedTest {d : ℕ} (n : ℕ) {φ : ℝ → To
     spaceTimeDerivative (regularizedTest n φ) t x =
       regularizedTest n (spaceTimeDerivative φ) t x := by
   have h := (regularizedTest_hasFDerivAt n φ hφ (t, torusRepresentative x)).fderiv
+  change fderiv ℝ
+    (fun q : ℝ × SpatialVector d => regularizedTest n φ q.1 (torusProjection d q.2))
+    (t, torusRepresentative x) = _
   simpa only [torusProjection_representative] using h
 
 private theorem regularizedTest_integrand_integrable {d : ℕ} (n : ℕ)
     (f : Torus d → E) (hf : Continuous f) (x : Torus d) :
     Integrable (fun y : Torus d => peakKernel d n y • f (x - y)) (torusVolume d) := by
+  have hcont := ((peakKernel_continuous d n).smul
+    (hf.comp ((continuous_const : Continuous (fun _ : Torus d => x)).sub
+      continuous_id)) :)
+  have heq : (peakKernel d n • (f ∘ ((fun _ : Torus d => x) - id))) =
+      (fun y : Torus d => peakKernel d n y • f (x - y)) := by
+    funext y
+    rfl
+  rw [heq] at hcont
   simpa only [integrableOn_univ] using
-    ((peakKernel_continuous d n).smul
-      (hf.comp (continuous_const.sub continuous_id))).continuousOn.integrableOn_compact
-      (μ := torusVolume d) isCompact_univ
+    hcont.continuousOn.integrableOn_compact (μ := torusVolume d) isCompact_univ
 
 variable [CompleteSpace E]
 
@@ -733,10 +764,19 @@ private theorem convolution_eq_finite_modes {d : ℕ} (n : ℕ)
   have hInt (k : TorusFrequency d) : Integrable
       (fun y : Torus d => a k * (UnitAddTorus.mFourier k y * f (x - y)))
       (torusVolume d) := by
+    have hcont := ((continuous_const : Continuous (fun _ : Torus d => a k)).mul
+      ((UnitAddTorus.mFourier k).continuous.mul
+        (hf.comp ((continuous_const : Continuous (fun _ : Torus d => x)).sub
+          continuous_id))) :)
+    have heq : ((fun _ : Torus d => a k) *
+        ((UnitAddTorus.mFourier k : Torus d → ℂ) *
+          (f ∘ ((fun _ : Torus d => x) - id)))) =
+        (fun y : Torus d => a k * (UnitAddTorus.mFourier k y * f (x - y))) := by
+      funext y
+      rfl
+    rw [heq] at hcont
     simpa only [integrableOn_univ] using
-      (continuous_const.mul ((UnitAddTorus.mFourier k).continuous.mul
-        (hf.comp (continuous_const.sub continuous_id)))).continuousOn.integrableOn_compact
-        (μ := torusVolume d) isCompact_univ
+      hcont.continuousOn.integrableOn_compact (μ := torusVolume d) isCompact_univ
   calc
     _ = ∫ y : Torus d, ∑ k ∈ s, a k * (UnitAddTorus.mFourier k y * f (x - y))
         ∂torusVolume d := by
@@ -785,8 +825,10 @@ theorem regularizedTest_finite_fourier {d : ℕ} (n : ℕ)
           filter_upwards with y
           change ((peakKernel d n y * (φ t (x - y)) i : ℝ) : ℂ) = _
           exact Complex.ofReal_mul _ _
-        _ = _ := convolution_eq_finite_modes n s a ha (fun y => (φ t y i : ℂ))
-          (L.continuous.comp ht) x
+        _ = _ := by
+          simpa only [torusFourierPolynomial_apply, c] using
+            convolution_eq_finite_modes n s a ha (fun y => (φ t y i : ℂ))
+              (L.continuous.comp ht) x
     simpa only [Complex.ofReal_re] using congrArg Complex.re hcomplex
   calc
     _ = ∑ i : Fin d, (regularizedTest n φ t x) i • EuclideanSpace.single i (1 : ℝ) := by

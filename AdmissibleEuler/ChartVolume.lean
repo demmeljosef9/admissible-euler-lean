@@ -49,6 +49,9 @@ theorem coordinateToSpaceTime_measurePreserving (d : ℕ) :
       (fun p : ℝ × (Fin d → ℝ) ↦ ((p.1, WithLp.toLp 2 p.2) : LocalizedStress.SpaceTime d))
       ((volume : Measure ℝ).prod (coordinateVolume d))
       (volume : Measure (LocalizedStress.SpaceTime d)) := by
+  letI : SFinite (coordinateVolume d) := by
+    change SFinite (volume : Measure (Fin d → ℝ))
+    infer_instance
   change MeasurePreserving
     (Prod.map (id : ℝ → ℝ) (WithLp.toLp 2 : (Fin d → ℝ) → SpatialVector d))
     ((volume : Measure ℝ).prod (coordinateVolume d))
@@ -126,7 +129,7 @@ theorem weighted_norm_sq_integrable {f : LocalizedStress.SpaceTime d → F}
     simpa only [Pi.mul_def] using hw.mul (norm_sq_continuous hf)
   have hsupport : HasCompactSupport (fun p : LocalizedStress.SpaceTime d ↦
       Real.exp (-p.1) * ‖f p‖ ^ 2) := by
-    simpa only [Pi.mul_apply] using
+    simpa only [Pi.mul_def] using
       ((norm_sq_hasCompactSupport hs).mul_left
         (f := fun p : LocalizedStress.SpaceTime d ↦ Real.exp (-p.1)))
   exact hc.integrable_of_hasCompactSupport hsupport
@@ -146,7 +149,7 @@ theorem weighted_periodized_norm_sq_integrable {f : LocalizedStress.SpaceTime d 
     simpa only [Pi.mul_def] using hw.mul (norm_sq_continuous hP)
   have hsupport : HasCompactSupport (fun p : ℝ × Torus d ↦
       Real.exp (-p.1) * ‖SpaceTimePeriodization.periodize f p.1 p.2‖ ^ 2) := by
-    simpa only [Pi.mul_apply] using
+    simpa only [Pi.mul_def] using
       ((norm_sq_hasCompactSupport hsP).mul_left
         (f := fun p : ℝ × Torus d ↦ Real.exp (-p.1)))
   exact hc.integrable_of_hasCompactSupport hsupport
