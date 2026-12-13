@@ -101,12 +101,8 @@ jobs:
             # Keep independent target diagnostics, but do not rebuild a known
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
-              AdmissibleEuler.LocalizedWeightedPerturbation \
-              AdmissibleEuler.SpatialVelocityCorrectionPairing \
-              AdmissibleEuler.VariableScaleCorrectionPairing \
               AdmissibleEuler.VariableScaleWeakEquation \
               AdmissibleEuler.Smoothing \
-              AdmissibleEuler.LocalPerturbationSuccessor \
               AdmissibleEuler.ConvexIntegrationStep \
               AdmissibleEuler.AdmissibleExistence \
               AdmissibleEuler.AdmissibleEnergyEquality

@@ -1177,3 +1177,13 @@ The full gate remains pending. E117 now explicitly displays its existing
 continuous-field L2 definition before rewriting. E121 needs beta reduction
 and explicitly pointwise integrability before finite-sum rewrites. These
 are definition/elaboration repairs; no theorem premise or conclusion changes.
+
+### Final assembly compiler pass 1214c
+
+Commit `b8515fa91cd74d92261dc1c199aa10a2f2b84b4e`, run 49159920924
+(job 151226171698), compiled E117, E121, E122 and E128 individually.
+The full gate is blocked only by E125 before its descendants. Its repairs
+make lambda/product reduction, fixed-time continuity and pointwise sum
+integrability explicit in the actual kernel pairing equation. The normalized
+moment pairing itself produced no error. Public hypotheses, formula signs,
+source-time Jacobians and actual fields are unchanged.

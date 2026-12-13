@@ -54,6 +54,7 @@ private theorem kernel_integral_iterated
   apply integral_congr_ae
   apply Eventually.of_forall
   intro τ
+  dsimp only
   rw [← integral_const_mul]
   apply integral_congr_ae
   exact Eventually.of_forall fun z => by
@@ -101,6 +102,7 @@ private theorem principal_kernel_pairing
       apply integral_congr_ae
       apply Eventually.of_forall
       intro τ
+      dsimp only
       rw [moving_source_time]
       simp_rw [moving_spatial_shift]
       rw [matrixDensity_smoothedMatrix_pairing]
@@ -135,11 +137,13 @@ private theorem drift_kernel_pairing
       apply integral_congr_ae
       apply Eventually.of_forall
       intro τ
+      dsimp only
       congr 1
       rw [matrixDensity_spatialVelocityCorrection_pairing, ← integral_const_mul]
       apply integral_congr_ae
       apply Eventually.of_forall
       intro z
+      dsimp only
       rw [symmetricDriftDensity_pairing_smul]
       have hu : (movingVelocity v a (1 + (h : ℝ) * τ) ((h : ℝ) • z) (t : ℝ) : VelocityL2 d) =
           torusVelocityTranslation
@@ -234,18 +238,24 @@ theorem IsSubsolution.hasVariableScaleTailEquation
     let F : MatrixTestField d := operatorTestField (spatialDerivative (φ t))
       (spatialDerivative_continuous (φ t) (hφ.1.1.contDiff_space t))
     have hg : Continuous (timeDerivative φ t) := by
-      have hc := (timeDerivative_joint_continuous φ hφ.1.1).comp
-        (continuous_const.prodMk (continuous_id : Continuous (fun x : Torus d => x)))
+      have hargs : Continuous (fun x : Torus d => (t, x)) :=
+        continuous_const.prodMk continuous_id
+      have hc := (timeDerivative_joint_continuous φ hφ.1.1).comp hargs
       simpa only [Function.comp_def] using hc
     have hL := hsub.variableScaleVelocity_linear_pairing ha h.property.le ht.le
       (timeDerivative φ t) hg
     have hP := principal_kernel_pairing hsub a ha h t' F hiP
     have hD := drift_kernel_pairing hsub a ha h t' F hiD
+    have hiLP : Integrable (fun p : ℝ × SpatialVector d =>
+        kernelMovingLinearTerm v a (h : ℝ) φ (t, p) +
+          kernelMovingPrincipalTerm V a (h : ℝ) φ hφ.1 (t, p))
+        (smoothingKernelVolume d) := hiL.add hiP
     change (∫ p : ℝ × SpatialVector d,
       kernelMovingLinearTerm v a (h : ℝ) φ (t, p) +
         kernelMovingPrincipalTerm V a (h : ℝ) φ hφ.1 (t, p) -
         kernelMovingDriftTerm v a (h : ℝ) φ hφ.1 (t, p) ∂smoothingKernelVolume d) = _
-    rw [integral_sub (hiL.add hiP) hiD, integral_add hiL hiP]
+    rw [integral_sub hiLP hiD, integral_add hiL hiP]
+    dsimp only [kernelMovingLinearTerm, kernelMovingPrincipalTerm, kernelMovingDriftTerm]
     rw [hL.2, hP, hD]
     rw [subsolutionTestIntegrand, variableScaleMomentSplice_eq_density E v V a h t']
     rw [normalized_moment_pairing hsub a ha h t' φ hφ]
