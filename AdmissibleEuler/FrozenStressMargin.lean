@@ -47,11 +47,11 @@ and every Euclidean direction. The frequency is absent from the statement. -/
 theorem eventually_quarter_margin
     (b : X → SpatialVector d) (W : X → Matrix (Fin d) (Fin d) ℝ) (p₀ : X)
     (hb : ContinuousAt b p₀) (hW : ContinuousAt W p₀)
-    (n : Fin d → ℝ) (λ ρ : ℝ)
+    (n : Fin d → ℝ) (eigenvalue ρ : ℝ)
     (hR : (reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)).PosDef)
     (hn : dotProduct n n = 1)
-    (heig : (reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)).mulVec n = λ • n)
-    (hρ : 0 ≤ ρ) (hradius : ρ ^ 2 ≤ λ / 2) :
+    (heig : (reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)).mulVec n = eigenvalue • n)
+    (hρ : 0 ≤ ρ) (hradius : ρ ^ 2 ≤ eigenvalue / 2) :
     ∀ᶠ p in 𝓝 p₀, ∀ r : ℝ, |r| ≤ ρ → ∀ ξ : SpatialVector d,
       (1 / 4 : ℝ) * dotProduct ξ
           ((reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)).mulVec ξ) ≤
@@ -103,7 +103,7 @@ theorem eventually_quarter_margin
     apply hK.eventually_forall_of_forall_eventually
     intro q hq
     have hr : |q.1| ≤ ρ := abs_le.mpr hq.1
-    have hrSq : q.1 ^ 2 ≤ λ / 2 := by
+    have hrSq : q.1 ^ 2 ≤ eigenvalue / 2 := by
       have hs := (sq_le_sq₀ (abs_nonneg q.1) hρ).mpr hr
       rw [sq_abs] at hs
       exact hs.trans hradius
@@ -167,11 +167,11 @@ than the paper's `d > 1`; source cylinder continuity is still relative. -/
 theorem eventually_quarter_margin_and_trace [Nonempty (Fin d)]
     (b : X → SpatialVector d) (W : X → Matrix (Fin d) (Fin d) ℝ) (p₀ : X)
     (hb : ContinuousAt b p₀) (hW : ContinuousAt W p₀)
-    (n : Fin d → ℝ) (λ ρ : ℝ)
+    (n : Fin d → ℝ) (eigenvalue ρ : ℝ)
     (hR : (reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)).PosDef)
     (hn : dotProduct n n = 1)
-    (heig : (reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)).mulVec n = λ • n)
-    (hρ : 0 ≤ ρ) (hradius : ρ ^ 2 ≤ λ / 2) :
+    (heig : (reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)).mulVec n = eigenvalue • n)
+    (hρ : 0 ≤ ρ) (hradius : ρ ^ 2 ≤ eigenvalue / 2) :
     ∀ᶠ p in 𝓝 p₀,
       (∀ r : ℝ, |r| ≤ ρ → ∀ ξ : SpatialVector d,
         (1 / 4 : ℝ) * dotProduct ξ
@@ -181,7 +181,7 @@ theorem eventually_quarter_margin_and_trace [Nonempty (Fin d)]
             (W p + momentIncrement (b p₀ : Fin d → ℝ) n r)).mulVec ξ)) ∧
       (1 / 2 : ℝ) * Matrix.trace (reynoldsStress (b p : Fin d → ℝ) (W p)) ≤
         Matrix.trace (reynoldsStress (b p₀ : Fin d → ℝ) (W p₀)) := by
-  have hmargin := eventually_quarter_margin b W p₀ hb hW n λ ρ hR hn heig hρ hradius
+  have hmargin := eventually_quarter_margin b W p₀ hb hW n eigenvalue ρ hR hn heig hρ hradius
   have hcoe : Continuous (fun ξ : SpatialVector d => (ξ : Fin d → ℝ)) :=
     (EuclideanSpace.equiv (Fin d) ℝ).continuous
   have htrace : Continuous (fun z : SpatialVector d × Matrix (Fin d) (Fin d) ℝ =>

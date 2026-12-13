@@ -49,8 +49,10 @@ the exact affine Jacobian, local stress margins, half-mass cutoffs, a finite
 adapted coordinate partition and general torus periodization integrals.
 All 47 remain outside the verified count until the complete gate passes.
 Correspondence E78–E83/G27–G29 records their exact statements and differences.
-The preceding 822-target job remained queued on the Mac at the last check;
-no compiler result has yet been obtained for these continuation proofs.
+The first consolidated compiler pass (run 49137236393 at a4bd0ec) compiled
+the finite adapted partition and reported import, notation and rewriting
+issues in other new modules. The corresponding repairs are being checked;
+the complete 836-report gate has not yet passed.
 
 ## Next mathematical work
 

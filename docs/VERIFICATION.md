@@ -976,6 +976,31 @@ success remain separate checks.
 
 # First checked matrix milestone
 
+## First continuation compiler pass and repairs
+
+The Mac resumed after the last queued-state check below. The superseded
+822-target job began its build at 16:55:53 UTC, exposed the translation and
+reserved-binder errors, then was cancelled by the existing workflow
+concurrency rule when the consolidated snapshot was submitted. This supersedes
+the earlier observation of no compiler output; that observation was accurate
+at its recorded check time.
+
+Commit `a4bd0ec0993b4a131681e8630a4482e1cb0290b8`, run `49137236393`,
+job `151153830443`, completed the 836-target candidate's independent builds
+with failure. AdaptiveCuboids compiled unchanged. The other root diagnostics
+were: three translation normalization/IntegrableOn errors; two reserved
+`λ` binders; the cutoff constructor's ℕ∞ order argument; missing canonical
+Euclidean measurable/volume instances for the smoothing kernel; three affine
+derivative/map-expression errors; and two integer-action simplifier failures.
+The kernel errors downstream of the missing instances were cascading.
+Restart and Slack were explicitly skipped behind the failed translation.
+
+The next snapshot repairs these concrete diagnostics without changing any
+source-level statement or formula. The original full build, separate
+Challenge and transitive axiom audit remain required. The verified count is
+still 789, and all 47 continuation additions remain DRAFT. No local Lean/Lake
+execution was used.
+
 ## Continuation awaiting the Mac runner, 13 December 2026
 
 At 16:55:13 UTC / 17:55:13 Berlin, run `49135410704`, job `151147918924`,
@@ -988,7 +1013,7 @@ The repository's rule requiring Actions-only Lean execution is unchanged.
 While queued, the next source dependencies were drafted and independently
 source/API reviewed: AffineTimeChange (9 targets), AdaptiveCuboids (3), and
 PeriodizationIntegral (2). The requested next gate is now 836 targets, with
-all 47 additions to the verified789 baseline explicitly DRAFT. The same full
+all 47 additions to the verified 789 baseline explicitly DRAFT. The same full
 library/Solution, separate Challenge and axiom gates remain in place. Static
 checks confirm unchanged manuscript hashes and source constraints, 836 distinct
 audit targets, and no proof-hole or native-decide shortcut in the new modules.

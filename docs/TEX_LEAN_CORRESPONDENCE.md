@@ -590,6 +590,26 @@ result when the following fourteen source dependencies were added:
 | E83 | Lemma 3, spatial convolution on the torus / `PeriodizationIntegral.lean` | Two candidates prove actual torus integrability and equality of the periodized smooth compact field integral with its full Euclidean integral, for arbitrary compact support. | Removes the single-chart restriction from this integral identity, as required by the unbounded smoothing radius h(t−a). A concrete coordinate integer action, floor-based fundamental cube and compact-cube finite set of active translates justify every rearrangement; the checked coordinate/Euclidean measure bridge fixes normalization. Generic complete real normed codomain and all natural dimensions. This supplies normalization after the scaled kernel is constructed; it does not construct that convolution or its equation. DRAFT. |
 | G29 | Lemma 4, Step B, finite cuboid selection / `AdaptiveCuboids.lean` | Three candidates construct one native finite tagged coordinate partition subordinate to prescribed relative neighborhoods, with open disjoint interiors, compact closures equal to the closed cells and a.e. coverage of the original closed box. | Uses the pinned Henstock gauge partition theorem instead of proving a new uniform grid lemma. A tag lies in its closed cell and may lie on its boundary; closed cells may share faces, while cutoff domains are disjoint open interiors. Each whole closed cell lies in its own tag neighborhood. The coordinate norm chooses neighborhoods only. Transport to actual Euclidean space-time and the torus, and the same finite wave assembly, remain OPEN. DRAFT. |
 
+**Continuation compiler pass 1.** The Mac resumed during preparation of
+the consolidated snapshot. The superseded 822-target run started and found
+three translation elaboration errors and two reserved-binder parse errors
+before the workflow's existing cancellation rule replaced it. Run
+`49137236393` at `a4bd0ec0993b4a131681e8630a4482e1cb0290b8`
+then completed the independent-module diagnostics: G29 (AdaptiveCuboids)
+compiled unchanged; E78, G27, G28, E80, E82 and E83 had local elaboration
+errors. Restart/Slack were explicitly skipped behind the failed translation
+module. No full build or audit passed.
+
+The repairs normalize identity/composition expressions, expose the existing
+IntegrableOn definition, rename a reserved eigenvalue binder, specify the
+smooth order as `(⊤ : ℕ∞)`, import the canonical Euclidean Haar-volume
+instances, align the actual affine derivative and measure-map expressions,
+and expose coordinate addition in the integer action laws. No mathematical
+statement, kernel, measure normalization, source hypothesis, endpoint,
+constant or witness choice is changed. All 47 remain outside the checked 789
+count until the full gate passes. The native finite-partition theorem's
+successful compilation is partial evidence only.
+
 All construction rows E42–E63/G20–G25 now have complete compiler and
 transitive axiom evidence at the 744-target checkpoint. Their conditional
 hypotheses and remaining source obligations remain exactly as stated in each

@@ -34,8 +34,14 @@ variable {d : ℕ}
 
 private instance coordinateIntegerAction : AddAction (Fin d → ℤ) (Fin d → ℝ) where
   vadd n x := fun i => (n i : ℝ) + x i
-  zero_vadd x := by ext i; simp
-  add_vadd n m x := by ext i; simp [add_assoc]
+  zero_vadd x := by
+    funext i
+    change (↑(0 : ℤ) : ℝ) + x i = x i
+    rw [Int.cast_zero, zero_add]
+  add_vadd n m x := by
+    funext i
+    change (↑(n i + m i) : ℝ) + x i = (n i : ℝ) + ((m i : ℝ) + x i)
+    rw [Int.cast_add, add_assoc]
 
 private instance coordinateIntegerMeasurable :
     MeasurableConstVAdd (Fin d → ℤ) (Fin d → ℝ) where

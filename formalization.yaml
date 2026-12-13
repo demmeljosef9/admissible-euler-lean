@@ -42,8 +42,9 @@ status:
     DRAFT targets request an 836-report gate for translation, restart/splicing,
     trace slack, the smoothing kernel, its affine Jacobian and general
     periodization integral, local frozen margins, weighted cutoffs and finite
-    adapted coordinate cuboids. The earlier 822-target job remained queued
-    on the Mac at the last check; no continuation compiler result is claimed. Lemmas 3-5 and Theorem 1 remain open. Source bytes and pins are
+    adapted coordinate cuboids. The first 836 pass compiled the finite partition and reported
+    import/notation/rewrite errors in other new modules; fixes are pending
+    the unchanged full gate, so none of these 47 is yet included in 789. Lemmas 3-5 and Theorem 1 remain open. Source bytes and pins are
     unchanged. All Lean/Lake execution uses the Mac Actions runner. No merge,
     public release, registration or human code review is claimed.
   sorry_count: 0

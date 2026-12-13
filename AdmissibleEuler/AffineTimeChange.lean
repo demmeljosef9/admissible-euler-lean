@@ -37,11 +37,15 @@ private theorem measurable_affineTimeChange (a c : ℝ) :
     Measurable (affineTimeChange a c) :=
   measurable_const.add (measurable_const.mul (measurable_id.sub_const a))
 
+private theorem hasDerivAt_affine_generic {K : Type*} [NontriviallyNormedField K]
+    (a c t : K) : HasDerivAt (fun x : K => a + c * (x - a)) c t := by
+  simpa only [id_eq, mul_one] using
+    (((hasDerivAt_id t).sub_const a).const_mul c).const_add a
+
 /-- The genuine derivative of the source time is the scale itself. -/
 theorem hasDerivAt_affineTimeChange (a c t : ℝ) :
     HasDerivAt (affineTimeChange a c) c t := by
-  simpa only [affineTimeChange, mul_one] using
-    (((hasDerivAt_id t).sub_const a).const_mul c).const_add a
+  simpa only [affineTimeChange] using (hasDerivAt_affine_generic a c t :)
 
 /-- Reciprocal scales give the exact inverse, retaining the activation
 endpoint rather than deleting it as a null set. -/
@@ -64,6 +68,9 @@ positive reciprocal Jacobian. -/
 theorem map_affineTimeChange_volume (a : ℝ) {c : ℝ} (hc : 0 < c) :
     Measure.map (affineTimeChange a c) volume =
       ENNReal.ofReal c⁻¹ • (volume : Measure ℝ) := by
+  have haddMeas : Measurable (fun t : ℝ => t + a) := measurable_id.add_const a
+  have hmulMeas : Measurable (fun t : ℝ => c * t) := measurable_const.mul measurable_id
+  have hsubMeas : Measurable (fun t : ℝ => t - a) := measurable_id.sub_const a
   have hsub : Measure.map (fun t : ℝ => t - a) volume = volume := by
     simpa only [sub_eq_add_neg] using
       map_add_right_eq_self (volume : Measure ℝ) (-a)
@@ -76,15 +83,13 @@ theorem map_affineTimeChange_volume (a : ℝ) {c : ℝ} (hc : 0 < c) :
     _ = Measure.map (fun t : ℝ => t + a)
         (Measure.map (fun t : ℝ => c * t)
           (Measure.map (fun t : ℝ => t - a) volume)) := by
-      rw [Measure.map_map (measurable_id.add_const a)
-          (measurable_const.mul measurable_id),
-        Measure.map_map ((measurable_id.add_const a).comp
-          (measurable_const.mul measurable_id)) (measurable_id.sub_const a)]
+      rw [Measure.map_map haddMeas hmulMeas,
+        Measure.map_map (haddMeas.comp hmulMeas) hsubMeas]
       congr 1
       funext t
       simp only [affineTimeChange, Function.comp_apply, add_comm]
     _ = _ := by
-      rw [hsub, hscale, Measure.map_smul _ (measurable_id.add_const a).aemeasurable,
+      rw [hsub, hscale, Measure.map_smul _ haddMeas.aemeasurable,
         map_add_right_eq_self]
 
 /-- The same Jacobian holds on the actual closed tail beginning at the

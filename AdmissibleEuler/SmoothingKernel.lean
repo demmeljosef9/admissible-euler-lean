@@ -3,6 +3,7 @@ module
 public import AdmissibleEuler.TorusEnergy
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -97,7 +98,8 @@ theorem smoothingKernel_tsupport_inside (d : ℕ) :
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · linarith [ht.1]
   · linarith [ht.2]
-  · exact lt_of_le_of_lt hx (by norm_num)
+  · exact Metric.mem_ball.mpr
+      (lt_of_le_of_lt (Metric.mem_closedBall.mp hx) (by norm_num))
 
 /-- Integrability is established for the same product Lebesgue measure
 before its normalized integral is evaluated. -/
@@ -111,7 +113,8 @@ theorem smoothingKernel_integrable (d : ℕ) :
 theorem smoothingKernel_integral (d : ℕ) :
     (∫ p, smoothingKernel d p
       ∂((volume : Measure ℝ).prod (volume : Measure (SpatialVector d)))) = 1 := by
-  rw [smoothingKernel, integral_prod_mul, smoothingTimeBump.integral_normed,
+  unfold smoothingKernel
+  rw [integral_prod_mul, smoothingTimeBump.integral_normed,
     (smoothingSpatialBump d).integral_normed, one_mul]
 
 /-- The source iterated normalization holds on `(0,1) × ball 0 1` itself,

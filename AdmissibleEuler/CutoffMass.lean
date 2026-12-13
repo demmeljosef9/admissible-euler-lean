@@ -42,7 +42,8 @@ theorem exists_contDiff_cutoff_half_mass
       (∀ x, 0 ≤ χ x ∧ χ x ≤ 1) ∧
       IntegrableOn (fun x => w x * (χ x) ^ 2) s μ ∧
       (1 / 2 : ℝ) * (∫ x in s, w x ∂μ) ≤ ∫ x in s, w x * (χ x) ^ 2 ∂μ := by
-  obtain ⟨f, hfsupport, hf, hfrange⟩ := hs.exists_contDiff_support_eq (n := ∞)
+  obtain ⟨f, hfsupport, hf, hfrange⟩ :=
+    hs.exists_contDiff_support_eq (n := (⊤ : ℕ∞))
   let χ (n : ℕ) (x : E) := Real.smoothTransition (((n : ℝ) + 1) * f x - 1)
   have hχsmooth (n : ℕ) : ContDiff ℝ ∞ (χ n) :=
     Real.smoothTransition.contDiff.comp ((contDiff_const.mul hf).sub contDiff_const)

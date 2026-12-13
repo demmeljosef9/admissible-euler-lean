@@ -87,6 +87,7 @@ private theorem measurePreserving_translate_halfLine (b a : ℝ) :
   refine ⟨measurable_id.add_const a, ?_⟩
   have h := Measure.restrict_map (μ := (volume : Measure ℝ))
     (measurable_id.add_const a) (s := Ici (b + a)) measurableSet_Ici
+  simp only [id_eq] at h
   rw [map_add_right_eq_self, hpre] at h
   exact h.symm
 
@@ -116,7 +117,7 @@ theorem integrableOn_Ici_timeTranslate_iff (f : ℝ → F) (a : ℝ) :
   constructor
   · intro hf
     have h := (measurePreserving_timeSubtract_Ici a).integrable_comp_of_integrable hf
-    simpa only [Function.comp_def, sub_add_cancel] using h
+    simpa only [IntegrableOn, Function.comp_def, sub_add_cancel] using h
   · intro hf
     exact (measurePreserving_timeTranslate_Ici a).integrable_comp_of_integrable hf
 
@@ -127,7 +128,7 @@ theorem integrableOn_Ici_timeSubtract_iff (f : ℝ → F) (a : ℝ) :
   constructor
   · intro hf
     have h := (measurePreserving_timeTranslate_Ici a).integrable_comp_of_integrable hf
-    simpa only [Function.comp_def, add_sub_cancel_right] using h
+    simpa only [IntegrableOn, Function.comp_def, add_sub_cancel_right] using h
   · intro hf
     exact (measurePreserving_timeSubtract_Ici a).integrable_comp_of_integrable hf
 
