@@ -1066,3 +1066,15 @@ integral. Their repairs continue to select the same existing finite-product
 structures; no new norm, hypothesis or convergence claim is introduced.
 Only the time correction, its literal corrected moment, and actual time
 covariance remain in targeted preflight before the unchanged complete gate.
+
+### 1171-target sixth elaboration pass
+
+Run `49155720142`, job `151212667852`, at
+`966ad0e301218597d7b8229723729cb2fbe02c64` compiled all twelve actual
+time-averaged correction theorems, including genuine Bochner/product
+integrability, joint continuity, source-time formulas and exact zero trace.
+The literal corrected-moment module reached a single remaining elaboration
+issue: simplify the identity map in its fixed-time continuity slice. This
+one-line repair changes no statement or mathematical argument. The corrected
+moment and time covariance are the only remaining targeted modules before
+the unchanged full build and1171-report audit.

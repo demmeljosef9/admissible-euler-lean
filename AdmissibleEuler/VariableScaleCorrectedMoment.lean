@@ -88,7 +88,7 @@ private theorem correctedMoment_spatial_continuous
     Continuous (variableScaleCorrectedMoment v V a h t) := by
   have hc := (hV.variableScaleCorrectedMoment_continuous a h).comp
     ((continuous_const : Continuous (fun _ : Torus d => t)).prodMk continuous_id)
-  simpa only [Function.comp_def] using hc
+  simpa only [Function.comp_def, id_eq] using hc
 
 /-- The actual velocity correction has zero spatial trace, so the
 corrected and principal moments have exactly the same integrated trace. -/
