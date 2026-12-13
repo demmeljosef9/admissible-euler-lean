@@ -1,4 +1,4 @@
-version: "v0.19"
+version: "v0.20"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -66,10 +66,12 @@ status:
     Correspondence E42–E60/G20–G24
     records their exact scope, proof changes and assumptions.
     The last 532-target attempt was interrupted with its build still marked
-    running; it supplies no new verification claim. The following 599-target
-    recovery job remained queued. This complete source checkpoint preserves
-    all candidates while verification is blocked. Compilation remains on
-    the Mac, with new modules now checked sequentially before the full gate.
+    running; it supplies no new verification claim. The 718-target recovery
+    job later ran and its logs were recovered on 13 December. Concrete
+    scalar-action and weak-dual evaluation normalization errors are repaired
+    with unchanged statements. Compilation remains on the Mac; independent
+    targets run sequentially and descendants of actual failures are explicitly
+    marked unchecked, with all full verification gates still required.
     The proof environment has no sorry; Challenge has eight separate statement holes.
   sorry_count: 0
   sorry_in_definitions: 0

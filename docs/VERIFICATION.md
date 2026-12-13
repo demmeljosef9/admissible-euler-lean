@@ -1,3 +1,40 @@
+# Recovered compiler output and focused repair: 13 December
+
+The 718-target checkpoint `c0a4f839fae855604c5a472b804f827c6bafbc4f` was
+eventually taken by the Mac runner. [Run 48955294704](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48955294704),
+job `150571773910`, started on 12 December at 09:25 UTC / 10:25 Berlin.
+Its complete log was retrieved on 13 December and is retained in
+[`verification/2026-12-13-recovery`](verification/2026-12-13-recovery).
+
+Six explicit target invocations completed successfully using cached/replayed
+builds: ScalarCompactness, EnergyConservingODE, GalerkinSpaces,
+MatrixMeasurePolarization, MatrixMeasureExtraction and SpaceTimePeriodization.
+The earlier repaired 532-target log also became available and records fresh
+successful builds of ScalarCompactness, MatrixMeasurePolarization,
+SpaceTimePeriodization and MatrixMeasureExtraction. Neither attempt completed
+the full integration, separate Challenge and axiom gates.
+
+The recovered 718-target diagnostics are:
+
+| Source | Error | Focused repair |
+|---|---|---|
+| SpatialAdvection, squared-norm derivative | Natural scalar multiplication `2 • r` remained unequal syntactically to real multiplication `2 * r`. | Use `nsmul_eq_mul` and `Nat.cast_ofNat`. |
+| HilbertPathLimit, weak convergence from pairings | The target retained the flipped dual/weak-space evaluation while the Riesz identity already gave the scalar evaluation. | Expose the definitionally equal scalar Tendsto goal. |
+
+Statements, assumptions, witnesses, source constants and all version pins are
+unchanged. Independent review confirmed the narrow API fixes; the repaired
+code still needs compilation. The log shows repeated actual rebuilds of the
+failed dependencies, so the sequential driver now skips descendants of known
+failed targets while continuing independent targets. Skips are labelled NOT
+CHECKED and keep the build failing; no verification gate is relaxed.
+
+The operation was cancelled at 10:01 UTC / 11:01 Berlin, and artifact upload
+was rejected because the job was already completed. The log does not identify
+the cause of cancellation. The raw recovered log supplies the evidence instead
+of an artifact. **The last fully checked snapshot remains 448 declarations.**
+
+---
+
 # Preserved 718-target source checkpoint: 12 December
 
 **The last complete compiler and axiom result remains 448 declarations** at

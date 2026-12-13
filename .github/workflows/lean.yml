@@ -98,10 +98,9 @@ jobs:
           {
             /usr/sbin/sysctl -n hw.memsize
             /usr/sbin/sysctl vm.swapusage
-            # Keep the new large proof modules in separate compiler invocations.
-            # The full library build below remains the integration gate.
-            admissible_build_failed=0
-            for admissible_target in \
+            # Keep independent target diagnostics, but do not rebuild a known
+            # failed dependency for each descendant. The full gate is unchanged.
+            python3 scripts/build_sequential.py \
               AdmissibleEuler.ScalarCompactness \
               AdmissibleEuler.SpatialAdvection \
               AdmissibleEuler.EnergyConservingODE \
@@ -126,15 +125,7 @@ jobs:
               AdmissibleEuler.PeriodizedWaveEstimates \
               AdmissibleEuler.PeriodizedWaveEnergy \
               AdmissibleEuler.GalerkinTestFunctions
-            do
-              if ! /usr/bin/time -l lake build "$admissible_target"; then
-                admissible_build_failed=1
-              fi
-            done
             /usr/sbin/sysctl vm.swapusage
-            if [ "$admissible_build_failed" -ne 0 ]; then
-              exit 1
-            fi
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt
       - name: Build separate Challenge

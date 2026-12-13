@@ -1,0 +1,1524 @@
+﻿2026-12-12T09:25:11.4151290Z Current runner version: '2.338.2'
+2026-12-12T09:25:11.4154050Z Runner name: 'ci47valy'
+2026-12-12T09:25:11.4154350Z Runner group name: 'Default'
+2026-12-12T09:25:11.4154740Z Machine name: 'ci47valy'
+2026-12-12T09:25:11.4156140Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T09:25:11.4156870Z Contents: read
+2026-12-12T09:25:11.4157100Z Metadata: read
+2026-12-12T09:25:11.4157350Z ##[endgroup]
+2026-12-12T09:25:11.4158170Z Secret source: Actions
+2026-12-12T09:25:11.4158560Z Cache mode: write
+2026-12-12T09:25:11.4158840Z Prepare workflow directory
+2026-12-12T09:25:11.4580070Z Prepare all required actions
+2026-12-12T09:25:11.4612400Z Getting action download info
+2026-12-12T09:25:12.2052660Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T09:25:12.9920360Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-12-12T09:25:16.4213420Z Complete job name: Lean on Mac ARM64
+2026-12-12T09:25:16.4483900Z ##[group]Run set -euo pipefail
+2026-12-12T09:25:16.4484160Z [36;1mset -euo pipefail[0m
+2026-12-12T09:25:16.4484340Z [36;1madmissible_worker_pid="$PPID"[0m
+2026-12-12T09:25:16.4484600Z [36;1madmissible_worker_command="$(ps -p "$admissible_worker_pid" -o comm=)"[0m
+2026-12-12T09:25:16.4484870Z [36;1mcase "$admissible_worker_command" in[0m
+2026-12-12T09:25:16.4485060Z [36;1m  *Runner.Worker*) ;;[0m
+2026-12-12T09:25:16.4485340Z [36;1m  *) echo 'Skipping the temporary sleep assertion: shell parent is not Runner.Worker.'; exit 0 ;;[0m
+2026-12-12T09:25:16.4485620Z [36;1mesac[0m
+2026-12-12T09:25:16.4485820Z [36;1m# This assertion ends with the job worker; it changes no power settings.[0m
+2026-12-12T09:25:16.4486140Z [36;1m/usr/bin/caffeinate -i -w "$admissible_worker_pid" </dev/null >/dev/null 2>&1 &[0m
+2026-12-12T09:25:16.4486450Z [36;1mecho 'Temporary idle-sleep assertion started for this job.'[0m
+2026-12-12T09:25:16.4495550Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T09:25:16.4495840Z env:
+2026-12-12T09:25:16.4495980Z   LEAN_NUM_THREADS: 2
+2026-12-12T09:25:16.4496140Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T09:25:16.4496310Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T09:25:16.4496480Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T09:25:16.4496640Z ##[endgroup]
+2026-12-12T09:25:16.4800180Z Temporary idle-sleep assertion started for this job.
+2026-12-12T09:25:16.4942160Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-12T09:25:16.4942500Z with:
+2026-12-12T09:25:16.4942680Z   persist-credentials: false
+2026-12-12T09:25:16.4942890Z   clean: false
+2026-12-12T09:25:16.4943080Z   repository: demmeljosef9/admissible-euler-lean
+2026-12-12T09:25:16.4944600Z   token: ***
+2026-12-12T09:25:16.4944780Z   ssh-strict: true
+2026-12-12T09:25:16.4944960Z   ssh-user: git
+2026-12-12T09:25:16.4945160Z   sparse-checkout-cone-mode: true
+2026-12-12T09:25:16.4945350Z   fetch-depth: 1
+2026-12-12T09:25:16.4945520Z   fetch-tags: false
+2026-12-12T09:25:16.4945690Z   show-progress: true
+2026-12-12T09:25:16.4945870Z   lfs: false
+2026-12-12T09:25:16.4946110Z   submodules: false
+2026-12-12T09:25:16.4946290Z   set-safe-directory: true
+2026-12-12T09:25:16.4946460Z   allow-unsafe-pr-checkout: false
+2026-12-12T09:25:16.4946620Z env:
+2026-12-12T09:25:16.4946780Z   LEAN_NUM_THREADS: 2
+2026-12-12T09:25:16.4946970Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T09:25:16.4947180Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T09:25:16.4947350Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T09:25:16.4947510Z ##[endgroup]
+2026-12-12T09:25:16.7046180Z Syncing repository: demmeljosef9/admissible-euler-lean
+2026-12-12T09:25:16.7046990Z ##[group]Getting Git version info
+2026-12-12T09:25:16.7047410Z Working directory is '/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean'
+2026-12-12T09:25:16.7047950Z [command]/usr/bin/git version
+2026-12-12T09:25:16.7127460Z git version 2.54.0 (Apple Git-157)
+2026-12-12T09:25:16.7134320Z ##[endgroup]
+2026-12-12T09:25:16.7138670Z Temporarily overriding HOME='/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/1044bb56-2cf6-497c-b29e-1eb7dff0308e' before making global git config changes
+2026-12-12T09:25:16.7139260Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T09:25:16.7140520Z [command]/usr/bin/git config --global --add safe.directory /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean
+2026-12-12T09:25:16.7222230Z [command]/usr/bin/git config --local --get remote.origin.url
+2026-12-12T09:25:16.7286040Z https://github.com/demmeljosef9/admissible-euler-lean
+2026-12-12T09:25:16.7292400Z ##[group]Removing previously created refs, to avoid conflicts
+2026-12-12T09:25:16.7293550Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2026-12-12T09:25:16.7369380Z refs/heads/codex/initial-formalization
+2026-12-12T09:25:16.7375200Z [command]/usr/bin/git checkout --detach
+2026-12-12T09:25:16.7521440Z HEAD is now at 799f26f Repair pinned compactness, advection, periodization and measure interfaces
+2026-12-12T09:25:16.7600210Z [command]/usr/bin/git branch --delete --force codex/initial-formalization
+2026-12-12T09:25:16.7671480Z Deleted branch codex/initial-formalization (was 799f26f).
+2026-12-12T09:25:16.7746910Z ##[endgroup]
+2026-12-12T09:25:16.7748750Z [command]/usr/bin/git submodule status
+2026-12-12T09:25:16.8352720Z ##[group]Disabling automatic garbage collection
+2026-12-12T09:25:16.8354820Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T09:25:16.8422940Z ##[endgroup]
+2026-12-12T09:25:16.8423220Z ##[group]Setting up auth
+2026-12-12T09:25:16.8423410Z Removing SSH command configuration
+2026-12-12T09:25:16.8425540Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T09:25:16.8485140Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T09:25:16.9022960Z Removing HTTP extra header
+2026-12-12T09:25:16.9024960Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T09:25:16.9091280Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T09:25:16.9659840Z Removing includeIf entries pointing to credentials config files
+2026-12-12T09:25:16.9662010Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T09:25:16.9728750Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T09:25:17.0283680Z [command]/usr/bin/git config --file /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T09:25:17.0356080Z [command]/usr/bin/git config --local includeIf.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:17.0419430Z [command]/usr/bin/git config --local includeIf.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:17.0486100Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:17.0551640Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:17.0617150Z ##[endgroup]
+2026-12-12T09:25:17.0617420Z ##[group]Fetching the repository
+2026-12-12T09:25:17.0620450Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c0a4f839fae855604c5a472b804f827c6bafbc4f:refs/remotes/origin/codex/initial-formalization
+2026-12-12T09:25:18.0541010Z From https://github.com/demmeljosef9/admissible-euler-lean
+2026-12-12T09:25:18.0541500Z  + 799f26f...c0a4f83 c0a4f839fae855604c5a472b804f827c6bafbc4f -> origin/codex/initial-formalization  (forced update)
+2026-12-12T09:25:18.0597470Z [command]/usr/bin/git branch --list --remote origin/codex/initial-formalization
+2026-12-12T09:25:18.0667400Z   origin/codex/initial-formalization
+2026-12-12T09:25:18.0671540Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/initial-formalization
+2026-12-12T09:25:18.0729820Z c0a4f839fae855604c5a472b804f827c6bafbc4f
+2026-12-12T09:25:18.0733070Z ##[endgroup]
+2026-12-12T09:25:18.0733370Z ##[group]Determining the checkout info
+2026-12-12T09:25:18.0733640Z ##[endgroup]
+2026-12-12T09:25:18.0734650Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T09:25:18.0815430Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T09:25:18.0881250Z ##[group]Checking out the ref
+2026-12-12T09:25:18.0882760Z [command]/usr/bin/git checkout --progress --force -B codex/initial-formalization refs/remotes/origin/codex/initial-formalization
+2026-12-12T09:25:18.0995390Z Warning: you are leaving 1 commit behind, not connected to
+2026-12-12T09:25:18.0995800Z any of your branches:
+2026-12-12T09:25:18.0996520Z 
+2026-12-12T09:25:18.0997100Z   799f26f Repair pinned compactness, advection, periodization and measure interfaces
+2026-12-12T09:25:18.0997340Z 
+2026-12-12T09:25:18.0997510Z If you want to keep it by creating a new branch, this may be a good time
+2026-12-12T09:25:18.0997750Z to do so with:
+2026-12-12T09:25:18.0997830Z 
+2026-12-12T09:25:18.0997940Z  git branch <new-branch-name> 799f26f
+2026-12-12T09:25:18.0998050Z 
+2026-12-12T09:25:18.1017760Z Switched to a new branch 'codex/initial-formalization'
+2026-12-12T09:25:18.1022640Z branch 'codex/initial-formalization' set up to track 'origin/codex/initial-formalization'.
+2026-12-12T09:25:18.1026620Z ##[endgroup]
+2026-12-12T09:25:18.1114740Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T09:25:18.1182280Z c0a4f839fae855604c5a472b804f827c6bafbc4f
+2026-12-12T09:25:18.1187670Z ##[group]Removing auth
+2026-12-12T09:25:18.1188330Z Removing SSH command configuration
+2026-12-12T09:25:18.1189190Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T09:25:18.1256880Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T09:25:18.1810570Z Removing HTTP extra header
+2026-12-12T09:25:18.1811760Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T09:25:18.1881440Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T09:25:18.2401890Z Removing includeIf entries pointing to credentials config files
+2026-12-12T09:25:18.2403420Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T09:25:18.2468450Z includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path
+2026-12-12T09:25:18.2469090Z includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path
+2026-12-12T09:25:18.2469510Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T09:25:18.2470080Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T09:25:18.2472600Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path
+2026-12-12T09:25:18.2529680Z /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:18.2534560Z [command]/usr/bin/git config --local --unset includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path \/Users\/josefdemmel\/actions\-runner\-admissible\-euler\-arm64\/_work\/_temp\/git\-credentials\-8b028fe8\-8c3c\-42b3\-b9fe\-8df35ee5c6c2\.config
+2026-12-12T09:25:18.2601240Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path
+2026-12-12T09:25:18.2672900Z /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:18.2677680Z [command]/usr/bin/git config --local --unset includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path \/Users\/josefdemmel\/actions\-runner\-admissible\-euler\-arm64\/_work\/_temp\/git\-credentials\-8b028fe8\-8c3c\-42b3\-b9fe\-8df35ee5c6c2\.config
+2026-12-12T09:25:18.2774250Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T09:25:18.2846550Z /github/runner_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:18.2852000Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8b028fe8\-8c3c\-42b3\-b9fe\-8df35ee5c6c2\.config
+2026-12-12T09:25:18.2915990Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T09:25:18.2972850Z /github/runner_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config
+2026-12-12T09:25:18.2988390Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8b028fe8\-8c3c\-42b3\-b9fe\-8df35ee5c6c2\.config
+2026-12-12T09:25:18.3044800Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T09:25:18.3568330Z Removing credentials config '/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-8b028fe8-8c3c-42b3-b9fe-8df35ee5c6c2.config'
+2026-12-12T09:25:18.3569920Z ##[endgroup]
+2026-12-12T09:25:18.3636110Z ##[group]Run set -euo pipefail
+2026-12-12T09:25:18.3636270Z [36;1mset -euo pipefail[0m
+2026-12-12T09:25:18.3636460Z [36;1m# Retain only Lake dependencies/builds in this dedicated runner workspace.[0m
+2026-12-12T09:25:18.3636690Z [36;1mgit reset --hard HEAD[0m
+2026-12-12T09:25:18.3636820Z [36;1mgit clean -ffdx -e .lake/[0m
+2026-12-12T09:25:18.3636940Z [36;1mmkdir -p verification[0m
+2026-12-12T09:25:18.3637090Z [36;1mgit rev-parse HEAD > verification/commit.txt[0m
+2026-12-12T09:25:18.3637230Z [36;1mpython3 scripts/check_project.py[0m
+2026-12-12T09:25:18.3645100Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T09:25:18.3645240Z env:
+2026-12-12T09:25:18.3645320Z   LEAN_NUM_THREADS: 2
+2026-12-12T09:25:18.3645420Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T09:25:18.3645530Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T09:25:18.3645630Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T09:25:18.3645740Z ##[endgroup]
+2026-12-12T09:25:18.3975480Z HEAD is now at c0a4f83 Construct moment disintegration, smooth Galerkin test paths and localized wave energy
+2026-12-12T09:25:18.4051130Z Removing verification/
+2026-12-12T09:25:19.0591770Z Manuscript integrity and project source checks passed
+2026-12-12T09:25:19.0632400Z ##[group]Run bash scripts/bootstrap_lean.sh
+2026-12-12T09:25:19.0632730Z [36;1mbash scripts/bootstrap_lean.sh[0m
+2026-12-12T09:25:19.0639910Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T09:25:19.0640060Z env:
+2026-12-12T09:25:19.0640160Z   LEAN_NUM_THREADS: 2
+2026-12-12T09:25:19.0640270Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T09:25:19.0640400Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T09:25:19.0640520Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T09:25:19.0640630Z ##[endgroup]
+2026-12-12T09:25:19.1075710Z elan 4.5.0 (36ddaff58 2026-11-30)
+2026-12-12T09:25:19.3907400Z Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+2026-12-12T09:25:19.3907800Z Reusing the installed exact toolchain: leanprover/lean4:v4.35.0-rc2
+2026-12-12T09:25:19.3932630Z ##[group]Run set -euo pipefail
+2026-12-12T09:25:19.3932800Z [36;1mset -euo pipefail[0m
+2026-12-12T09:25:19.3932930Z [36;1madmissible_git_slot="${GIT_CONFIG_COUNT:-0}"[0m
+2026-12-12T09:25:19.3933120Z [36;1m[[ "$admissible_git_slot" =~ ^[0-9]+$ ]][0m
+2026-12-12T09:25:19.3933250Z [36;1m{[0m
+2026-12-12T09:25:19.3933390Z [36;1m  printf 'GIT_CONFIG_COUNT=%s\n' "$((admissible_git_slot + 1))"[0m
+2026-12-12T09:25:19.3933630Z [36;1m  printf 'GIT_CONFIG_KEY_%s=http.version\n' "$admissible_git_slot"[0m
+2026-12-12T09:25:19.3933850Z [36;1m  printf 'GIT_CONFIG_VALUE_%s=HTTP/1.1\n' "$admissible_git_slot"[0m
+2026-12-12T09:25:19.3934030Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-12T09:25:19.3941970Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T09:25:19.3942120Z env:
+2026-12-12T09:25:19.3942220Z   LEAN_NUM_THREADS: 2
+2026-12-12T09:25:19.3942330Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T09:25:19.3942450Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T09:25:19.3942590Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T09:25:19.3942700Z ##[endgroup]
+2026-12-12T09:25:19.4353200Z ##[group]Run set -euo pipefail
+2026-12-12T09:25:19.4353490Z [36;1mset -euo pipefail[0m
+2026-12-12T09:25:19.4353660Z [36;1mfor admissible_attempt in 1 2 3; do[0m
+2026-12-12T09:25:19.4353850Z [36;1m  if lake exe cache get; then[0m
+2026-12-12T09:25:19.4354010Z [36;1m    exit 0[0m
+2026-12-12T09:25:19.4354130Z [36;1m  fi[0m
+2026-12-12T09:25:19.4354240Z [36;1m  if [ "$admissible_attempt" -eq 3 ]; then[0m
+2026-12-12T09:25:19.4354440Z [36;1m    echo 'Dependency preparation failed after three attempts.' >&2[0m
+2026-12-12T09:25:19.4354620Z [36;1m    exit 1[0m
+2026-12-12T09:25:19.4354720Z [36;1m  fi[0m
+2026-12-12T09:25:19.4354880Z [36;1m  echo 'Retrying dependency preparation, retaining completed downloads.'[0m
+2026-12-12T09:25:19.4355100Z [36;1m  sleep 5[0m
+2026-12-12T09:25:19.4355190Z [36;1mdone[0m
+2026-12-12T09:25:19.4361980Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T09:25:19.4362130Z env:
+2026-12-12T09:25:19.4362230Z   LEAN_NUM_THREADS: 2
+2026-12-12T09:25:19.4362350Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T09:25:19.4362490Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T09:25:19.4362600Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T09:25:19.4362720Z   GIT_CONFIG_COUNT: 1
+2026-12-12T09:25:19.4362850Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T09:25:19.4362970Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T09:25:19.4392260Z   MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+2026-12-12T09:25:19.4392420Z ##[endgroup]
+2026-12-12T09:25:29.5482030Z Current branch: HEAD
+2026-12-12T09:25:29.5482280Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-12T09:25:29.5482500Z No files to download
+2026-12-12T09:25:29.5482660Z Already decompressed 8915 file(s)
+2026-12-12T09:25:29.5702930Z ##[group]Run set -euo pipefail
+2026-12-12T09:25:29.5703120Z [36;1mset -euo pipefail[0m
+2026-12-12T09:25:29.5703230Z [36;1m{[0m
+2026-12-12T09:25:29.5703380Z [36;1m  /usr/sbin/sysctl -n hw.memsize[0m
+2026-12-12T09:25:29.5703570Z [36;1m  /usr/sbin/sysctl vm.swapusage[0m
+2026-12-12T09:25:29.5703790Z [36;1m  # Keep the new large proof modules in separate compiler invocations.[0m
+2026-12-12T09:25:29.5704040Z [36;1m  # The full library build below remains the integration gate.[0m
+2026-12-12T09:25:29.5704490Z [36;1m  admissible_build_failed=0[0m
+2026-12-12T09:25:29.5704630Z [36;1m  for admissible_target in \[0m
+2026-12-12T09:25:29.5704770Z [36;1m    AdmissibleEuler.ScalarCompactness \[0m
+2026-12-12T09:25:29.5704940Z [36;1m    AdmissibleEuler.SpatialAdvection \[0m
+2026-12-12T09:25:29.5705150Z [36;1m    AdmissibleEuler.EnergyConservingODE \[0m
+2026-12-12T09:25:29.5705360Z [36;1m    AdmissibleEuler.GalerkinSpaces \[0m
+2026-12-12T09:25:29.5705560Z [36;1m    AdmissibleEuler.GalerkinEvolution \[0m
+2026-12-12T09:25:29.5705740Z [36;1m    AdmissibleEuler.MatrixMeasurePolarization \[0m
+2026-12-12T09:25:29.5705940Z [36;1m    AdmissibleEuler.MatrixMeasureExtraction \[0m
+2026-12-12T09:25:29.5706120Z [36;1m    AdmissibleEuler.SpaceTimePeriodization \[0m
+2026-12-12T09:25:29.5706290Z [36;1m    AdmissibleEuler.GalerkinTrajectories \[0m
+2026-12-12T09:25:29.5706460Z [36;1m    AdmissibleEuler.HilbertPathLimit \[0m
+2026-12-12T09:25:29.5706630Z [36;1m    AdmissibleEuler.GalerkinVelocityLimit \[0m
+2026-12-12T09:25:29.5706810Z [36;1m    AdmissibleEuler.WeightedMomentTightness \[0m
+2026-12-12T09:25:29.5706990Z [36;1m    AdmissibleEuler.GalerkinCommonLimit \[0m
+2026-12-12T09:25:29.5707210Z [36;1m    AdmissibleEuler.PeriodizedWave \[0m
+2026-12-12T09:25:29.5707400Z [36;1m    AdmissibleEuler.WeakQuadratic \[0m
+2026-12-12T09:25:29.5707560Z [36;1m    AdmissibleEuler.WeakLpLimit \[0m
+2026-12-12T09:25:29.5707770Z [36;1m    AdmissibleEuler.FourierTestApproximation \[0m
+2026-12-12T09:25:29.5707980Z [36;1m    AdmissibleEuler.WeightedMomentMarginal \[0m
+2026-12-12T09:25:29.5708170Z [36;1m    AdmissibleEuler.MomentDisintegration \[0m
+2026-12-12T09:25:29.5708360Z [36;1m    AdmissibleEuler.MatrixMomentLimit \[0m
+2026-12-12T09:25:29.5708540Z [36;1m    AdmissibleEuler.ChartVolume \[0m
+2026-12-12T09:25:29.5708730Z [36;1m    AdmissibleEuler.PeriodizedWaveEstimates \[0m
+2026-12-12T09:25:29.5708920Z [36;1m    AdmissibleEuler.PeriodizedWaveEnergy \[0m
+2026-12-12T09:25:29.5709120Z [36;1m    AdmissibleEuler.GalerkinTestFunctions[0m
+2026-12-12T09:25:29.5709280Z [36;1m  do[0m
+2026-12-12T09:25:29.5709440Z [36;1m    if ! /usr/bin/time -l lake build "$admissible_target"; then[0m
+2026-12-12T09:25:29.5709630Z [36;1m      admissible_build_failed=1[0m
+2026-12-12T09:25:29.5709780Z [36;1m    fi[0m
+2026-12-12T09:25:29.5709900Z [36;1m  done[0m
+2026-12-12T09:25:29.5710000Z [36;1m  /usr/sbin/sysctl vm.swapusage[0m
+2026-12-12T09:25:29.5710180Z [36;1m  if [ "$admissible_build_failed" -ne 0 ]; then[0m
+2026-12-12T09:25:29.5710350Z [36;1m    exit 1[0m
+2026-12-12T09:25:29.5710450Z [36;1m  fi[0m
+2026-12-12T09:25:29.5710570Z [36;1m  lake build AdmissibleEuler Solution[0m
+2026-12-12T09:25:29.5710730Z [36;1m} 2>&1 | tee verification/build.txt[0m
+2026-12-12T09:25:29.5719770Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T09:25:29.5719940Z env:
+2026-12-12T09:25:29.5720050Z   LEAN_NUM_THREADS: 2
+2026-12-12T09:25:29.5720180Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T09:25:29.5720330Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T09:25:29.5720460Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T09:25:29.5720590Z   GIT_CONFIG_COUNT: 1
+2026-12-12T09:25:29.5720700Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T09:25:29.5720840Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T09:25:29.5720960Z ##[endgroup]
+2026-12-12T09:25:29.5983740Z 17179869184
+2026-12-12T09:25:29.5997120Z vm.swapusage: total = 4096,00M  used = 2437,81M  free = 1658,19M  (encrypted)
+2026-12-12T09:25:32.6185450Z ⚠ [1958/1958] Replayed AdmissibleEuler.ScalarCompactness
+2026-12-12T09:25:32.6185760Z warning: AdmissibleEuler/ScalarCompactness.lean:43:2: Try this: 
+2026-12-12T09:25:32.6186170Z   letI̵
+2026-12-12T09:25:32.6186280Z 
+2026-12-12T09:25:32.6186420Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:25:32.6186690Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:25:32.6186950Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:25:32.6187280Z 
+2026-12-12T09:25:32.6187480Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:25:32.6195160Z Build completed successfully (1958 jobs).
+2026-12-12T09:25:32.6351070Z         3,03 real         0,64 user         1,06 sys
+2026-12-12T09:25:32.6351310Z            725565440  maximum resident set size
+2026-12-12T09:25:32.6351500Z                    0  average shared memory size
+2026-12-12T09:25:32.6351680Z                    0  average unshared data size
+2026-12-12T09:25:32.6351880Z                    0  average unshared stack size
+2026-12-12T09:25:32.6352050Z                75740  page reclaims
+2026-12-12T09:25:32.6352200Z                  482  page faults
+2026-12-12T09:25:32.6352340Z                    0  swaps
+2026-12-12T09:25:32.6352710Z                    0  block input operations
+2026-12-12T09:25:32.6352920Z                    0  block output operations
+2026-12-12T09:25:32.6353080Z                    0  messages sent
+2026-12-12T09:25:32.6353240Z                    0  messages received
+2026-12-12T09:25:32.6353390Z                    0  signals received
+2026-12-12T09:25:32.6353550Z                13740  voluntary context switches
+2026-12-12T09:25:32.6353710Z                16560  involuntary context switches
+2026-12-12T09:25:32.6353880Z          15057430588  instructions retired
+2026-12-12T09:25:32.6354030Z           4820942843  cycles elapsed
+2026-12-12T09:25:32.6354180Z            155756064  peak memory footprint
+2026-12-12T09:43:06.9784610Z ⚠ [2963/2986] Replayed AdmissibleEuler.Solenoidal
+2026-12-12T09:43:06.9785100Z warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+2026-12-12T09:43:06.9785330Z 
+2026-12-12T09:43:06.9785600Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-12T09:43:06.9785930Z   [apply] _hψ
+2026-12-12T09:43:06.9786000Z 
+2026-12-12T09:43:06.9786170Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-12T09:43:06.9786460Z ⚠ [2985/2986] Replayed AdmissibleEuler.TorusIntegrationByParts
+2026-12-12T09:43:06.9786740Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:56:2: Try this: 
+2026-12-12T09:43:06.9786950Z   letI̵
+2026-12-12T09:43:06.9787010Z 
+2026-12-12T09:43:06.9787120Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:43:06.9787410Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:43:06.9787680Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:06.9787830Z 
+2026-12-12T09:43:06.9787970Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:06.9788400Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:43:06.9788680Z 
+2026-12-12T09:43:06.9788940Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:43:06.9789200Z 
+2026-12-12T09:43:06.9789270Z Hint: Replace the deprecated name:
+2026-12-12T09:43:06.9789540Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:06.9789990Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:43:06.9790280Z 
+2026-12-12T09:43:06.9790860Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:43:06.9791150Z 
+2026-12-12T09:43:06.9791230Z Hint: Replace the deprecated name:
+2026-12-12T09:43:06.9791480Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:12.7647040Z ✖ [2986/2986] Building AdmissibleEuler.SpatialAdvection (5.8s)
+2026-12-12T09:43:12.7656660Z trace: .> LEAN_PATH=/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean /Users/josefdemmel/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/AdmissibleEuler/SpatialAdvection.lean -o /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.olean -i /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.ilean -c /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.c --setup /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.setup.json --json
+2026-12-12T09:43:12.7668380Z warning: AdmissibleEuler/SpatialAdvection.lean:51:13: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:43:12.7668860Z 
+2026-12-12T09:43:12.7669320Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:43:12.7669750Z 
+2026-12-12T09:43:12.7669890Z Hint: Replace the deprecated name:
+2026-12-12T09:43:12.7670980Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:12.7671510Z error: AdmissibleEuler/SpatialAdvection.lean:46:46: unsolved goals
+2026-12-12T09:43:12.7671920Z d : ℕ
+2026-12-12T09:43:12.7672150Z v : Torus d → SpatialVector d
+2026-12-12T09:43:12.7672600Z hv : ContDiff ℝ ∞ fun x => v ((torusProjection d) x)
+2026-12-12T09:43:12.7672890Z y : Torus d
+2026-12-12T09:43:12.7673120Z a : SpatialVector d
+2026-12-12T09:43:12.7673360Z hd :
+2026-12-12T09:43:12.7673670Z   HasFDerivAt (fun x => ‖v ((torusProjection d) x)‖ ^ 2)
+2026-12-12T09:43:12.7674000Z     (2 •
+2026-12-12T09:43:12.7674590Z       (innerSL ℝ) (v ((torusProjection d) (torusRepresentative y))) ∘SL
+2026-12-12T09:43:12.7678320Z         fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y))
+2026-12-12T09:43:12.7678760Z     (torusRepresentative y)
+2026-12-12T09:43:12.7679220Z ⊢ 2 • ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ =
+2026-12-12T09:43:12.7679750Z     2 * ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ
+2026-12-12T09:43:12.7680520Z warning: AdmissibleEuler/SpatialAdvection.lean:52:57: This simp argument is unused:
+2026-12-12T09:43:12.7681170Z   smul_eq_mul
+2026-12-12T09:43:12.7681270Z 
+2026-12-12T09:43:12.7681460Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:12.7682100Z   [apply] simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, torusProjection_representative,
+2026-12-12T09:43:12.7682610Z     innerSL_apply_apply]
+2026-12-12T09:43:12.7682750Z 
+2026-12-12T09:43:12.7683000Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:12.7683400Z Some required targets logged failures:
+2026-12-12T09:43:12.7683730Z - AdmissibleEuler.SpatialAdvection
+2026-12-12T09:43:12.7684010Z error: build failed
+2026-12-12T09:43:12.7887860Z      1060,15 real         2,48 user         2,22 sys
+2026-12-12T09:43:12.7888270Z           1333264384  maximum resident set size
+2026-12-12T09:43:12.7888590Z                    0  average shared memory size
+2026-12-12T09:43:12.7888910Z                    0  average unshared data size
+2026-12-12T09:43:12.7889240Z                    0  average unshared stack size
+2026-12-12T09:43:12.7889820Z               174920  page reclaims
+2026-12-12T09:43:12.7890360Z                41367  page faults
+2026-12-12T09:43:12.7890650Z                    0  swaps
+2026-12-12T09:43:12.7890930Z                    0  block input operations
+2026-12-12T09:43:12.7891240Z                    0  block output operations
+2026-12-12T09:43:12.7891510Z                    0  messages sent
+2026-12-12T09:43:12.7891780Z                    0  messages received
+2026-12-12T09:43:12.7892050Z                    0  signals received
+2026-12-12T09:43:12.7892340Z                13867  voluntary context switches
+2026-12-12T09:43:12.7892650Z                69537  involuntary context switches
+2026-12-12T09:43:12.7892970Z          20853207185  instructions retired
+2026-12-12T09:43:12.7893230Z           6481519334  cycles elapsed
+2026-12-12T09:43:12.7893680Z            181626400  peak memory footprint
+2026-12-12T09:43:16.5180840Z ⚠ [2779/2793] Replayed AdmissibleEuler.GlobalODE
+2026-12-12T09:43:16.5181400Z warning: AdmissibleEuler/GlobalODE.lean:55:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.solutions_agree_on_overlap`:
+2026-12-12T09:43:16.5181850Z   [CompleteSpace E]
+2026-12-12T09:43:16.5182290Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:16.5182630Z   omit [CompleteSpace E] in theorem ...
+2026-12-12T09:43:16.5182760Z 
+2026-12-12T09:43:16.5182920Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:16.5183260Z ⚠ [2793/2793] Replayed AdmissibleEuler.EnergyConservingODE
+2026-12-12T09:43:16.5183780Z warning: AdmissibleEuler/EnergyConservingODE.lean:39:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.exists_norm_bound_of_compactSupport`:
+2026-12-12T09:43:16.5184340Z   [NormedSpace ℝ F]
+2026-12-12T09:43:16.5184660Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:16.5202540Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:43:16.5202700Z 
+2026-12-12T09:43:16.5202890Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:16.5203320Z warning: AdmissibleEuler/EnergyConservingODE.lean:50:30: This simp argument is unused:
+2026-12-12T09:43:16.5203570Z   NNReal.coe_mk
+2026-12-12T09:43:16.5203630Z 
+2026-12-12T09:43:16.5203710Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:16.5204230Z   [apply] simp only [hz, norm_zero]
+2026-12-12T09:43:16.5204330Z 
+2026-12-12T09:43:16.5204480Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:16.5204720Z Build completed successfully (2793 jobs).
+2026-12-12T09:43:16.5382890Z         3,74 real         1,00 user         1,59 sys
+2026-12-12T09:43:16.5383080Z            737787904  maximum resident set size
+2026-12-12T09:43:16.5383300Z                    0  average shared memory size
+2026-12-12T09:43:16.5384000Z                    0  average unshared data size
+2026-12-12T09:43:16.5384170Z                    0  average unshared stack size
+2026-12-12T09:43:16.5384390Z                76640  page reclaims
+2026-12-12T09:43:16.5384530Z                  234  page faults
+2026-12-12T09:43:16.5384700Z                    0  swaps
+2026-12-12T09:43:16.5384860Z                    0  block input operations
+2026-12-12T09:43:16.5385080Z                    0  block output operations
+2026-12-12T09:43:16.5385260Z                    0  messages sent
+2026-12-12T09:43:16.5385440Z                    0  messages received
+2026-12-12T09:43:16.5385610Z                    0  signals received
+2026-12-12T09:43:16.5385790Z                16535  voluntary context switches
+2026-12-12T09:43:16.5385980Z                20149  involuntary context switches
+2026-12-12T09:43:16.5386150Z          19558486600  instructions retired
+2026-12-12T09:43:16.5386330Z           6029417618  cycles elapsed
+2026-12-12T09:43:16.5386500Z            167929232  peak memory footprint
+2026-12-12T09:43:18.9065560Z ⚠ [3027/3063] Replayed AdmissibleEuler.Solenoidal
+2026-12-12T09:43:18.9066490Z warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+2026-12-12T09:43:18.9067000Z 
+2026-12-12T09:43:18.9067600Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-12T09:43:18.9068360Z   [apply] _hψ
+2026-12-12T09:43:18.9068520Z 
+2026-12-12T09:43:18.9068950Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-12T09:43:18.9069660Z ⚠ [3039/3063] Replayed AdmissibleEuler.TorusIntegrationByParts
+2026-12-12T09:43:18.9070620Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:56:2: Try this: 
+2026-12-12T09:43:18.9071200Z   letI̵
+2026-12-12T09:43:18.9071350Z 
+2026-12-12T09:43:18.9071660Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:43:18.9072240Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:43:18.9072880Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:18.9073170Z 
+2026-12-12T09:43:18.9073530Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:18.9074530Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:43:18.9075160Z 
+2026-12-12T09:43:18.9075680Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:43:18.9076310Z 
+2026-12-12T09:43:18.9076750Z Hint: Replace the deprecated name:
+2026-12-12T09:43:18.9077530Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:18.9078550Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:43:18.9079250Z 
+2026-12-12T09:43:18.9079840Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:43:18.9080570Z 
+2026-12-12T09:43:18.9080810Z Hint: Replace the deprecated name:
+2026-12-12T09:43:18.9081480Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:18.9082090Z ⚠ [3040/3063] Replayed AdmissibleEuler.FourierSolenoidal
+2026-12-12T09:43:18.9083360Z warning: AdmissibleEuler/FourierSolenoidal.lean:105:12: This simp argument is unused:
+2026-12-12T09:43:18.9084010Z   PiLp.single_apply
+2026-12-12T09:43:18.9084160Z 
+2026-12-12T09:43:18.9084400Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:18.9084790Z   [apply] simp
+2026-12-12T09:43:18.9084960Z 
+2026-12-12T09:43:18.9085260Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:18.9085980Z warning: AdmissibleEuler/FourierSolenoidal.lean:107:12: This simp argument is unused:
+2026-12-12T09:43:18.9086850Z   PiLp.single_apply
+2026-12-12T09:43:18.9087020Z 
+2026-12-12T09:43:18.9087190Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:18.9087590Z   [apply] simp [hji]
+2026-12-12T09:43:18.9087730Z 
+2026-12-12T09:43:18.9088040Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:18.9088970Z warning: AdmissibleEuler/FourierSolenoidal.lean:253:19: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+2026-12-12T09:43:18.9089540Z 
+2026-12-12T09:43:18.9090110Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+2026-12-12T09:43:18.9090680Z 
+2026-12-12T09:43:18.9090840Z Hint: Replace the deprecated name:
+2026-12-12T09:43:18.9091310Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:18.9091890Z ⚠ [3048/3063] Replayed AdmissibleEuler.SolenoidalTopology
+2026-12-12T09:43:18.9093290Z warning: AdmissibleEuler/SolenoidalTopology.lean:64:2: Try this: 
+2026-12-12T09:43:18.9093720Z   letI̵
+2026-12-12T09:43:18.9093890Z 
+2026-12-12T09:43:18.9094140Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:43:18.9094840Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:43:18.9095460Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:18.9095800Z 
+2026-12-12T09:43:18.9096100Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:18.9096760Z warning: AdmissibleEuler/SolenoidalTopology.lean:65:2: Try this: 
+2026-12-12T09:43:18.9097180Z   letI̵
+2026-12-12T09:43:18.9097320Z 
+2026-12-12T09:43:18.9097570Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:43:18.9098150Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:43:18.9098710Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:18.9099050Z 
+2026-12-12T09:43:18.9099360Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:30.2147210Z ⚠ [8952/8957] Replayed AdmissibleEuler.LpOperator
+2026-12-12T09:43:30.2147830Z warning: AdmissibleEuler/LpOperator.lean:38:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.action_coeFn_ae`:
+2026-12-12T09:43:30.2148250Z   [CompleteSpace H]
+2026-12-12T09:43:30.2148650Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:30.2149010Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:43:30.2149120Z 
+2026-12-12T09:43:30.2149290Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:30.2149760Z warning: AdmissibleEuler/LpOperator.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integrable`:
+2026-12-12T09:43:30.2150160Z   [CompleteSpace H]
+2026-12-12T09:43:30.2150440Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:30.2150790Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:43:30.2150910Z 
+2026-12-12T09:43:30.2151070Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:30.2155180Z warning: AdmissibleEuler/LpOperator.lean:91:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integral_eq_inner`:
+2026-12-12T09:43:30.2155730Z   [CompleteSpace H]
+2026-12-12T09:43:30.2156070Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:30.2156400Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:43:30.2156530Z 
+2026-12-12T09:43:30.2156700Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:30.3242040Z ⚠ [8955/8957] Replayed AdmissibleEuler.TimeSeparatedTests
+2026-12-12T09:43:30.3242550Z warning: AdmissibleEuler/TimeSeparatedTests.lean:122:41: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:43:30.3242860Z 
+2026-12-12T09:43:30.3243110Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:43:30.3243400Z 
+2026-12-12T09:43:30.3243510Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3243940Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:30.3244250Z ⚠ [8956/8957] Replayed AdmissibleEuler.SmoothSolenoidal
+2026-12-12T09:43:30.3244670Z warning: AdmissibleEuler/SmoothSolenoidal.lean:69:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:43:30.3244940Z 
+2026-12-12T09:43:30.3245210Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:43:30.3245520Z 
+2026-12-12T09:43:30.3245600Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3245840Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:30.3246130Z ⚠ [8957/8957] Replayed AdmissibleEuler.GalerkinSpaces
+2026-12-12T09:43:30.3246550Z warning: AdmissibleEuler/GalerkinSpaces.lean:92:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:30.3246770Z 
+2026-12-12T09:43:30.3246850Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3247040Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:30.3247360Z warning: AdmissibleEuler/GalerkinSpaces.lean:110:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:30.3247630Z 
+2026-12-12T09:43:30.3247710Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3247890Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:30.3248210Z warning: AdmissibleEuler/GalerkinSpaces.lean:147:41: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:30.3248480Z 
+2026-12-12T09:43:30.3248560Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3248740Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:30.3249070Z warning: AdmissibleEuler/GalerkinSpaces.lean:211:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:30.3249280Z 
+2026-12-12T09:43:30.3249360Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3249550Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:30.3249870Z warning: AdmissibleEuler/GalerkinSpaces.lean:213:47: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:30.3250100Z 
+2026-12-12T09:43:30.3250180Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3250370Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:30.3250680Z warning: AdmissibleEuler/GalerkinSpaces.lean:217:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:30.3250930Z 
+2026-12-12T09:43:30.3251010Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3251200Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:30.3251520Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:30.3251800Z 
+2026-12-12T09:43:30.3251870Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3252070Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:30.3252680Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:57: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:30.3252960Z 
+2026-12-12T09:43:30.3253090Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3253310Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:30.3253620Z warning: AdmissibleEuler/GalerkinSpaces.lean:234:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:30.3253860Z 
+2026-12-12T09:43:30.3253940Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3254100Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:30.3254610Z warning: AdmissibleEuler/GalerkinSpaces.lean:268:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:30.3254850Z 
+2026-12-12T09:43:30.3254910Z Hint: Replace the deprecated name:
+2026-12-12T09:43:30.3255100Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:30.3257780Z Build completed successfully (8957 jobs).
+2026-12-12T09:43:30.3470360Z        13,80 real         2,98 user         4,65 sys
+2026-12-12T09:43:30.3470650Z            771227648  maximum resident set size
+2026-12-12T09:43:30.3470870Z                    0  average shared memory size
+2026-12-12T09:43:30.3471080Z                    0  average unshared data size
+2026-12-12T09:43:30.3471340Z                    0  average unshared stack size
+2026-12-12T09:43:30.3471600Z                89734  page reclaims
+2026-12-12T09:43:30.3471770Z                  233  page faults
+2026-12-12T09:43:30.3471960Z                    0  swaps
+2026-12-12T09:43:30.3472160Z                    0  block input operations
+2026-12-12T09:43:30.3472360Z                    0  block output operations
+2026-12-12T09:43:30.3472560Z                    0  messages sent
+2026-12-12T09:43:30.3472730Z                    0  messages received
+2026-12-12T09:43:30.3472920Z                    0  signals received
+2026-12-12T09:43:30.3473110Z                55968  voluntary context switches
+2026-12-12T09:43:30.3473320Z                74951  involuntary context switches
+2026-12-12T09:43:30.3473520Z          60805155960  instructions retired
+2026-12-12T09:43:30.3473720Z          20836652872  cycles elapsed
+2026-12-12T09:43:30.3473890Z            263284424  peak memory footprint
+2026-12-12T09:43:35.2722620Z ⚠ [3027/3092] Replayed AdmissibleEuler.Solenoidal
+2026-12-12T09:43:35.2723270Z warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+2026-12-12T09:43:35.2723500Z 
+2026-12-12T09:43:35.2723810Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-12T09:43:35.2724160Z   [apply] _hψ
+2026-12-12T09:43:35.2724230Z 
+2026-12-12T09:43:35.2724390Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-12T09:43:35.2724750Z ⚠ [3039/3092] Replayed AdmissibleEuler.TorusIntegrationByParts
+2026-12-12T09:43:35.2725050Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:56:2: Try this: 
+2026-12-12T09:43:35.2725260Z   letI̵
+2026-12-12T09:43:35.2725330Z 
+2026-12-12T09:43:35.2725520Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:43:35.2725780Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:43:35.2726060Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:35.2726210Z 
+2026-12-12T09:43:35.2726340Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:35.2726810Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:43:35.2727100Z 
+2026-12-12T09:43:35.2727350Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:43:35.2727590Z 
+2026-12-12T09:43:35.2727690Z Hint: Replace the deprecated name:
+2026-12-12T09:43:35.2727920Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:35.2728550Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:43:35.2728870Z 
+2026-12-12T09:43:35.2729120Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:43:35.2729360Z 
+2026-12-12T09:43:35.2729430Z Hint: Replace the deprecated name:
+2026-12-12T09:43:35.2729670Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:35.2730040Z ⚠ [3040/3092] Replayed AdmissibleEuler.FourierSolenoidal
+2026-12-12T09:43:35.2730310Z warning: AdmissibleEuler/FourierSolenoidal.lean:105:12: This simp argument is unused:
+2026-12-12T09:43:35.2730520Z   PiLp.single_apply
+2026-12-12T09:43:35.2730580Z 
+2026-12-12T09:43:35.2730670Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:35.2730800Z   [apply] simp
+2026-12-12T09:43:35.2730860Z 
+2026-12-12T09:43:35.2730990Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:35.2731300Z warning: AdmissibleEuler/FourierSolenoidal.lean:107:12: This simp argument is unused:
+2026-12-12T09:43:35.2731540Z   PiLp.single_apply
+2026-12-12T09:43:35.2731630Z 
+2026-12-12T09:43:35.2731750Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:35.2731930Z   [apply] simp [hji]
+2026-12-12T09:43:35.2732020Z 
+2026-12-12T09:43:35.2732160Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:35.2732580Z warning: AdmissibleEuler/FourierSolenoidal.lean:253:19: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+2026-12-12T09:43:35.2732880Z 
+2026-12-12T09:43:35.2733130Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+2026-12-12T09:43:35.2733390Z 
+2026-12-12T09:43:35.2733480Z Hint: Replace the deprecated name:
+2026-12-12T09:43:35.2733690Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:35.2733960Z ⚠ [3048/3092] Replayed AdmissibleEuler.SolenoidalTopology
+2026-12-12T09:43:35.2734210Z warning: AdmissibleEuler/SolenoidalTopology.lean:64:2: Try this: 
+2026-12-12T09:43:35.2734430Z   letI̵
+2026-12-12T09:43:35.2734500Z 
+2026-12-12T09:43:35.2734590Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:43:35.2734870Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:43:35.2735130Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:35.2735290Z 
+2026-12-12T09:43:35.2735430Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:35.2735730Z warning: AdmissibleEuler/SolenoidalTopology.lean:65:2: Try this: 
+2026-12-12T09:43:35.2735920Z   letI̵
+2026-12-12T09:43:35.2735990Z 
+2026-12-12T09:43:35.2736100Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:43:35.2736340Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:43:35.2736640Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:35.2736780Z 
+2026-12-12T09:43:35.2736910Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:42.3863090Z ⚠ [8943/8959] Replayed AdmissibleEuler.LpOperator
+2026-12-12T09:43:42.3863570Z warning: AdmissibleEuler/LpOperator.lean:38:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.action_coeFn_ae`:
+2026-12-12T09:43:42.3863990Z   [CompleteSpace H]
+2026-12-12T09:43:42.3864290Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:42.3864620Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:43:42.3864740Z 
+2026-12-12T09:43:42.3864880Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:42.3865690Z warning: AdmissibleEuler/LpOperator.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integrable`:
+2026-12-12T09:43:42.3866110Z   [CompleteSpace H]
+2026-12-12T09:43:42.3866400Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:42.3866730Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:43:42.3866830Z 
+2026-12-12T09:43:42.3866980Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:42.3867640Z warning: AdmissibleEuler/LpOperator.lean:91:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integral_eq_inner`:
+2026-12-12T09:43:42.3868020Z   [CompleteSpace H]
+2026-12-12T09:43:42.3868330Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:42.3868660Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:43:42.3868750Z 
+2026-12-12T09:43:42.3868910Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:42.4963840Z ⚠ [8955/8961] Replayed AdmissibleEuler.TimeSeparatedTests
+2026-12-12T09:43:42.4964290Z warning: AdmissibleEuler/TimeSeparatedTests.lean:122:41: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:43:42.4964590Z 
+2026-12-12T09:43:42.4964880Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:43:42.4965170Z 
+2026-12-12T09:43:42.4965250Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4965560Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:42.4965840Z ⚠ [8956/8961] Replayed AdmissibleEuler.SmoothSolenoidal
+2026-12-12T09:43:42.4966270Z warning: AdmissibleEuler/SmoothSolenoidal.lean:69:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:43:42.4966520Z 
+2026-12-12T09:43:42.4966760Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:43:42.4967030Z 
+2026-12-12T09:43:42.4967090Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4967290Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:42.4967550Z ⚠ [8957/8961] Replayed AdmissibleEuler.GalerkinSpaces
+2026-12-12T09:43:42.4967940Z warning: AdmissibleEuler/GalerkinSpaces.lean:92:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:42.4968140Z 
+2026-12-12T09:43:42.4968250Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4968460Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:42.4968760Z warning: AdmissibleEuler/GalerkinSpaces.lean:110:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:42.4969000Z 
+2026-12-12T09:43:42.4969070Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4969220Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:42.4969550Z warning: AdmissibleEuler/GalerkinSpaces.lean:147:41: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:42.4969760Z 
+2026-12-12T09:43:42.4969850Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4970000Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:42.4970280Z warning: AdmissibleEuler/GalerkinSpaces.lean:211:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:42.4970500Z 
+2026-12-12T09:43:42.4970570Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4970750Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:42.4971040Z warning: AdmissibleEuler/GalerkinSpaces.lean:213:47: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:42.4971330Z 
+2026-12-12T09:43:42.4971420Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4971590Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:42.4971890Z warning: AdmissibleEuler/GalerkinSpaces.lean:217:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:42.4972350Z 
+2026-12-12T09:43:42.4972440Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4972640Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:42.4972960Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:42.4973190Z 
+2026-12-12T09:43:42.4973250Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4973400Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:42.4973860Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:57: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:42.4974070Z 
+2026-12-12T09:43:42.4974150Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4974340Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:42.4974630Z warning: AdmissibleEuler/GalerkinSpaces.lean:234:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:43:42.4974840Z 
+2026-12-12T09:43:42.4974950Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4975120Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:42.4975440Z warning: AdmissibleEuler/GalerkinSpaces.lean:268:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:43:42.4975660Z 
+2026-12-12T09:43:42.4975710Z Hint: Replace the deprecated name:
+2026-12-12T09:43:42.4975960Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:42.4976160Z ⚠ [8958/8961] Replayed AdmissibleEuler.GlobalODE
+2026-12-12T09:43:42.4976580Z warning: AdmissibleEuler/GlobalODE.lean:55:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.solutions_agree_on_overlap`:
+2026-12-12T09:43:42.4976960Z   [CompleteSpace E]
+2026-12-12T09:43:42.4977210Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:42.4977490Z   omit [CompleteSpace E] in theorem ...
+2026-12-12T09:43:42.4977580Z 
+2026-12-12T09:43:42.4977710Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:42.4978050Z ⚠ [8959/8961] Replayed AdmissibleEuler.EnergyConservingODE
+2026-12-12T09:43:42.4978520Z warning: AdmissibleEuler/EnergyConservingODE.lean:39:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.exists_norm_bound_of_compactSupport`:
+2026-12-12T09:43:42.4979110Z   [NormedSpace ℝ F]
+2026-12-12T09:43:42.4979540Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:43:42.4979810Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:43:42.4979900Z 
+2026-12-12T09:43:42.4980040Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:43:42.4980340Z warning: AdmissibleEuler/EnergyConservingODE.lean:50:30: This simp argument is unused:
+2026-12-12T09:43:42.4980610Z   NNReal.coe_mk
+2026-12-12T09:43:42.4980680Z 
+2026-12-12T09:43:42.4980770Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:42.4980940Z   [apply] simp only [hz, norm_zero]
+2026-12-12T09:43:42.4981040Z 
+2026-12-12T09:43:42.4981180Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:48.0995590Z ✖ [8960/8961] Building AdmissibleEuler.SpatialAdvection (5.7s)
+2026-12-12T09:43:48.1000920Z trace: .> LEAN_PATH=/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean /Users/josefdemmel/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/AdmissibleEuler/SpatialAdvection.lean -o /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.olean -i /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.ilean -c /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.c --setup /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.setup.json --json
+2026-12-12T09:43:48.1006050Z warning: AdmissibleEuler/SpatialAdvection.lean:51:13: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:43:48.1006310Z 
+2026-12-12T09:43:48.1006580Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:43:48.1006860Z 
+2026-12-12T09:43:48.1006940Z Hint: Replace the deprecated name:
+2026-12-12T09:43:48.1007240Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:43:48.1007540Z error: AdmissibleEuler/SpatialAdvection.lean:46:46: unsolved goals
+2026-12-12T09:43:48.1007790Z d : ℕ
+2026-12-12T09:43:48.1007940Z v : Torus d → SpatialVector d
+2026-12-12T09:43:48.1008160Z hv : ContDiff ℝ ∞ fun x => v ((torusProjection d) x)
+2026-12-12T09:43:48.1008330Z y : Torus d
+2026-12-12T09:43:48.1008460Z a : SpatialVector d
+2026-12-12T09:43:48.1008560Z hd :
+2026-12-12T09:43:48.1013240Z   HasFDerivAt (fun x => ‖v ((torusProjection d) x)‖ ^ 2)
+2026-12-12T09:43:48.1013460Z     (2 •
+2026-12-12T09:43:48.1013640Z       (innerSL ℝ) (v ((torusProjection d) (torusRepresentative y))) ∘SL
+2026-12-12T09:43:48.1013920Z         fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y))
+2026-12-12T09:43:48.1014120Z     (torusRepresentative y)
+2026-12-12T09:43:48.1014550Z ⊢ 2 • ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ =
+2026-12-12T09:43:48.1014880Z     2 * ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ
+2026-12-12T09:43:48.1015170Z warning: AdmissibleEuler/SpatialAdvection.lean:52:57: This simp argument is unused:
+2026-12-12T09:43:48.1015390Z   smul_eq_mul
+2026-12-12T09:43:48.1015440Z 
+2026-12-12T09:43:48.1015520Z Hint: Omit it from the simp argument list.
+2026-12-12T09:43:48.1015980Z   [apply] simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, torusProjection_representative,
+2026-12-12T09:43:48.1016250Z     innerSL_apply_apply]
+2026-12-12T09:43:48.1016320Z 
+2026-12-12T09:43:48.1016450Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:43:48.2095880Z Some required targets logged failures:
+2026-12-12T09:43:48.2107090Z - AdmissibleEuler.SpatialAdvection
+2026-12-12T09:43:48.2107290Z error: build failed
+2026-12-12T09:43:48.2330900Z        17,88 real         3,60 user         4,14 sys
+2026-12-12T09:43:48.2331170Z           1341865984  maximum resident set size
+2026-12-12T09:43:48.2331360Z                    0  average shared memory size
+2026-12-12T09:43:48.2331650Z                    0  average unshared data size
+2026-12-12T09:43:48.2331850Z                    0  average unshared stack size
+2026-12-12T09:43:48.2332030Z               185131  page reclaims
+2026-12-12T09:43:48.2332210Z                42828  page faults
+2026-12-12T09:43:48.2332370Z                    0  swaps
+2026-12-12T09:43:48.2332540Z                    0  block input operations
+2026-12-12T09:43:48.2332730Z                    0  block output operations
+2026-12-12T09:43:48.2332930Z                    0  messages sent
+2026-12-12T09:43:48.2333100Z                    0  messages received
+2026-12-12T09:43:48.2333350Z                    0  signals received
+2026-12-12T09:43:48.2333510Z                84682  voluntary context switches
+2026-12-12T09:43:48.2333700Z               109677  involuntary context switches
+2026-12-12T09:43:48.2333860Z          61219238827  instructions retired
+2026-12-12T09:43:48.2334040Z          19557061872  cycles elapsed
+2026-12-12T09:43:48.2334210Z            276539080  peak memory footprint
+2026-12-12T09:43:52.2248920Z ⚠ [8939/8940] Replayed AdmissibleEuler.FiniteMeasureCompactness
+2026-12-12T09:43:52.2249340Z warning: AdmissibleEuler/FiniteMeasureCompactness.lean:115:2: Try this: 
+2026-12-12T09:43:52.2249600Z   haveI̵
+2026-12-12T09:43:52.2249680Z 
+2026-12-12T09:43:52.2249790Z The goal is a proposition, so `have` is preferred over `haveI`.
+2026-12-12T09:43:52.2250080Z The difference between `have` and `haveI` is that `haveI` inlines the value.
+2026-12-12T09:43:52.2250360Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:52.2250520Z 
+2026-12-12T09:43:52.2250660Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:52.3363730Z Build completed successfully (8940 jobs).
+2026-12-12T09:43:52.3529540Z         4,11 real         2,26 user         2,79 sys
+2026-12-12T09:43:52.3529790Z            831389696  maximum resident set size
+2026-12-12T09:43:52.3529970Z                    0  average shared memory size
+2026-12-12T09:43:52.3530150Z                    0  average unshared data size
+2026-12-12T09:43:52.3530330Z                    0  average unshared stack size
+2026-12-12T09:43:52.3530530Z                81332  page reclaims
+2026-12-12T09:43:52.3530700Z                 1328  page faults
+2026-12-12T09:43:52.3530890Z                    0  swaps
+2026-12-12T09:43:52.3531090Z                    0  block input operations
+2026-12-12T09:43:52.3531280Z                    0  block output operations
+2026-12-12T09:43:52.3531460Z                    0  messages sent
+2026-12-12T09:43:52.3531650Z                    0  messages received
+2026-12-12T09:43:52.3531810Z                    0  signals received
+2026-12-12T09:43:52.3532010Z                10135  voluntary context switches
+2026-12-12T09:43:52.3532520Z                67584  involuntary context switches
+2026-12-12T09:43:52.3532770Z          58114847871  instructions retired
+2026-12-12T09:43:52.3532920Z          17487844845  cycles elapsed
+2026-12-12T09:43:52.3533100Z            261563912  peak memory footprint
+2026-12-12T09:43:56.0201950Z ⚠ [8932/8941] Replayed AdmissibleEuler.FiniteMeasureCompactness
+2026-12-12T09:43:56.0202620Z warning: AdmissibleEuler/FiniteMeasureCompactness.lean:115:2: Try this: 
+2026-12-12T09:43:56.0203440Z   haveI̵
+2026-12-12T09:43:56.0203630Z 
+2026-12-12T09:43:56.0203830Z The goal is a proposition, so `have` is preferred over `haveI`.
+2026-12-12T09:43:56.0204320Z The difference between `have` and `haveI` is that `haveI` inlines the value.
+2026-12-12T09:43:56.0204840Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:43:56.0205090Z 
+2026-12-12T09:43:56.0205360Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:43:56.3506040Z ⚠ [8941/8941] Replayed AdmissibleEuler.MatrixMeasureExtraction
+2026-12-12T09:43:56.3506900Z warning: AdmissibleEuler/MatrixMeasureExtraction.lean:79:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-12T09:43:56.3507300Z 
+2026-12-12T09:43:56.3507490Z Hint: Replace the deprecated name:
+2026-12-12T09:43:56.3507920Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:56.3508520Z warning: AdmissibleEuler/MatrixMeasureExtraction.lean:81:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-12T09:43:56.3508980Z 
+2026-12-12T09:43:56.3509090Z Hint: Replace the deprecated name:
+2026-12-12T09:43:56.3509340Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:56.3509930Z warning: AdmissibleEuler/MatrixMeasureExtraction.lean:85:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-12T09:43:56.3510340Z 
+2026-12-12T09:43:56.3510440Z Hint: Replace the deprecated name:
+2026-12-12T09:43:56.3510710Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:43:56.3511290Z warning: AdmissibleEuler/MatrixMeasureExtraction.lean:87:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-12T09:43:56.3511750Z 
+2026-12-12T09:43:56.3511890Z Hint: Replace the deprecated name:
+2026-12-12T09:43:56.3512210Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:43:56.3572790Z Build completed successfully (8941 jobs).
+2026-12-12T09:43:56.3931110Z         4,03 real         3,35 user         3,58 sys
+2026-12-12T09:43:56.3931420Z            832421888  maximum resident set size
+2026-12-12T09:43:56.3931770Z                    0  average shared memory size
+2026-12-12T09:43:56.3932020Z                    0  average unshared data size
+2026-12-12T09:43:56.3932340Z                    0  average unshared stack size
+2026-12-12T09:43:56.3932600Z                82511  page reclaims
+2026-12-12T09:43:56.3932890Z                  207  page faults
+2026-12-12T09:43:56.3933100Z                    0  swaps
+2026-12-12T09:43:56.3933380Z                    0  block input operations
+2026-12-12T09:43:56.3933720Z                    0  block output operations
+2026-12-12T09:43:56.3933970Z                    0  messages sent
+2026-12-12T09:43:56.3934250Z                    0  messages received
+2026-12-12T09:43:56.3934510Z                    0  signals received
+2026-12-12T09:43:56.3934800Z                   77  voluntary context switches
+2026-12-12T09:43:56.3935130Z                66555  involuntary context switches
+2026-12-12T09:43:56.3935440Z          58191273963  instructions retired
+2026-12-12T09:43:56.3935730Z          17137977958  cycles elapsed
+2026-12-12T09:43:56.3935990Z            261842488  peak memory footprint
+2026-12-12T09:44:00.2653040Z ⚠ [8934/8941] Replayed AdmissibleEuler.TorusIntegration
+2026-12-12T09:44:00.2653790Z warning: AdmissibleEuler/TorusIntegration.lean:77:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integrableOn_fundamentalCube_lift`:
+2026-12-12T09:44:00.2654400Z   [NormedSpace ℝ E]
+2026-12-12T09:44:00.2654620Z   [CompleteSpace E]
+2026-12-12T09:44:00.2655410Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.2655940Z   omit [NormedSpace ℝ E] [CompleteSpace E] in theorem ...
+2026-12-12T09:44:00.2656140Z 
+2026-12-12T09:44:00.2656360Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.2657080Z warning: AdmissibleEuler/TorusIntegration.lean:85:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integral_fundamentalCube_lift`:
+2026-12-12T09:44:00.2657880Z   [CompleteSpace E]
+2026-12-12T09:44:00.2658310Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.2658850Z   omit [CompleteSpace E] in theorem ...
+2026-12-12T09:44:00.2659000Z 
+2026-12-12T09:44:00.2659240Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.4854880Z ⚠ [8936/8941] Replayed AdmissibleEuler.PerpendicularDirection
+2026-12-12T09:44:00.4855700Z warning: AdmissibleEuler/PerpendicularDirection.lean:47:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-12T09:44:00.4856060Z 
+2026-12-12T09:44:00.4856250Z Hint: Replace the deprecated name:
+2026-12-12T09:44:00.4856610Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:00.4856910Z ⚠ [8938/8941] Replayed AdmissibleEuler.TorusPeriodization
+2026-12-12T09:44:00.4857680Z warning: AdmissibleEuler/TorusPeriodization.lean:107:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.TorusPeriodization.translated_support_locallyFinite`:
+2026-12-12T09:44:00.4858340Z   [NormedSpace ℝ F]
+2026-12-12T09:44:00.4858730Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.4859220Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:44:00.4859390Z 
+2026-12-12T09:44:00.4859590Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.4860540Z warning: AdmissibleEuler/TorusPeriodization.lean:145:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.TorusPeriodization.periodicSum_add_integerShift`:
+2026-12-12T09:44:00.4861240Z   [NormedSpace ℝ F]
+2026-12-12T09:44:00.4862190Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.4862690Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:44:00.4862810Z 
+2026-12-12T09:44:00.4863040Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.4863670Z warning: AdmissibleEuler/TorusPeriodization.lean:251:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:44:00.4864070Z 
+2026-12-12T09:44:00.4864400Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:44:00.4864830Z 
+2026-12-12T09:44:00.4864950Z Hint: Replace the deprecated name:
+2026-12-12T09:44:00.4865310Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:44:00.4865670Z ⚠ [8941/8941] Replayed AdmissibleEuler.SpaceTimePeriodization
+2026-12-12T09:44:00.4866430Z warning: AdmissibleEuler/SpaceTimePeriodization.lean:42:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.slice_hasCompactSupport`:
+2026-12-12T09:44:00.4867040Z   [NormedSpace ℝ F]
+2026-12-12T09:44:00.4867480Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.4867910Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:44:00.4868090Z 
+2026-12-12T09:44:00.4868300Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.4868880Z warning: AdmissibleEuler/SpaceTimePeriodization.lean:67:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-12T09:44:00.4869210Z 
+2026-12-12T09:44:00.4870020Z Hint: Replace the deprecated name:
+2026-12-12T09:44:00.4870390Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:44:00.4870830Z warning: AdmissibleEuler/SpaceTimePeriodization.lean:75:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-12T09:44:00.4871550Z 
+2026-12-12T09:44:00.4871680Z Hint: Replace the deprecated name:
+2026-12-12T09:44:00.4871930Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:00.4872740Z warning: AdmissibleEuler/SpaceTimePeriodization.lean:55:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.translated_support_locallyFinite`:
+2026-12-12T09:44:00.4873630Z   [NormedSpace ℝ F]
+2026-12-12T09:44:00.4874110Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.4874530Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:44:00.4874660Z 
+2026-12-12T09:44:00.4874870Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.4875620Z warning: AdmissibleEuler/SpaceTimePeriodization.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.periodicSum_eq_slice`:
+2026-12-12T09:44:00.4876190Z   [NormedSpace ℝ F]
+2026-12-12T09:44:00.4876580Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.4876990Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:44:00.4877140Z 
+2026-12-12T09:44:00.4877340Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.4878100Z warning: AdmissibleEuler/SpaceTimePeriodization.lean:144:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.periodize_tsupport_subset`:
+2026-12-12T09:44:00.4878690Z   [NormedSpace ℝ F]
+2026-12-12T09:44:00.4879080Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:00.4879490Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:44:00.4879640Z 
+2026-12-12T09:44:00.4879850Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:00.4982080Z Build completed successfully (8941 jobs).
+2026-12-12T09:44:00.5315910Z         4,13 real         3,26 user         3,71 sys
+2026-12-12T09:44:00.5316230Z            833601536  maximum resident set size
+2026-12-12T09:44:00.5316530Z                    0  average shared memory size
+2026-12-12T09:44:00.5316820Z                    0  average unshared data size
+2026-12-12T09:44:00.5317080Z                    0  average unshared stack size
+2026-12-12T09:44:00.5317490Z                82532  page reclaims
+2026-12-12T09:44:00.5317710Z                  207  page faults
+2026-12-12T09:44:00.5317910Z                    0  swaps
+2026-12-12T09:44:00.5318100Z                    0  block input operations
+2026-12-12T09:44:00.5318360Z                    0  block output operations
+2026-12-12T09:44:00.5318640Z                    0  messages sent
+2026-12-12T09:44:00.5318860Z                    0  messages received
+2026-12-12T09:44:00.5319070Z                    0  signals received
+2026-12-12T09:44:00.5319300Z                  131  voluntary context switches
+2026-12-12T09:44:00.5319580Z                66493  involuntary context switches
+2026-12-12T09:44:00.5319850Z          57639878445  instructions retired
+2026-12-12T09:44:00.5320090Z          17057400420  cycles elapsed
+2026-12-12T09:44:00.5320330Z            263808592  peak memory footprint
+2026-12-12T09:44:02.3318940Z ⚠ [3027/3327] Replayed AdmissibleEuler.Solenoidal
+2026-12-12T09:44:02.3319450Z warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+2026-12-12T09:44:02.3319730Z 
+2026-12-12T09:44:02.3320090Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-12T09:44:02.3320520Z   [apply] _hψ
+2026-12-12T09:44:02.3320880Z 
+2026-12-12T09:44:02.3321110Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-12T09:44:02.3321500Z ⚠ [3039/3327] Replayed AdmissibleEuler.TorusIntegrationByParts
+2026-12-12T09:44:02.3321890Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:56:2: Try this: 
+2026-12-12T09:44:02.3322190Z   letI̵
+2026-12-12T09:44:02.3322270Z 
+2026-12-12T09:44:02.3322420Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:44:02.3322960Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:44:02.3323320Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:44:02.3323520Z 
+2026-12-12T09:44:02.3323710Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:44:02.3324300Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:44:02.3324690Z 
+2026-12-12T09:44:02.3325060Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:44:02.3325410Z 
+2026-12-12T09:44:02.3325520Z Hint: Replace the deprecated name:
+2026-12-12T09:44:02.3325810Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:44:02.3326390Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:44:02.3326790Z 
+2026-12-12T09:44:02.3327110Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:44:02.3327480Z 
+2026-12-12T09:44:02.3327570Z Hint: Replace the deprecated name:
+2026-12-12T09:44:02.3327860Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:44:02.3328210Z ⚠ [3040/3327] Replayed AdmissibleEuler.FourierSolenoidal
+2026-12-12T09:44:02.3328630Z warning: AdmissibleEuler/FourierSolenoidal.lean:105:12: This simp argument is unused:
+2026-12-12T09:44:02.3328960Z   PiLp.single_apply
+2026-12-12T09:44:02.3329060Z 
+2026-12-12T09:44:02.3329160Z Hint: Omit it from the simp argument list.
+2026-12-12T09:44:02.3329380Z   [apply] simp
+2026-12-12T09:44:02.3329470Z 
+2026-12-12T09:44:02.3329650Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:44:02.3330100Z warning: AdmissibleEuler/FourierSolenoidal.lean:107:12: This simp argument is unused:
+2026-12-12T09:44:02.3330440Z   PiLp.single_apply
+2026-12-12T09:44:02.3330540Z 
+2026-12-12T09:44:02.3330640Z Hint: Omit it from the simp argument list.
+2026-12-12T09:44:02.3330850Z   [apply] simp [hji]
+2026-12-12T09:44:02.3330950Z 
+2026-12-12T09:44:02.3331140Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:44:02.3331710Z warning: AdmissibleEuler/FourierSolenoidal.lean:253:19: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+2026-12-12T09:44:02.3332080Z 
+2026-12-12T09:44:02.3332410Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+2026-12-12T09:44:02.3332760Z 
+2026-12-12T09:44:02.3332850Z Hint: Replace the deprecated name:
+2026-12-12T09:44:02.3333130Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:44:02.3333470Z ⚠ [3048/3327] Replayed AdmissibleEuler.SolenoidalTopology
+2026-12-12T09:44:02.3333790Z warning: AdmissibleEuler/SolenoidalTopology.lean:64:2: Try this: 
+2026-12-12T09:44:02.3334050Z   letI̵
+2026-12-12T09:44:02.3334120Z 
+2026-12-12T09:44:02.3334260Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:44:02.3334600Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:44:02.3334940Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:44:02.3335130Z 
+2026-12-12T09:44:02.3335500Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:44:02.3335890Z warning: AdmissibleEuler/SolenoidalTopology.lean:65:2: Try this: 
+2026-12-12T09:44:02.3336160Z   letI̵
+2026-12-12T09:44:02.3336230Z 
+2026-12-12T09:44:02.3336370Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:44:02.3336690Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:44:02.3337150Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:44:02.3337330Z 
+2026-12-12T09:44:02.3337500Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:44:04.3121470Z ⚠ [8940/8958] Replayed AdmissibleEuler.LpOperator
+2026-12-12T09:44:04.3122180Z warning: AdmissibleEuler/LpOperator.lean:38:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.action_coeFn_ae`:
+2026-12-12T09:44:04.3122700Z   [CompleteSpace H]
+2026-12-12T09:44:04.3123160Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:04.3123600Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:44:04.3123780Z 
+2026-12-12T09:44:04.3123990Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:04.3124690Z warning: AdmissibleEuler/LpOperator.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integrable`:
+2026-12-12T09:44:04.3125230Z   [CompleteSpace H]
+2026-12-12T09:44:04.3125650Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:04.3126080Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:44:04.3126230Z 
+2026-12-12T09:44:04.3126450Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:04.3127160Z warning: AdmissibleEuler/LpOperator.lean:91:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integral_eq_inner`:
+2026-12-12T09:44:04.3127720Z   [CompleteSpace H]
+2026-12-12T09:44:04.3128140Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:04.3128570Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T09:44:04.3128710Z 
+2026-12-12T09:44:04.3128930Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:04.5322510Z ⚠ [8955/8964] Replayed AdmissibleEuler.TimeSeparatedTests
+2026-12-12T09:44:04.5323210Z warning: AdmissibleEuler/TimeSeparatedTests.lean:122:41: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:44:04.5323620Z 
+2026-12-12T09:44:04.5324000Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:44:04.5324400Z 
+2026-12-12T09:44:04.5324530Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5324890Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:44:04.5325290Z ⚠ [8956/8964] Replayed AdmissibleEuler.SmoothSolenoidal
+2026-12-12T09:44:04.5325860Z warning: AdmissibleEuler/SmoothSolenoidal.lean:69:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T09:44:04.5326230Z 
+2026-12-12T09:44:04.5326600Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T09:44:04.5326990Z 
+2026-12-12T09:44:04.5327100Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5327420Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:44:04.5327790Z ⚠ [8957/8964] Replayed AdmissibleEuler.GalerkinSpaces
+2026-12-12T09:44:04.5328260Z warning: AdmissibleEuler/GalerkinSpaces.lean:92:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:44:04.5328590Z 
+2026-12-12T09:44:04.5328880Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5329160Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:04.5329600Z warning: AdmissibleEuler/GalerkinSpaces.lean:110:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:44:04.5329930Z 
+2026-12-12T09:44:04.5330040Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5330270Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:04.5330720Z warning: AdmissibleEuler/GalerkinSpaces.lean:147:41: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:44:04.5331210Z 
+2026-12-12T09:44:04.5331310Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5331560Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:04.5331980Z warning: AdmissibleEuler/GalerkinSpaces.lean:211:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:44:04.5332310Z 
+2026-12-12T09:44:04.5332420Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5332680Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:04.5333110Z warning: AdmissibleEuler/GalerkinSpaces.lean:213:47: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:44:04.5333430Z 
+2026-12-12T09:44:04.5333540Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5333780Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:44:04.5334230Z warning: AdmissibleEuler/GalerkinSpaces.lean:217:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:44:04.5334570Z 
+2026-12-12T09:44:04.5334660Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5334910Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:04.5335360Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:44:04.5335670Z 
+2026-12-12T09:44:04.5335780Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5336020Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:44:04.5336470Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:57: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:44:04.5336810Z 
+2026-12-12T09:44:04.5336900Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5337140Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:44:04.5337580Z warning: AdmissibleEuler/GalerkinSpaces.lean:234:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T09:44:04.5337900Z 
+2026-12-12T09:44:04.5338000Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5338240Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T09:44:04.5338670Z warning: AdmissibleEuler/GalerkinSpaces.lean:268:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T09:44:04.5338990Z 
+2026-12-12T09:44:04.5339100Z Hint: Replace the deprecated name:
+2026-12-12T09:44:04.5339330Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T09:44:04.5339600Z ⚠ [8958/8964] Replayed AdmissibleEuler.GlobalODE
+2026-12-12T09:44:04.5340220Z warning: AdmissibleEuler/GlobalODE.lean:55:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.solutions_agree_on_overlap`:
+2026-12-12T09:44:04.5340770Z   [CompleteSpace E]
+2026-12-12T09:44:04.5341200Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:04.5341650Z   omit [CompleteSpace E] in theorem ...
+2026-12-12T09:44:04.5341790Z 
+2026-12-12T09:44:04.5342010Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:04.5342430Z ⚠ [8959/8964] Replayed AdmissibleEuler.EnergyConservingODE
+2026-12-12T09:44:04.5343120Z warning: AdmissibleEuler/EnergyConservingODE.lean:39:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.exists_norm_bound_of_compactSupport`:
+2026-12-12T09:44:04.5343710Z   [NormedSpace ℝ F]
+2026-12-12T09:44:04.5344110Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T09:44:04.5344560Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T09:44:04.5344780Z 
+2026-12-12T09:44:04.5345010Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T09:44:04.5345520Z warning: AdmissibleEuler/EnergyConservingODE.lean:50:30: This simp argument is unused:
+2026-12-12T09:44:04.5345880Z   NNReal.coe_mk
+2026-12-12T09:44:04.5345970Z 
+2026-12-12T09:44:04.5346090Z Hint: Omit it from the simp argument list.
+2026-12-12T09:44:04.5346330Z   [apply] simp only [hz, norm_zero]
+2026-12-12T09:44:04.5346570Z 
+2026-12-12T09:44:04.5346780Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:44:08.0511030Z ✖ [8962/8964] Building AdmissibleEuler.SpatialAdvection (3.7s)
+2026-12-12T09:44:08.0516490Z trace: .> LEAN_PATH=/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean /Users/josefdemmel/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/AdmissibleEuler/SpatialAdvection.lean -o /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.olean -i /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.ilean -c /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.c --setup /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.setup.json --json
+2026-12-12T09:44:08.0521600Z warning: AdmissibleEuler/SpatialAdvection.lean:51:13: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T09:44:08.0521890Z 
+2026-12-12T09:44:08.0522180Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T09:44:08.0522440Z 
+2026-12-12T09:44:08.0522520Z Hint: Replace the deprecated name:
+2026-12-12T09:44:08.0522780Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T09:44:08.0523060Z error: AdmissibleEuler/SpatialAdvection.lean:46:46: unsolved goals
+2026-12-12T09:44:08.0523260Z d : ℕ
+2026-12-12T09:44:08.0523390Z v : Torus d → SpatialVector d
+2026-12-12T09:44:08.0523570Z hv : ContDiff ℝ ∞ fun x => v ((torusProjection d) x)
+2026-12-12T09:44:08.0523760Z y : Torus d
+2026-12-12T09:44:08.0523870Z a : SpatialVector d
+2026-12-12T09:44:08.0524270Z hd :
+2026-12-12T09:44:08.0524460Z   HasFDerivAt (fun x => ‖v ((torusProjection d) x)‖ ^ 2)
+2026-12-12T09:44:08.0524650Z     (2 •
+2026-12-12T09:44:08.0524830Z       (innerSL ℝ) (v ((torusProjection d) (torusRepresentative y))) ∘SL
+2026-12-12T09:44:08.0525110Z         fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y))
+2026-12-12T09:44:08.0525320Z     (torusRepresentative y)
+2026-12-12T09:44:08.0525600Z ⊢ 2 • ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ =
+2026-12-12T09:44:08.0533370Z     2 * ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ
+2026-12-12T09:44:08.0533730Z warning: AdmissibleEuler/SpatialAdvection.lean:52:57: This simp argument is unused:
+2026-12-12T09:44:08.0534000Z   smul_eq_mul
+2026-12-12T09:44:08.0534060Z 
+2026-12-12T09:44:08.0534130Z Hint: Omit it from the simp argument list.
+2026-12-12T09:44:08.0534490Z   [apply] simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, torusProjection_representative,
+2026-12-12T09:44:08.0534790Z     innerSL_apply_apply]
+2026-12-12T09:44:08.0534880Z 
+2026-12-12T09:44:08.0535010Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T09:44:08.1611150Z Some required targets logged failures:
+2026-12-12T09:44:08.1611440Z - AdmissibleEuler.SpatialAdvection
+2026-12-12T09:44:08.1614920Z error: build failed
+2026-12-12T09:44:08.1879360Z         7,65 real         4,47 user         4,47 sys
+2026-12-12T09:44:08.1879630Z           1333952512  maximum resident set size
+2026-12-12T09:44:08.1879890Z                    0  average shared memory size
+2026-12-12T09:44:08.1880080Z                    0  average unshared data size
+2026-12-12T09:44:08.1880290Z                    0  average unshared stack size
+2026-12-12T09:44:08.1880480Z               206568  page reclaims
+2026-12-12T09:44:08.1880680Z                22055  page faults
+2026-12-12T09:44:08.1880830Z                    0  swaps
+2026-12-12T09:44:08.1880990Z                    0  block input operations
+2026-12-12T09:44:08.1881190Z                    0  block output operations
+2026-12-12T09:44:08.1881390Z                    0  messages sent
+2026-12-12T09:44:08.1881570Z                    0  messages received
+2026-12-12T09:44:08.1881760Z                    0  signals received
+2026-12-12T09:44:08.1881930Z                 3340  voluntary context switches
+2026-12-12T09:44:08.1882110Z                95681  involuntary context switches
+2026-12-12T09:44:08.1882320Z          58924251979  instructions retired
+2026-12-12T09:44:08.1882510Z          17259716274  cycles elapsed
+2026-12-12T09:44:08.1882700Z            272508496  peak memory footprint
+2026-12-12T09:44:09.4931080Z ⚠ [1957/2231] Replayed AdmissibleEuler.ScalarCompactness
+2026-12-12T09:44:09.4931450Z warning: AdmissibleEuler/ScalarCompactness.lean:43:2: Try this: 
+2026-12-12T09:44:09.4931710Z   letI̵
+2026-12-12T09:44:09.4931780Z 
+2026-12-12T09:44:09.4931930Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:44:09.4932260Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:44:09.4932590Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:44:09.4932760Z 
+2026-12-12T09:44:09.4932930Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T09:44:12.3451850Z ⚠ [8934/8936] Replayed AdmissibleEuler.DenseWeakContinuity
+2026-12-12T09:44:12.3452730Z warning: AdmissibleEuler/DenseWeakContinuity.lean:117:8: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+2026-12-12T09:44:12.3453350Z 
+2026-12-12T09:44:12.3453510Z Hint: Replace the deprecated name:
+2026-12-12T09:44:12.3453870Z   continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+2026-12-12T09:44:12.3454600Z warning: AdmissibleEuler/DenseWeakContinuity.lean:120:17: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+2026-12-12T09:44:12.3455170Z 
+2026-12-12T09:44:12.3455790Z Hint: Replace the deprecated name:
+2026-12-12T09:44:12.3456140Z   continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+2026-12-12T09:44:12.3456520Z ⚠ [8935/8936] Replayed AdmissibleEuler.WeakRepresentative
+2026-12-12T09:44:12.3456960Z warning: AdmissibleEuler/WeakRepresentative.lean:135:2: Try this: 
+2026-12-12T09:44:12.3457320Z   letI̵
+2026-12-12T09:44:12.3457430Z 
+2026-12-12T09:44:12.3457620Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T09:44:12.3458390Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T09:44:12.3458850Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T09:44:12.3459070Z 
+2026-12-12T09:44:12.3459320Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T10:01:28.2609080Z ✖ [8936/8936] Building AdmissibleEuler.HilbertPathLimit (1035s)
+2026-12-12T10:01:28.2617620Z trace: .> LEAN_PATH=/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean /Users/josefdemmel/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/AdmissibleEuler/HilbertPathLimit.lean -o /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/HilbertPathLimit.olean -i /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/HilbertPathLimit.ilean -c /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/HilbertPathLimit.c --setup /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/HilbertPathLimit.setup.json --json
+2026-12-12T10:01:28.2625620Z error: AdmissibleEuler/HilbertPathLimit.lean:130:2: Type mismatch: After simplification, term
+2026-12-12T10:01:28.2626140Z   h ((InnerProductSpace.toDual ℝ H).symm ℓ)
+2026-12-12T10:01:28.2626400Z  has type
+2026-12-12T10:01:28.2634370Z   @Tendsto ι ℝ (fun n => ℓ (u n)) l (𝓝 (ℓ v))
+2026-12-12T10:01:28.2634790Z but is expected to have type
+2026-12-12T10:01:28.2635530Z   @Tendsto ι ℝ (fun i => ((topDualPairing ℝ H).flip ((toWeakSpace ℝ H) (u i))) ℓ) l
+2026-12-12T10:01:28.2636040Z     (𝓝 (((topDualPairing ℝ H).flip ((toWeakSpace ℝ H) v)) ℓ))
+2026-12-12T10:01:28.2636360Z Some required targets logged failures:
+2026-12-12T10:01:28.2636730Z - AdmissibleEuler.HilbertPathLimit
+2026-12-12T10:01:28.2639290Z error: build failed
+2026-12-12T10:01:28.2896930Z      1040,09 real         6,15 user         5,73 sys
+2026-12-12T10:01:28.2897350Z           2793324544  maximum resident set size
+2026-12-12T10:01:28.2897710Z                    0  average shared memory size
+2026-12-12T10:01:28.2898000Z                    0  average unshared data size
+2026-12-12T10:01:28.2898310Z                    0  average unshared stack size
+2026-12-12T10:01:28.2898600Z               292084  page reclaims
+2026-12-12T10:01:28.2901590Z                74522  page faults
+2026-12-12T10:01:28.2901850Z                    0  swaps
+2026-12-12T10:01:28.2902100Z                    0  block input operations
+2026-12-12T10:01:28.2902370Z                    0  block output operations
+2026-12-12T10:01:28.2902660Z                    0  messages sent
+2026-12-12T10:01:28.2902920Z                    0  messages received
+2026-12-12T10:01:28.2903150Z                    0  signals received
+2026-12-12T10:01:28.2903440Z                 9566  voluntary context switches
+2026-12-12T10:01:28.2903720Z               140714  involuntary context switches
+2026-12-12T10:01:28.2904020Z          59307286553  instructions retired
+2026-12-12T10:01:28.2904270Z          17451052211  cycles elapsed
+2026-12-12T10:01:28.2904570Z            295888416  peak memory footprint
+2026-12-12T10:01:36.5455260Z ⚠ [3027/3095] Replayed AdmissibleEuler.Solenoidal
+2026-12-12T10:01:36.5456250Z warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+2026-12-12T10:01:36.5456690Z 
+2026-12-12T10:01:36.5457240Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-12T10:01:36.5457880Z   [apply] _hψ
+2026-12-12T10:01:36.5458020Z 
+2026-12-12T10:01:36.5458310Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-12T10:01:36.5458920Z ⚠ [3039/3095] Replayed AdmissibleEuler.TorusIntegrationByParts
+2026-12-12T10:01:36.5459510Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:56:2: Try this: 
+2026-12-12T10:01:36.5459970Z   letI̵
+2026-12-12T10:01:36.5460060Z 
+2026-12-12T10:01:36.5460370Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T10:01:36.5461780Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T10:01:36.5462700Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T10:01:36.5463160Z 
+2026-12-12T10:01:36.5463630Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T10:01:36.5464870Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T10:01:36.5465760Z 
+2026-12-12T10:01:36.5466420Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T10:01:36.5467230Z 
+2026-12-12T10:01:36.5467550Z Hint: Replace the deprecated name:
+2026-12-12T10:01:36.5468270Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T10:01:36.5469670Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T10:01:36.5470460Z 
+2026-12-12T10:01:36.5471200Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T10:01:36.5472080Z 
+2026-12-12T10:01:36.5472550Z Hint: Replace the deprecated name:
+2026-12-12T10:01:36.5473280Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T10:01:36.5473900Z ⚠ [3040/3095] Replayed AdmissibleEuler.FourierSolenoidal
+2026-12-12T10:01:36.5474520Z warning: AdmissibleEuler/FourierSolenoidal.lean:105:12: This simp argument is unused:
+2026-12-12T10:01:36.5474990Z   PiLp.single_apply
+2026-12-12T10:01:36.5475160Z 
+2026-12-12T10:01:36.5475340Z Hint: Omit it from the simp argument list.
+2026-12-12T10:01:36.5478090Z   [apply] simp
+2026-12-12T10:01:36.5478370Z 
+2026-12-12T10:01:36.5478740Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T10:01:36.5479400Z warning: AdmissibleEuler/FourierSolenoidal.lean:107:12: This simp argument is unused:
+2026-12-12T10:01:36.5479910Z   PiLp.single_apply
+2026-12-12T10:01:36.5480060Z 
+2026-12-12T10:01:36.5480230Z Hint: Omit it from the simp argument list.
+2026-12-12T10:01:36.5482730Z   [apply] simp [hji]
+2026-12-12T10:01:36.5482900Z 
+2026-12-12T10:01:36.5483200Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T10:01:36.5484010Z warning: AdmissibleEuler/FourierSolenoidal.lean:253:19: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+2026-12-12T10:01:36.5484530Z 
+2026-12-12T10:01:36.5485010Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+2026-12-12T10:01:36.5485680Z 
+2026-12-12T10:01:36.5485830Z Hint: Replace the deprecated name:
+2026-12-12T10:01:36.5486320Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+2026-12-12T10:01:36.5486840Z ⚠ [3048/3095] Replayed AdmissibleEuler.SolenoidalTopology
+2026-12-12T10:01:36.5487330Z warning: AdmissibleEuler/SolenoidalTopology.lean:64:2: Try this: 
+2026-12-12T10:01:36.5487750Z   letI̵
+2026-12-12T10:01:36.5487840Z 
+2026-12-12T10:01:36.5488070Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T10:01:36.5488600Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T10:01:36.5489100Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T10:01:36.5489370Z 
+2026-12-12T10:01:36.5489660Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T10:01:36.5490200Z warning: AdmissibleEuler/SolenoidalTopology.lean:65:2: Try this: 
+2026-12-12T10:01:36.5490590Z   letI̵
+2026-12-12T10:01:36.5490750Z 
+2026-12-12T10:01:36.5490980Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T10:01:36.5491570Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T10:01:36.5492150Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T10:01:36.5492430Z 
+2026-12-12T10:01:36.5492680Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T10:01:43.4322860Z ⚠ [8951/8969] Replayed AdmissibleEuler.LpOperator
+2026-12-12T10:01:43.4323370Z warning: AdmissibleEuler/LpOperator.lean:38:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.action_coeFn_ae`:
+2026-12-12T10:01:43.4323810Z   [CompleteSpace H]
+2026-12-12T10:01:43.4324140Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T10:01:43.4324480Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T10:01:43.4324610Z 
+2026-12-12T10:01:43.4324780Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T10:01:43.4325270Z warning: AdmissibleEuler/LpOperator.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integrable`:
+2026-12-12T10:01:43.4325650Z   [CompleteSpace H]
+2026-12-12T10:01:43.4325950Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T10:01:43.4326300Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T10:01:43.4326420Z 
+2026-12-12T10:01:43.4326560Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T10:01:43.4327080Z warning: AdmissibleEuler/LpOperator.lean:91:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integral_eq_inner`:
+2026-12-12T10:01:43.4327510Z   [CompleteSpace H]
+2026-12-12T10:01:43.4327790Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T10:01:43.4328270Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T10:01:43.4328390Z 
+2026-12-12T10:01:43.4328540Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T10:01:43.4328830Z ⚠ [8952/8969] Replayed AdmissibleEuler.GlobalODE
+2026-12-12T10:01:43.4329250Z warning: AdmissibleEuler/GlobalODE.lean:55:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.solutions_agree_on_overlap`:
+2026-12-12T10:01:43.4329770Z   [CompleteSpace E]
+2026-12-12T10:01:43.4330120Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T10:01:43.4330420Z   omit [CompleteSpace E] in theorem ...
+2026-12-12T10:01:43.4330540Z 
+2026-12-12T10:01:43.4330700Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T10:01:43.4330990Z ⚠ [8953/8969] Replayed AdmissibleEuler.EnergyConservingODE
+2026-12-12T10:01:43.4331500Z warning: AdmissibleEuler/EnergyConservingODE.lean:39:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.exists_norm_bound_of_compactSupport`:
+2026-12-12T10:01:43.4331900Z   [NormedSpace ℝ F]
+2026-12-12T10:01:43.4332160Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T10:01:43.4332450Z   omit [NormedSpace ℝ F] in theorem ...
+2026-12-12T10:01:43.4332530Z 
+2026-12-12T10:01:43.4332690Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T10:01:43.4332990Z warning: AdmissibleEuler/EnergyConservingODE.lean:50:30: This simp argument is unused:
+2026-12-12T10:01:43.4333210Z   NNReal.coe_mk
+2026-12-12T10:01:43.4333280Z 
+2026-12-12T10:01:43.4333360Z Hint: Omit it from the simp argument list.
+2026-12-12T10:01:43.4333520Z   [apply] simp only [hz, norm_zero]
+2026-12-12T10:01:43.4333620Z 
+2026-12-12T10:01:43.4333760Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T10:01:43.4334030Z ⚠ [8954/8969] Replayed AdmissibleEuler.ScalarCompactness
+2026-12-12T10:01:43.4334270Z warning: AdmissibleEuler/ScalarCompactness.lean:43:2: Try this: 
+2026-12-12T10:01:43.4334450Z   letI̵
+2026-12-12T10:01:43.4334510Z 
+2026-12-12T10:01:43.4334620Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T10:01:43.4334850Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T10:01:43.4335120Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T10:01:43.4335250Z 
+2026-12-12T10:01:43.4335370Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T10:01:43.5441390Z ⚠ [8958/8969] Replayed AdmissibleEuler.DenseWeakContinuity
+2026-12-12T10:01:43.5441930Z warning: AdmissibleEuler/DenseWeakContinuity.lean:117:8: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+2026-12-12T10:01:43.5442260Z 
+2026-12-12T10:01:43.5442360Z Hint: Replace the deprecated name:
+2026-12-12T10:01:43.5442580Z   continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+2026-12-12T10:01:43.5443020Z warning: AdmissibleEuler/DenseWeakContinuity.lean:120:17: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+2026-12-12T10:01:43.5443360Z 
+2026-12-12T10:01:43.5443440Z Hint: Replace the deprecated name:
+2026-12-12T10:01:43.5443610Z   continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+2026-12-12T10:01:43.5443860Z ⚠ [8959/8969] Replayed AdmissibleEuler.WeakRepresentative
+2026-12-12T10:01:43.5444120Z warning: AdmissibleEuler/WeakRepresentative.lean:135:2: Try this: 
+2026-12-12T10:01:43.5444340Z   letI̵
+2026-12-12T10:01:43.5444400Z 
+2026-12-12T10:01:43.5444530Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T10:01:43.5444790Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T10:01:43.5445070Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T10:01:43.5445480Z 
+2026-12-12T10:01:43.5445660Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T10:01:49.3454250Z ⚠ [8960/8969] Replayed AdmissibleEuler.TimeSeparatedTests
+2026-12-12T10:01:49.3454790Z warning: AdmissibleEuler/TimeSeparatedTests.lean:122:41: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T10:01:49.3455090Z 
+2026-12-12T10:01:49.3455360Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T10:01:49.3458160Z 
+2026-12-12T10:01:49.3458260Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3458510Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T10:01:49.3458800Z ⚠ [8961/8969] Replayed AdmissibleEuler.SmoothSolenoidal
+2026-12-12T10:01:49.3459200Z warning: AdmissibleEuler/SmoothSolenoidal.lean:69:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T10:01:49.3459490Z 
+2026-12-12T10:01:49.3459740Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T10:01:49.3460020Z 
+2026-12-12T10:01:49.3460110Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3460380Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T10:01:49.3460650Z ⚠ [8962/8969] Replayed AdmissibleEuler.GalerkinSpaces
+2026-12-12T10:01:49.3461010Z warning: AdmissibleEuler/GalerkinSpaces.lean:92:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T10:01:49.3461240Z 
+2026-12-12T10:01:49.3461300Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3461510Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T10:01:49.3461810Z warning: AdmissibleEuler/GalerkinSpaces.lean:110:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T10:01:49.3462040Z 
+2026-12-12T10:01:49.3462120Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3462330Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T10:01:49.3462630Z warning: AdmissibleEuler/GalerkinSpaces.lean:147:41: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T10:01:49.3462860Z 
+2026-12-12T10:01:49.3462930Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3463110Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T10:01:49.3463420Z warning: AdmissibleEuler/GalerkinSpaces.lean:211:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T10:01:49.3463650Z 
+2026-12-12T10:01:49.3463710Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3463890Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T10:01:49.3464190Z warning: AdmissibleEuler/GalerkinSpaces.lean:213:47: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T10:01:49.3464430Z 
+2026-12-12T10:01:49.3464510Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3464700Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T10:01:49.3472950Z warning: AdmissibleEuler/GalerkinSpaces.lean:217:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T10:01:49.3473300Z 
+2026-12-12T10:01:49.3473420Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3473620Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T10:01:49.3473960Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T10:01:49.3474190Z 
+2026-12-12T10:01:49.3474400Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3474610Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T10:01:49.3474940Z warning: AdmissibleEuler/GalerkinSpaces.lean:219:57: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T10:01:49.3475150Z 
+2026-12-12T10:01:49.3475250Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3475440Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T10:01:49.3475760Z warning: AdmissibleEuler/GalerkinSpaces.lean:234:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+2026-12-12T10:01:49.3475990Z 
+2026-12-12T10:01:49.3476070Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3476240Z   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-12T10:01:49.3476560Z warning: AdmissibleEuler/GalerkinSpaces.lean:268:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+2026-12-12T10:01:49.3476800Z 
+2026-12-12T10:01:49.3476900Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3477060Z   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T10:01:49.3477310Z ✖ [8963/8969] Building AdmissibleEuler.SpatialAdvection (5.9s)
+2026-12-12T10:01:49.3482530Z trace: .> LEAN_PATH=/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean /Users/josefdemmel/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/AdmissibleEuler/SpatialAdvection.lean -o /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.olean -i /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/SpatialAdvection.ilean -c /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.c --setup /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/SpatialAdvection.setup.json --json
+2026-12-12T10:01:49.3487540Z warning: AdmissibleEuler/SpatialAdvection.lean:51:13: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T10:01:49.3487800Z 
+2026-12-12T10:01:49.3488090Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T10:01:49.3488360Z 
+2026-12-12T10:01:49.3488450Z Hint: Replace the deprecated name:
+2026-12-12T10:01:49.3488670Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T10:01:49.3489060Z error: AdmissibleEuler/SpatialAdvection.lean:46:46: unsolved goals
+2026-12-12T10:01:49.3489290Z d : ℕ
+2026-12-12T10:01:49.3489420Z v : Torus d → SpatialVector d
+2026-12-12T10:01:49.3489630Z hv : ContDiff ℝ ∞ fun x => v ((torusProjection d) x)
+2026-12-12T10:01:49.3489790Z y : Torus d
+2026-12-12T10:01:49.3489940Z a : SpatialVector d
+2026-12-12T10:01:49.3490060Z hd :
+2026-12-12T10:01:49.3490250Z   HasFDerivAt (fun x => ‖v ((torusProjection d) x)‖ ^ 2)
+2026-12-12T10:01:49.3490430Z     (2 •
+2026-12-12T10:01:49.3490640Z       (innerSL ℝ) (v ((torusProjection d) (torusRepresentative y))) ∘SL
+2026-12-12T10:01:49.3490920Z         fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y))
+2026-12-12T10:01:49.3501620Z     (torusRepresentative y)
+2026-12-12T10:01:49.3501920Z ⊢ 2 • ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ =
+2026-12-12T10:01:49.3502250Z     2 * ⟪v y, (fderiv ℝ (fun x => v ((torusProjection d) x)) (torusRepresentative y)) a⟫_ℝ
+2026-12-12T10:01:49.3502580Z warning: AdmissibleEuler/SpatialAdvection.lean:52:57: This simp argument is unused:
+2026-12-12T10:01:49.3502850Z   smul_eq_mul
+2026-12-12T10:01:49.3502910Z 
+2026-12-12T10:01:49.3502990Z Hint: Omit it from the simp argument list.
+2026-12-12T10:01:49.3503340Z   [apply] simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, torusProjection_representative,
+2026-12-12T10:01:49.3503650Z     innerSL_apply_apply]
+2026-12-12T10:01:49.3503750Z 
+2026-12-12T10:01:49.3503900Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-12T10:01:53.3949320Z ✖ [8968/8969] Building AdmissibleEuler.HilbertPathLimit (9.9s)
+2026-12-12T10:01:53.3958450Z trace: .> LEAN_PATH=/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean /Users/josefdemmel/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/AdmissibleEuler/HilbertPathLimit.lean -o /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/HilbertPathLimit.olean -i /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/lib/lean/AdmissibleEuler/HilbertPathLimit.ilean -c /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/HilbertPathLimit.c --setup /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.lake/build/ir/AdmissibleEuler/HilbertPathLimit.setup.json --json
+2026-12-12T10:01:53.3965280Z error: AdmissibleEuler/HilbertPathLimit.lean:130:2: Type mismatch: After simplification, term
+2026-12-12T10:01:53.3965670Z   h ((InnerProductSpace.toDual ℝ H).symm ℓ)
+2026-12-12T10:01:53.3965890Z  has type
+2026-12-12T10:01:53.3970130Z   @Tendsto ι ℝ (fun n => ℓ (u n)) l (𝓝 (ℓ v))
+2026-12-12T10:01:53.3970380Z but is expected to have type
+2026-12-12T10:01:53.3970790Z   @Tendsto ι ℝ (fun i => ((topDualPairing ℝ H).flip ((toWeakSpace ℝ H) (u i))) ℓ) l
+2026-12-12T10:01:53.3971160Z     (𝓝 (((topDualPairing ℝ H).flip ((toWeakSpace ℝ H) v)) ℓ))
+2026-12-12T10:01:53.5048150Z Some required targets logged failures:
+2026-12-12T10:01:53.5048490Z - AdmissibleEuler.SpatialAdvection
+2026-12-12T10:01:53.5048760Z - AdmissibleEuler.HilbertPathLimit
+2026-12-12T10:01:53.5054050Z error: build failed
+2026-12-12T10:01:53.5329760Z        25,23 real         7,60 user         9,06 sys
+2026-12-12T10:01:53.5330050Z           2819358720  maximum resident set size
+2026-12-12T10:01:53.5330270Z                    0  average shared memory size
+2026-12-12T10:01:53.5330460Z                    0  average unshared data size
+2026-12-12T10:01:53.5330670Z                    0  average unshared stack size
+2026-12-12T10:01:53.5330890Z               382762  page reclaims
+2026-12-12T10:01:53.5331050Z               122356  page faults
+2026-12-12T10:01:53.5331250Z                    0  swaps
+2026-12-12T10:01:53.5331410Z                    0  block input operations
+2026-12-12T10:01:53.5331640Z                    0  block output operations
+2026-12-12T10:01:53.5331820Z                    0  messages sent
+2026-12-12T10:01:53.5332000Z                    0  messages received
+2026-12-12T10:01:53.5332170Z                    0  signals received
+2026-12-12T10:01:53.5332390Z               100508  voluntary context switches
+2026-12-12T10:01:53.5332610Z               198210  involuntary context switches
+2026-12-12T10:01:53.5332800Z          63601373081  instructions retired
+2026-12-12T10:01:53.5333010Z          22105777890  cycles elapsed
+2026-12-12T10:01:53.5333180Z            301295424  peak memory footprint
+2026-12-12T10:01:56.0682120Z ##[error]The operation was canceled.
+2026-12-12T10:01:56.1001040Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-12-12T10:01:56.1001560Z with:
+2026-12-12T10:01:56.1002010Z   name: lean-verification-c0a4f839fae855604c5a472b804f827c6bafbc4f
+2026-12-12T10:01:56.1002950Z   path: verification/
+2026-12-12T10:01:56.1003630Z   if-no-files-found: error
+2026-12-12T10:01:56.1004230Z   compression-level: 6
+2026-12-12T10:01:56.1004570Z   overwrite: false
+2026-12-12T10:01:56.1004870Z   include-hidden-files: false
+2026-12-12T10:01:56.1005190Z   archive: true
+2026-12-12T10:01:56.1005600Z env:
+2026-12-12T10:01:56.1005900Z   LEAN_NUM_THREADS: 2
+2026-12-12T10:01:56.1006240Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T10:01:56.1006660Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T10:01:56.1007020Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T10:01:56.1007350Z   GIT_CONFIG_COUNT: 1
+2026-12-12T10:01:56.1007720Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T10:01:56.1008090Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T10:01:56.1008530Z ##[endgroup]
+2026-12-12T10:01:56.8692400Z With the provided path, there will be 2 files uploaded
+2026-12-12T10:01:56.8697290Z Artifact name is valid!
+2026-12-12T10:01:56.8697830Z Root directory input is valid!
+2026-12-12T10:01:57.3034590Z ##[error]Failed to CreateArtifact: Received non-retryable error: Failed request: (403) Forbidden: job is completed
+2026-12-12T10:01:57.3456400Z Post job cleanup.
+2026-12-12T10:01:57.7163800Z [command]/usr/bin/git version
+2026-12-12T10:01:57.7649250Z git version 2.54.0 (Apple Git-157)
+2026-12-12T10:01:57.7731430Z Temporarily overriding HOME='/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/5b8f9aa4-dfff-445a-ae33-27298916bed2' before making global git config changes
+2026-12-12T10:01:57.7733490Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T10:01:57.7738900Z [command]/usr/bin/git config --global --add safe.directory /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean
+2026-12-12T10:01:57.8298710Z Removing SSH command configuration
+2026-12-12T10:01:57.8328520Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T10:01:57.8740040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T10:01:58.1784050Z Removing HTTP extra header
+2026-12-12T10:01:58.1792580Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T10:01:58.2082880Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T10:01:58.5122950Z Removing includeIf entries pointing to credentials config files
+2026-12-12T10:01:58.5131270Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T10:01:58.5400830Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T10:01:58.7967080Z Cleaning up orphan processes
+2026-12-12T10:01:59.2855820Z Terminate orphan process: pid (29931) (lake)
+

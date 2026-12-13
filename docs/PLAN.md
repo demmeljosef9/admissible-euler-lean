@@ -51,9 +51,13 @@ velocity/moment limit, disintegration, signed matrix family, smooth test paths
 and one-cutoff torus wave energy. New modules run sequentially
 with timing/memory diagnostics before the full library and separate audit gates.
 Preserve exact successful logs and distinguish interruptions from compiler
-errors. The preceding 599-target recovery job remained queued; Mac-side runner
-diagnostics have been requested. Preserve this complete source checkpoint and
-hold further module expansion until compiler feedback. The PR remains draft
+errors. The 718-target job eventually ran, and its complete log was recovered
+on 13 December. Repair the identified scalar-action and weak-dual evaluation
+normalizations, then continue from actual compiler feedback. The sequential
+driver skips only descendants of known failed targets, preserving independent
+diagnostics and failing the full gate whenever any target remains unchecked.
+Preserve this source checkpoint and hold further module expansion until its
+concrete compilation errors are resolved. The PR remains draft
 while the full existence theorem is open.
 
 ## Smooth solenoidal density and the final representative

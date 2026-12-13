@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 12 December 2026, recovery checkpoint while Mac verification is blocked.
+Updated: 13 December 2026, after recovering the 718-target compiler output.
 
 ## Verified checkpoint
 
@@ -80,6 +80,29 @@ in correspondence E42–E60/G20–G24. Source/API review is not compilation.
 The 119 additions after the previous 599-target batch are coherent, source-reviewed
 candidates. They close no further numbered source result before verification.
 
+## Current compiler repair
+
+The saved 718-target run `48955294704`, job `150571773910`, did start on
+12 December at 09:25 UTC / 10:25 Berlin. Its full log was recovered on
+13 December and is preserved in `docs/verification/2026-12-13-recovery`.
+Six explicit target invocations succeeded: ScalarCompactness,
+EnergyConservingODE, GalerkinSpaces, MatrixMeasurePolarization,
+MatrixMeasureExtraction and SpaceTimePeriodization. These used cached builds;
+the complete integration and axiom gates were not reached.
+
+Two concrete errors were found and repaired without changing statements:
+SpatialAdvection now normalizes natural scalar multiplication by two, and
+HilbertPathLimit exposes the scalar evaluation hidden by the weak-space dual
+pairing before applying its Riesz identity. Both narrow repairs received
+independent source/API review. The job was cancelled at 10:01 UTC /
+11:01 Berlin; the log does not establish why. No new proof count is certified.
+
+Sequential compilation now records actual failed targets and skips only their
+dependent targets, labelled NOT CHECKED, while continuing independent modules.
+This avoids rebuilding the same failed dependency several times in one job.
+Any failure or skipped dependent target still fails the build. The complete
+library/Solution, separate Challenge and 718-report audit remain required.
+
 Run `48950661373` at `06b5fd152d0eb81cecd1eb5c5d873772d9e3a8ab`
 completed normally with compiler errors. EnergyConservingODE and GalerkinSpaces
 compiled; targeted API/elaboration repairs in ScalarCompactness,
@@ -122,11 +145,11 @@ no claim that resource pressure caused the interruption.
 
 The repository connection can queue verification and retrieve server results;
 it cannot restart the Mac's runner process or inspect its local terminal.
-The user has been asked for the latest runner terminal lines. Continue concrete
-compiler repairs when the runner takes the queued job; until then the verified
-count remains 448. Do not accumulate more uncompiled proof modules merely to
-increase the draft count. The current source and its correspondence are the
-recovery checkpoint, not a completed formalization.
+The completed logs are now available and concrete compiler repair has resumed.
+The verified count remains 448 until a complete build and audit passes. Do not
+accumulate more uncompiled proof modules merely to increase the draft count.
+The current source and its correspondence are the recovery checkpoint, not a
+completed formalization.
 
 ## Next mathematical work
 

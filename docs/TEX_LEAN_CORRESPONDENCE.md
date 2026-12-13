@@ -474,6 +474,14 @@ axiom evidence. All other continuation entries remain DRAFT despite source/API
 review; none silently closes a numbered source result. Exact source/proof
 relationships and remaining construction inputs are stated in each row.
 
+**Compiler recovery, 13 December 2026.** Recovered logs of the 718-target run
+identified two normalization errors. E43's squared-norm derivative uses the
+natural scalar action by two; `nsmul_eq_mul` and the numeral cast expose the
+same real multiplication. E50's final weak-convergence argument now exposes
+the definitionally equal scalar dual-evaluation target before applying Riesz.
+No statement, assumption, constant, witness or mathematical proof argument
+changed. Both repairs remain subject to the next full compiler and axiom gate.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and

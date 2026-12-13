@@ -127,6 +127,7 @@ theorem weak_tendsto_of_pairings [CompleteSpace H]
   intro ℓ
   have heq (x : H) : ⟪x, (InnerProductSpace.toDual ℝ H).symm ℓ⟫_ℝ = ℓ x := by
     rw [real_inner_comm, InnerProductSpace.toDual_symm_apply]
+  change Tendsto (fun n => ℓ (u n)) l (𝓝 (ℓ v))
   simpa only [heq] using h ((InnerProductSpace.toDual ℝ H).symm ℓ)
 
 /-- Common continuous scalar limits determine one weakly continuous path.

@@ -38,9 +38,11 @@ one-cutoff weighted energy gain. The limiting defect positivity and weak
 equation, complete smoothing and assembled perturbation remain open.
 The latest 532-target attempt was interrupted at the runner while the build
 step was still marked running. Its results are not counted as verified.
-The subsequent recovery job remained queued for the Mac runner. All further
-candidates are preserved here with their exact uncompiled status; the last
-fully checked count remains 448.
+The subsequent recovery job eventually ran, and its log was recovered on
+13 December. Two concrete normalization errors have been repaired; independent
+modules continue to be checked while descendants of failed targets are marked
+unchecked. The complete build and audit remain pending, and the last fully
+checked count remains 448.
 Exact scope and differences are recorded below.
 
 [Verification record and original evidence](docs/VERIFICATION.md).
