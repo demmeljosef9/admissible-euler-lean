@@ -1090,3 +1090,13 @@ entrywise integral calculation into typed steps. The mathematical covariance
 statement and all hypotheses, source coefficients and same-witness identities
 are preserved. The next preflight selects that final module, then performs
 the unchanged full library/Solution, separate Challenge and1171-report audit.
+
+### 1171-target eighth elaboration pass
+
+Run `49157050287`, job `151216931291`, at
+`0b6f75fa136f4a0a975258db21978b879793c605` reduced the time-covariance
+module to one library-name error. Fixed-point evaluation now uses the typed
+`continuous_eval` composition already compiled in the actual velocity-field
+module. All matrix-average, sample positivity and entry-integral proof steps
+passed elaboration in that run. Statements, data and options are unchanged;
+complete verification still requires the pending full1171 gate.

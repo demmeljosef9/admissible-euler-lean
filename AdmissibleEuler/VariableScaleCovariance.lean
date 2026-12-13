@@ -221,7 +221,9 @@ private theorem covariance_source_velocity_sq_integrable
       funext τ
       rfl
     rw [heq]
-    exact (ContinuousMap.continuous_eval_const x).comp hmap
+    have heval : Continuous (fun p : C(Torus d, SpatialVector d) × Torus d => p.1 p.2) :=
+      continuous_eval
+    exact heval.comp (hmap.prodMk continuous_const)
   have hi : Integrable (fun τ : ℝ => smoothingTimeBump.normed volume τ * ‖G τ‖ ^ 2)
       (volume : Measure ℝ) :=
     (covariance_time_bump_continuous.mul (hG.norm.pow 2)).integrable_of_hasCompactSupport
