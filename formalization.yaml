@@ -38,10 +38,12 @@ status:
     mean, exact initial trace, original tests, singular symmetric moments,
     genuine Borel moment pairings, positive defect and exact trace ceiling
     for every permitted generalized energy. Source differences are E42-E77.
-    G26 proves actual-wave positivity after the leading margin. The next 33
-    DRAFT targets request an 822-report gate for translation, restart/splicing,
-    trace slack, the smoothing kernel, local frozen margins and weighted
-    cutoffs. Lemmas 3-5 and Theorem 1 remain open. Source bytes and pins are
+    G26 proves actual-wave positivity after the leading margin. The next 47
+    DRAFT targets request an 836-report gate for translation, restart/splicing,
+    trace slack, the smoothing kernel, its affine Jacobian and general
+    periodization integral, local frozen margins, weighted cutoffs and finite
+    adapted coordinate cuboids. The earlier 822-target job remained queued
+    on the Mac at the last check; no continuation compiler result is claimed. Lemmas 3-5 and Theorem 1 remain open. Source bytes and pins are
     unchanged. All Lean/Lake execution uses the Mac Actions runner. No merge,
     public release, registration or human code review is claimed.
   sorry_count: 0

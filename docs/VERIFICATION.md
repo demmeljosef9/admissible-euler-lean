@@ -976,6 +976,32 @@ success remain separate checks.
 
 # First checked matrix milestone
 
+## Continuation awaiting the Mac runner, 13 December 2026
+
+At 16:55:13 UTC / 17:55:13 Berlin, run `49135410704`, job `151147918924`,
+at `3d50129aeb30957f9249f542fa615b15f490ec34` was still queued. It was
+created at 16:39:17 UTC and had produced no compiler diagnostics. The runner
+was last observed successfully completing the verified 789-target gate below.
+The user was asked to check that the Mac runner is active and the Mac awake.
+The repository's rule requiring Actions-only Lean execution is unchanged.
+
+While queued, the next source dependencies were drafted and independently
+source/API reviewed: AffineTimeChange (9 targets), AdaptiveCuboids (3), and
+PeriodizationIntegral (2). The requested next gate is now 836 targets, with
+all 47 additions to the verified789 baseline explicitly DRAFT. The same full
+library/Solution, separate Challenge and axiom gates remain in place. Static
+checks confirm unchanged manuscript hashes and source constraints, 836 distinct
+audit targets, and no proof-hole or native-decide shortcut in the new modules.
+These are source checks, not Lean compilation evidence.
+
+The general periodization proof's review corrected two pinned-API names before
+submission: `PiLp.continuous_toLp` and
+`Measure.measure_preimage_of_map_eq_self`. Its mathematical statement is
+unchanged. The exact reciprocal affine Jacobian, closed-tail a.e. equivalence,
+finite partition boundary convention and unrestricted compact-support integral
+normalization are documented in correspondence E82–E83/G29. The proof plan
+records the remaining actual convolution and finite-wave assembly obligations.
+
 ## Exact checked snapshot
 
 - Code commit: [`c69a214514caa1ef1a8b9d3e77249b2029e0c374`](https://github.com/demmeljosef9/admissible-euler-lean/tree/c69a214514caa1ef1a8b9d3e77249b2029e0c374).

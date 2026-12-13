@@ -105,3 +105,6 @@ public import AdmissibleEuler.FrozenStressMargin
 public import AdmissibleEuler.CutoffMass
 public import AdmissibleEuler.SmoothingKernel
 public import AdmissibleEuler.SubsolutionSlack
+public import AdmissibleEuler.AffineTimeChange
+public import AdmissibleEuler.AdaptiveCuboids
+public import AdmissibleEuler.PeriodizationIntegral

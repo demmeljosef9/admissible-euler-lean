@@ -3,254 +3,188 @@
 ## Target and working rules
 
 Prove Theorem 1 of the supplied Demmel–Wiedemann manuscript: every
-divergence-free L² datum on `(ℝ/ℤ)^d`, for every integer `d>1`, admits a global
-weakly continuous Euler solution with the prescribed initial datum and
-kinetic energy bounded by its initial energy at every nonnegative time.
-Retain the zero Fourier mode. Singular matrix-valued moments are allowed.
+solenoidal L² datum on the d-dimensional unit torus, for d>1, admits a
+global weakly continuous Euler solution with the prescribed initial datum
+and kinetic energy at most its initial energy at every nonnegative time.
+Retain the zero Fourier mode and allow singular matrix-valued moments.
 
-The immutable source, full inventory and exact mathematical differences are
-recorded in [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md).
+The immutable manuscript and exact mathematical differences are recorded in
+[TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md).
 [STATUS.md](../STATUS.md) is authoritative for tested commits and runs.
-Lemma 2 is complete at the recorded 287-target checkpoint. Lemmas 3–5 and the main theorem remain OPEN. The full theorem cannot be
-replaced by a statement conditional on its missing analytical constructions.
+All Lean/Lake execution uses the Mac GitHub Actions runner. Keep source bytes
+and dependency pins fixed. Code and its correspondence record are committed
+together. Challenge's intentional holes are never proof completions.
 
-All Lean/Lake execution uses the authorized GitHub Actions runner. Keep the
-Lean, mathlib and transitive pins fixed. Distinguish source/API review from
-compiler and axiom evidence. Preserve code and its mathematical correspondence
-in the same commits. The separate Challenge's deliberate holes are never
-included in proof-completion claims.
+## Verified mathematical checkpoint
 
-## Current dependencies
+The complete 789-target checkpoint at
+`4be9ecb3b3822e7f391ea4286946027804856093`, run `49134301770`, passed
+the library/Solution build, separate Challenge and every transitive axiom
+check. Downloaded evidence is independently hashed and parsed in
+`verification/2026-12-13-subsolution-existence`.
 
-**Lemmas 1 and 2 are complete and source-reviewed.**
-`exists_subsolution_measurable_moment` constructs one velocity and matrix
-moment for arbitrary solenoidal L² data and every generalized energy at
-least its initial energy. The same witnesses satisfy weak continuity, exact
-initial trace, symmetry, genuinely Borel measurable moment pairings, the
-full original test equation, a.e. positive defect and exact half-trace ceiling.
-Singular moments and nonzero mean are retained. The two simpler existence
-wrappers are checked. The natural-dimension generalization and expanded
-weighted Galerkin/disintegration proof are recorded in E42–E77, under the
-shared smooth-lift/extension convention. Lemma 2 gives the energy bound at
-every nonnegative time, including zero.
+**Lemmas 1 and 2 are complete and source-reviewed.** The same actual
+Galerkin limit witnesses give arbitrary initial solenoidal L² data,
+weak continuity, exact initial trace, original tests, symmetric possibly
+singular moments, genuinely Borel moment pairings, positive defect and
+the exact trace ceiling for every permitted generalized energy. No mean
+restriction is introduced. Lemma 2 gives the velocity energy bound at every
+nonnegative time. The all-natural-dimension generalization and expanded
+construction are recorded under E42–E77 and conventions R1–R9.
 
-**The main existence theorem remains open.** Lemmas 3–5 still require
-variable-scale smoothing, finite wave assembly and actual iteration witnesses.
-The checked final-limit implication takes the converging subsolution sequence
-as an input; construction of that sequence is not yet complete.
+The completed construction uses symmetric frequency boxes, actual finite
+ODEs, energy-preserving Galerkin fields, one common extracted subsequence,
+weighted directional measure tightness, disintegration, symmetric
+polarization, full-test approximation, defect order and the full limiting
+equation. All corresponding analytical hypotheses are discharged for the
+same witnesses. The alternative one-sided/manifold test convention in R6
+is not claimed equivalent; the established smooth-lift/extension convention
+is the one used throughout.
 
-The actual localized torus waves have checked linear equations, zero integrated
-stress trace, remainder estimates, one-cutoff energy gain and eventual actual
-positivity after the source leading quarter-margin. This supporting result
-has constants fixed before frequency; finite assembly remains open.
+The actual localized torus waves also have checked linear equations,
+zero integrated stress trace, remainder bounds, one-cutoff energy gain and
+eventual positive stress after the source leading quarter-margin. Their
+constants are fixed before frequency. Finite assembly remains open.
 
-## Next mathematical cycle
+## Immediate compilation checkpoint
 
-The next gate requests **822 reports**, adding 33 DRAFT targets:
+The next gate requests **836 reports**, adding 47 DRAFT targets:
 TimeTranslationTests (11), SubsolutionRestart (5), FrozenStressMargin (2),
-CutoffMass (2), SmoothingKernel (9) and SubsolutionSlack (4).
-They construct source test translations, finite-time trace cancellation,
-actual restart/splicing, positive trace slack with weighted approximation,
-a normalized smoothing kernel, local frozen margins and half-mass cutoffs.
-These 33 remain outside the verified count until the complete gate passes.
-Correspondence E78–E81/G27–G28 records their exact statements and differences.
+CutoffMass (2), SmoothingKernel (9), SubsolutionSlack (4),
+AffineTimeChange (9), AdaptiveCuboids (3) and PeriodizationIntegral (2).
+These construct actual restart/splicing and trace slack, a normalized kernel,
+the exact affine Jacobian, local stress margins, half-mass cutoffs, a finite
+adapted coordinate partition and general torus periodization integrals.
+All 47 remain outside the verified count until the complete gate passes.
+Correspondence E78–E83/G27–G29 records their exact statements and differences.
+The preceding 822-target job remained queued on the Mac at the last check;
+no compiler result has yet been obtained for these continuation proofs.
 
-Next construct the variable-scale convolution itself and its signed-moment
-correction, after the actual restart/blend preparation. In parallel select
-finitely many cuboids, sum localized waves with disjoint supports, and retain
-the exact 1/(32d) energy gain and 1/8 cross-term estimate. The final Lemma 5
-witnesses must preserve every subsolution field, initial datum and constants
-before applying the checked sequence limit. Keep verified and draft counts
-distinct; all Lean/Lake execution remains on GitHub Actions.
+Read exact diagnostics before changing a pending proof. Keep the statements,
+source constants and witnesses fixed during elaboration repairs. After the
+full gate passes, verify and save its artifact and audit before adding more
+targets. Partial module compilation does not increase the complete count.
 
-## Smooth solenoidal density and the final representative
+## Lemma 3: actual variable-scale smoothing
 
-The final scalar argument is represented by TimeSeparatedTests,
-FixedTestPairings and TemporalPrimitive: actual separated Euler tests give a
-continuous primitive for each smooth divergence-free pairing, with its initial
-term and the exact `2 C E |t−s|` bound. WeakRepresentative constructs one
-bounded weakly continuous Hilbert-valued representative from such pairings
-on a dense linear domain, using bounded functional extension and Riesz.
-It handles one common a.e. exceptional set by a countable dense subset.
+The restart/blend candidates implement the first source construction. A
+positive deficit supplies one a>0, the positive gap E−E[v(a)] and the D/4
+prefix bound. Lemma 1 supplies an actual continuation from v(a), whose initial
+trace cancels in the proved finite-prefix equation. One continuation is
+chosen before every blend coefficient θ∈(0,1). The resulting subsolution
+retains the original prefix, has tail trace slack θ(E−E[v(a)]), and lies
+within 2θ√(2E) in the actual weighted L² norm.
 
-The spatial bridge in FourierSolenoidal and SmoothSolenoidal and the actual
-EulerRepresentative specialization are now checked. Their proof order is:
+The remaining smoothing construction must use actual fields, with two linked
+representations:
 
-1. Differentiate each actual multivariate Fourier mode through its Euclidean
-   exponential lift. The pinned library has the Fourier basis and L² series
-   theorem; the multivariate derivative is a project proof.
-2. Test the existing gradient-kernel definition of H with the real and imaginary
-   parts of a negative-frequency mode. Derive coefficient transversality
-   `Σᵢ kᵢ ûᵢ(k)=0`, including the unrestricted zero mode.
-3. Differentiate the existing finite real Fourier polynomials and prove their
-   pointwise divergence zero. Use TorusIntegrationByParts to place their actual
-   L² classes in H, then transfer ambient convergence to H.
-4. Package the dense real submodule of H whose elements have actual smooth
-   divergence-free representatives. Prove closure under zero/addition/scalars;
-   a bare abstract span is insufficient for the source test construction.
-5. Apply the scalar and representative candidates to the same weighted Euler
-   limit. Transport the a.e. equation to that representative, retain the
-   prescribed initial datum, and use the all-time weak energy bound.
+1. Define the velocity as a Bochner average of actual torus L² translations,
+   with s=a+(1+hτ)(t−a) and spatial shift h(t−a)z. Prove that translations
+   preserve the gradient-kernel solenoidal subspace by translating smooth
+   scalar tests. Pinned mathlib's continuity of Lp composition by
+   measure-preserving maps supplies the translation continuity.
+2. For classical regularity and singular moments, periodize the scaled compact
+   spatial bump and pair each actual signed moment coefficient against its
+   continuous kernel. Use the existing moment-pairing measurability and
+   variation bounds. Do not Bochner-integrate arbitrary signed measures in
+   their variation norm or silently choose jointly measurable L² representatives.
+3. Prove that the kernel-pairing velocity agrees with the Bochner average.
+   The general periodization integral is needed because h(t−a) is unbounded
+   on the infinite tail. A fixed-chart formula is insufficient.
+4. Pull the original weak test back by the inverse affine time map and moving
+   torus translation. Its exact Jacobian and chain rule give the symmetric
+   corrected moment (1+hτ)V−h(z⊗v+v⊗z); the extra symmetric part cancels by
+   the original divergence condition. Establish integrability before Fubini.
+5. Prove regularity away from a using the source-time kernel representation,
+   local uniform support and derivative bounds for the scalar signed-measure
+   pairings. Weak continuity and translation continuity preserve the trace at a;
+   then use the exact splice argument.
+6. Establish the averaged covariance inequality without evaluating an arbitrary
+   L² class at a point. One route tests the matrix-measure inequality against
+   nonnegative continuous torus weights, then uses the continuous density to
+   obtain pointwise positivity. Spatial kernel reflection eliminates its first
+   moment. Prove the trace slack, add the isotropic trace correction and choose
+   h to make the stress strictly positive.
+7. Prove weighted L² approximation by local L² convergence and uniformly
+   bounded-energy tails, or faithfully expand the source differentiation
+   argument. Positive time dilation is not a bounded operator on all of the
+   exponentially weighted L² space, so that assertion cannot be used.
 
-Primary pinned basis support is in
-[AddCircleMulti.lean](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Analysis/Fourier/AddCircleMulti.lean).
-This completes the final-limit implication only after its input subsolution
-sequence has actually been constructed.
+Finally choose θ and h in source order so the same fields satisfy all seven
+conclusions, including distance at most √D, deficit error at most D/(256d),
+and one compact tail interval carrying at least D/2. Existing
+WeightedStability and ActivationTime support the final scalar estimates.
+The full Lemma 3 remains OPEN until these actual witnesses are constructed.
 
-## Lemma 1: concrete construction route
+## Lemma 4: finite assembly of actual waves
 
-The finite-dimensional evolution, scalar compactness and finite positive
-measure extraction portions below now have concrete candidate implementations
-in the current candidate batch. Actual velocity reconstruction, weighted moment
-tightness and a common velocity/moment subsequence are now implemented as
-candidates. Exact trace-budget passage, disintegration, symmetric signed
-reconstruction, full smooth-test approximation and finite-mode test paths now
-have source-complete candidates too. Defect positivity and passage of the equation to the limiting
-velocity/moment family remain open; the finite-mode identity is DRAFT in E63. None closes L1
-until the same witnesses satisfy every actual subsolution field.
+FrozenStressMargin chooses one neighborhood for every permitted scalar wave
+amplitude and direction, together with the half-trace comparison. CutoffMass
+constructs the actual smooth cutoff carrying at least half the cell weight.
+AdaptiveCuboids uses the pinned Henstock gauge partition to choose finitely
+many cells subordinate to relative neighborhoods of the closed coordinate box.
+Tags are in their closed cells; cutoff supports lie in disjoint open interiors.
+The interiors cover the closed box a.e.; boundaries receive zero perturbation.
 
-**Finite-dimensional evolution.** Choose an increasing symmetric frequency
-exhaustion and construct its genuine solenoidal finite-dimensional subspaces
-and orthogonal projections. The candidates use rectangular boxes, a recorded replacement
-for the source's spherical truncation. Define the quadratic vector field
-inside each space by its Riesz pairing
-`⟨Q_N(v),g⟩ = ∫ (v⊗v):∇g`. Prove polynomial regularity and energy cancellation
-by actual periodic integration by parts. The pinned
-[ODE existence/uniqueness module](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Analysis/ODE/ExistUnique.lean)
-supplies local solutions. Globalization remains a proof: a smooth cutoff
-outside an energy-containing ball gives a bounded globally Lipschitz field;
-finite-interval solutions glue by uniqueness, and energy conservation keeps
-the cutoff inactive. No global-solution hypothesis is permitted.
+The next assembly steps are:
 
-**Velocity compactness.** Use fixed finite Fourier-polynomial tests initially.
-After the truncation contains a test's support, its projected test is exactly
-itself, giving a uniform pairing Lipschitz estimate without first proving the
-source's full smooth-test Fourier bound. Extract one subsequence on a countable
-dense family and all compact time intervals. The actual candidate uses
-sequential Banach–Alaoglu and Riesz at each time to identify one bounded
-vector. A uniform dense-test estimate proves that the original common
-subsequence converges against every H test, uniformly on compact time sets.
-Thus the auxiliary pointwise subsequences do not replace the common sequence.
-Weak continuity and the prescribed initial value follow for that same path.
+1. Transport the native Fin(d+1) coordinate box to actual time × Euclidean
+   spatial space, then to the torus. The pinned
+   `volume_preserving_piFinSuccAbove` and the checked
+   `ChartVolume.coordinateToSpaceTime_measurePreserving` give the measure
+   bridge. Coordinate norms select neighborhoods only; keep Euclidean vector
+   length and the elementwise matrix norm distinct.
+2. At every tag choose the checked spectral direction and amplitude
+   ρ=√(λ/2), choose the local frozen margin, then fix one half-mass cutoff in
+   each open interior. All choices precede frequency. Compactly supported
+   cutoffs and the canonical torus representative give nonoverlap of the
+   actual translated supports.
+3. Sum the actual waves and stresses over the same finite family. Smoothness,
+   support, linear equations and zero integrated trace follow by finite sums.
+   At each point at most one wave is active, so positivity and energy reduce
+   to the checked one-cell statements. Original strict positivity handles
+   the remaining points.
+4. Prove the one-cutoff background cross pairing tends to zero: cosine
+   averaging applies to the actual integrable scalar weight, and the remainder
+   is bounded by the fixed cutoff mass and a constant divided by frequency.
+   A continuous time-clamped extension handles a background given only on
+   the source closed cylinder. Do not add a global continuity assumption
+   without constructing this extension.
+5. Choose one common sufficiently large frequency for the finite family.
+   Retain the exact 1/(32d) gain and 1/8 cross-term ratio. The gain factors
+   are the checked energy quarter, cutoff half, ρ²=λ/2, half-trace comparison
+   and eigenvalue/trace bound. The positive total lower bound lets the cross
+   limit yield the required ratio.
 
-**Moment compactness.** The candidate replaces separate finite-time
-extractions with the existing strictly positive exponential time weight.
-Extract the finitely many positive space-time measures with densities `vᵢ²`
-and `(vᵢ+vⱼ)²` relative to weighted time and torus volume, then recover signed
-off-diagonals by polarization. Energy supplies bounded mass and uniform
-exponential tails. Finite-measure extraction can split a convergent mass
-subsequence into zero-limit mass and positive-limit mass cases; the latter
-uses normalized probability measures and tightness. The pinned
-[normalization module](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/MeasureTheory/Measure/ProbabilityMeasure.lean)
-provides the actual normalization and mass reconstruction identities. Spatial
-concentration must remain allowed throughout.
+Native partition source: pinned
+`Mathlib/Analysis/BoxIntegral/Partition/SubboxInduction.lean`.
+Null boundaries: `Partition/Measure.lean`, specifically
+`Box.coe_ae_eq_Icc` and `Box.Ioo_ae_eq_Icc`.
+The full Lemma 4 remains OPEN until this same finite family satisfies all
+source conclusions.
 
-**Disintegration and source bounds.** The pinned
-[standard-Borel disintegration module](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean)
-supplies a genuine conditional kernel relative to the measure's own time
-marginal. WeightedMomentMarginal sums the actual coordinate moments before
-bounding them, retaining the exact trace ceiling without a dimension factor.
-MomentDisintegration rebases the actual conditional trace kernel with capped
-Radon–Nikodym densities, after proving a.e. equality with the uncapped density.
-It proves exact product reconstruction and common a.e. identities as full
-spatial measures. MatrixMomentLimit uses symmetric polarization to construct
-the same genuine signed matrix family, with symmetry at every time, measurable
-pairings and the exact a.e. half-trace bound. All remain DRAFT pending CI.
+## Lemma 5 and the final Euler solution
 
-**Remaining positivity proof, not implemented.** For a fixed real direction a,
-the signed combination representing `aᵀVa` has coordinate coefficients
-`−aᵢ Σⱼaⱼ` and ordered-pair coefficients `aᵢaⱼ/2`. Before extraction this is
-exactly the positive density `(a·u_N)²`. Split each coefficient into its positive
-and negative parts; pass the resulting order between two positive finite
-measures through their common weak limits using E57. To transport product
-measure order to kernels, reweight the dominating kernel by the capped
-Radon–Nikodym derivative of the smaller product measure. Its pointwise bound
-is one; exact product reconstruction and finite-kernel uniqueness give the
-a.e. kernel order. Countably intersect rational directions as full measure
-inequalities, then use continuity of each finite quadratic form to extend to
-real directions. This route needs no further extraction or set-dependent
-spatial exceptional sets. It establishes moment positivity only after written
-and checked; it does not yet establish the stronger defect inequality.
+Once Lemmas 3 and 4 provide their actual witnesses, construct the successor
+subsolution and prove the exact rate 1−1/(128d), increment at most 3√D and
+all fields of IsSubsolution with the same initial datum. Include the D=0
+branch by keeping the original subsolution. Iterate the genuine successor,
+then feed that sequence into the checked final-limit implication.
 
-For `V−v⊗v ≥ 0`, WeakQuadratic supplies the actual spatial weighted quadratic
-lower semicontinuity candidate. WeakLpLimit supplies convergence of the same
-sequence in the actual weighted path Hilbert space via dominated convergence.
-Complete either the time-integrated localized inequality with Fatou, or the
-corresponding bounded operator on that path space, and compare the resulting
-product measures before transferring their order to kernels. Do not assume a
-joint representative or an unproved L² Fubini identification.
-
-VelocityMomentKernel now drafts the genuine kernel `(a · v(t))² dx` for
-that same limit. Each measurable-set mass is the squared norm of an actual
-bounded indicator-direction operator on L²; weak lower semicontinuity gives
-measurability without a joint representative. KernelOrder drafts the two order
-bridges: nonnegative continuous tests determine finite-measure order, and
-product-measure domination gives full kernel domination on one time-null set.
-The next missing argument is the localized time-integrated lower bound, then
-the rational-direction intersection and real-direction extension. Neither
-new module itself proves positive defect.
-
-**Full test class.** Polynomial tests are useful for extraction but do not
-replace Definition 2's tests. FourierTestApproximation constructs a positive
-finite trigonometric approximate identity from normalized peak powers. Actual
-convolution derivative identities give uniform convergence of the field,
-time derivative and spatial gradient on every compact time cylinder, while
-preserving divergence freedom and the upper time cutoff. GalerkinTestFunctions
-puts all nonnegative slices of one approximation into one fixed actual
-Galerkin space. A continuous-field primitive and its genuine L² embedding
-prove time differentiation. Global projection is only an auxiliary negative-time
-extension; equality of fields and derivatives on the half-line includes t=0.
-
-**Finite-mode equation candidate (E63).** GalerkinWeakEquation pairs the actual
-trajectory α with the projected test path β. The derivative of `⟨α,β⟩` splits into the actual
-time-derivative test pairing and the actual quadratic integral by the existing
-Galerkin vector-field identity. Integrate on `[0,T]`, use the upper cutoff,
-and identify the residual with projected initial datum `P_N u₀`. This integrated finite-mode identity is drafted, including the endpoint zero
-and one cutoff before the datum and test. After it is checked, pass N to the
-common velocity/moment limit, using strong convergence of `P_N u₀`. Then pass the finite test approximation to each original smooth
-test. Compact time support permits the explicit `exp(t)` conversion from
-weighted moment convergence to the unweighted source equation. Preserve the
-same limiting velocity, moment family and initial datum throughout.
-
-## Lemmas 3–5
-
-ActivationTime and SubsolutionBlend address only the positive-time selection
-and convex-mixture algebra. Lemma 3 still needs the actual restart supplied by
-Lemma 1, splicing, variable-scale smoothing `h(t−a)`, the moment correction,
-strict positivity and all seven conclusions for one choice of parameters.
-The activation proof allows the gap to vanish on an initial interval.
-
-The matrix/eigenpair and perpendicular-direction helpers for Lemma 4 are
-checked. LocalizedPotential/LocalizedStress, WaveProfile and WaveBounds address
-the actual differential identities, exact wave expansions and fixed-constant
-frequency estimates. Scalar oscillatory averaging is checked. The candidates
-SpaceTimePeriodization and PeriodizedWave supply actual joint gluing, linear
-equations, support and trace cancellation. ChartVolume identifies the exact
-Euclidean/product normalization. PeriodizedWaveEstimates and
-PeriodizedWaveEnergy control the actual same wave and prove its one-cutoff
-weighted energy limit and eventual quarter-mass gain, including zero cases.
-PeriodizedStressEstimates now drafts the actual material-potential bound and
-stress remainder `(2 * ‖w̄‖ * C_v + 2 * C_m) / N` in the elementwise matrix norm.
-The same-wave identity retains the structured tensors for a later quadratic-form
-bound. Remaining work includes verification of those candidates, cutoffs with
-the required mass, finite cuboid assembly and absorption into the strict
-Reynolds-matrix margin.
-The source constants `1/(32d)` and `1/8` must come from the same perturbation.
-
-Lemma 5 combines these constructions with the weighted energy identity.
-Treat zero deficit separately, retain the source smoothing tolerance, derive
-the exact rate `1−1/(128d)` and the bound `3√D`, and only then invoke the
-conditional geometric convergence helper. The initial subsolution, every
-iteration witness and the limit must all have the same initial datum.
+The existing final-limit proof already contains smooth solenoidal density,
+time-separated tests, scalar temporal primitives, a weakly continuous
+representative on a dense Hilbert domain, the exact initial trace and
+all-time energy bound. It uses a countable dense subset to obtain a common
+a.e. exceptional set. These conditional results do not construct the missing
+sequence. The main theorem stays OPEN until Lemma 5 supplies it.
 
 ## Final fidelity and Palomar checks
 
-The final Challenge must state the actual theorem and transparent meanings of
-weak solution, initial data and every-time admissibility using permitted
-imports. Compile it separately from Solution. Audit every advertised proof's
-transitive axioms; no custom axiom, sorryAx or native reduction may enter.
-Reconcile all inventory entries and mathematical differences, including any
-replacement construction above. Complete the applicable Comparator and
-independent checks, author review, attribution/licensing and exact release
-snapshot. No public release or Palomar registration is authorized by the
-ongoing development task, and neither has occurred.
+Review the complete manuscript inventory and exact definitions independently
+of compilation. Keep the same quantifiers, means, singular measures, source
+tests, all-time energy and constants. Record every replacement proof and
+representation convention in the same mathematical commit.
+
+Keep the PR draft. Comparator, independent kernel/preflight checks, author
+review, licensing and release metadata remain later work. Public release and
+Palomar registration require their separately authorized final steps.

@@ -832,3 +832,17 @@ import Solution
 #print axioms AdmissibleEuler.weightedVelocity_convexBlend
 #print axioms AdmissibleEuler.weightedVelocity_convexBlend_sub_bound
 #print axioms AdmissibleEuler.IsSubsolution.exists_traceSlack_blend
+#print axioms AdmissibleEuler.hasDerivAt_affineTimeChange
+#print axioms AdmissibleEuler.affineTimeChange_inv
+#print axioms AdmissibleEuler.affineTimeChange_preimage_Ici
+#print axioms AdmissibleEuler.map_affineTimeChange_volume
+#print axioms AdmissibleEuler.map_affineTimeChange_Ici
+#print axioms AdmissibleEuler.quasiMeasurePreserving_affineTimeChange_Ici
+#print axioms AdmissibleEuler.ae_affineTimeChange_Ici_iff
+#print axioms AdmissibleEuler.integrableOn_Ici_affineTimeChange_iff
+#print axioms AdmissibleEuler.integral_Ici_affineTimeChange
+#print axioms AdmissibleEuler.AdaptiveCuboids.box_openCell_properties
+#print axioms AdmissibleEuler.AdaptiveCuboids.open_cells_disjoint_ae_cover
+#print axioms AdmissibleEuler.AdaptiveCuboids.exists_adapted_tagged_partition
+#print axioms AdmissibleEuler.PeriodizationIntegral.integrable_periodize
+#print axioms AdmissibleEuler.PeriodizationIntegral.integral_periodize_eq

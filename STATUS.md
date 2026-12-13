@@ -40,18 +40,21 @@ has constants fixed before frequency; finite assembly remains open.
 
 ## Candidate continuation
 
-The next gate requests **822 reports**, adding 33 DRAFT targets:
+The next gate requests **836 reports**, adding 47 DRAFT targets:
 TimeTranslationTests (11), SubsolutionRestart (5), FrozenStressMargin (2),
-CutoffMass (2), SmoothingKernel (9) and SubsolutionSlack (4).
-They construct source test translations, finite-time trace cancellation,
-actual restart/splicing, positive trace slack with weighted approximation,
-a normalized smoothing kernel, local frozen margins and half-mass cutoffs.
-These 33 remain outside the verified count until the complete gate passes.
-Correspondence E78–E81/G27–G28 records their exact statements and differences.
+CutoffMass (2), SmoothingKernel (9), SubsolutionSlack (4),
+AffineTimeChange (9), AdaptiveCuboids (3) and PeriodizationIntegral (2).
+These construct actual restart/splicing and trace slack, a normalized kernel,
+the exact affine Jacobian, local stress margins, half-mass cutoffs, a finite
+adapted coordinate partition and general torus periodization integrals.
+All 47 remain outside the verified count until the complete gate passes.
+Correspondence E78–E83/G27–G29 records their exact statements and differences.
+The preceding 822-target job remained queued on the Mac at the last check;
+no compiler result has yet been obtained for these continuation proofs.
 
 ## Next mathematical work
 
-1. Compile and audit the 33 continuation candidates and resolve exact diagnostics.
+1. Compile and audit the 47 continuation candidates and resolve exact diagnostics.
 2. Construct variable-scale smoothing of the actual velocity and signed moments;
    prove its corrected equation, strict positivity, normalized trace, weighted
    convergence and all seven conclusions of Lemma 3 simultaneously.

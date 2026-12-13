@@ -106,7 +106,10 @@ jobs:
               AdmissibleEuler.FrozenStressMargin \
               AdmissibleEuler.CutoffMass \
               AdmissibleEuler.SmoothingKernel \
-              AdmissibleEuler.SubsolutionSlack
+              AdmissibleEuler.SubsolutionSlack \
+              AdmissibleEuler.AffineTimeChange \
+              AdmissibleEuler.AdaptiveCuboids \
+              AdmissibleEuler.PeriodizationIntegral
             /usr/sbin/sysctl vm.swapusage
             lake build AdmissibleEuler Solution
           } 2>&1 | tee verification/build.txt
