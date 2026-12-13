@@ -125,8 +125,7 @@ private theorem torusTranslateMap_continuous :
 `L²` norm. No regularity of a pointwise velocity representative is used. -/
 theorem torusVelocityTranslation_joint_continuous :
     Continuous (fun p : Torus d × VelocityL2 d => torusVelocityTranslation p.1 p.2) := by
-  have h := (continuous_snd : Continuous (fun p : Torus d × VelocityL2 d => p.2)).
-    compMeasurePreservingLp
+  have h := (continuous_snd : Continuous (fun p : Torus d × VelocityL2 d => p.2)).compMeasurePreservingLp
       (torusTranslateMap_continuous.comp continuous_fst)
       (fun p => measurePreserving_torusTranslate p.1) (by norm_num)
   simpa only [torusVelocityTranslation_apply, torusTranslateMap, Function.comp_def] using h
@@ -178,7 +177,9 @@ theorem spatialDerivative_torusTranslate (f : Torus d → F) (a y : Torus d) :
       rw [map_add, torusProjection_representative]
     _ = fderiv ℝ (fun z : SpatialVector d => f (torusProjection d z))
         (torusRepresentative a + torusRepresentative y) :=
-      fderiv_comp_add_left (torusRepresentative a)
+      fderiv_comp_add_left (𝕜 := ℝ)
+        (f := fun z : SpatialVector d => f (torusProjection d z))
+        (x := torusRepresentative y) (torusRepresentative a)
     _ = spatialDerivative f
         (torusProjection d (torusRepresentative a + torusRepresentative y)) :=
       (spatialDerivative_projection f _).symm
@@ -191,7 +192,7 @@ All scalar tests are transported; no mean-zero condition is introduced. -/
 theorem torusVelocityTranslation_mem_solenoidal (a : Torus d) (u : VelocityL2 d)
     (hu : u ∈ solenoidalSubspace d) :
     torusVelocityTranslation a u ∈ solenoidalSubspace d := by
-  apply mem_solenoidalSubspace_iff.mpr
+  apply (mem_solenoidalSubspace_iff (torusVelocityTranslation a u)).mpr
   intro ψ hψ
   let ψa : Torus d → ℝ := fun y => ψ (-a + y)
   have hψa : ContDiff ℝ ∞ (fun x : SpatialVector d => ψa (torusProjection d x)) :=

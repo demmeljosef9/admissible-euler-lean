@@ -700,6 +700,14 @@ visible until a separately recorded baseline revision is adopted.
 
 ## Restart/localization verification and next construction bridges
 
+The first 863-target pass, run `49140358476` at `a7413a2a`, reached both
+new modules and reported local elaboration errors. The repairs give explicit
+arguments to the translated derivative and solenoidal membership interfaces,
+keep a projection token together, express closure transport by its actual
+homeomorphism equality, and split the concrete cylinder's coordinate bounds.
+No public statement, measure, norm, source premise or endpoint changes.
+The checked count remains 836 until the complete new gate passes.
+
 Run `49139788747`, job `151161795714`, at
 `3471cf75db895b3ce11aa695e022190d1941b3fa` passed the full library/Solution,
 separate Challenge and all 836 explicit transitive axiom reports at

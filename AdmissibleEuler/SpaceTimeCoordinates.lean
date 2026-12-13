@@ -119,7 +119,11 @@ theorem openCell_properties (J : Box (Fin (d + 1))) :
   have hclosure' : closure (openCell J) = closedCell J := by
     change closure ((coordinateEquiv d).symm ⁻¹' Box.Ioo J) =
       (coordinateEquiv d).symm ⁻¹' Box.Icc J
-    rw [← (coordinateEquiv d).symm.toHomeomorph.preimage_closure, hclosure]
+    have h := ((coordinateEquiv d).symm.toHomeomorph.preimage_closure (Box.Ioo J)).symm
+    change closure ((coordinateEquiv d).symm ⁻¹' Box.Ioo J) =
+      (coordinateEquiv d).symm ⁻¹' closure (Box.Ioo J) at h
+    exact h.trans (congrArg (fun s : Set (Fin (d + 1) → ℝ) =>
+      (coordinateEquiv d).symm ⁻¹' s) hclosure)
   refine ⟨hopen.preimage (coordinateEquiv d).symm.continuous, hclosure', ?_⟩
   rw [hclosure']
   have himage : (coordinateEquiv d) '' Box.Icc J = closedCell J :=
@@ -196,8 +200,15 @@ theorem closedCell_cylinderBox (b c : ℝ) (hbc : b < c) :
     closedCell (cylinderBox d b c hbc) =
       Icc b c ×ˢ {x : SpatialVector d | ∀ i, 0 ≤ x i ∧ x i ≤ 1} := by
   ext p
-  simp [closedCell, Box.Icc_eq_pi, cylinderBox, coordinateEquiv_symm_apply,
-    Fin.forall_fin_succ]
+  change ((Fin.cons b (fun _ : Fin d => 0) ≤ Fin.cons p.1 (fun i => p.2 i)) ∧
+      (Fin.cons p.1 (fun i => p.2 i) ≤ Fin.cons c (fun _ : Fin d => 1))) ↔
+    (b ≤ p.1 ∧ p.1 ≤ c) ∧ ∀ i, 0 ≤ p.2 i ∧ p.2 i ≤ 1
+  simp only [Fin.cons_le_cons, Pi.le_def]
+  constructor
+  · rintro ⟨⟨ht0, hx0⟩, ⟨ht1, hx1⟩⟩
+    exact ⟨⟨ht0, ht1⟩, fun i => ⟨hx0 i, hx1 i⟩⟩
+  · rintro ⟨⟨ht0, ht1⟩, hx⟩
+    exact ⟨⟨ht0, fun i => (hx i).1⟩, ⟨ht1, fun i => (hx i).2⟩⟩
 
 /-- The open source chart lies strictly inside the source time interval
 and inside the unit spatial chart in every coordinate. -/
@@ -205,7 +216,12 @@ theorem openCell_cylinderBox (b c : ℝ) (hbc : b < c) :
     openCell (cylinderBox d b c hbc) =
       Ioo b c ×ˢ {x : SpatialVector d | ∀ i, 0 < x i ∧ x i < 1} := by
   ext p
-  simp [openCell, Box.Ioo, cylinderBox, coordinateEquiv_symm_apply,
-    Fin.forall_fin_succ]
+  change (Fin.cons p.1 (fun i => p.2 i) ∈
+      Set.pi Set.univ (fun i : Fin (d + 1) =>
+        Set.Ioo (Fin.cons b (fun _ : Fin d => 0) i)
+          (Fin.cons c (fun _ : Fin d => 1) i))) ↔
+    (b < p.1 ∧ p.1 < c) ∧ ∀ i, 0 < p.2 i ∧ p.2 i < 1
+  simp only [Set.mem_pi, Set.mem_univ, forall_const, Set.mem_Ioo,
+    Fin.forall_fin_succ, Fin.cons_zero, Fin.cons_succ]
 
 end AdmissibleEuler.SpaceTimeCoordinates
