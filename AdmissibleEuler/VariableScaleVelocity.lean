@@ -107,7 +107,8 @@ theorem variableScaleVelocitySample_stronglyMeasurable
     (torusProjection_isOpenQuotientMap d).continuous.comp hscaled
   have hm := torusSolenoidalTranslation_joint_continuous.comp_stronglyMeasurable
     (hshift.stronglyMeasurable.prodMk hvc)
-  simpa only [variableScaleVelocitySample] using hm
+  unfold variableScaleVelocitySample
+  exact hm
 
 /-- The source weak continuity and every-time energy bound imply genuine
 Bochner integrability of the same kernel-weighted solenoidal samples. -/

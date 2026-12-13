@@ -29,7 +29,7 @@ variable {d : ℕ} {ι : Type*} [Fintype ι]
 
 -- Select the seminormed structure through the existing normed matrix
 -- structure, as in the actual single-wave matrix-divergence definition.
-local instance matrixSeminormedAddCommGroup (d : ℕ) :
+local instance equationsMatrixSeminormedAddCommGroup (d : ℕ) :
     SeminormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ) :=
   (inferInstance : NormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ)).toSeminormedAddCommGroup
 
@@ -96,14 +96,25 @@ private theorem spatialDivergence_sum
     ∑ i, spatialDivContraction (spatialDerivative (f i t) y)
   rw [spatialDerivative_sum f hf t y, map_sum]
 
+-- Keeping the derivative target abstract fixes the additive and topological
+-- structures before specializing to the normed matrix space. This is the
+-- same pattern used for the checked single-wave divergence contraction.
+private theorem map_spatialDerivative_sum {F G : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [AddCommMonoid G]
+    (L : (SpatialVector d →L[ℝ] F) →+ G)
+    (f : ι → ℝ → Torus d → F) (hf : ∀ i, IsSmoothSpaceTime (f i))
+    (t : ℝ) (y : Torus d) :
+    L (spatialDerivative (fun z => ∑ i, f i t z) y) =
+      ∑ i, L (spatialDerivative (f i t) y) := by
+  rw [spatialDerivative_sum f hf t y]
+  exact map_sum L _ _
+
 private theorem matrixDivergence_sum
     (A : ι → ℝ → Torus d → Matrix (Fin d) (Fin d) ℝ)
     (hA : ∀ i, IsSmoothSpaceTime (A i)) (t : ℝ) (y : Torus d) :
     PeriodizedWave.matrixDivergence (fun z => ∑ i, A i t z) y =
       ∑ i, PeriodizedWave.matrixDivergence (A i t) y := by
-  change matrixDivContraction (spatialDerivative (fun z => ∑ i, A i t z) y) =
-    ∑ i, matrixDivContraction (spatialDerivative (A i t) y)
-  rw [spatialDerivative_sum A hA t y, map_sum]
+  exact (map_spatialDerivative_sum matrixDivContraction A hA t y :)
 
 /-- The actual finite velocity sum has zero spatial divergence everywhere.
 No support separation or nondegeneracy of the wave parameters is needed. -/

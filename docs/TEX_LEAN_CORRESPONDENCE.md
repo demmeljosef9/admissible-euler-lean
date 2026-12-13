@@ -734,6 +734,16 @@ stated source scope. The eight deliberate Challenge holes remain excluded.
 
 ## Actual velocity average and finite-wave assembly candidates
 
+Run `49142507837` at `94e42b49` compiled the kernel moments, actual
+cross-term estimates, finite-wave assembly and common-frequency gain.
+The remaining diagnostics were the folded sample definition in the
+measurability conclusion and the finite-equation module's local matrix
+instance name and inferred derivative-contraction structures. The next
+repair explicitly unfolds the same sample and proves the finite derivative
+contraction for an abstract normed codomain before specializing to matrices.
+All 42 public statements and defined fields remain unchanged; the complete
+verified count remains 863 until the full 905-target gate passes.
+
 The first 905-target pass, run `49141932830` at `45de2542`, reached the four
 independent modules. Diagnostics concerned beta-normalization, the actual
 negation-invariant Euclidean volume, subtype/scalar continuity interfaces,
