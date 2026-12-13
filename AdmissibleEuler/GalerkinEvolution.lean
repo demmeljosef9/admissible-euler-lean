@@ -43,13 +43,6 @@ open scoped ContDiff InnerProductSpace
 product inherited from H and ambient L². -/
 abbrev GalerkinSpace (d N : ℕ) := ↥(galerkinSubspace d N)
 
--- Select only the operator structure, as in QuadraticForm. The base
--- Galerkin subtype keeps its inherited Hilbert structure untouched.
-local instance galerkinOperatorSeminormedAddCommGroup (d N : ℕ) :
-    SeminormedAddCommGroup (GalerkinSpace d N →L[ℝ] GalerkinSpace d N) :=
-  (inferInstance : NormedAddCommGroup
-    (GalerkinSpace d N →L[ℝ] GalerkinSpace d N)).toSeminormedAddCommGroup
-
 theorem continuousToLp_injective (d : ℕ) :
     Function.Injective
       (ContinuousMap.toLp 2 (torusVolume d) ℝ :
@@ -102,8 +95,9 @@ def galerkinRepresentativeLinear (d N : ℕ) :
 as a continuous real-linear map. Its continuity follows from the proved
 finite dimensionality of the actual source space. -/
 def galerkinRepresentative (d N : ℕ) :
-    GalerkinSpace d N →L[ℝ] C(Torus d, SpatialVector d) :=
-  (galerkinRepresentativeLinear d N).toContinuousLinearMap
+    GalerkinSpace d N →L[ℝ] C(Torus d, SpatialVector d) where
+  toLinearMap := galerkinRepresentativeLinear d N
+  cont := (galerkinRepresentativeLinear d N).continuous_of_finiteDimensional
 
 /-- The representative has an actual smooth periodic Euclidean lift. -/
 theorem galerkinRepresentative_contDiff_lift {d N : ℕ} (u : GalerkinSpace d N) :
@@ -226,9 +220,11 @@ def galerkinAdvectionLinear (d N : ℕ) :
 
 /-- Actual projected advection, as a proved continuous bilinear map. No
 boundedness or smoothness of an unspecified vector field is assumed. -/
-def galerkinAdvection (d N : ℕ) :
-    GalerkinSpace d N →L[ℝ] GalerkinSpace d N →L[ℝ] GalerkinSpace d N :=
-  (galerkinAdvectionLinear d N).toContinuousBilinearMap
+-- Infer the canonical nested-map structures from the existing bilinear
+-- map before matching concrete subtype instances. This is the same
+-- finite-dimensional conversion; no alternative norm is selected.
+def galerkinAdvection (d N : ℕ) :=
+  ((galerkinAdvectionLinear d N).toContinuousBilinearMap :)
 
 /-- The bilinear map is exactly the projected L² class of the genuine
 advective derivative of the selected smooth representatives. -/

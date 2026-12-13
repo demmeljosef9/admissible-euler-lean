@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the second completed compiler-repair cycle.
+Updated: 13 December 2026, after the third completed compiler-repair cycle.
 
 ## Verified checkpoint
 
@@ -45,7 +45,7 @@ The original TeX and PDF are unchanged.
 
 ## Current integration batch
 
-The root imports and audit now request **729 targets**. The 281 additions
+The root imports and audit now request **728 targets**. The 280 additions
 since the verified checkpoint remain DRAFT until a complete build and audit pass:
 
 | Module | Candidates | Scope |
@@ -53,7 +53,7 @@ since the verified checkpoint remain DRAFT until a complete build and audit pass
 | EnergyConservingODE | 4 | Genuine finite-dimensional global evolution from C¹ regularity and pointwise energy cancellation. |
 | SpatialAdvection | 7 | Actual periodic advection, skew-adjointness and energy cancellation, including L² embeddings. |
 | GalerkinSpaces | 21 theorems + 3 instances | Actual finite transverse Fourier spaces, smooth representatives, nested projections and strong convergence. |
-| GalerkinEvolution | 20 theorems + 1 standard instance | Constructed bilinear Euler vector field, scalar test identity and global projected-data trajectory with exact energy. |
+| GalerkinEvolution | 20 | Constructed bilinear Euler vector field, scalar test identity and global projected-data trajectory with exact energy. |
 | MatrixMeasurePolarization | 8 | Positive finite directional measures, exact signed-entry recovery and trace mass bounds. |
 | MatrixMeasureExtraction | 3 | One common subsequence for all positive polarization measures. |
 | SpaceTimePeriodization | 22 | Joint smoothness, support, genuine derivative commutation and single-chart norm/integral transfer. |
@@ -79,45 +79,48 @@ Their mathematical differences and unsupplied construction inputs are explicit
 in correspondence E42–E60/G20–G24. Source/API review is not compilation.
 The 119 additions after the previous 599-target batch are coherent, source-reviewed
 candidates. This repair also adds explicit reports for nine exposed supporting
-proofs and two projections of existing normed structures. Those 11 reports
+proofs and one projection of an existing normed structure. Those ten reports
 reflect visibility/instance repairs, not additional manuscript results.
 
 ## Current compiler repair
 
 The Mac runner is processing and completing builds normally. Run
-[`49098131757`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49098131757)
-at `0b7a360a11a9cdec0b268c36dde03dd791608172`, job `151029771884`,
-compiled WeakQuadratic and ChartVolume. SpatialAdvection and HilbertPathLimit
-had already compiled in the preceding run `49096475725`.
+[`49099213313`](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49099213313)
+at `50ddbac967030336247da68ddf265f78fefc8813`, job `151033222261`,
+compiled PeriodizedWave and PeriodizedWaveEstimates. WeakQuadratic and
+ChartVolume compiled in run `49098131757`; SpatialAdvection and HilbertPathLimit
+compiled in run `49096475725`.
 
-Three modules remain at this dependency layer. The next candidate repairs
-GalerkinEvolution's operator-instance and derivative elaboration, the matrix
-contraction in PeriodizedWave, and two FourierTestApproximation diagnostics.
-Private generic derivative helpers preserve the exact concrete formulas.
-The redundant Galerkin base-space seminormed projection is removed, retaining
-its inherited Hilbert structure and the ordinary operator projection. This
-reduces the explicit audit request from 730 to 729. The same Haar-measure
-normalization repair is applied to GalerkinTestFunctions.
+The next candidate addresses GalerkinEvolution's concrete structure mismatch
+by constructing the same representative map directly and inferring the same
+bilinear conversion before propagating its expected type. Both unsuccessful
+Galerkin instance projections are removed, leaving 728 explicit audit targets.
+FourierTestApproximation and GalerkinTestFunctions now explicitly prove circle
+negation preserves Haar measure, then pass to the product. PeriodizedWaveEnergy
+normalizes its remaining unapplied function product.
+
+A temporary Mac-only diagnostic separately checks the actual inherited
+Galerkin structures and the first operator layer. It adds no mathematical
+assumption or proof claim. Its result cannot replace the full required build
+or audit; it only identifies a remaining instance prerequisite if needed.
 
 Statements, assumptions, witnesses, source constants and all version pins are
-unchanged. No heartbeat or transparency override is introduced. These repairs
-received focused independent source/API review; only the Mac compiler and
-complete transitive audit can certify the batch. Dependent modules are marked
-NOT CHECKED when an actual prerequisite fails. Full library/Solution, separate
-Challenge and all requested axiom reports remain required. No Lean/Lake process
-has run in ChatGPT scratch.
+unchanged. No heartbeat or transparency override is introduced. Focused source
+and API reviews support the repairs, but compiler confirmation remains pending.
+Dependent modules are marked NOT CHECKED when an actual prerequisite fails.
+Full library/Solution, separate Challenge and every requested axiom report are
+still required. No Lean/Lake process has run in ChatGPT scratch.
 
 The previously interrupted 718-target job's complete log was recovered on
 13 December and is preserved in `docs/verification/2026-12-13-recovery`.
-It supplied the concrete errors that started this repair cycle. The older
-Abandoned-job evidence is retained in `docs/verification/2026-12-12-recovery`;
+The older Abandoned-job evidence is in `docs/verification/2026-12-12-recovery`;
 its cause was not established. These historical interruptions do not describe
 the now functioning runner. Further proof-module expansion is held until the
 current batch's concrete compilation errors are resolved.
 
 ## Next mathematical work
 
-1. Compile and audit the current 729 targets; repair the newly reached descendants.
+1. Compile and audit the current 728 targets; repair the newly reached descendants.
 2. Verify the actual common velocity/moment limit, disintegration and signed
    family; complete defect positivity and the integrated finite-mode equation,
    then pass to the full smooth test class and assemble every field of Lemma 1.

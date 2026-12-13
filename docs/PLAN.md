@@ -28,7 +28,7 @@ completed source Lemma 2, actual weak Euler/subsolution definitions and their
 integral/measure bridges, weighted convergence, periodic integration by parts,
 Fourier approximation and generic representative reconstruction. The current
 actual Galerkin, disintegration, smooth-test and localized-wave batch
-requests 729 reports. Its 281 additions remain DRAFT. The actual smooth-H
+requests 728 reports. Its 280 additions remain DRAFT. The actual smooth-H
 density bridge and final admissible representative implication for a supplied
 converging subsolution sequence are now checked.
 
@@ -44,14 +44,16 @@ converging subsolution sequence are now checked.
 
 ## Immediate compiler cycle
 
-The 448-target base is verified. Compile and audit the current 729-target
+The 448-target base is verified. Compile and audit the current 728-target
 integration next. It includes the actual common Galerkin velocity/moment limit,
 disintegration, signed matrix family, smooth test paths and one-cutoff torus
 wave energy. SpatialAdvection and HilbertPathLimit compiled in run 49096475725;
-WeakQuadratic and ChartVolume compiled in run 49098131757. The current repairs
-address the remaining GalerkinEvolution, PeriodizedWave and
-FourierTestApproximation diagnostics, preserving statements and witnesses.
-The redundant base-space projection is removed and its audit entry withdrawn.
+WeakQuadratic and ChartVolume compiled in run 49098131757; PeriodizedWave and
+PeriodizedWaveEstimates compiled in run 49099213313. Current repairs address
+Galerkin construction elaboration, explicit Haar negation invariance and one
+remaining support proof, preserving statements and witnesses. Both redundant
+Galerkin projections and their audit entries are removed. A temporary separate
+Mac diagnostic identifies any remaining canonical-instance prerequisite.
 
 The sequential driver skips only descendants of known failed targets,
 preserving independent diagnostics and failing the full gate whenever any

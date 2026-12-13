@@ -158,7 +158,29 @@ private theorem convolution_mFourier {d : ℕ} (k : TorusFrequency d)
     infer_instance
   letI : (torusVolume d).IsNegInvariant := by
     rw [torusVolume_eq_fourierProduct]
-    infer_instance
+    let negHom : AddCircle (1 : ℝ) →+ AddCircle (1 : ℝ) :=
+      { toFun := fun z => -z
+        map_zero' := neg_zero
+        map_add' := fun z w => neg_add z w }
+    have hcircle : MeasurePreserving negHom
+        (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ)))
+        (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ))) :=
+      AddMonoidHom.measurePreserving
+        (f := negHom)
+        (μ := (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ))))
+        (ν := (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ))))
+        continuous_neg neg_surjective rfl
+    have hproduct := measurePreserving_pi
+      (fun _ : Fin d => (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ))))
+      (fun _ : Fin d => (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ))))
+      (fun _ : Fin d => hcircle)
+    have hneg : (fun y : Torus d => fun i : Fin d => negHom (y i)) =
+        (fun y : Torus d => -y) := by
+      funext y i
+      rfl
+    rw [hneg] at hproduct
+    refine ⟨?_⟩
+    simpa only [Measure.neg_def] using hproduct.map_eq
   calc
     _ = ∫ y : Torus d, UnitAddTorus.mFourier k (x - y) * f y ∂torusVolume d := by
       have h := integral_sub_left_eq_self

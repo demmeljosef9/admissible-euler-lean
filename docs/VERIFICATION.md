@@ -1,3 +1,31 @@
+# Third completed repair cycle: 13 December
+
+[Run 49099213313](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49099213313)
+at `50ddbac967030336247da68ddf265f78fefc8813`, job `151033222261`,
+completed normally with compiler failures. PeriodizedWave compiled in 15 seconds
+and PeriodizedWaveEstimates in 9.9 seconds. PeriodizedWaveEnergy then reached
+one unapplied-function product normalization error, matching the focused
+review finding. GalerkinEvolution still has canonical structure mismatches;
+FourierTestApproximation is reduced to one negation-invariance instance.
+Dependent Galerkin/moment modules remained unchecked. Full library/Solution,
+separate Challenge and axiom gates have not passed; the certified count is 448.
+
+The next candidate retains the same representatives and actual bilinear map,
+but constructs the representative CLM directly and infers the bilinear
+conversion before matching its expected concrete type. The failed operator
+projection is removed, bringing the request to **728** reports. Negation
+invariance is now proved explicitly by the continuous, surjective circle
+homomorphism and coordinatewise product preservation. The diagnosed energy
+support proof uses the actual product lambda and `Pi.mul_def`.
+
+A temporary separate Mac-only diagnostic checks the inherited base and
+operator structures without changing them. Its failure is informational;
+normal target builds, full library/Solution, separate Challenge and the complete
+axiom audit remain mandatory. No Lean runs locally. All 280 reports beyond the
+fully verified 448 remain DRAFT pending those gates.
+
+---
+
 # Second completed repair cycle and next 729-report candidate: 13 December
 
 [Run 49098131757](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49098131757)

@@ -738,4 +738,3 @@ import Solution
 #print axioms AdmissibleEuler.galerkinAdvectionField_smul_left
 #print axioms AdmissibleEuler.galerkinAdvectionField_add_right
 #print axioms AdmissibleEuler.galerkinAdvectionField_smul_right
-#print axioms AdmissibleEuler.galerkinOperatorSeminormedAddCommGroup

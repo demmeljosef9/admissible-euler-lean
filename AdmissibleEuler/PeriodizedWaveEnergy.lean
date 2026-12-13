@@ -64,7 +64,8 @@ theorem cutoffWeight_integrable {χ : LocalizedStress.SpaceTime d → ℝ}
 private theorem scalarSource_hasCompactSupport {χ : LocalizedStress.SpaceTime d → ℝ}
     (hs : HasCompactSupport χ) (N : ℝ) (k w : SpatialVector d) :
     HasCompactSupport (WaveProfile.scalarSource χ N k w) := by
-  simpa only [WaveProfile.scalarSource, Pi.mul_apply] using
+  change HasCompactSupport (fun p ↦ χ p * Real.cos (WaveProfile.phase N k w p))
+  simpa only [Pi.mul_def] using
     (hs.mul_right (f' := fun p ↦ Real.cos (WaveProfile.phase N k w p)))
 
 /-- The actual leading field is jointly continuous on time times the torus. -/

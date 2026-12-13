@@ -1,4 +1,4 @@
-version: "v0.22"
+version: "v0.23"
 project:
   name: "Admissible Euler in Lean"
   description: >-
@@ -47,7 +47,7 @@ status:
     implication are now checked, including the exact initial value and all-time
     bound. Spatial gluing, exact one-step arithmetic, bounded-Lipschitz global
     ODEs and finite-measure subsequences are checked as well. The next batch
-    requests 729 reports, with 281 DRAFT targets from EnergyConservingODE,
+    requests 728 reports, with 280 DRAFT targets from EnergyConservingODE,
     SpatialAdvection, GalerkinSpaces, GalerkinEvolution, MatrixMeasurePolarization,
     MatrixMeasureExtraction, SpaceTimePeriodization, ScalarCompactness,
     GalerkinTrajectories, HilbertPathLimit, GalerkinVelocityLimit,
@@ -70,10 +70,14 @@ status:
     job later ran and its logs were recovered on 13 December. Concrete
     scalar-action and weak-dual evaluation normalization repairs compiled
     in run 49096475725. WeakQuadratic and ChartVolume then compiled in
-    run 49098131757. The next candidate repairs the three remaining modules
-    at this dependency layer with unchanged statements and witnesses. Removing
-    the redundant Galerkin base-space projection leaves 11 extra reports for
-    exposed proof witnesses and standard norm structures. Compilation remains
+    run 49098131757. PeriodizedWave and PeriodizedWaveEstimates compiled
+    in run 49099213313. The next candidate repairs Galerkin construction
+    elaboration, explicitly proves Haar negation invariance, and normalizes
+    one remaining function product in the energy module. Statements and
+    witnesses are unchanged. Removing both redundant Galerkin structure
+    projections leaves ten extra reports: nine exposed proof witnesses and
+    the existing elementwise matrix structure. A temporary Mac-only instance
+    diagnostic does not relax the required build or audit. Compilation remains
     on the Mac; independent
     targets run sequentially and descendants of actual failures are explicitly
     marked unchecked, with all full verification gates still required.

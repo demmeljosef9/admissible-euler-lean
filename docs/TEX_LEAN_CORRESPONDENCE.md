@@ -505,6 +505,18 @@ normalization is applied to E60's convolution calculation. All source
 statements, constants, quantifiers and construction witnesses are unchanged.
 The full compiler/axiom gate is still pending; this is not new source coverage.
 
+Run `49099213313` compiled G21's actual torus waves and G23's pointwise
+estimates. The next repair constructs E45's same continuous representative
+directly from its existing linear map and finite-dimensional continuity,
+and infers its same bilinear conversion before matching concrete structures.
+The failed operator projection is removed as well, leaving 728 requested
+reports (nine exposed proof witnesses and one matrix structure beyond 718).
+E56/E60's Haar negation invariance is proved explicitly through the circle
+negation homomorphism and the product measure. G24's sole reached diagnostic
+is repaired by function-product normalization. No mathematical statement,
+formula, norm, witness, hypothesis or source constant changes. The temporary
+Mac-only instance diagnostic creates no proof-completion claim.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and
