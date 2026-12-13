@@ -39,8 +39,12 @@ status:
     d>1, original tests, exact initial trace and all-time energy are retained.
     T2/U1/U2/U4 remain open. The standalone Challenge has thirteen explicit
     canonical definitions and nine compared theorem targets. All nine deliberate
-    Challenge holes are separate and excluded. Official Comparator/external
-    kernel verification is the next check. Source bytes and pins are unchanged.
+    Challenge holes are separate and excluded. Official Comparator passed at
+    0eb54e0216270a03e1b87a3f2562936b2fe587de in Linux run 49161681914;
+    con-ron, Nanoda and Lean's default kernel accepted the exported proofs.
+    Artifact hash and exact commit were independently verified; unchanged
+    evidence is in docs/verification/2026-12-13-comparator.
+    Source bytes and pins are unchanged.
     No merge, release, registration or human code review is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -125,7 +129,7 @@ fidelity:
 review:
   status: "Independent AI source correspondence review; Theorem 1, Lemmas 1-5 and U3 complete; 1214 declarations compiled and axiom-audited"
   reviewers: []
-  notes: "All 1214 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. The final primary source inventory review is recorded; T2/U1/U2/U4 remain open. Human author review and the independent Comparator check remain pending."
+  notes: "All 1214 audited declarations use only propext, Classical.choice and Quot.sound; no custom axiom or sorryAx occurs. The final primary source inventory review is recorded; T2/U1/U2/U4 remain open. Official Comparator and three kernel checks passed at 0eb54e02, run 49161681914. Human author review remains pending."
 alignment:
   namespace: "AdmissibleEuler"
   statements:
@@ -153,7 +157,7 @@ alignment:
       lean: "AdmissibleEuler.main_existence_specification"
       module: "Solution"
       status: "compiled and axiom-audited at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068"
-      note: "Explicit ambient Euclidean L2 datum, distributional divergence, weak continuity, original equation with genuine integrability, initial equality, all-time energy and a.e. equality. Nine theorems and thirteen definitions await independent Comparator."
+      note: "Explicit ambient Euclidean L2 datum, distributional divergence, weak continuity, original equation with genuine integrability, initial equality, all-time energy and a.e. equality. Nine theorems and thirteen definitions passed official Comparator at 0eb54e0216270a03e1b87a3f2562936b2fe587de, run 49161681914, including con-ron, Nanoda and Lean default kernel replay."
     - source: "Lemma 4, local-oscillations: full construction"
       lean: "AdmissibleEuler.exists_local_oscillation"
       module: "AdmissibleEuler.LocalOscillation"

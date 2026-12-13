@@ -63,17 +63,26 @@ proofs include cofinal Fourier boxes, integrated weighted convergence and a
 sufficient finite dimension factor in the intermediate defect estimate.
 The immutable manuscript bytes and dependency pins are unchanged.
 
-## Current next step
+## Independent verification and continuation
 
-The separate official Comparator check is the next verification step.
-Its Linux Actions workflow compares nine theorem types and thirteen canonical
-definition bodies, checks permitted axioms, and replays exported proofs using
-con-ron, Nanoda and Lean's default checker. Its outcome is not claimed before
-the actual run succeeds. The nine deliberate Challenge statement holes are
-compiled separately and excluded from all proof-completion claims.
+The official Comparator passed at
+[`0eb54e0216270a03e1b87a3f2562936b2fe587de`](https://github.com/demmeljosef9/admissible-euler-lean/tree/0eb54e0216270a03e1b87a3f2562936b2fe587de),
+[Linux run 49161681914](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49161681914),
+job `151231813563`, on 13 December 2026. All nine theorem types and thirteen
+canonical definition bodies were accepted in separate environments. The
+exported proof was accepted by con-ron, Nanoda and Lean's default kernel;
+con-ron reports 72,000 accepted declarations. The downloaded artifact hash
+and exact source commit were independently checked. Unchanged evidence is in
+`docs/verification/2026-12-13-comparator`. The nine deliberate Challenge
+statement holes remain separate from all proof-completion claims.
 
 All Lean/Lake execution uses GitHub Actions. Ordinary proof compilation runs
 on Mac ARM64; the Comparator uses Linux for its required sandbox. PR #1 remains
 draft for review. AI source review is distinct from human author review.
 Licensing, final release metadata and registration remain later steps.
 No merge, public release or Palomar registration has occurred.
+
+The next mathematical continuation is U1: derive a positive-deficit subsolution
+from two admissible weak solutions that differ at a nonnegative time. The
+initial-trace and actual velocity-moment bridges must first be supplied.
+T2/U1/U2/U4 remain open until their own complete checked proofs exist.
