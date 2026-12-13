@@ -93,17 +93,18 @@ theorem variableScaleVelocitySample_stronglyMeasurable
     continuous_const.add (continuous_const.mul continuous_fst)
   have hclamp : Measurable (fun p : ℝ × SpatialVector d =>
       (⟨max 0 (t + h * (t - a) * p.1), le_max_left _ _⟩ : Ici (0 : ℝ))) :=
-    (continuous_const.max htime).measurable.subtype_mk
-      (fun p => le_max_left (0 : ℝ) (t + h * (t - a) * p.1))
+    ((continuous_const.max htime).subtype_mk
+      (fun p : ℝ × SpatialVector d => le_max_left (0 : ℝ) (t + h * (t - a) * p.1))).measurable
   have hvs : StronglyMeasurable (fun s : Ici (0 : ℝ) => v s) :=
     WeakPath.stronglyMeasurable_restrict_of_weak_continuousOn hv
   have hvc : StronglyMeasurable (fun p : ℝ × SpatialVector d =>
       v (max 0 (t + h * (t - a) * p.1))) := by
     simpa only [Function.comp_def] using hvs.comp_measurable hclamp
+  have hscaled : Continuous (fun p : ℝ × SpatialVector d => (h * (t - a)) • p.2) :=
+    (continuous_snd : Continuous (fun p : ℝ × SpatialVector d => p.2)).const_smul (h * (t - a))
   have hshift : Continuous (fun p : ℝ × SpatialVector d =>
       torusProjection d ((h * (t - a)) • p.2)) :=
-    (torusProjection_isOpenQuotientMap d).continuous.comp
-      (continuous_const.smul continuous_snd)
+    (torusProjection_isOpenQuotientMap d).continuous.comp hscaled
   have hm := torusSolenoidalTranslation_joint_continuous.comp_stronglyMeasurable
     (hshift.stronglyMeasurable.prodMk hvc)
   simpa only [variableScaleVelocitySample] using hm

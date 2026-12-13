@@ -30,6 +30,12 @@ open scoped BigOperators ContDiff Topology Matrix.Norms.Elementwise
 
 variable {d : ℕ} {ι : Type*} [Fintype ι]
 
+-- Select the existing seminormed structure through the normed matrix
+-- structure, consistently with the actual single-wave definitions.
+local instance matrixSeminormedAddCommGroup (d : ℕ) :
+    SeminormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ) :=
+  (inferInstance : NormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ)).toSeminormedAddCommGroup
+
 /-- The actual finite sum, with one frequency shared by every cutoff. -/
 def velocity (χ : ι → LocalizedStress.SpaceTime d → ℝ) (ρ : ι → ℝ) (N : ℝ)
     (n k w : ι → SpatialVector d) (t : ℝ) (y : Torus d) : SpatialVector d :=
@@ -49,8 +55,23 @@ private theorem smooth_sum {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
 private theorem compact_sum {X F : Type*} [TopologicalSpace X] [AddCommMonoid F]
     (f : ι → X → F) (hf : ∀ i, HasCompactSupport (f i)) :
     HasCompactSupport (fun x => ∑ i, f i x) := by
-  simpa only [Finset.sum_apply] using
-    (HasCompactSupport.finset_sum (s := Finset.univ) (fun i _ => hf i))
+  have heq : (∑ i, f i) = (fun x => ∑ i, f i x) := by
+    funext x
+    simp only [Finset.sum_apply]
+  rw [← heq]
+  exact HasCompactSupport.finset_sum (s := Finset.univ) (fun i _ => hf i)
+
+private def transposeHom : Matrix (Fin d) (Fin d) ℝ →+ Matrix (Fin d) (Fin d) ℝ where
+  toFun := Matrix.transpose
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+private def traceHom : Matrix (Fin d) (Fin d) ℝ →+ ℝ where
+  toFun := Matrix.trace
+  map_zero' := by simp
+  map_add' A B := by
+    change (∑ j : Fin d, (A j j + B j j)) = _
+    exact Finset.sum_add_distrib
 
 /-- Smoothness is proved for the actual finite velocity sum. -/
 theorem velocity_isSmoothSpaceTime
@@ -95,14 +116,12 @@ theorem stress_symmetric
     (ρ : ι → ℝ) (N : ℝ) (n k w : ι → SpatialVector d) (t : ℝ) (y : Torus d) :
     (stress χ ρ N n k w t y).transpose = stress χ ρ N n k w t y := by
   classical
-  ext a b
-  change (∑ i, PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y) b a =
-    (∑ i, PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y) a b
-  simp only [Finset.sum_apply]
+  change transposeHom (∑ i, PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y) =
+    ∑ i, PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y
+  rw [map_sum]
   apply Finset.sum_congr rfl
   intro i _
-  exact congrArg (fun A : Matrix (Fin d) (Fin d) ℝ => A a b)
-    (PeriodizedWave.stress_symmetric (hs i) (ρ i) N (n i) (k i) (w i) t y)
+  exact PeriodizedWave.stress_symmetric (hs i) (ρ i) N (n i) (k i) (w i) t y
 
 /-- The integrated trace is zero after summing, with actual integrability
 of every scalar trace proved before exchanging the finite sum and integral. -/
@@ -116,17 +135,22 @@ theorem stress_integral_trace_eq_zero
       (fun y : Torus d => Matrix.trace
         (PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y))
       (torusVolume d) := by
-    have hc : Continuous (PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t) :=
+    have hJoint : Continuous (fun p : ℝ × Torus d =>
+        PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) p.1 p.2) :=
       (PeriodizedWave.stress_isSmoothSpaceTime (hχ i) (hs i)
-        (ρ i) N (n i) (k i) (w i)).continuous.comp
-        (continuous_const.prodMk continuous_id)
+        (ρ i) N (n i) (k i) (w i)).continuous
+    have hSlice : Continuous (fun y : Torus d => (t, y)) :=
+      continuous_const.prodMk continuous_id
+    have hc : Continuous (PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t) := by
+      simpa only [Function.comp_def] using hJoint.comp hSlice
     apply continuous_torus_integrable
     exact continuous_finset_sum Finset.univ (fun j _ =>
       (continuous_apply j).comp ((continuous_apply j).comp hc))
   have heq (y : Torus d) : Matrix.trace (stress χ ρ N n k w t y) =
       ∑ i, Matrix.trace (PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y) := by
-    simp only [stress, Matrix.trace, Finset.sum_apply]
-    exact Finset.sum_comm
+    change traceHom (∑ i, PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y) =
+      ∑ i, traceHom (PeriodizedWave.stress (χ i) (ρ i) N (n i) (k i) (w i) t y)
+    exact map_sum traceHom _ Finset.univ
   simp_rw [heq]
   rw [integral_finsetSum Finset.univ (fun i _ => hi i)]
   have hzero (i : ι) :

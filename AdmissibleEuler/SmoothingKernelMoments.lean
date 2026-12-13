@@ -55,7 +55,8 @@ theorem smoothingKernel_slice_integrable (d : ℕ) (τ : ℝ) :
 theorem smoothingKernel_slice_integral (d : ℕ) (τ : ℝ) :
     (∫ z : SpatialVector d, smoothingKernel d (τ, z)) =
       smoothingTimeBump.normed volume τ := by
-  unfold smoothingKernel
+  change (∫ z : SpatialVector d, smoothingTimeBump.normed volume τ *
+    (smoothingSpatialBump d).normed volume z) = smoothingTimeBump.normed volume τ
   rw [integral_const_mul, (smoothingSpatialBump d).integral_normed, mul_one]
 
 /-- The vector-valued spatial first moment is an actual Bochner integral. -/
@@ -66,6 +67,7 @@ theorem smoothingKernel_firstMoment_integrable (d : ℕ) (τ : ℝ) :
   apply (smoothingKernel_slice_hasCompactSupport d τ).mono
   intro z hz hzero
   apply hz
+  change smoothingKernel d (τ, z) = 0 at hzero
   change smoothingKernel d (τ, z) • z = 0
   rw [hzero, zero_smul]
 
@@ -78,6 +80,10 @@ theorem smoothingKernel_firstMoment_eq_zero (d : ℕ) (τ : ℝ) :
   have hodd (z : SpatialVector d) : f (-z) = -f z := by
     change smoothingKernel d (τ, -z) • (-z) = -(smoothingKernel d (τ, z) • z)
     rw [smoothingKernel_spatial_even, smul_neg]
+  letI : (volume : Measure (SpatialVector d)).IsNegInvariant := by
+    constructor
+    change Measure.map (fun z : SpatialVector d => -z) volume = volume
+    exact (LinearIsometryEquiv.neg ℝ (E := SpatialVector d)).measurePreserving.map_eq
   have hreflect := integral_neg_eq_self f (volume : Measure (SpatialVector d))
   have heq : -(∫ z : SpatialVector d, f z) = ∫ z : SpatialVector d, f z := by
     simpa only [hodd, integral_neg] using hreflect

@@ -170,7 +170,8 @@ theorem weightedCrossPairing_leading_eq
     hw.mul (hb.inner (leadingVelocity_continuous hχ hs ρ N n k w))
   have hsF : HasCompactSupport F := weighted_pairing_hasCompactSupport b _
     (leadingVelocity_hasCompactSupport hs ρ N n k w)
-  have hG : Continuous G := ha.mul (WaveProfile.phase_contDiff N k w).continuous.cos
+  have hG : Continuous G :=
+    ha.mul (Real.continuous_cos.comp (WaveProfile.phase_contDiff N k w).continuous)
   have hsG : HasCompactSupport G := by
     simpa only [G, a, Pi.mul_def] using
       hsa.mul_right (f' := fun p => Real.cos (WaveProfile.phase N k w p))
@@ -341,8 +342,10 @@ private theorem velocity_zero_off_time
     (ρ N : ℝ) (n k w : SpatialVector d) (t : ℝ) (ht : t ∉ I) (y : Torus d) :
     PeriodizedWave.velocity χ ρ N n k w t y = 0 := by
   by_contra hn
+  have hmem : (t, y) ∈ Function.support (fun p : ℝ × Torus d =>
+      PeriodizedWave.velocity χ ρ N n k w p.1 p.2) := hn
   obtain ⟨p, hp, heq⟩ := PeriodizedWave.velocity_tsupport_subset_cutoff hs ρ N n k w
-    (subset_tsupport _ hn)
+    (subset_tsupport _ hmem)
   have htime : p.1 = t := congrArg Prod.fst heq
   exact ht (htime ▸ hI p hp)
 
@@ -394,7 +397,9 @@ theorem tendsto_weightedCrossPairing_velocity_of_continuousOn
   apply hlim.congr'
   exact Eventually.of_forall fun N => by
     unfold weightedCrossPairing
-    rw [← cross_integrand_eq_clamped a c b hs hI ρ N n k w]
+    apply integral_congr_ae
+    exact Eventually.of_forall fun p =>
+      (congrFun (cross_integrand_eq_clamped a c b hs hI ρ N n k w) p).symm
 
 /-- The same actual pairing is the source iterated integral on the chosen
 time interval. Fubini uses the proved cylinder integrability. -/

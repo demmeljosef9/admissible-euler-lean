@@ -734,6 +734,18 @@ stated source scope. The eight deliberate Challenge holes remain excluded.
 
 ## Actual velocity average and finite-wave assembly candidates
 
+The first 905-target pass, run `49141932830` at `45de2542`, reached the four
+independent modules. Diagnostics concerned beta-normalization, the actual
+negation-invariant Euclidean volume, subtype/scalar continuity interfaces,
+cosine continuity and pointwise clamp rewriting, and finite function/matrix
+sums. The dependent equation/gain modules were skipped explicitly.
+Repairs expose the same functions, derive volume reflection from the actual
+negation isometry, and use additive transpose/trace maps with typed continuity
+steps. The matrix seminormed structure is selected through its existing normed
+structure, as in the checked single-wave module. No source statement, defined
+average, norm, measure, kernel, constant, heartbeat or transparency setting changes.
+All 42 remain outside the checked 863 count until the complete gate passes.
+
 The complete 863-target gate passed at
 `51267a23ee89d4358fb55e7b04f29c5925dac0de`, run `49141396359`,
 job `151166928713`, at 17:37:31 UTC / 18:37:31 Berlin. Artifact SHA-256,
