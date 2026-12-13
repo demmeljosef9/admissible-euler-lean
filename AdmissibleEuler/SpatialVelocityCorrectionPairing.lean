@@ -167,6 +167,7 @@ theorem spatialVelocityCorrection_translation_pairing_integrable
       (weighted_coordinate_pairing_integrable (r : ℝ) u (correctionCoordinateL2 (F i j) j) i).add
         (weighted_coordinate_pairing_integrable (r : ℝ) u (correctionCoordinateL2 (F i j) i) j)))
   refine hi.congr (Eventually.of_forall fun z => ?_)
+  dsimp only
   rw [drift_pairing_coordinates, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -185,7 +186,13 @@ theorem matrixDensity_spatialVelocityCorrection_pairing
         matrixMeasurePairing
           (symmetricDriftDensity z (torusVelocityTranslation
             (torusProjection d ((r : ℝ) • z)) u)) F := by
-  have hi (i j : Fin d) :=
+  have hi (i j : Fin d) : Integrable (fun z : SpatialVector d =>
+      ((smoothingSpatialBump d).normed volume z * z i) *
+        inner ℝ (torusVelocityTranslation (torusProjection d ((r : ℝ) • z)) u)
+          (correctionCoordinateL2 (F i j) j) +
+      ((smoothingSpatialBump d).normed volume z * z j) *
+        inner ℝ (torusVelocityTranslation (torusProjection d ((r : ℝ) • z)) u)
+          (correctionCoordinateL2 (F i j) i)) :=
     (weighted_coordinate_pairing_integrable (r : ℝ) u (correctionCoordinateL2 (F i j) j) i).add
       (weighted_coordinate_pairing_integrable (r : ℝ) u (correctionCoordinateL2 (F i j) i) j)
   calc
@@ -232,6 +239,7 @@ theorem matrixDensity_spatialVelocityCorrection_pairing
       apply integral_congr_ae
       apply Eventually.of_forall
       intro z
+      dsimp only
       rw [drift_pairing_coordinates, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i _

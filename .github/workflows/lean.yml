@@ -102,7 +102,6 @@ jobs:
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
               AdmissibleEuler.LocalizedWeightedPerturbation \
-              AdmissibleEuler.ContinuousMatrixPairing \
               AdmissibleEuler.SpatialVelocityCorrectionPairing \
               AdmissibleEuler.VariableScaleCorrectionPairing \
               AdmissibleEuler.VariableScaleWeakEquation \

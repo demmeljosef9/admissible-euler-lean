@@ -104,7 +104,8 @@ theorem weightedOscillation_inner
   rw [hhalf, ← hlocal]
   apply integral_congr_ae
   filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-  change timeWeight t * inner ℝ (u t) (smoothTestL2 z hz t) = _
+  change timeWeight t * inner ℝ (u t)
+    (continuousFieldL2 (z t) (timeVectorField z hz.continuous t).continuous) = _
   rw [inner_continuousFieldL2_eq_integral (u t) (z t)
     (timeVectorField z hz.continuous t).continuous, ← integral_const_mul]
   apply integral_congr_ae

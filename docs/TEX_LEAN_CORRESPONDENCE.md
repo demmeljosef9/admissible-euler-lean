@@ -1168,3 +1168,12 @@ before coercion to functions. These repairs change no statement, norm,
 integrability premise or source meaning. Descendants were not checked.
 The next preflight skips already compiled independent modules, while the
 full library/Solution, separate Challenge and all 1214 audit targets remain.
+
+### Final assembly compiler pass 1214b
+
+Commit `1529dcf8fa1b41c678dbc21a40cb4a8854edd90e`, run 49159558269
+(job 151224981851), compiled the genuine continuous-matrix pairing E120.
+The full gate remains pending. E117 now explicitly displays its existing
+continuous-field L2 definition before rewriting. E121 needs beta reduction
+and explicitly pointwise integrability before finite-sum rewrites. These
+are definition/elaboration repairs; no theorem premise or conclusion changes.
