@@ -43,8 +43,9 @@ Recovered logs led to focused compiler repairs. Thirteen further modules have
 now compiled individually. The latest Mac run, 49105069855, compiled
 GalerkinVelocityLimit, WeakLpLimit and PeriodizedStressEstimates, including
 the same-wave stress wrapper. Two reported blockers remain: a bundled-measure
-normalization in WeightedMomentTightness and a derivative-proof elaboration
-timeout in GalerkinTestFunctions. Their focused repairs preserve the statements
+normalization in WeightedMomentTightness and derivative-instance conversion
+in GalerkinTestFunctions. Run 49121740953 removed the timeout and supplied
+explicit diagnostics for these conversions. Their focused repairs preserve the statements
 and actual construction witnesses. The complete build and audit remain pending;
 the last fully checked count is 448.
 Exact scope and differences are recorded below.

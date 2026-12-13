@@ -1,3 +1,26 @@
+# Explicit conversion diagnostics: 13 December
+
+[Run 49121740953](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49121740953)
+at `ff11300d58b74bcd6185cef20279356ed8ec068f`, job `151104396789`,
+completed normally with failure at 14:31 UTC / 15:31 Berlin. The same two
+modules fail, but the derivative elaboration timeout is gone.
+
+WeightedMomentTightness now exposes the finite-measure constructor while its
+ordinary `toMeasure` coercion remains. The next proof explicitly applies the
+pinned `FiniteMeasure.toMeasure_mk` identity before the existing cylinder bound.
+GalerkinTestFunctions reports the inherited normed additive/module projections
+in its generic derivative against the direct Lp instances in a concrete
+intermediate annotation. The next proof avoids that annotation: it carries
+the established generic derivative directly into the generic half-line
+uniqueness lemma and unfolds the actual ambient map only in ordinary equalities.
+No alternate structure, new assumption, changed formula or setting override
+is introduced. Public statements and the time-zero conclusion are unchanged.
+
+All downstream skipped targets remain NOT CHECKED. The full build, separate
+Challenge and 744-report audit are still pending; the checked count remains 448.
+
+---
+
 # First 744-target compiler result recovered: 13 December
 
 [Run 49105069855](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49105069855)

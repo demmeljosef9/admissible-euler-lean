@@ -167,11 +167,11 @@ def weightedDirectionalFiniteMeasure (a : SpatialVector d) : FiniteMeasure (ℝ 
 theorem weightedDirectionalFiniteMeasure_mass_le (a : SpatialVector d) :
     (weightedDirectionalFiniteMeasure u f E hf hrep hE a).mass ≤ 2 * E * ‖a‖₊ ^ 2 := by
   apply ENNReal.coe_le_coe.mp
-  rw [FiniteMeasure.ennreal_mass]
+  rw [FiniteMeasure.ennreal_mass, weightedDirectionalFiniteMeasure,
+    FiniteMeasure.toMeasure_mk]
   have hbound := weightedDirectionalMeasure_cylinder_le u f E hf hrep hE a
     MeasurableSet.univ
-  simpa only [weightedDirectionalFiniteMeasure, Set.univ_prod_univ,
-    weightedTimeVolume_univ, mul_one] using hbound
+  simpa only [Set.univ_prod_univ, weightedTimeVolume_univ, mul_one] using hbound
 
 end EnergyCeiling
 

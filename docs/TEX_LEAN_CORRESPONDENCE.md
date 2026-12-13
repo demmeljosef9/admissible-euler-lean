@@ -549,6 +549,15 @@ L² test path. The whole half-line, including zero, uses the same derivative
 uniqueness argument. Neither repair changes a public statement, defining
 formula, hypothesis, common witness, constant or audit declaration.
 
+The next run, 49121740953, resolves E60's timeout but identifies explicit
+conversion mismatches. E52 uses the pinned `FiniteMeasure.toMeasure_mk`
+identity after unfolding its bundle. E60 omits an intermediate concrete
+derivative annotation and carries the same generic derivative into the
+existing half-line uniqueness lemma, unfolding the actual projection only
+in ordinary equalities. This aligns the existing inherited instance paths;
+no additive/module structure, norm, public statement or source hypothesis
+is replaced. The repairs remain pending compiler verification.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and

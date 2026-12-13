@@ -443,17 +443,15 @@ theorem projectedSmoothTest_derivative_coe {d N : ℕ}
     L (f := smoothTestL2 φ hφ.1.1)
     (f' := smoothTestDerivativeL2 φ hφ.1.1 t) (t := t)
     (smoothTestL2_hasDerivAt φ hφ.1.1 t :) :)
-  have hpath : HasDerivAt
-      (fun s : ℝ => ((projectedSmoothTest N φ hφ.1.1 s : SolenoidalL2 d) : VelocityL2 d))
-      (((galerkinAmbientProjection d N (smoothTestDerivativeL2 φ hφ.1.1 t) :
-        SolenoidalL2 d) : VelocityL2 d)) t := by
-    simpa only [Function.comp_def] using h
   have heq : ∀ s ∈ Set.Ici (0 : ℝ), smoothTestL2 φ hφ.1.1 s =
-      ((projectedSmoothTest N φ hφ.1.1 s : SolenoidalL2 d) : VelocityL2 d) := by
+      L (smoothTestL2 φ hφ.1.1 s) := by
     intro s hs
+    change smoothTestL2 φ hφ.1.1 s =
+      ((projectedSmoothTest N φ hφ.1.1 s : SolenoidalL2 d) : VelocityL2 d)
     exact (projectedSmoothTest_coe_of_mem φ hφ s hs (hmem s hs)).symm
-  exact (hasDerivAt_eq_on_Ici_real (H := VelocityL2 d) hpath
-    (smoothTestL2_hasDerivAt φ hφ.1.1 t) heq ht :)
+  change L (smoothTestDerivativeL2 φ hφ.1.1 t) = smoothTestDerivativeL2 φ hφ.1.1 t
+  exact (hasDerivAt_eq_on_Ici_real (H := VelocityL2 d) h
+    (smoothTestL2_hasDerivAt φ hφ.1.1 t :) heq ht :)
 
 /-- One finite spectral cutoff suffices for the same regularized field and
 its actual time derivative on the entire nonnegative-time domain. These

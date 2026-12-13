@@ -84,7 +84,11 @@ status:
     Run 49105069855 then compiled GalerkinVelocityLimit, WeakLpLimit and
     PeriodizedStressEstimates, with the actual stress-decomposition wrapper.
     Only two reported errors remain at the next dependency layer: a finite
-    measure-bundle coercion and the final ambient derivative identification. The intended measurability, slice identification
+    measure-bundle coercion and the final ambient derivative identification.
+    Run 49121740953 removed the timeout and exposed explicit conversion
+    mismatches. The next repair uses FiniteMeasure.toMeasure_mk and carries
+    the generic derivative directly into half-line uniqueness, preserving
+    the same inherited operations and source conclusions. The intended measurability, slice identification
     and energy hypotheses are now explicit in WeightedMomentTightness;
     WeightedMomentMarginal and MatrixMomentLimit explicitly retain the same
     common-limit hypothesis. E52/E57/E59 record these DRAFT auxiliary signature

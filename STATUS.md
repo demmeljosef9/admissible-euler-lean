@@ -107,6 +107,15 @@ by exactly two reported errors at this dependency layer:
   elaboration timeout when composing the Galerkin-valued derivative. The next
   proof composes the same projection/inclusions directly on the ambient L² path.
 
+Run [49121740953](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49121740953)
+at `ff11300d58b74bcd6185cef20279356ed8ec068f`, job `151104396789`,
+completed at 14:31 UTC / 15:31 Berlin. It removed the derivative timeout and
+reported two explicit conversion mismatches. The finite-measure proof now
+uses the pinned `FiniteMeasure.toMeasure_mk` constructor bridge. The derivative
+proof carries its generic derivative directly into half-line uniqueness,
+avoiding an intermediate concrete annotation with a different inherited
+additive/module instance path. The same canonical operations are retained.
+
 These repairs preserve the public statements, actual witnesses, energy
 constants and endpoint zero. No new audit target, hypothesis, norm instance
 or heartbeat/transparency override is introduced. Descendants of those failed
