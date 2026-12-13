@@ -1,6 +1,6 @@
 # Formalization status
 
-Updated: 13 December 2026, after the fourth 744-target compiler result.
+Updated: 13 December 2026, after the fifth 744-target compiler result.
 
 ## Verified checkpoint
 
@@ -89,26 +89,23 @@ reflect visibility/instance repairs, not additional manuscript results.
 
 ## Current compiler repair
 
-[Run 49123817866](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49123817866)
-at `7316b94166372c82da5999d9493524ebe26010e6`, job `151110925072`,
-completed normally with failure at 14:52 UTC / 15:52 Berlin on 13 December.
-WeightedMomentMarginal and GalerkinWeakEquation now compile. Eighteen new
-modules have compiled individually during recovery. The finite-mode equation
-retains its projected initial datum and one cutoff for all regularized tests.
+[Run 49124370140](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49124370140)
+at `ded260e68431f1db2945d1ef3c700a7871bd97d6`, job `151112664621`,
+completed normally with failure at 14:57 UTC / 15:57 Berlin on 13 December.
+MomentDisintegration, VelocityMomentKernel and KernelOrder now compile.
+Twenty-one new modules have compiled individually during recovery.
 
-Two modules report remaining errors at this layer. MomentDisintegration needs
-explicit curried density arguments in two kernel evaluation rewrites.
-VelocityMomentKernel's abstract local helper needs universe-zero types, matching
-all its actual spaces. The same density-argument repair is propagated to the
-identical calls in downstream MatrixMomentLimit and KernelOrder. All public
-statements, defining formulas, exact energy/trace constants and audit targets
-are unchanged; no new hypothesis, norm instance or setting override is added.
+Only MatrixMomentLimit reports errors in the focused build. Two redundant
+scalar-coercion rewrites are removed after the density formula already produces
+the desired equality; its real trace-mass estimate explicitly unfolds the
+same `Measure.real` and local energy notation. The actual signed matrix,
+common kernels, factor-four diagonal identity and exact half-trace ceiling
+are unchanged, as are all public statements and audit targets.
 
-MatrixMomentLimit and KernelOrder remain unchecked. Full library/Solution,
-separate Challenge and every one of the 744 requested axiom reports still
-must pass. All 296 additions beyond the fully checked 448 remain DRAFT. The
-unchanged manuscript passed its hash check, and no Lean/Lake process has run
-in ChatGPT scratch.
+Full library/Solution, separate Challenge and every one of the 744 requested
+axiom reports still must pass. All 296 additions beyond the fully checked 448
+remain DRAFT. The unchanged manuscript passed its hash check, and no Lean/Lake
+process has run in ChatGPT scratch.
 
 The Mac is accepting jobs. Historical queue and Abandoned-job observations
 remain in the verification record, with no claimed cause. Further module

@@ -70,8 +70,8 @@ status:
     run 49103517568 remained unassigned. The four stress-remainder theorems
     subsequently compiled in run 49105069855. The velocity kernel and finite
     weak equation were reached in run 49122263434 and require local repairs;
-    GalerkinWeakEquation compiled in run 49123817866; KernelOrder remains
-    blocked. No complete 744-target audit has yet run.
+    GalerkinWeakEquation compiled in run 49123817866, and VelocityMomentKernel
+    and KernelOrder in run 49124370140. No complete 744-target audit has yet run.
     Correspondence E42–E63/G20–G25
     records their exact scope, proof changes and assumptions.
     The last 532-target attempt was interrupted with its build still marked
@@ -89,10 +89,12 @@ status:
     mismatches. Their repairs compiled in run 49122263434, together with
     WeightedMomentTightness, GalerkinCommonLimit and GalerkinTestFunctions.
     WeightedMomentMarginal and GalerkinWeakEquation compiled in run 49123817866,
-    bringing the individual module count to eighteen. The next repairs make
-    kernel density arguments explicit and specialize a local abstract helper
-    to its actual universe-zero spaces. Public headers, fields, constants and
-    audit targets are unchanged. The full 744-target build/audit remains pending.
+    followed by MomentDisintegration, VelocityMomentKernel and KernelOrder
+    in run 49124370140. Twenty-one new modules have compiled individually.
+    Only MatrixMomentLimit reports focused errors; its next repair removes
+    redundant coercion rewrites and exposes the same real trace mass. Public
+    headers, fields, constants and audit targets are unchanged. The full
+    744-target build/audit remains pending.
     The intended measurability, slice identification
     and energy hypotheses are now explicit in WeightedMomentTightness;
     WeightedMomentMarginal and MatrixMomentLimit explicitly retain the same

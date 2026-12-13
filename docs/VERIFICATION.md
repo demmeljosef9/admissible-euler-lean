@@ -1,3 +1,25 @@
+# Fifth 744-target compiler result: 13 December
+
+[Run 49124370140](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49124370140)
+at `ded260e68431f1db2945d1ef3c700a7871bd97d6`, job `151112664621`,
+completed normally with failure at 14:57 UTC / 15:57 Berlin. MomentDisintegration
+built in 20 seconds, VelocityMomentKernel in 13 seconds and KernelOrder in
+12 seconds. Twenty-one new modules have now compiled individually. The full
+raw log was recovered.
+
+MatrixMomentLimit is the only failing focused target. Two rewrites attempt
+a scalar-coercion conversion after the goal already has the desired form;
+the next revision removes those redundant rewrite entries. A trace-mass
+conversion explicitly unfolds `Measure.real` and the local energy abbreviation.
+All statements, signed measures, shared kernels and exact constants are
+unchanged. No new axiom target, assumption, instance or setting is introduced.
+
+The full library/Solution build, separate Challenge and complete 744-report
+audit are not yet reached; the fully verified count remains 448. Source bytes
+and dependency pins remain fixed, and no local Lean/Lake process ran.
+
+---
+
 # Fourth 744-target compiler result: 13 December
 
 [Run 49123817866](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49123817866)

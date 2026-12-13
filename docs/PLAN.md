@@ -45,12 +45,11 @@ converging subsolution sequence are now checked.
 ## Immediate compiler cycle
 
 The 448-target base is verified. Compile and audit the current 744-target
-integration next. Eighteen new modules have compiled individually, most
-recently WeightedMomentMarginal and GalerkinWeakEquation in run 49123817866.
-Repair MomentDisintegration's density arguments and VelocityMomentKernel's
-local helper universes, then check MatrixMomentLimit and KernelOrder. Preserve
-the same paths, measures, constants and endpoint-zero conclusion. The current
-section-hypothesis interfaces in E52/E57/E59 remain unchanged.
+integration next. Twenty-one new modules have compiled individually, most
+recently MomentDisintegration, VelocityMomentKernel and KernelOrder in
+run 49124370140. Repair the three local MatrixMomentLimit coercion rewrites,
+then run the full library/Solution, separate Challenge and axiom audit. All
+common witnesses, constants and endpoint-zero conclusions remain fixed.
 
 The focused sequence retains the unresolved targets and the full
 library/Solution gate covers every module. The 15 follow-on reports remain

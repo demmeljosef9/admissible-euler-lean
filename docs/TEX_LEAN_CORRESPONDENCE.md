@@ -579,6 +579,13 @@ and codomains and removing accidental rigid universe parameters. The actual
 indicator operator, measures, constants, public statements and audit targets
 are unchanged. E59/E62 remain dependency-blocked; full verification is pending.
 
+Run 49124370140 compiles E58, E61 and E62 individually. E59 is the only
+remaining focused failure: two now-redundant coercion rewrites are removed,
+and the trace-mass conversion explicitly unfolds the same real measure mass
+and local energy abbreviation. The signed family, common kernels, diagonal
+factor four and exact half-trace ceiling are unchanged. Full verification
+of all 744 reports is still pending.
+
 When a representation is adopted, replace its pending convention with the actual
 definition names and any conversion lemmas. For every new difference include
 the source location, Lean location, exact change, implication direction and
