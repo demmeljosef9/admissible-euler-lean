@@ -102,7 +102,6 @@ jobs:
             # failed dependency for each descendant. The full gate is unchanged.
             python3 scripts/build_sequential.py \
               AdmissibleEuler.SpatialVelocityCorrectionAverage \
-              AdmissibleEuler.SpatialCovariance \
               AdmissibleEuler.VariableScaleVelocityCorrection \
               AdmissibleEuler.VariableScaleCorrectedMoment \
               AdmissibleEuler.VariableScaleCovariance

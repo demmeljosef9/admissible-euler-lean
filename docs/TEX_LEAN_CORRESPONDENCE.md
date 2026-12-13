@@ -1038,3 +1038,18 @@ No mathematical statement, hypothesis, witness or source constant changes.
 The targeted preflight now selects only the five still-unverified modules;
 the subsequent full library/Solution, separate Challenge and1171-name audit
 gates are unchanged. The checked count remains1067 until all gates pass.
+
+### 1171-target fourth elaboration pass
+
+Run `49154370522`, job `151208345803`, at
+`b423f48f0d3f9447ab445559f362646e2e597416` compiled the actual spatial
+covariance inequality, including the possibly singular positive moment defect.
+The spatial translation-average proof now exposes its named function before
+applying the already proved continuity. The remaining matrix averaging
+elaboration distinguishes the existing matrix topology wrapper from its
+nested-function-space normed structure. Local instance selections use the
+same existing elementwise supremum norm; they add no global instance and do
+not change the Euclidean velocity norm. The covariance module selects this
+same local matrix convention. The four remaining targeted modules precede
+the unchanged full build and explicit1171-target axiom audit. No source
+hypothesis, witness, constant or mathematical conclusion is altered.

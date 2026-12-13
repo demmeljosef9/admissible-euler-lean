@@ -35,9 +35,15 @@ noncomputable section
 namespace AdmissibleEuler
 
 open MeasureTheory Filter Set SpatialMomentRegularization MatrixAverageCovariance
-open scoped BigOperators ContDiff
+open scoped BigOperators ContDiff Matrix.Norms.Elementwise
 
 variable {d : ℕ}
+
+-- Use the existing elementwise matrix norm for the matrix-valued Bochner
+-- averages, with its inherited seminormed structure selected locally.
+local instance covarianceMatrixSeminormedAddCommGroup (d : ℕ) :
+    SeminormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ) :=
+  (inferInstance : NormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ)).toSeminormedAddCommGroup
 
 /-- The literal normalized time factor of the fixed source product kernel. -/
 def smoothingTimeKernelVolume : Measure ℝ :=

@@ -44,6 +44,21 @@ local instance correctionMatrixSeminormedAddCommGroup (d : ℕ) :
     SeminormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ) :=
   (inferInstance : NormedAddCommGroup (Matrix (Fin d) (Fin d) ℝ)).toSeminormedAddCommGroup
 
+-- Matrix's independently bundled product topology is the same topology
+-- used by its elementwise norm. Select the corresponding product instances
+-- explicitly when that topology occurs as a parameter of another class.
+local instance correctionMatrixContinuousENorm (d : ℕ) :
+    ContinuousENorm (Matrix (Fin d) (Fin d) ℝ) :=
+  inferInstanceAs (ContinuousENorm (Fin d → Fin d → ℝ))
+
+local instance correctionMapNormedAddCommGroup (d : ℕ) :
+    NormedAddCommGroup C(Torus d, Matrix (Fin d) (Fin d) ℝ) :=
+  inferInstanceAs (NormedAddCommGroup C(Torus d, Fin d → Fin d → ℝ))
+
+local instance correctionMapContinuousENorm (d : ℕ) :
+    ContinuousENorm C(Torus d, Matrix (Fin d) (Fin d) ℝ) :=
+  inferInstanceAs (ContinuousENorm C(Torus d, Fin d → Fin d → ℝ))
+
 /-- The spatial correction at the same actual source time and radius as
 the principal moment, bundled as a continuous matrix field. -/
 def variableScaleVelocityCorrectionSpatialMap (v : ℝ → SolenoidalL2 d) (a : ℝ)
@@ -372,6 +387,7 @@ private theorem spatialCorrection_matrix_integral_eq_zero (u : VelocityL2 d) (r 
     integrableOn_univ.mp
       ((spatialVelocityCorrection_continuous u r).continuousOn.integrableOn_compact isCompact_univ)
   ext i j
+  change (∫ x : Torus d, spatialVelocityCorrection u r x ∂torusVolume d) i j = (0 : ℝ)
   have heq := (correctionEntryCLM i j).integral_comp_comm hi
   calc
     _ = ∫ x : Torus d, spatialVelocityCorrection u r x i j ∂torusVolume d := heq.symm
@@ -390,6 +406,8 @@ private theorem correction_matrix_integral_eq_zero
       (v (max 0 ((t : ℝ) + variableScaleMomentRadius a h t * τ)) : VelocityL2 d)
       (variableScaleMomentRadius a h t) x ∂torusVolume d) = 0
     rw [integral_smul, spatialCorrection_matrix_integral_eq_zero, smul_zero]
+  change (∫ x : Torus d,
+    (∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ) x ∂torusVolume d) = 0
   calc
     _ = ∫ x : Torus d, (∫ τ : ℝ, variableScaleVelocityCorrectionIntegrand v a h t τ x)
         ∂torusVolume d :=

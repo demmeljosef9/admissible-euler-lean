@@ -307,7 +307,10 @@ private theorem weightedSpatialTranslationIntegrand_continuous
       (smoothingSpatialBump d).normed volume z * z i) :=
     hb.continuous.mul (EuclideanSpace.proj i : SpatialVector d →L[ℝ] ℝ).continuous
   have hsmul := hc.smul ht
-  simpa only [weightedSpatialTranslationIntegrand] using hsmul
+  change Continuous (fun z : SpatialVector d =>
+    ((smoothingSpatialBump d).normed volume z * z i) •
+      torusVelocityTranslation (torusProjection d (r • z)) u)
+  exact hsmul
 
 /-- The source weighted translation average is genuinely Bochner integrable
 for every real spatial scale, from compact support and strong translations. -/
