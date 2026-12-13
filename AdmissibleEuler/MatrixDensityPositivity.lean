@@ -42,7 +42,7 @@ the pointwise quadratic form on every measurable set. -/
 theorem matrixDensity_quadratic_apply
     (A : Torus d → Matrix (Fin d) (Fin d) ℝ) (hA : Continuous A)
     (a : Fin d → ℝ) {s : Set (Torus d)} (hs : MeasurableSet s) :
-    dotProduct a ((fun i j => matrixDensity A i j s).mulVec a) =
+    dotProduct a (Matrix.mulVec (fun i j => matrixDensity A i j s) a) =
       ∫ x in s, dotProduct a ((A x).mulVec a) ∂torusVolume d := by
   have hterm (i j : Fin d) : Integrable
       (fun x : Torus d => a i * (A x i j * a j)) ((torusVolume d).restrict s) :=
@@ -84,7 +84,7 @@ theorem matrixDensity_isPosSemidefMeasure
     simpa only [star_trivial] using (hpos x).isHermitian.apply i j
   · intro a
     simp only [star_trivial]
-    change 0 ≤ dotProduct a ((fun i j => matrixDensity A i j s).mulVec a)
+    change 0 ≤ dotProduct a (Matrix.mulVec (fun i j => matrixDensity A i j s) a)
     rw [matrixDensity_quadratic_apply A hA a hs]
     apply integral_nonneg
     intro x
@@ -127,7 +127,7 @@ theorem matrixDensity_sub
   ext s hs
   change matrixDensity (fun x => A x - B x) i j s =
     matrixDensity A i j s - matrixDensity B i j s
-  rw [matrixDensity_apply _ (hA.sub hB) i j hs,
+  rw [matrixDensity_apply (fun x => A x - B x) (hA.sub hB) i j hs,
     matrixDensity_apply A hA i j hs, matrixDensity_apply B hB i j hs]
   exact integral_sub ((component_integrable A hA i j).integrableOn)
     ((component_integrable B hB i j).integrableOn)
@@ -192,7 +192,8 @@ theorem reynolds_defect_trace_apply
     (∑ i : Fin d, (matrixDensity A - velocityMoment u) i i s) =
       ∫ x in s, Matrix.trace (A x) - ‖f x‖ ^ 2 ∂torusVolume d := by
   rw [reynolds_defect_eq_matrixDensity u f hf hrep A hA,
-    matrixDensity_trace_apply _ (hA.sub (outer_continuous f hf)) hs]
+    matrixDensity_trace_apply (fun x => reynoldsStress (fun i => f x i) (A x))
+      (hA.sub (outer_continuous f hf)) hs]
   apply integral_congr_ae
   filter_upwards with x
   rw [reynoldsStress, Matrix.trace_sub, trace_outer_self, EuclideanSpace.real_norm_sq_eq]

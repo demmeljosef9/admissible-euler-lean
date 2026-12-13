@@ -137,7 +137,9 @@ private theorem probability_norm_sq_integral_le
     calc
       _ = (∫ p, ‖f p‖ ^ 2 - 2 * inner ℝ m (f p) ∂μ) + (∫ _ : X, ‖m‖ ^ 2 ∂μ) :=
         integral_add hsubInt (integrable_const _)
-      _ = _ := by rw [hsub]; simp only [integral_const, measureReal_univ_eq_one, one_smul]
+      _ = _ := by
+        rw [hsub]
+        simp only [integral_const, measureReal_def, measure_univ, ENNReal.toReal_one, one_smul]
   rw [hsum, hmean] at hnonneg
   change ‖m‖ ^ 2 ≤ _
   linarith

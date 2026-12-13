@@ -843,3 +843,12 @@ pointwise/integral algebra through typed intermediate equalities. These
 repairs preserve all 38 public statements, source constants and witnesses.
 The dependent final Lemma 4 and density-positivity modules were skipped
 until their prerequisites compile. The complete checked count remains 953.
+
+Run `49146309132` at `bd041a1b` compiled PartitionTraceMass, the full
+LocalOscillation witness theorem, ScaledSpatialKernelContinuity and
+SmoothLinearWeakEquation. The remaining repairs qualify anonymous
+matrix contractions explicitly, pass the exact displayed density fields
+to the set/trace integral lemmas, and expand probability mass through its
+standard measure-real definition. All mathematical types remain unchanged.
+The full 991-target build/audit is still required before marking Lemma 4
+complete or increasing the checked declaration count.
