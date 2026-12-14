@@ -9,7 +9,7 @@ For current verification, read [docs/VERIFICATION.md](../VERIFICATION.md).
 
 | Record | Contents |
 |---|---|
-| [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md) | Detailed historical representation, proof and compiler entries, including the excluded Theorem 2 drafts |
+| [TEX_LEAN_CORRESPONDENCE.md](TEX_LEAN_CORRESPONDENCE.md) | Detailed historical representation, proof and compiler entries |
 | [VERIFICATION.md](VERIFICATION.md) | Chronological checks, failed candidates, recoveries and completed milestones |
 | [SPECIFICATION_PLAN.md](SPECIFICATION_PLAN.md) | Initial design of the spatial and weak-solution interfaces |
 | [PLAN.md](PLAN.md) | The completed-scope plan before the documentation reorganization |

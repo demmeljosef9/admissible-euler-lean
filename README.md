@@ -89,8 +89,8 @@ comparison records the proved bridges and the equivalences to alternative
 test/measurability conventions that have not been formalized. Lemma 1 supplies
 a moment family with the stronger Borel measurability property.
 
-Theorem 2 is excluded from the requested scope. The informal whole-space
-extension and the global-smooth-solution inactivity remark are not formalized.
+The informal whole-space extension and the global-smooth-solution inactivity
+remark are not formalized.
 Almost-everywhere energy equality does not assert equality at every time or
 the two-time energy inequality.
 

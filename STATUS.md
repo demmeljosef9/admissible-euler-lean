@@ -8,8 +8,6 @@ Theorem 1, Lemmas 1–5, the same-solution a.e. energy equality, and both
 directions of the nonuniqueness criterion are proved and axiom-audited under
 the explicit conventions in [CORRESPONDENCE.md](CORRESPONDENCE.md).
 
-Theorem 2 is excluded at the user's request. Its unfinished drafts are preserved
-in [commit d8113d0e](https://github.com/demmeljosef9/admissible-euler-lean/tree/d8113d0e0bbffbff1f91766c673eb6649fe048d4).
 The informal whole-space extension and global-smooth-solution inactivity
 remark are not formalized.
 
@@ -40,4 +38,4 @@ at the user's request on 14 December 2026. Subsequent changes use development
 branches and pull requests.
 Human author review, release licensing and Palomar registration are later
 steps. Any future mathematical change requires an updated correspondence
-entry and its own Actions verification. Theorem 2 has no active task.
+entry and its own Actions verification.
