@@ -1,0 +1,15 @@
+{
+  "commit": "13ad5c3f01636fe96d2e2d7193c740ef91edf95d",
+  "tree": "d4a578c1fe1e2d918e9027de017346996f3be6b2",
+  "run_id": 49125820106,
+  "job_id": 151117213377,
+  "conclusion": "success",
+  "audit_targets": 744,
+  "audit_completed_utc": "2026-12-13T15:10:49Z",
+  "audit_completed_berlin": "2026-12-13T16:10:49+01:00",
+  "artifact_id": 16680998471,
+  "artifact_sha256": "c72854d0319079c25e859b3f9ab8274d98d74ea39e4a89e45f71192eaa4539fc",
+  "log_bytes": 228690,
+  "log_sha256": "60ca6cd1121b1ee7d0ddc6d266cd719d8f59de9c97069e8895575f227d0bd34d",
+  "scope": "Previous448 plus296 construction and supporting targets, including actual Galerkin evolution/common velocity and moment subsequence, exact summed trace marginal, finite conditional kernels and signed matrix family, finite-mode weak equation, velocity-density kernel/order bridge, actual localized torus waves and velocity/stress/energy estimates. Lemma1 still needs full-test limiting equation and positive defect; Lemmas3/4/5 and Theorem1 remain open. No new numbered source result is declared complete."
+}

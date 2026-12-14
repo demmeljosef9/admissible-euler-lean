@@ -1,0 +1,11 @@
+{
+  "commit": "9083fd5ebf4ff836a1249593e473f231e283b068",
+  "run_id": 49100085054,
+  "job_id": 151035962156,
+  "diagnostic_source": "scripts/GalerkinDiagnostics.lean",
+  "result": "failed; optional step conclusion must not be interpreted as success",
+  "exit_code": 1,
+  "sha256": "43e3abea200fd88ed9b4b98cf3facc5d8f46de6156ab0c48e2a59ec400691a99",
+  "bytes": 5040,
+  "proof_gate": "not reached; fully audited checkpoint remains 448"
+}

@@ -1,0 +1,12 @@
+{
+  "commit": "35a054a25d4131f2ed3050285c3b24d20b600444",
+  "run_id": 48947780271,
+  "job_id": 150547583030,
+  "conclusion": "success",
+  "audit_targets": 323,
+  "artifact_id": 16605512100,
+  "artifact_sha256": "e344d0b5e3257087dfe773d67b939395c662e51af19867acfaff07eb25f909f0",
+  "log_bytes": 88707,
+  "log_sha256": "5313c407cfa3d07332680379911991f25bad96ec6f23764576530cdbb62e2bb3",
+  "scope": "Previous287 plus FourierTorus18, TorusIntegrationByParts10, DenseWeakContinuity4, WeakRepresentative4; no new numbered source lemma closed."
+}

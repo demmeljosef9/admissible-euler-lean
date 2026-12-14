@@ -1,0 +1,9 @@
+⚠ [8932/8942] Replayed AdmissibleEuler.PerpendicularDirection
+warning: AdmissibleEuler/PerpendicularDirection.lean:47:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [8938/8942] Built AdmissibleEuler.MeasureEnergy (14s)
+✔ [8939/8942] Built AdmissibleEuler (2.2s)
+✔ [8941/8942] Built Solution (2.3s)
+Build completed successfully (8942 jobs).

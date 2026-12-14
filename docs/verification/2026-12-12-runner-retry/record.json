@@ -1,0 +1,93 @@
+{
+  "recorded_at": "2026-12-12T08:33:55Z",
+  "commit": "799f26f4b97f3daf3c69e2c796c9c19467e40f46",
+  "run_id": 48951166572,
+  "job_id": 150558493183,
+  "observation": "GitHub reported the job completed/failure while its build step remained in_progress and later steps pending. Completed-job log fetch returned BlobNotFound. No compiler/audit result is inferred. Underlying cause unestablished.",
+  "snapshot": {
+    "jobs": [
+      {
+        "id": 150558493183,
+        "name": "Lean on Mac ARM64",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 48951166572,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Keep the Mac awake during this job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Record source and check manuscript baseline",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install pinned Lean from the official GitHub release",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Use stable Git transport for dependency downloads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Prepare mathlib with bounded download retries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Build proved library and Solution",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Build separate Challenge",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Check transitive proof axioms",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Save verification evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          }
+        ]
+      }
+    ]
+  }
+}

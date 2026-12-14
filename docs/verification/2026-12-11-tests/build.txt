@@ -1,0 +1,16 @@
+⚠ [8932/8945] Replayed AdmissibleEuler.PerpendicularDirection
+warning: AdmissibleEuler/PerpendicularDirection.lean:47:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [8940/8945] Replayed AdmissibleEuler.Solenoidal
+warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hψ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8941/8945] Built AdmissibleEuler.SmoothTests (5.6s)
+✔ [8942/8945] Built AdmissibleEuler (10s)
+✔ [8944/8945] Built Solution (2.5s)
+Build completed successfully (8945 jobs).

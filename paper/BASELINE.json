@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-11",
+  "source": "arXiv:2612.15427v1",
+  "files": [
+    {
+      "path": "paper/main.tex",
+      "original_filename": "main (10).tex",
+      "bytes": 39311,
+      "sha256": "e985982a19d34315c83911d6f956600918ca54f61dba587e3e7dd965e3eb2832"
+    },
+    {
+      "path": "paper/2612.15427v1.pdf",
+      "original_filename": "2612.15427v1.pdf",
+      "bytes": 478901,
+      "sha256": "784ee913124fb2151a6c7a6c15e2a21642bf3687f8b4e9f242a3275449f64e7a"
+    }
+  ],
+  "note": "Original bytes retained. TeX uses date today; recompiled presentation date can differ."
+}

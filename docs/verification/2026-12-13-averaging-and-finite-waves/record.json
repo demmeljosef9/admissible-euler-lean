@@ -1,0 +1,32 @@
+{
+  "commit": "fa04c42d4bd2faf7ff40c6a43a7b7bf5c03d335f",
+  "tree": "f041b1e006b7a8a3ba00f6e9d56a4528a7490ae0",
+  "run_id": 49143203711,
+  "job_id": 151172681139,
+  "conclusion": "success",
+  "audit_targets": 905,
+  "audit_completed_utc": "2026-12-13T17:55:35Z",
+  "audit_completed_berlin": "2026-12-13T18:55:35+01:00",
+  "artifact_id": 16688128890,
+  "artifact_sha256": "f605d8a1ef565b01144004d5b7145bef3ccc243140ef9711a64e5dee4aa6dbd6",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemmas 1 and 2 complete under recorded conventions; all prior 863 retained. E85/E86/G31/G32/G33 verified: actual kernel moments and solenoidal Bochner velocity average with energy, exact source formula and activation value; source-cylinder cross estimates; actual finite-wave smoothness, compact support, symmetry, trace, both linear equations, nonoverlap and additive energy; one common frequency gives energy and relative cross bounds. Family selection and trace-mass estimate remain open. Lemmas 3/4/5 and Theorem 1 are not complete.",
+  "files": {
+    "axioms.json": {
+      "bytes": 120974,
+      "sha256": "03f2738d233fbbb2fcc5fe9265b3aeabd90772102eedf5273fc285aa3b4d8321"
+    },
+    "axioms.txt": {
+      "bytes": 106028,
+      "sha256": "aed2b3c9a350312556aae5859ea24bd6a4004de3c100ad5c3590d52a0e75faf5"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "2a0046b2161312a63431bfc4a779d2b1ef18fdc5d7f2ec09b8a65bee76f49418"
+    },
+    "job.log": {
+      "bytes": 348222,
+      "sha256": "6c9d8c14d9181f246447fe62e2788b716a447739bed0b98b3a50bc9ad37e9d06"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "commit": "f717bdf1cb9f4120224603fbbd564d4500a03600",
+  "tree": "c575949f9184db1e91bee010572f3893fbae03b6",
+  "run_id": 49160854068,
+  "job_id": 151229147516,
+  "conclusion": "success",
+  "audit_targets": 1214,
+  "audit_completed_utc": "2026-12-13T20:41:46Z",
+  "audit_completed_berlin": "2026-12-13T21:41:46+01:00",
+  "artifact_id": 16696071601,
+  "artifact_sha256": "14d4208d71e91b2270522deb1d9a60abdeaf15733d9d58ba52b0c434b6ab776e",
+  "artifact_download_sha256_verified": true,
+  "scope": "Primary Theorem 1 and full Lemmas 1-5 complete under recorded R6/R7/R9 conventions, with independently AI-reviewed source correspondence. Actual arbitrary solenoidal L2 initial datum, every d>1, arbitrary mean, original divergence-free weak tests and exact initial trace, weak continuity and every-time energy ceiling. The actual iteration and all analytic construction premises are discharged. U3 is established for the same constructed solution: equality to initial energy almost everywhere on the nonnegative half-line. The full standalone main specification is included. All prior1171 retained; E117-E133 checked. Nine deliberate Challenge holes are separate and excluded. T2/U1/U2/U4 remain open. Comparator and independent external-kernel verification are separate checks, not included in this record.",
+  "files": {
+    "axioms.json": {
+      "bytes": 164769,
+      "sha256": "383d3306817b725b427d2f836d9f6fb71b7b2bf2bb87c62d5389ab55e64a48f7"
+    },
+    "axioms.txt": {
+      "bytes": 144974,
+      "sha256": "eeb7e12d3c99b66b4c4eb5cbe7e336634920748c204311b7e22af40b06010750"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "ed648fe7c46e23ba6662364de8018803abcecfc3a72ab99de4c1b2fa8ab84060"
+    },
+    "job.log": {
+      "bytes": 762535,
+      "sha256": "eb0ba6d7798c95f50533b9fdaa1df780e22b3bfd138b37affcc9eab50574dc0f"
+    }
+  }
+}

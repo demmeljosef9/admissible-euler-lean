@@ -1,0 +1,137 @@
+name: Lean proof checks
+
+on:
+  push:
+    branches: [main, 'codex/**']
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'comparator.json'
+      - 'scripts/**'
+      - 'paper/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lean on Mac ARM64
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_HTTP_LOW_SPEED_LIMIT: '1'
+      GIT_HTTP_LOW_SPEED_TIME: '60'
+    steps:
+      - name: Keep the Mac awake during this job
+        shell: bash
+        run: |
+          set -euo pipefail
+          admissible_worker_pid="$PPID"
+          admissible_worker_command="$(ps -p "$admissible_worker_pid" -o comm=)"
+          case "$admissible_worker_command" in
+            *Runner.Worker*) ;;
+            *) echo 'Skipping the temporary sleep assertion: shell parent is not Runner.Worker.'; exit 0 ;;
+          esac
+          # This assertion ends with the job worker; it changes no power settings.
+          /usr/bin/caffeinate -i -w "$admissible_worker_pid" </dev/null >/dev/null 2>&1 &
+          echo 'Temporary idle-sleep assertion started for this job.'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          clean: false
+      - name: Record source and check manuscript baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Retain only Lake dependencies/builds in this dedicated runner workspace.
+          git reset --hard HEAD
+          git clean -ffdx -e .lake/
+          mkdir -p verification
+          git rev-parse HEAD > verification/commit.txt
+          python3 scripts/check_project.py
+      - name: Install pinned Lean from the official GitHub release
+        shell: bash
+        run: bash scripts/bootstrap_lean.sh
+      - name: Use stable Git transport for dependency downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          admissible_git_slot="${GIT_CONFIG_COUNT:-0}"
+          [[ "$admissible_git_slot" =~ ^[0-9]+$ ]]
+          {
+            printf 'GIT_CONFIG_COUNT=%s\n' "$((admissible_git_slot + 1))"
+            printf 'GIT_CONFIG_KEY_%s=http.version\n' "$admissible_git_slot"
+            printf 'GIT_CONFIG_VALUE_%s=HTTP/1.1\n' "$admissible_git_slot"
+          } >> "$GITHUB_ENV"
+      - name: Prepare mathlib with bounded download retries
+        id: prepare
+        shell: bash
+        env:
+          MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+        run: |
+          set -euo pipefail
+          for admissible_attempt in 1 2 3; do
+            if lake exe cache get; then
+              exit 0
+            fi
+            if [ "$admissible_attempt" -eq 3 ]; then
+              echo 'Dependency preparation failed after three attempts.' >&2
+              exit 1
+            fi
+            echo 'Retrying dependency preparation, retaining completed downloads.'
+            sleep 5
+          done
+      - name: Build proved library and Solution
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            /usr/sbin/sysctl -n hw.memsize
+            /usr/sbin/sysctl vm.swapusage
+            # Keep independent target diagnostics, but do not rebuild a known
+            # failed dependency for each descendant. The full gate is unchanged.
+            python3 scripts/build_sequential.py \
+              AdmissibleEuler.Smoothing \
+              AdmissibleEuler.ConvexIntegrationStep \
+              AdmissibleEuler.AdmissibleExistence \
+              AdmissibleEuler.AdmissibleEnergyEquality \
+              AdmissibleEuler.AdmissibleSubsolution \
+              AdmissibleEuler.NonuniquenessDeficit \
+              AdmissibleEuler.WeakSmoothing \
+              AdmissibleEuler.WeakLocalOscillation \
+              AdmissibleEuler.WeakPerturbationStep \
+              AdmissibleEuler.PairingIteration \
+              AdmissibleEuler.SubsolutionSeparation \
+              AdmissibleEuler.Nonuniqueness
+            /usr/sbin/sysctl vm.swapusage
+            lake build AdmissibleEuler Solution
+          } 2>&1 | tee verification/build.txt
+      - name: Build separate Challenge
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build Challenge 2>&1 | tee verification/challenge.txt
+      - name: Check transitive proof axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean scripts/Audit.lean 2>&1 | tee verification/axioms.txt
+          python3 scripts/check_axioms.py verification/axioms.txt
+      - name: Save verification evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: verification/
+          if-no-files-found: error

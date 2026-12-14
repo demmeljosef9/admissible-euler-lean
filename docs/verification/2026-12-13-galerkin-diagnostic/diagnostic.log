@@ -1,0 +1,62 @@
+2026-12-13T10:47:42.5578300Z (galerkinSubspace d N).addCommGroup
+2026-12-13T10:47:42.5578670Z (galerkinSubspace d N).module
+2026-12-13T10:47:42.5578830Z instTopologicalSpaceSubtype
+2026-12-13T10:47:42.5579020Z (galerkinSubspace d N).normedAddCommGroup
+2026-12-13T10:47:42.5579230Z (galerkinSubspace d N).normedSpace
+2026-12-13T10:47:42.5579480Z scripts/GalerkinDiagnostics.lean:32:0: error: failed to synthesize
+2026-12-13T10:47:42.5579690Z   ContinuousAdd (G d N)
+2026-12-13T10:47:42.5579780Z 
+2026-12-13T10:47:42.5580000Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5580310Z Submodule.isTopologicalAddGroup (galerkinSubspace d N)
+2026-12-13T10:47:42.5580530Z ContinuousSMul.continuousConstSMul
+2026-12-13T10:47:42.5580730Z SMulMemClass.continuousSMul (galerkinSubspace d N)
+2026-12-13T10:47:42.5580960Z smulCommClass_self ℝ (G d N)
+2026-12-13T10:47:42.5581140Z galerkinSubspace_finiteDimensional d N
+2026-12-13T10:47:42.5581370Z scripts/GalerkinDiagnostics.lean:40:0: error: failed to synthesize
+2026-12-13T10:47:42.5581610Z   AddCommGroup (G d N →L[ℝ] G d N)
+2026-12-13T10:47:42.5581910Z (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+2026-12-13T10:47:42.5582110Z 
+2026-12-13T10:47:42.5586090Z Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+2026-12-13T10:47:42.5586370Z 
+2026-12-13T10:47:42.5586610Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5586840Z 
+2026-12-13T10:47:42.5587030Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5587370Z scripts/GalerkinDiagnostics.lean:41:0: error: failed to synthesize
+2026-12-13T10:47:42.5587800Z   TopologicalSpace (G d N →L[ℝ] G d N)
+2026-12-13T10:47:42.5588100Z (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+2026-12-13T10:47:42.5588290Z 
+2026-12-13T10:47:42.5588410Z Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+2026-12-13T10:47:42.5588560Z 
+2026-12-13T10:47:42.5588760Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5588970Z 
+2026-12-13T10:47:42.5589140Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5589470Z scripts/GalerkinDiagnostics.lean:42:7: error: failed to synthesize
+2026-12-13T10:47:42.5589690Z   AddCommMonoid (G d N →L[ℝ] G d N)
+2026-12-13T10:47:42.5589940Z (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+2026-12-13T10:47:42.5590120Z 
+2026-12-13T10:47:42.5590260Z Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+2026-12-13T10:47:42.5590420Z 
+2026-12-13T10:47:42.5590590Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5590790Z 
+2026-12-13T10:47:42.5590980Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5591310Z scripts/GalerkinDiagnostics.lean:43:0: error: failed to synthesize
+2026-12-13T10:47:42.5591600Z   NormedAddCommGroup (G d N →L[ℝ] G d N)
+2026-12-13T10:47:42.5591710Z 
+2026-12-13T10:47:42.5591970Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-13T10:47:42.5592430Z scripts/GalerkinDiagnostics.lean:44:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-13T10:47:42.5592780Z   SeminormedAddCommGroup (G d N →L[ℝ] G d N)
+2026-12-13T10:47:42.5592900Z 
+2026-12-13T10:47:42.5593120Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-13T10:47:42.5593540Z scripts/GalerkinDiagnostics.lean:50:3: error: Application type mismatch: The argument
+2026-12-13T10:47:42.5593770Z   B
+2026-12-13T10:47:42.5593890Z has type
+2026-12-13T10:47:42.5594040Z   G d N →ₗ[ℝ]
+2026-12-13T10:47:42.5594280Z     @LinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (G d N) (G d N) (galerkinSubspace d N).addCommMonoid
+2026-12-13T10:47:42.5594690Z       (galerkinSubspace d N).addCommMonoid (galerkinSubspace d N).module (galerkinSubspace d N).module
+2026-12-13T10:47:42.5594950Z but is expected to have type
+2026-12-13T10:47:42.5595090Z   ?m.24 →ₗ[?m.21]
+2026-12-13T10:47:42.5595350Z     @LinearMap ?m.21 ?m.21 Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ?m.21) ?m.32 ?m.40
+2026-12-13T10:47:42.5595710Z       AddCommGroup.toAddCommMonoid AddCommGroup.toAddCommMonoid ?m.34 ?m.42
+2026-12-13T10:47:42.5595950Z in the application
+2026-12-13T10:47:42.5596100Z   B.toContinuousBilinearMap
+2026-12-13T10:47:42.6816840Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,910 @@
+﻿2026-12-12T07:35:57.0547100Z Current runner version: '2.338.2'
+2026-12-12T07:35:57.0549840Z Runner name: 'ci47valy'
+2026-12-12T07:35:57.0550160Z Runner group name: 'Default'
+2026-12-12T07:35:57.0550570Z Machine name: 'ci47valy'
+2026-12-12T07:35:57.0551980Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T07:35:57.0552680Z Contents: read
+2026-12-12T07:35:57.0552940Z Metadata: read
+2026-12-12T07:35:57.0553180Z ##[endgroup]
+2026-12-12T07:35:57.0553980Z Secret source: Actions
+2026-12-12T07:35:57.0554360Z Cache mode: write
+2026-12-12T07:35:57.0554660Z Prepare workflow directory
+2026-12-12T07:35:57.0999260Z Prepare all required actions
+2026-12-12T07:35:57.1032860Z Getting action download info
+2026-12-12T07:35:57.9324650Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T07:35:58.8755590Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-12-12T07:36:00.5072640Z Complete job name: Lean on Mac ARM64
+2026-12-12T07:36:00.5345960Z ##[group]Run set -euo pipefail
+2026-12-12T07:36:00.5346200Z [36;1mset -euo pipefail[0m
+2026-12-12T07:36:00.5346340Z [36;1madmissible_worker_pid="$PPID"[0m
+2026-12-12T07:36:00.5346560Z [36;1madmissible_worker_command="$(ps -p "$admissible_worker_pid" -o comm=)"[0m
+2026-12-12T07:36:00.5346790Z [36;1mcase "$admissible_worker_command" in[0m
+2026-12-12T07:36:00.5346960Z [36;1m  *Runner.Worker*) ;;[0m
+2026-12-12T07:36:00.5347220Z [36;1m  *) echo 'Skipping the temporary sleep assertion: shell parent is not Runner.Worker.'; exit 0 ;;[0m
+2026-12-12T07:36:00.5347480Z [36;1mesac[0m
+2026-12-12T07:36:00.5347670Z [36;1m# This assertion ends with the job worker; it changes no power settings.[0m
+2026-12-12T07:36:00.5347980Z [36;1m/usr/bin/caffeinate -i -w "$admissible_worker_pid" </dev/null >/dev/null 2>&1 &[0m
+2026-12-12T07:36:00.5348260Z [36;1mecho 'Temporary idle-sleep assertion started for this job.'[0m
+2026-12-12T07:36:00.5357610Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:00.5357860Z env:
+2026-12-12T07:36:00.5357970Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:00.5358100Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:00.5358230Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:00.5358370Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:00.5358500Z ##[endgroup]
+2026-12-12T07:36:00.5595520Z Temporary idle-sleep assertion started for this job.
+2026-12-12T07:36:00.5710460Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-12T07:36:00.5710670Z with:
+2026-12-12T07:36:00.5710800Z   persist-credentials: false
+2026-12-12T07:36:00.5710950Z   clean: false
+2026-12-12T07:36:00.5711090Z   repository: demmeljosef9/admissible-euler-lean
+2026-12-12T07:36:00.5712240Z   token: ***
+2026-12-12T07:36:00.5712360Z   ssh-strict: true
+2026-12-12T07:36:00.5712470Z   ssh-user: git
+2026-12-12T07:36:00.5712620Z   sparse-checkout-cone-mode: true
+2026-12-12T07:36:00.5712750Z   fetch-depth: 1
+2026-12-12T07:36:00.5712890Z   fetch-tags: false
+2026-12-12T07:36:00.5713000Z   show-progress: true
+2026-12-12T07:36:00.5713110Z   lfs: false
+2026-12-12T07:36:00.5713270Z   submodules: false
+2026-12-12T07:36:00.5713400Z   set-safe-directory: true
+2026-12-12T07:36:00.5713550Z   allow-unsafe-pr-checkout: false
+2026-12-12T07:36:00.5713680Z env:
+2026-12-12T07:36:00.5713780Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:00.5713900Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:00.5714080Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:00.5714220Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:00.5714350Z ##[endgroup]
+2026-12-12T07:36:00.6393100Z Syncing repository: demmeljosef9/admissible-euler-lean
+2026-12-12T07:36:00.6393800Z ##[group]Getting Git version info
+2026-12-12T07:36:00.6394180Z Working directory is '/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean'
+2026-12-12T07:36:00.6394640Z [command]/usr/bin/git version
+2026-12-12T07:36:00.6457060Z git version 2.54.0 (Apple Git-157)
+2026-12-12T07:36:00.6463950Z ##[endgroup]
+2026-12-12T07:36:00.6468430Z Temporarily overriding HOME='/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/17ff1f54-c833-432d-8a1e-8e76ab4f19aa' before making global git config changes
+2026-12-12T07:36:00.6469040Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T07:36:00.6470870Z [command]/usr/bin/git config --global --add safe.directory /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean
+2026-12-12T07:36:00.6561030Z [command]/usr/bin/git config --local --get remote.origin.url
+2026-12-12T07:36:00.6629420Z https://github.com/demmeljosef9/admissible-euler-lean
+2026-12-12T07:36:00.6634930Z ##[group]Removing previously created refs, to avoid conflicts
+2026-12-12T07:36:00.6636380Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2026-12-12T07:36:00.6703030Z refs/heads/codex/initial-formalization
+2026-12-12T07:36:00.6707450Z [command]/usr/bin/git checkout --detach
+2026-12-12T07:36:00.6832800Z HEAD is now at 2c40656 Expose measure-dependent Fourier instances and torus translation functions
+2026-12-12T07:36:00.6908390Z [command]/usr/bin/git branch --delete --force codex/initial-formalization
+2026-12-12T07:36:00.6977590Z Deleted branch codex/initial-formalization (was 2c40656).
+2026-12-12T07:36:00.7049000Z ##[endgroup]
+2026-12-12T07:36:00.7049970Z [command]/usr/bin/git submodule status
+2026-12-12T07:36:00.7652290Z ##[group]Disabling automatic garbage collection
+2026-12-12T07:36:00.7654480Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T07:36:00.7725510Z ##[endgroup]
+2026-12-12T07:36:00.7725820Z ##[group]Setting up auth
+2026-12-12T07:36:00.7726050Z Removing SSH command configuration
+2026-12-12T07:36:00.7728310Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T07:36:00.7799690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T07:36:00.8419180Z Removing HTTP extra header
+2026-12-12T07:36:00.8421150Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T07:36:00.8495720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T07:36:00.9118920Z Removing includeIf entries pointing to credentials config files
+2026-12-12T07:36:00.9120800Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T07:36:00.9193720Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T07:36:00.9858600Z [command]/usr/bin/git config --file /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T07:36:00.9940500Z [command]/usr/bin/git config --local includeIf.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:01.0017670Z [command]/usr/bin/git config --local includeIf.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:01.0093910Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:01.0168240Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:01.0240600Z ##[endgroup]
+2026-12-12T07:36:01.0240890Z ##[group]Fetching the repository
+2026-12-12T07:36:01.0243660Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +35a054a25d4131f2ed3050285c3b24d20b600444:refs/remotes/origin/codex/initial-formalization
+2026-12-12T07:36:01.8155800Z From https://github.com/demmeljosef9/admissible-euler-lean
+2026-12-12T07:36:01.8156570Z  + 2c40656...35a054a 35a054a25d4131f2ed3050285c3b24d20b600444 -> origin/codex/initial-formalization  (forced update)
+2026-12-12T07:36:01.8240910Z [command]/usr/bin/git branch --list --remote origin/codex/initial-formalization
+2026-12-12T07:36:01.8339470Z   origin/codex/initial-formalization
+2026-12-12T07:36:01.8344830Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/initial-formalization
+2026-12-12T07:36:01.8421660Z 35a054a25d4131f2ed3050285c3b24d20b600444
+2026-12-12T07:36:01.8424260Z ##[endgroup]
+2026-12-12T07:36:01.8424580Z ##[group]Determining the checkout info
+2026-12-12T07:36:01.8424910Z ##[endgroup]
+2026-12-12T07:36:01.8426380Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T07:36:01.8528740Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T07:36:01.8600900Z ##[group]Checking out the ref
+2026-12-12T07:36:01.8602640Z [command]/usr/bin/git checkout --progress --force -B codex/initial-formalization refs/remotes/origin/codex/initial-formalization
+2026-12-12T07:36:01.8682400Z Warning: you are leaving 1 commit behind, not connected to
+2026-12-12T07:36:01.8682630Z any of your branches:
+2026-12-12T07:36:01.8682710Z 
+2026-12-12T07:36:01.8682880Z   2c40656 Expose measure-dependent Fourier instances and torus translation functions
+2026-12-12T07:36:01.8683080Z 
+2026-12-12T07:36:01.8683230Z If you want to keep it by creating a new branch, this may be a good time
+2026-12-12T07:36:01.8683520Z to do so with:
+2026-12-12T07:36:01.8683600Z 
+2026-12-12T07:36:01.8683730Z  git branch <new-branch-name> 2c40656
+2026-12-12T07:36:01.8683850Z 
+2026-12-12T07:36:01.8704870Z Switched to a new branch 'codex/initial-formalization'
+2026-12-12T07:36:01.8708490Z branch 'codex/initial-formalization' set up to track 'origin/codex/initial-formalization'.
+2026-12-12T07:36:01.8712120Z ##[endgroup]
+2026-12-12T07:36:01.8793230Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T07:36:01.8862850Z 35a054a25d4131f2ed3050285c3b24d20b600444
+2026-12-12T07:36:01.8867860Z ##[group]Removing auth
+2026-12-12T07:36:01.8868070Z Removing SSH command configuration
+2026-12-12T07:36:01.8869130Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T07:36:01.8937040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T07:36:01.9486280Z Removing HTTP extra header
+2026-12-12T07:36:01.9487160Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T07:36:01.9559380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T07:36:02.0117670Z Removing includeIf entries pointing to credentials config files
+2026-12-12T07:36:02.0118470Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T07:36:02.0181560Z includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path
+2026-12-12T07:36:02.0182320Z includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path
+2026-12-12T07:36:02.0182750Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T07:36:02.0183350Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T07:36:02.0186080Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path
+2026-12-12T07:36:02.0245480Z /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:02.0251400Z [command]/usr/bin/git config --local --unset includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git.path \/Users\/josefdemmel\/actions\-runner\-admissible\-euler\-arm64\/_work\/_temp\/git\-credentials\-383eb95c\-8b84\-4a42\-9c72\-6ee821333a84\.config
+2026-12-12T07:36:02.0320210Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path
+2026-12-12T07:36:02.0389660Z /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:02.0394620Z [command]/usr/bin/git config --local --unset includeif.gitdir:/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path \/Users\/josefdemmel\/actions\-runner\-admissible\-euler\-arm64\/_work\/_temp\/git\-credentials\-383eb95c\-8b84\-4a42\-9c72\-6ee821333a84\.config
+2026-12-12T07:36:02.0467850Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T07:36:02.0535990Z /github/runner_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:02.0540580Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-383eb95c\-8b84\-4a42\-9c72\-6ee821333a84\.config
+2026-12-12T07:36:02.0609930Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T07:36:02.0672860Z /github/runner_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config
+2026-12-12T07:36:02.0676700Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-383eb95c\-8b84\-4a42\-9c72\-6ee821333a84\.config
+2026-12-12T07:36:02.0752610Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T07:36:02.1284160Z Removing credentials config '/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/git-credentials-383eb95c-8b84-4a42-9c72-6ee821333a84.config'
+2026-12-12T07:36:02.1285540Z ##[endgroup]
+2026-12-12T07:36:02.1333630Z ##[group]Run set -euo pipefail
+2026-12-12T07:36:02.1333790Z [36;1mset -euo pipefail[0m
+2026-12-12T07:36:02.1333990Z [36;1m# Retain only Lake dependencies/builds in this dedicated runner workspace.[0m
+2026-12-12T07:36:02.1334210Z [36;1mgit reset --hard HEAD[0m
+2026-12-12T07:36:02.1334340Z [36;1mgit clean -ffdx -e .lake/[0m
+2026-12-12T07:36:02.1334490Z [36;1mmkdir -p verification[0m
+2026-12-12T07:36:02.1334620Z [36;1mgit rev-parse HEAD > verification/commit.txt[0m
+2026-12-12T07:36:02.1334770Z [36;1mpython3 scripts/check_project.py[0m
+2026-12-12T07:36:02.1341800Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:02.1341950Z env:
+2026-12-12T07:36:02.1342030Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:02.1342130Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:02.1342240Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:02.1342350Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:02.1342460Z ##[endgroup]
+2026-12-12T07:36:02.1605900Z HEAD is now at 35a054a Transport the Fourier theorem with its finite-measure instance
+2026-12-12T07:36:02.1687550Z Removing verification/
+2026-12-12T07:36:02.8805820Z Manuscript integrity and project source checks passed
+2026-12-12T07:36:02.8848440Z ##[group]Run bash scripts/bootstrap_lean.sh
+2026-12-12T07:36:02.8848770Z [36;1mbash scripts/bootstrap_lean.sh[0m
+2026-12-12T07:36:02.8855610Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:02.8855760Z env:
+2026-12-12T07:36:02.8855850Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:02.8855970Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:02.8856100Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:02.8856210Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:02.8856330Z ##[endgroup]
+2026-12-12T07:36:02.9231540Z elan 4.5.0 (36ddaff58 2026-11-30)
+2026-12-12T07:36:03.2009400Z Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+2026-12-12T07:36:03.2009840Z Reusing the installed exact toolchain: leanprover/lean4:v4.35.0-rc2
+2026-12-12T07:36:03.2036340Z ##[group]Run set -euo pipefail
+2026-12-12T07:36:03.2036530Z [36;1mset -euo pipefail[0m
+2026-12-12T07:36:03.2036670Z [36;1madmissible_git_slot="${GIT_CONFIG_COUNT:-0}"[0m
+2026-12-12T07:36:03.2036840Z [36;1m[[ "$admissible_git_slot" =~ ^[0-9]+$ ]][0m
+2026-12-12T07:36:03.2037020Z [36;1m{[0m
+2026-12-12T07:36:03.2037170Z [36;1m  printf 'GIT_CONFIG_COUNT=%s\n' "$((admissible_git_slot + 1))"[0m
+2026-12-12T07:36:03.2037410Z [36;1m  printf 'GIT_CONFIG_KEY_%s=http.version\n' "$admissible_git_slot"[0m
+2026-12-12T07:36:03.2037630Z [36;1m  printf 'GIT_CONFIG_VALUE_%s=HTTP/1.1\n' "$admissible_git_slot"[0m
+2026-12-12T07:36:03.2037820Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-12T07:36:03.2045860Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:03.2046010Z env:
+2026-12-12T07:36:03.2046120Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:03.2046240Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:03.2046380Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:03.2046530Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:03.2046650Z ##[endgroup]
+2026-12-12T07:36:03.2252960Z ##[group]Run set -euo pipefail
+2026-12-12T07:36:03.2253140Z [36;1mset -euo pipefail[0m
+2026-12-12T07:36:03.2253310Z [36;1mfor admissible_attempt in 1 2 3; do[0m
+2026-12-12T07:36:03.2253500Z [36;1m  if lake exe cache get; then[0m
+2026-12-12T07:36:03.2253680Z [36;1m    exit 0[0m
+2026-12-12T07:36:03.2253810Z [36;1m  fi[0m
+2026-12-12T07:36:03.2253940Z [36;1m  if [ "$admissible_attempt" -eq 3 ]; then[0m
+2026-12-12T07:36:03.2254170Z [36;1m    echo 'Dependency preparation failed after three attempts.' >&2[0m
+2026-12-12T07:36:03.2254380Z [36;1m    exit 1[0m
+2026-12-12T07:36:03.2254500Z [36;1m  fi[0m
+2026-12-12T07:36:03.2254670Z [36;1m  echo 'Retrying dependency preparation, retaining completed downloads.'[0m
+2026-12-12T07:36:03.2254910Z [36;1m  sleep 5[0m
+2026-12-12T07:36:03.2255010Z [36;1mdone[0m
+2026-12-12T07:36:03.2262360Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:03.2262530Z env:
+2026-12-12T07:36:03.2262650Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:03.2262830Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:03.2262980Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:03.2263120Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:03.2263260Z   GIT_CONFIG_COUNT: 1
+2026-12-12T07:36:03.2263380Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T07:36:03.2263530Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T07:36:03.2263730Z   MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+2026-12-12T07:36:03.2263920Z ##[endgroup]
+2026-12-12T07:36:13.3502630Z Current branch: HEAD
+2026-12-12T07:36:13.3503710Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-12T07:36:13.3506480Z No files to download
+2026-12-12T07:36:13.3508210Z Already decompressed 8915 file(s)
+2026-12-12T07:36:13.3809510Z ##[group]Run set -euo pipefail
+2026-12-12T07:36:13.3809720Z [36;1mset -euo pipefail[0m
+2026-12-12T07:36:13.3809970Z [36;1mlake build AdmissibleEuler Solution 2>&1 | tee verification/build.txt[0m
+2026-12-12T07:36:13.3817640Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:13.3817810Z env:
+2026-12-12T07:36:13.3817920Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:13.3818030Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:13.3818440Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:13.3818560Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:13.3818680Z   GIT_CONFIG_COUNT: 1
+2026-12-12T07:36:13.3818770Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T07:36:13.3818900Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T07:36:13.3819040Z ##[endgroup]
+2026-12-12T07:36:24.6398790Z ⚠ [8932/8975] Replayed AdmissibleEuler.PerpendicularDirection
+2026-12-12T07:36:24.6399250Z warning: AdmissibleEuler/PerpendicularDirection.lean:47:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-12T07:36:24.6399560Z 
+2026-12-12T07:36:24.6399650Z Hint: Replace the deprecated name:
+2026-12-12T07:36:24.6400030Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-12T07:36:24.6400310Z ⚠ [8942/8975] Replayed AdmissibleEuler.TorusIntegration
+2026-12-12T07:36:24.6400780Z warning: AdmissibleEuler/TorusIntegration.lean:77:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integrableOn_fundamentalCube_lift`:
+2026-12-12T07:36:24.6401170Z   [NormedSpace ℝ E]
+2026-12-12T07:36:24.6401330Z   [CompleteSpace E]
+2026-12-12T07:36:24.6401620Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T07:36:24.6401960Z   omit [NormedSpace ℝ E] [CompleteSpace E] in theorem ...
+2026-12-12T07:36:24.6402090Z 
+2026-12-12T07:36:24.6402250Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T07:36:24.6402750Z warning: AdmissibleEuler/TorusIntegration.lean:85:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integral_fundamentalCube_lift`:
+2026-12-12T07:36:24.6403120Z   [CompleteSpace E]
+2026-12-12T07:36:24.6403460Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T07:36:24.6403820Z   omit [CompleteSpace E] in theorem ...
+2026-12-12T07:36:24.6403920Z 
+2026-12-12T07:36:24.6404120Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T07:36:24.6404400Z ⚠ [8944/8975] Replayed AdmissibleEuler.LpOperator
+2026-12-12T07:36:24.6404810Z warning: AdmissibleEuler/LpOperator.lean:38:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.action_coeFn_ae`:
+2026-12-12T07:36:24.6405170Z   [CompleteSpace H]
+2026-12-12T07:36:24.6405450Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T07:36:24.6405750Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T07:36:24.6405860Z 
+2026-12-12T07:36:24.6406010Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T07:36:24.6406470Z warning: AdmissibleEuler/LpOperator.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integrable`:
+2026-12-12T07:36:24.6406890Z   [CompleteSpace H]
+2026-12-12T07:36:24.6407220Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T07:36:24.6407580Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T07:36:24.6407680Z 
+2026-12-12T07:36:24.6407870Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T07:36:24.6408360Z warning: AdmissibleEuler/LpOperator.lean:91:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integral_eq_inner`:
+2026-12-12T07:36:24.6408750Z   [CompleteSpace H]
+2026-12-12T07:36:24.6409390Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-12T07:36:24.6409740Z   omit [CompleteSpace H] in theorem ...
+2026-12-12T07:36:24.6409850Z 
+2026-12-12T07:36:24.6410000Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-12T07:36:24.7449120Z ⚠ [8947/8975] Replayed AdmissibleEuler.Solenoidal
+2026-12-12T07:36:24.7449480Z warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+2026-12-12T07:36:24.7449980Z 
+2026-12-12T07:36:24.7450280Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-12T07:36:24.7451020Z   [apply] _hψ
+2026-12-12T07:36:24.7451100Z 
+2026-12-12T07:36:24.7451260Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-12T07:36:24.7451560Z ⚠ [8948/8975] Replayed AdmissibleEuler.SolenoidalTopology
+2026-12-12T07:36:24.7451860Z warning: AdmissibleEuler/SolenoidalTopology.lean:64:2: Try this: 
+2026-12-12T07:36:24.7452080Z   letI̵
+2026-12-12T07:36:24.7452160Z 
+2026-12-12T07:36:24.7452270Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T07:36:24.7452540Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T07:36:24.7452820Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T07:36:24.7452980Z 
+2026-12-12T07:36:24.7453130Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T07:36:24.7453420Z warning: AdmissibleEuler/SolenoidalTopology.lean:65:2: Try this: 
+2026-12-12T07:36:24.7453630Z   letI̵
+2026-12-12T07:36:24.7453700Z 
+2026-12-12T07:36:24.7453790Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T07:36:24.7454070Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T07:36:24.7454330Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T07:36:24.7454480Z 
+2026-12-12T07:36:24.7454630Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T07:36:24.7454910Z ⚠ [8951/8975] Replayed AdmissibleEuler.TestSupport
+2026-12-12T07:36:24.7455130Z warning: AdmissibleEuler/TestSupport.lean:34:4: Try this: 
+2026-12-12T07:36:24.7455320Z   letI̵
+2026-12-12T07:36:24.7455400Z 
+2026-12-12T07:36:24.7455500Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T07:36:24.7455760Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T07:36:24.7456030Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T07:36:24.7456160Z 
+2026-12-12T07:36:24.7456330Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T07:36:24.7456610Z ⚠ [8956/8975] Replayed AdmissibleEuler.MeasureDensityPairing
+2026-12-12T07:36:24.7456860Z warning: AdmissibleEuler/MeasureDensityPairing.lean:67:2: Try this: 
+2026-12-12T07:36:24.7457060Z   letI̵
+2026-12-12T07:36:24.7457120Z 
+2026-12-12T07:36:24.7457220Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T07:36:24.7457480Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T07:36:24.7457730Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T07:36:24.7457870Z 
+2026-12-12T07:36:24.7458040Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T07:36:24.7458330Z warning: AdmissibleEuler/MeasureDensityPairing.lean:68:2: Try this: 
+2026-12-12T07:36:24.7458580Z   letI̵
+2026-12-12T07:36:24.7458650Z 
+2026-12-12T07:36:24.7458760Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T07:36:24.7459010Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T07:36:24.7459270Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T07:36:24.7459410Z 
+2026-12-12T07:36:24.7459550Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T07:36:24.7460040Z ⚠ [8968/8975] Replayed AdmissibleEuler.TorusIntegrationByParts
+2026-12-12T07:36:24.7460330Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:56:2: Try this: 
+2026-12-12T07:36:24.7460530Z   letI̵
+2026-12-12T07:36:24.7460620Z 
+2026-12-12T07:36:24.7460750Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T07:36:24.7461000Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T07:36:24.7461420Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T07:36:24.7461560Z 
+2026-12-12T07:36:24.7461690Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T07:36:24.7462120Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+2026-12-12T07:36:24.7462400Z 
+2026-12-12T07:36:24.7462650Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+2026-12-12T07:36:24.7462890Z 
+2026-12-12T07:36:24.7462970Z Hint: Replace the deprecated name:
+2026-12-12T07:36:24.7463200Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+2026-12-12T07:36:24.7463610Z warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+2026-12-12T07:36:24.7463890Z 
+2026-12-12T07:36:24.7464150Z Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+2026-12-12T07:36:24.7464410Z 
+2026-12-12T07:36:24.7464490Z Hint: Replace the deprecated name:
+2026-12-12T07:36:24.7464700Z   C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+2026-12-12T07:36:24.7464970Z ⚠ [8969/8975] Replayed AdmissibleEuler.DenseWeakContinuity
+2026-12-12T07:36:24.7465420Z warning: AdmissibleEuler/DenseWeakContinuity.lean:117:8: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+2026-12-12T07:36:24.7465750Z 
+2026-12-12T07:36:24.7465820Z Hint: Replace the deprecated name:
+2026-12-12T07:36:24.7465990Z   continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+2026-12-12T07:36:24.7466420Z warning: AdmissibleEuler/DenseWeakContinuity.lean:120:17: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+2026-12-12T07:36:24.7466750Z 
+2026-12-12T07:36:24.7466830Z Hint: Replace the deprecated name:
+2026-12-12T07:36:24.7467000Z   continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+2026-12-12T07:36:24.7467220Z ⚠ [8970/8975] Replayed AdmissibleEuler.WeakRepresentative
+2026-12-12T07:36:24.7467470Z warning: AdmissibleEuler/WeakRepresentative.lean:135:2: Try this: 
+2026-12-12T07:36:24.7467700Z   letI̵
+2026-12-12T07:36:24.7467760Z 
+2026-12-12T07:36:24.7467850Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-12T07:36:24.7468110Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-12T07:36:24.7468370Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-12T07:36:24.7468510Z 
+2026-12-12T07:36:24.7468650Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-12T07:36:31.0352590Z ✔ [8971/8975] Built AdmissibleEuler.FourierTorus (6.4s)
+2026-12-12T07:36:40.4534080Z ✔ [8972/8975] Built AdmissibleEuler (9.4s)
+2026-12-12T07:36:43.0775550Z ✔ [8974/8975] Built Solution (2.5s)
+2026-12-12T07:36:43.0805320Z Build completed successfully (8975 jobs).
+2026-12-12T07:36:43.1083980Z ##[group]Run set -euo pipefail
+2026-12-12T07:36:43.1084200Z [36;1mset -euo pipefail[0m
+2026-12-12T07:36:43.1084380Z [36;1mlake build Challenge 2>&1 | tee verification/challenge.txt[0m
+2026-12-12T07:36:43.1116210Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:43.1116370Z env:
+2026-12-12T07:36:43.1116460Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:43.1116580Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:43.1116700Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:43.1116840Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:43.1116980Z   GIT_CONFIG_COUNT: 1
+2026-12-12T07:36:43.1117110Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T07:36:43.1117240Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T07:36:43.1117370Z ##[endgroup]
+2026-12-12T07:36:56.8438200Z ⚠ [8931/8932] Replayed Challenge
+2026-12-12T07:36:56.8438600Z warning: Challenge.lean:23:8: declaration uses `sorry`
+2026-12-12T07:36:56.8442990Z warning: Challenge.lean:33:8: declaration uses `sorry`
+2026-12-12T07:36:56.8443400Z warning: Challenge.lean:45:8: declaration uses `sorry`
+2026-12-12T07:36:56.8443680Z warning: Challenge.lean:61:8: declaration uses `sorry`
+2026-12-12T07:36:56.8443930Z warning: Challenge.lean:71:8: declaration uses `sorry`
+2026-12-12T07:36:56.8444230Z warning: Challenge.lean:77:8: declaration uses `sorry`
+2026-12-12T07:36:56.8444470Z warning: Challenge.lean:87:8: declaration uses `sorry`
+2026-12-12T07:36:56.8444760Z warning: Challenge.lean:101:8: declaration uses `sorry`
+2026-12-12T07:36:56.8449390Z Build completed successfully (8932 jobs).
+2026-12-12T07:36:56.8669850Z ##[group]Run set -euo pipefail
+2026-12-12T07:36:56.8670090Z [36;1mset -euo pipefail[0m
+2026-12-12T07:36:56.8670320Z [36;1mlake env lean scripts/Audit.lean 2>&1 | tee verification/axioms.txt[0m
+2026-12-12T07:36:56.8670570Z [36;1mpython3 scripts/check_axioms.py verification/axioms.txt[0m
+2026-12-12T07:36:56.8678210Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T07:36:56.8678420Z env:
+2026-12-12T07:36:56.8678510Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:36:56.8678670Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:36:56.8678800Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:36:56.8678940Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:36:56.8679070Z   GIT_CONFIG_COUNT: 1
+2026-12-12T07:36:56.8679210Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T07:36:56.8679350Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T07:36:56.8679480Z ##[endgroup]
+2026-12-12T07:37:15.1760540Z 'AdmissibleEuler.stress_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1761290Z 'AdmissibleEuler.rank_one_perturbation_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1761800Z 'AdmissibleEuler.exists_positive_stress_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1762280Z 'AdmissibleEuler.MatrixPerturbation.outer_self_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1762790Z 'AdmissibleEuler.MatrixPerturbation.symmPart_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1763290Z 'AdmissibleEuler.MatrixPerturbation.momentIncrement_symmetric' depends on axioms: [propext,
+2026-12-12T07:37:15.1763560Z  Classical.choice,
+2026-12-12T07:37:15.1763710Z  Quot.sound]
+2026-12-12T07:37:15.1763980Z 'AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation' depends on axioms: [propext,
+2026-12-12T07:37:15.1764250Z  Classical.choice,
+2026-12-12T07:37:15.1764390Z  Quot.sound]
+2026-12-12T07:37:15.1764650Z 'AdmissibleEuler.MatrixPerturbation.reynoldsStress_frozen_perturbation' depends on axioms: [propext,
+2026-12-12T07:37:15.1764960Z  Classical.choice,
+2026-12-12T07:37:15.1765080Z  Quot.sound]
+2026-12-12T07:37:15.1765370Z 'AdmissibleEuler.MatrixPerturbation.trace_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1765810Z 'AdmissibleEuler.MatrixPerturbation.trace_outer_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1766260Z 'AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation' depends on axioms: [propext,
+2026-12-12T07:37:15.1766550Z  Classical.choice,
+2026-12-12T07:37:15.1766670Z  Quot.sound]
+2026-12-12T07:37:15.1766950Z 'AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation_unit' depends on axioms: [propext,
+2026-12-12T07:37:15.1767230Z  Classical.choice,
+2026-12-12T07:37:15.1767370Z  Quot.sound]
+2026-12-12T07:37:15.1767640Z 'AdmissibleEuler.MatrixPerturbation.outer_self_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1768120Z 'AdmissibleEuler.MatrixPerturbation.quadratic_outer_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1768600Z 'AdmissibleEuler.MatrixPerturbation.eigenvector_quadratic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1769100Z 'AdmissibleEuler.MatrixPerturbation.rankOne_sub_half_quadratic' depends on axioms: [propext,
+2026-12-12T07:37:15.1769710Z  Classical.choice,
+2026-12-12T07:37:15.1769850Z  Quot.sound]
+2026-12-12T07:37:15.1770140Z 'AdmissibleEuler.MatrixPerturbation.rankOne_sub_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1770820Z 'AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation_posDef' depends on axioms: [propext,
+2026-12-12T07:37:15.1771120Z  Classical.choice,
+2026-12-12T07:37:15.1771250Z  Quot.sound]
+2026-12-12T07:37:15.1771500Z 'AdmissibleEuler.MatrixPerturbation.exists_unit_eigenvector_trace_le' depends on axioms: [propext,
+2026-12-12T07:37:15.1772020Z  Classical.choice,
+2026-12-12T07:37:15.1772160Z  Quot.sound]
+2026-12-12T07:37:15.1772420Z 'AdmissibleEuler.MatrixPerturbation.exists_reynoldsStress_perturbation_posDef' depends on axioms: [propext,
+2026-12-12T07:37:15.1772730Z  Classical.choice,
+2026-12-12T07:37:15.1772860Z  Quot.sound]
+2026-12-12T07:37:15.1773170Z 'AdmissibleEuler.torusVolume_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1773580Z 'AdmissibleEuler.torusVolume_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1774020Z 'AdmissibleEuler.velocity_integrable_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1774420Z 'AdmissibleEuler.kineticEnergy_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1774850Z 'AdmissibleEuler.kineticEnergy_eq_integral_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1775270Z 'AdmissibleEuler.kineticEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1775660Z 'AdmissibleEuler.kineticEnergy_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1776070Z 'AdmissibleEuler.PerpendicularDirection.exists_unit_perpendicular' depends on axioms: [propext,
+2026-12-12T07:37:15.1776330Z  Classical.choice,
+2026-12-12T07:37:15.1776470Z  Quot.sound]
+2026-12-12T07:37:15.1776710Z 'AdmissibleEuler.PerpendicularDirection.antisymmOuter_transpose' depends on axioms: [propext,
+2026-12-12T07:37:15.1777000Z  Classical.choice,
+2026-12-12T07:37:15.1777110Z  Quot.sound]
+2026-12-12T07:37:15.1777400Z 'AdmissibleEuler.PerpendicularDirection.outer_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1777890Z 'AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1778340Z 'AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec_right' depends on axioms: [propext,
+2026-12-12T07:37:15.1778620Z  Classical.choice,
+2026-12-12T07:37:15.1778740Z  Quot.sound]
+2026-12-12T07:37:15.1779010Z 'AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec_left' depends on axioms: [propext,
+2026-12-12T07:37:15.1779270Z  Classical.choice,
+2026-12-12T07:37:15.1779430Z  Quot.sound]
+2026-12-12T07:37:15.1779670Z 'AdmissibleEuler.AllTimeBound.le_of_ae_le_of_lowerSemicontinuousOn_Ici' depends on axioms: [propext,
+2026-12-12T07:37:15.1779950Z  Classical.choice,
+2026-12-12T07:37:15.1780080Z  Quot.sound]
+2026-12-12T07:37:15.1780440Z 'AdmissibleEuler.AllTimeBound.energy_lowerSemicontinuousOn_of_pairings' depends on axioms: [propext,
+2026-12-12T07:37:15.1780730Z  Classical.choice,
+2026-12-12T07:37:15.1780840Z  Quot.sound]
+2026-12-12T07:37:15.1781110Z 'AdmissibleEuler.AllTimeBound.pairings_continuousOn_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1781400Z  Classical.choice,
+2026-12-12T07:37:15.1781520Z  Quot.sound]
+2026-12-12T07:37:15.1781780Z 'AdmissibleEuler.AllTimeBound.energy_le_of_ae_le_of_weak_continuousOn_Ici' depends on axioms: [propext,
+2026-12-12T07:37:15.1782050Z  Classical.choice,
+2026-12-12T07:37:15.1782190Z  Quot.sound]
+2026-12-12T07:37:15.1782420Z 'AdmissibleEuler.kineticEnergy_le_of_ae_le_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1782670Z  Classical.choice,
+2026-12-12T07:37:15.1783020Z  Quot.sound]
+2026-12-12T07:37:15.1783290Z 'AdmissibleEuler.kineticEnergy_integral_le_of_ae_le_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1783580Z  Classical.choice,
+2026-12-12T07:37:15.1783700Z  Quot.sound]
+2026-12-12T07:37:15.1783970Z 'AdmissibleEuler.euclidean_torus_energy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1784380Z 'AdmissibleEuler.unit_perpendicular_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1784910Z 'AdmissibleEuler.weak_energy_bound_all_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1785320Z 'AdmissibleEuler.torusProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1785760Z 'AdmissibleEuler.torusProjection_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1786180Z 'AdmissibleEuler.torusProjection_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1786610Z 'AdmissibleEuler.fderiv_eq_of_translate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1787040Z 'AdmissibleEuler.liftedFDeriv_eq_of_projection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1787460Z 'AdmissibleEuler.spatialDerivative_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1787920Z 'AdmissibleEuler.spatialDerivative_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1788340Z 'AdmissibleEuler.torus_lift_derivative_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1788790Z 'AdmissibleEuler.torusProjection_isOpenQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1789270Z 'AdmissibleEuler.spaceTimeProjection_isOpenQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1789710Z 'AdmissibleEuler.continuous_of_contDiff_torusLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1790160Z 'AdmissibleEuler.spatialDerivative_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1790570Z 'AdmissibleEuler.spatialDerivative_norm_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1791040Z 'AdmissibleEuler.spatialDerivative_joint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1791480Z 'AdmissibleEuler.spatialDerivative_norm_bounded_on_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1791940Z 'AdmissibleEuler.velocity_component_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1792370Z 'AdmissibleEuler.velocity_component_mul_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1792780Z 'AdmissibleEuler.velocityMoment_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1793220Z 'AdmissibleEuler.velocityMoment_eq_withDensity_of_aeEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1793640Z 'AdmissibleEuler.velocityMoment_trace_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1794100Z 'AdmissibleEuler.kineticEnergy_le_of_posSemidef_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1794500Z 'AdmissibleEuler.kineticEnergy_le_all_times_of_measure_defect' depends on axioms: [propext,
+2026-12-12T07:37:15.1794790Z  Classical.choice,
+2026-12-12T07:37:15.1794960Z  Quot.sound]
+2026-12-12T07:37:15.1795230Z 'AdmissibleEuler.measure_defect_energy_bound_all_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1795690Z 'AdmissibleEuler.IsSmoothSpaceTime.contDiff_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1796140Z 'AdmissibleEuler.IsSmoothSpaceTime.contDiff_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1796880Z 'AdmissibleEuler.IsSmoothSpaceTime.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1797350Z 'AdmissibleEuler.IsSmoothSpaceTime.norm_bounded_on_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1797780Z 'AdmissibleEuler.timeDerivative_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1798210Z 'AdmissibleEuler.timeDerivative_joint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1798760Z 'AdmissibleEuler.timeDerivative_norm_bounded_on_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1799200Z 'AdmissibleEuler.spatialDerivative_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1799690Z 'AdmissibleEuler.HasUpperTimeCutoff.spatialDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1800180Z 'AdmissibleEuler.HasUpperTimeCutoff.timeDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1800620Z 'AdmissibleEuler.spatialDivergence_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1801050Z 'AdmissibleEuler.bumpVectorTest_isDivergenceFreeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1801490Z 'AdmissibleEuler.bumpVectorTest_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1801910Z 'AdmissibleEuler.continuousField_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1802330Z 'AdmissibleEuler.continuousFieldL2_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1802780Z 'AdmissibleEuler.velocity_inner_continuous_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1803220Z 'AdmissibleEuler.inner_continuousFieldL2_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1803670Z 'AdmissibleEuler.velocity_inner_operator_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1804130Z 'AdmissibleEuler.velocity_inner_continuous_of_aeEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1804560Z 'AdmissibleEuler.velocity_inner_operator_of_aeEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1804980Z 'AdmissibleEuler.scalarTestGradient_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1805400Z 'AdmissibleEuler.scalarTestGradient_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1805830Z 'AdmissibleEuler.divergenceTest_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1806250Z 'AdmissibleEuler.divergenceTestFunctional_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1806710Z 'AdmissibleEuler.mem_solenoidalSubspace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1807140Z 'AdmissibleEuler.solenoidalSubspace_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1807540Z 'AdmissibleEuler.solenoidalL2_completeSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1807980Z 'AdmissibleEuler.solenoidal_weak_continuousOn_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1808440Z 'AdmissibleEuler.WeakPath.norm_bounded_of_weak_continuousOn_isCompact' depends on axioms: [propext,
+2026-12-12T07:37:15.1808720Z  Classical.choice,
+2026-12-12T07:37:15.1808850Z  Quot.sound]
+2026-12-12T07:37:15.1809090Z 'AdmissibleEuler.WeakPath.norm_bounded_on_Icc_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1809360Z  Classical.choice,
+2026-12-12T07:37:15.1809480Z  Quot.sound]
+2026-12-12T07:37:15.1809750Z 'AdmissibleEuler.WeakPath.measurable_energy_sub_restrict_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1810120Z  Classical.choice,
+2026-12-12T07:37:15.1810260Z  Quot.sound]
+2026-12-12T07:37:15.1810490Z 'AdmissibleEuler.WeakPath.measurable_restrict_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1810780Z  Classical.choice,
+2026-12-12T07:37:15.1810920Z  Quot.sound]
+2026-12-12T07:37:15.1811170Z 'AdmissibleEuler.WeakPath.stronglyMeasurable_restrict_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1811470Z  Classical.choice,
+2026-12-12T07:37:15.1811580Z  Quot.sound]
+2026-12-12T07:37:15.1811960Z 'AdmissibleEuler.WeakPath.aestronglyMeasurable_restrict_of_weak_continuousOn' depends on axioms: [propext,
+2026-12-12T07:37:15.1812260Z  Classical.choice,
+2026-12-12T07:37:15.1812390Z  Quot.sound]
+2026-12-12T07:37:15.1812640Z 'AdmissibleEuler.solenoidalProjection_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1813070Z 'AdmissibleEuler.solenoidal_weak_continuousOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1813520Z 'AdmissibleEuler.velocityL2_secondCountableTopology' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1813970Z 'AdmissibleEuler.solenoidalL2_secondCountableTopology' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1814440Z 'AdmissibleEuler.operatorFieldL2_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1814850Z 'AdmissibleEuler.operatorFieldL2_apply_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1815270Z 'AdmissibleEuler.operatorFieldL2_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1815700Z 'AdmissibleEuler.quadraticIntegral_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1816130Z 'AdmissibleEuler.quadraticIntegral_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1816560Z 'AdmissibleEuler.quadraticIntegral_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1817010Z 'AdmissibleEuler.quadraticIntegral_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1817520Z 'AdmissibleEuler.quadraticIntegral_integrableOn_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1817930Z 'AdmissibleEuler.velocity_inner_operator_time_integrableOn_Icc' depends on axioms: [propext,
+2026-12-12T07:37:15.1818190Z  Classical.choice,
+2026-12-12T07:37:15.1818320Z  Quot.sound]
+2026-12-12T07:37:15.1818540Z 'AdmissibleEuler.velocity_inner_operator_time_integrableOn_Ici' depends on axioms: [propext,
+2026-12-12T07:37:15.1818790Z  Classical.choice,
+2026-12-12T07:37:15.1818900Z  Quot.sound]
+2026-12-12T07:37:15.1836840Z 'AdmissibleEuler.signedMeasure_variation_isFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1837650Z 'AdmissibleEuler.continuousTest_signedMeasure_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1838150Z 'AdmissibleEuler.signedMeasurePairing_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1838620Z 'AdmissibleEuler.signedMeasurePairing_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1839050Z 'AdmissibleEuler.signedMeasurePairing_add_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1839470Z 'AdmissibleEuler.matrixMeasurePairing_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1839930Z 'AdmissibleEuler.matrixMeasurePairing_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1840410Z 'AdmissibleEuler.matrixMeasurePairing_add_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1840850Z 'AdmissibleEuler.operatorTestField_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1841730Z 'AdmissibleEuler.IsWeaklyMeasurableMoment.matrixMeasurePairing' depends on axioms: [propext,
+2026-12-12T07:37:15.1842020Z  Classical.choice,
+2026-12-12T07:37:15.1842130Z  Quot.sound]
+2026-12-12T07:37:15.1842390Z 'AdmissibleEuler.velocity_inner_continuous_time_integrableOn_Icc' depends on axioms: [propext,
+2026-12-12T07:37:15.1842640Z  Classical.choice,
+2026-12-12T07:37:15.1842780Z  Quot.sound]
+2026-12-12T07:37:15.1843060Z 'AdmissibleEuler.velocity_inner_continuous_time_integrableOn_Ici' depends on axioms: [propext,
+2026-12-12T07:37:15.1843360Z  Classical.choice,
+2026-12-12T07:37:15.1843660Z  Quot.sound]
+2026-12-12T07:37:15.1843950Z 'AdmissibleEuler.euler_linear_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1844400Z 'AdmissibleEuler.euler_quadratic_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1844840Z 'AdmissibleEuler.euler_weakForm_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1845290Z 'AdmissibleEuler.euler_initial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1845750Z 'AdmissibleEuler.hasUpperTimeCutoff_iff_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1846190Z 'AdmissibleEuler.isSmoothVectorTest_iff_smooth_hasCompactSupport' depends on axioms: [propext,
+2026-12-12T07:37:15.1846450Z  Classical.choice,
+2026-12-12T07:37:15.1846580Z  Quot.sound]
+2026-12-12T07:37:15.1846850Z 'AdmissibleEuler.inner_operator_eq_tensor_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1847280Z 'AdmissibleEuler.torusCoordinateProjection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1847690Z 'AdmissibleEuler.fundamentalCube_measurableSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1848150Z 'AdmissibleEuler.torusCoordinateProjection_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1848650Z 'AdmissibleEuler.integrableOn_fundamentalCube_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1849090Z 'AdmissibleEuler.integral_fundamentalCube_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1849550Z 'AdmissibleEuler.kineticEnergy_eq_integral_fundamentalCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1850000Z 'AdmissibleEuler.velocityMoment_quadratic_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1850490Z 'AdmissibleEuler.velocityMoment_isPosSemidefMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1850940Z 'AdmissibleEuler.isPosSemidefMeasure_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1851370Z 'AdmissibleEuler.posSemidef_entry_abs_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1851860Z 'AdmissibleEuler.posSemidefMeasure_entry_abs_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1852320Z 'AdmissibleEuler.posSemidefMeasure_trace_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1852850Z 'AdmissibleEuler.posSemidefMeasure_trace_variation_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1853340Z 'AdmissibleEuler.posSemidefMeasure_entry_variation_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1853790Z 'AdmissibleEuler.posSemidefMeasure_entry_variation_real_le_trace' depends on axioms: [propext,
+2026-12-12T07:37:15.1854080Z  Classical.choice,
+2026-12-12T07:37:15.1854220Z  Quot.sound]
+2026-12-12T07:37:15.1854560Z 'AdmissibleEuler.posSemidefMeasure_eq_zero_of_trace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1855040Z 'AdmissibleEuler.weakEuler_spatial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1856210Z 'AdmissibleEuler.weakEuler_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1856670Z 'AdmissibleEuler.weakEulerResidual_congr_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1857120Z 'AdmissibleEuler.isWeakEulerSolution_congr_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1857930Z 'AdmissibleEuler.IsSubsolution.kineticEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1858390Z 'AdmissibleEuler.timeWeight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1858840Z 'AdmissibleEuler.integral_timeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1859290Z 'AdmissibleEuler.weightedKineticEnergy_integrable_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1859780Z 'AdmissibleEuler.energyDeficit_integrable_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1860250Z 'AdmissibleEuler.energyDeficit_eq_sub_weightedKineticEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1860710Z 'AdmissibleEuler.energyDeficit_nonneg_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1861160Z 'AdmissibleEuler.energyDeficit_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1861560Z 'AdmissibleEuler.weightedNormSq_eq_two_mul_weightedKineticEnergy' depends on axioms: [propext,
+2026-12-12T07:37:15.1861840Z  Classical.choice,
+2026-12-12T07:37:15.1862360Z  Quot.sound]
+2026-12-12T07:37:15.1862650Z 'AdmissibleEuler.continuousTest_mul_density_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1863130Z 'AdmissibleEuler.signedMeasurePairing_toSignedMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1863610Z 'AdmissibleEuler.signedMeasurePairing_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1864080Z 'AdmissibleEuler.matrixMeasurePairing_velocityMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1864500Z 'AdmissibleEuler.aemeasurable_clm_apply_of_stronglyMeasurable' depends on axioms: [propext,
+2026-12-12T07:37:15.1864760Z  Classical.choice,
+2026-12-12T07:37:15.1864900Z  Quot.sound]
+2026-12-12T07:37:15.1865210Z 'AdmissibleEuler.IsWeaklyMeasurableMoment.matrixMeasurePairing_time' depends on axioms: [propext,
+2026-12-12T07:37:15.1865490Z  Classical.choice,
+2026-12-12T07:37:15.1865620Z  Quot.sound]
+2026-12-12T07:37:15.1865900Z 'AdmissibleEuler.signedMeasurePairing_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1866350Z 'AdmissibleEuler.matrixMeasurePairing_time_integrableOn_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1866820Z 'AdmissibleEuler.matrixMeasurePairing_time_integrableOn_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1867300Z 'AdmissibleEuler.spatialDerivative_testField_time_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1867800Z 'AdmissibleEuler.moment_spatialDerivative_time_aemeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1868340Z 'AdmissibleEuler.moment_spatialDerivative_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1868800Z 'AdmissibleEuler.moment_time_integrable_of_posSemidef_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1869260Z 'AdmissibleEuler.IsSubsolution.moment_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1869780Z 'AdmissibleEuler.IsSubsolution.weakForm_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1870350Z 'AdmissibleEuler.weightedTimeVolume_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1870820Z 'AdmissibleEuler.weightedTimeVolume_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1871270Z 'AdmissibleEuler.weightedTimeVolume_ae_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1871700Z 'AdmissibleEuler.weightedVelocityL2_completeSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1872250Z 'AdmissibleEuler.memLp_weightedTimeVolume_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1872690Z 'AdmissibleEuler.weightedNormSq_integrable_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1873150Z 'AdmissibleEuler.memLp_weightedTimeVolume_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1873580Z 'AdmissibleEuler.weightedPathL2_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1874010Z 'AdmissibleEuler.weightedPathL2_coeFn_ae_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1874460Z 'AdmissibleEuler.weightedVelocityL2_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1874860Z 'AdmissibleEuler.weightedPathL2_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1875250Z 'AdmissibleEuler.weightedPathL2_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1875660Z 'AdmissibleEuler.weightedPathL2_sub_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1876110Z 'AdmissibleEuler.moment_eq_velocityMoment_of_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1876580Z 'AdmissibleEuler.IsSubsolution.moment_eq_velocityMoment_ae_of_energyDeficit_eq_zero' depends on axioms: [propext,
+2026-12-12T07:37:15.1876890Z  Classical.choice,
+2026-12-12T07:37:15.1877030Z  Quot.sound]
+2026-12-12T07:37:15.1877280Z 'AdmissibleEuler.subsolutionResidual_eq_weakEulerResidual_of_moment_ae' depends on axioms: [propext,
+2026-12-12T07:37:15.1877580Z  Classical.choice,
+2026-12-12T07:37:15.1877700Z  Quot.sound]
+2026-12-12T07:37:15.1877990Z 'AdmissibleEuler.IsSubsolution.isWeakEulerSolution_of_energyDeficit_eq_zero' depends on axioms: [propext,
+2026-12-12T07:37:15.1878260Z  Classical.choice,
+2026-12-12T07:37:15.1878390Z  Quot.sound]
+2026-12-12T07:37:15.1878710Z 'AdmissibleEuler.IsSubsolution.isAdmissibleWeakEulerSolution_of_energyDeficit_eq_zero' depends on axioms: [propext,
+2026-12-12T07:37:15.1879020Z  Classical.choice,
+2026-12-12T07:37:15.1879130Z  Quot.sound]
+2026-12-12T07:37:15.1879360Z 'AdmissibleEuler.iterationRate_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1879790Z 'AdmissibleEuler.deficit_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1880170Z 'AdmissibleEuler.sqrt_deficit_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1880540Z 'AdmissibleEuler.deficit_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1880960Z 'AdmissibleEuler.exists_limit_of_deficit_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1881410Z 'AdmissibleEuler.subsolution_sequence_weighted_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1881860Z 'AdmissibleEuler.LocalizedPotential.directionalDerivative_contDiff' depends on axioms: [propext,
+2026-12-12T07:37:15.1882130Z  Classical.choice,
+2026-12-12T07:37:15.1882280Z  Quot.sound]
+2026-12-12T07:37:15.1882530Z 'AdmissibleEuler.LocalizedPotential.directionalDerivative_hasFDerivAt' depends on axioms: [propext,
+2026-12-12T07:37:15.1882800Z  Classical.choice,
+2026-12-12T07:37:15.1882920Z  Quot.sound]
+2026-12-12T07:37:15.1883260Z 'AdmissibleEuler.LocalizedPotential.directionalDerivative_commute' depends on axioms: [propext,
+2026-12-12T07:37:15.1883560Z  Classical.choice,
+2026-12-12T07:37:15.1883710Z  Quot.sound]
+2026-12-12T07:37:15.1883990Z 'AdmissibleEuler.LocalizedPotential.divergence_smul_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1884500Z 'AdmissibleEuler.LocalizedPotential.divergence_const_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1884970Z 'AdmissibleEuler.LocalizedPotential.divergence_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1885530Z 'AdmissibleEuler.LocalizedPotential.antisymmetricPotential_eq_matrix_gradient' depends on axioms: [propext,
+2026-12-12T07:37:15.1885830Z  Classical.choice,
+2026-12-12T07:37:15.1885950Z  Quot.sound]
+2026-12-12T07:37:15.1886210Z 'AdmissibleEuler.LocalizedPotential.antisymmetricPotential_contDiff' depends on axioms: [propext,
+2026-12-12T07:37:15.1886530Z  Classical.choice,
+2026-12-12T07:37:15.1886660Z  Quot.sound]
+2026-12-12T07:37:15.1886910Z 'AdmissibleEuler.LocalizedPotential.antisymmetricPotential_divergence' depends on axioms: [propext,
+2026-12-12T07:37:15.1887220Z  Classical.choice,
+2026-12-12T07:37:15.1887340Z  Quot.sound]
+2026-12-12T07:37:15.1887630Z 'AdmissibleEuler.LocalizedPotential.directionalDerivative_antisymmetricPotential' depends on axioms: [propext,
+2026-12-12T07:37:15.1887980Z  Classical.choice,
+2026-12-12T07:37:15.1888140Z  Quot.sound]
+2026-12-12T07:37:15.1888410Z 'AdmissibleEuler.LocalizedPotential.directional_antisymmetricPotential_divergence' depends on axioms: [propext,
+2026-12-12T07:37:15.1888720Z  Classical.choice,
+2026-12-12T07:37:15.1888860Z  Quot.sound]
+2026-12-12T07:37:15.1889140Z 'AdmissibleEuler.LocalizedPotential.potential_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1889600Z 'AdmissibleEuler.LocalizedPotential.potential_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1890050Z 'AdmissibleEuler.LocalizedPotential.velocity_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1890510Z 'AdmissibleEuler.restrict_Icc_le_exp_smul_weightedTimeVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1890970Z 'AdmissibleEuler.aestronglyMeasurable_Ici_of_weighted_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1891410Z 'AdmissibleEuler.memLp_Icc_of_weighted_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1891850Z 'AdmissibleEuler.norm_sq_integrableOn_Icc_of_weighted_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1892250Z 'AdmissibleEuler.integral_norm_sq_Icc_le_exp_mul_weightedNormSq' depends on axioms: [propext,
+2026-12-12T07:37:15.1892500Z  Classical.choice,
+2026-12-12T07:37:15.1892620Z  Quot.sound]
+2026-12-12T07:37:15.1892870Z 'AdmissibleEuler.weightedToLocalL2_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1893280Z 'AdmissibleEuler.weightedToLocalL2_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1893690Z 'AdmissibleEuler.weightedToLocalL2_norm_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1894100Z 'AdmissibleEuler.weightedToLocalL2_sub_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1894510Z 'AdmissibleEuler.weightedToLocalL2_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1894940Z 'AdmissibleEuler.integral_sub_norm_sq_Icc_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1895360Z 'AdmissibleEuler.weightedL2_limit_mem_closed_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1895790Z 'AdmissibleEuler.weightedL2_limit_mem_closed_ae_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1896340Z 'AdmissibleEuler.isClosed_solenoidal_energy_sublevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1896810Z 'AdmissibleEuler.IsSubsolution.weightedVelocity_coeFn_ae_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1897240Z 'AdmissibleEuler.IsSubsolution.weightedVelocity_constraints_ae' depends on axioms: [propext,
+2026-12-12T07:37:15.1897510Z  Classical.choice,
+2026-12-12T07:37:15.1897630Z  Quot.sound]
+2026-12-12T07:37:15.1897920Z 'AdmissibleEuler.subsolution_weighted_limit_constraints_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1898470Z 'AdmissibleEuler.matrixMeasurePairing_norm_le_of_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1898940Z 'AdmissibleEuler.trace_velocityDefect_le_two_mul_energy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1899380Z 'AdmissibleEuler.matrixMeasurePairing_velocityDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1899870Z 'AdmissibleEuler.IsSubsolution.momentDefect_time_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1900350Z 'AdmissibleEuler.IsSubsolution.momentDefectTimeError_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1900800Z 'AdmissibleEuler.exists_momentDefectTimeError_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1901210Z 'AdmissibleEuler.subsolution_momentDefectTimeError_tendsto_zero' depends on axioms: [propext,
+2026-12-12T07:37:15.1901470Z  Classical.choice,
+2026-12-12T07:37:15.1901590Z  Quot.sound]
+2026-12-12T07:37:15.1901840Z 'AdmissibleEuler.LocalizedStress.directionalDerivative_spatial_slice' depends on axioms: [propext,
+2026-12-12T07:37:15.1902120Z  Classical.choice,
+2026-12-12T07:37:15.1902240Z  Quot.sound]
+2026-12-12T07:37:15.1902480Z 'AdmissibleEuler.LocalizedStress.directionalDerivative_time_slice' depends on axioms: [propext,
+2026-12-12T07:37:15.1902760Z  Classical.choice,
+2026-12-12T07:37:15.1902870Z  Quot.sound]
+2026-12-12T07:37:15.1903160Z 'AdmissibleEuler.LocalizedStress.spatialDivergence_eq_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1903620Z 'AdmissibleEuler.LocalizedStress.potential_eq_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1904070Z 'AdmissibleEuler.LocalizedStress.potential_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1904530Z 'AdmissibleEuler.LocalizedStress.potential_spatialDivergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1904970Z 'AdmissibleEuler.LocalizedStress.directionalDerivative_potential' depends on axioms: [propext,
+2026-12-12T07:37:15.1905240Z  Classical.choice,
+2026-12-12T07:37:15.1905360Z  Quot.sound]
+2026-12-12T07:37:15.1905620Z 'AdmissibleEuler.LocalizedStress.directional_potential_spatialDivergence' depends on axioms: [propext,
+2026-12-12T07:37:15.1905900Z  Classical.choice,
+2026-12-12T07:37:15.1906020Z  Quot.sound]
+2026-12-12T07:37:15.1906250Z 'AdmissibleEuler.LocalizedStress.materialDerivative_eq_partial' depends on axioms: [propext,
+2026-12-12T07:37:15.1906510Z  Classical.choice,
+2026-12-12T07:37:15.1906620Z  Quot.sound]
+2026-12-12T07:37:15.1906910Z 'AdmissibleEuler.LocalizedStress.symmetricTensor_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1907340Z 'AdmissibleEuler.LocalizedStress.matrixDivergence_symmetricTensor' depends on axioms: [propext,
+2026-12-12T07:37:15.1907610Z  Classical.choice,
+2026-12-12T07:37:15.1907730Z  Quot.sound]
+2026-12-12T07:37:15.1908010Z 'AdmissibleEuler.LocalizedStress.matrixDivergence_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1908440Z 'AdmissibleEuler.LocalizedStress.stress_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1908860Z 'AdmissibleEuler.LocalizedStress.stress_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1909380Z 'AdmissibleEuler.LocalizedStress.potential_stress_cancellation' depends on axioms: [propext,
+2026-12-12T07:37:15.1909650Z  Classical.choice,
+2026-12-12T07:37:15.1909780Z  Quot.sound]
+2026-12-12T07:37:15.1910010Z 'AdmissibleEuler.weightedVelocityL2_integrable_weighted_norm_sq' depends on axioms: [propext,
+2026-12-12T07:37:15.1910270Z  Classical.choice,
+2026-12-12T07:37:15.1910400Z  Quot.sound]
+2026-12-12T07:37:15.1910630Z 'AdmissibleEuler.weightedVelocityL2_integrable_weighted_energy' depends on axioms: [propext,
+2026-12-12T07:37:15.1910960Z  Classical.choice,
+2026-12-12T07:37:15.1911090Z  Quot.sound]
+2026-12-12T07:37:15.1911370Z 'AdmissibleEuler.weightedKineticEnergy_eq_half_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1911790Z 'AdmissibleEuler.energyDeficit_weighted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1912210Z 'AdmissibleEuler.energyDeficit_weightedPathL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1912650Z 'AdmissibleEuler.energyDeficit_weighted_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1913080Z 'AdmissibleEuler.energyDeficit_weighted_sub_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1913530Z 'AdmissibleEuler.energyDeficit_weighted_eq_zero_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1913970Z 'AdmissibleEuler.weighted_norm_sq_eq_of_zero_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1914390Z 'AdmissibleEuler.LpOperator.action_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1914800Z 'AdmissibleEuler.LpOperator.quadratic_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1915250Z 'AdmissibleEuler.LpOperator.quadratic_integral_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1915770Z 'AdmissibleEuler.LpOperator.quadratic_integral_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1916230Z 'AdmissibleEuler.LpOperator.quadratic_integral_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1916650Z 'AdmissibleEuler.LpOperator.linear_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1917080Z 'AdmissibleEuler.LpOperator.linear_integral_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1917520Z 'AdmissibleEuler.LpOperator.linear_integral_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1917950Z 'AdmissibleEuler.continuous_memLp_top_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1918350Z 'AdmissibleEuler.local_linear_test_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1918760Z 'AdmissibleEuler.local_quadratic_test_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1919170Z 'AdmissibleEuler.local_linear_test_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1919580Z 'AdmissibleEuler.local_quadratic_test_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1920010Z 'AdmissibleEuler.weighted_linear_test_integrableOn_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1920460Z 'AdmissibleEuler.weighted_quadratic_test_integrableOn_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1920900Z 'AdmissibleEuler.weighted_linear_test_continuous_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1921340Z 'AdmissibleEuler.weighted_quadratic_test_continuous_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1921770Z 'AdmissibleEuler.integral_Ici_eq_Icc_of_upper_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1922260Z 'AdmissibleEuler.weakEulerResidual_eq_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1922670Z 'AdmissibleEuler.ambientEulerResidual_congr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1923120Z 'AdmissibleEuler.ambientEulerResidual_weighted_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1923640Z 'AdmissibleEuler.ambientEuler_time_integrable_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1924070Z 'AdmissibleEuler.IsSubsolution.residual_eq_ambient_add_defect' depends on axioms: [propext,
+2026-12-12T07:37:15.1924330Z  Classical.choice,
+2026-12-12T07:37:15.1924450Z  Quot.sound]
+2026-12-12T07:37:15.1924700Z 'AdmissibleEuler.IsSubsolution.weightedResidual_add_defect_eq_zero' depends on axioms: [propext,
+2026-12-12T07:37:15.1924980Z  Classical.choice,
+2026-12-12T07:37:15.1925100Z  Quot.sound]
+2026-12-12T07:37:15.1925390Z 'AdmissibleEuler.subsolution_weighted_limit_weakEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1925810Z 'AdmissibleEuler.unitCircle_volume_eq_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1926220Z 'AdmissibleEuler.torusVolume_eq_fourierProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1926630Z 'AdmissibleEuler.torusFourierLp_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1927050Z 'AdmissibleEuler.torusFourierCoefficient_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1927460Z 'AdmissibleEuler.hasSum_torusFourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1927860Z 'AdmissibleEuler.torusFourierPolynomial_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1928280Z 'AdmissibleEuler.torusFourierPolynomial_toLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1928690Z 'AdmissibleEuler.torusFourierPolynomial_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1929120Z 'AdmissibleEuler.torusFourierMode_contDiff_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1929560Z 'AdmissibleEuler.torusFourierPolynomial_contDiff_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1929990Z 'AdmissibleEuler.velocityComplexCoordinate_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1930430Z 'AdmissibleEuler.realFourierCoordinate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1930840Z 'AdmissibleEuler.sum_realFourierCoordinate_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1931300Z 'AdmissibleEuler.velocityFourierPolynomial_contDiff_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1931740Z 'AdmissibleEuler.velocityFourierPolynomial_toLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1932200Z 'AdmissibleEuler.velocityFourierCoefficient_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1932660Z 'AdmissibleEuler.velocityFourierApproximation_coeFn_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1933120Z 'AdmissibleEuler.velocityFourierApproximation_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1933550Z 'AdmissibleEuler.continuous_torus_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1933940Z 'AdmissibleEuler.torus_integral_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1934340Z 'AdmissibleEuler.torus_translate_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1934800Z 'AdmissibleEuler.integral_spatialDerivative_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1935220Z 'AdmissibleEuler.spatialDerivative_mul_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1935650Z 'AdmissibleEuler.spatial_integral_integrationByParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1936070Z 'AdmissibleEuler.spatialDerivative_apply_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1936570Z 'AdmissibleEuler.spatialDerivative_component_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1937030Z 'AdmissibleEuler.spatial_integral_gradient_eq_neg_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1937480Z 'AdmissibleEuler.smooth_divergenceFree_mem_solenoidal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1937900Z 'AdmissibleEuler.WeakPath.pairings_continuous_of_dense_bounded' depends on axioms: [propext,
+2026-12-12T07:37:15.1938150Z  Classical.choice,
+2026-12-12T07:37:15.1938270Z  Quot.sound]
+2026-12-12T07:37:15.1938540Z 'AdmissibleEuler.WeakPath.weak_continuous_of_pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1939000Z 'AdmissibleEuler.WeakPath.weak_continuous_of_dense_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1939450Z 'AdmissibleEuler.WeakPath.weak_continuousOn_of_dense_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1939920Z 'AdmissibleEuler.WeakPath.eq_on_Ici_of_continuousOn_of_ae_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1940340Z 'AdmissibleEuler.WeakPath.eq_of_inner_eq_on_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T07:37:15.1940750Z 'AdmissibleEuler.WeakPath.exists_weakly_continuous_representative' depends on axioms: [propext,
+2026-12-12T07:37:15.1941010Z  Classical.choice,
+2026-12-12T07:37:15.1941130Z  Quot.sound]
+2026-12-12T07:37:15.1941390Z 'AdmissibleEuler.WeakPath.exists_weakly_continuous_representative_with_initial' depends on axioms: [propext,
+2026-12-12T07:37:15.1941670Z  Classical.choice,
+2026-12-12T07:37:15.1941790Z  Quot.sound]
+2026-12-12T07:37:15.4030930Z Axiom audit passed for 323 declarations
+2026-12-12T07:37:15.4196390Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-12-12T07:37:15.4196620Z with:
+2026-12-12T07:37:15.4196800Z   name: lean-verification-35a054a25d4131f2ed3050285c3b24d20b600444
+2026-12-12T07:37:15.4196980Z   path: verification/
+2026-12-12T07:37:15.4197100Z   if-no-files-found: error
+2026-12-12T07:37:15.4197230Z   compression-level: 6
+2026-12-12T07:37:15.4197340Z   overwrite: false
+2026-12-12T07:37:15.4197460Z   include-hidden-files: false
+2026-12-12T07:37:15.4197580Z   archive: true
+2026-12-12T07:37:15.4197690Z env:
+2026-12-12T07:37:15.4197800Z   LEAN_NUM_THREADS: 2
+2026-12-12T07:37:15.4197910Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T07:37:15.4198070Z   GIT_HTTP_LOW_SPEED_LIMIT: 1
+2026-12-12T07:37:15.4198190Z   GIT_HTTP_LOW_SPEED_TIME: 60
+2026-12-12T07:37:15.4198310Z   GIT_CONFIG_COUNT: 1
+2026-12-12T07:37:15.4198430Z   GIT_CONFIG_KEY_0: http.version
+2026-12-12T07:37:15.4198560Z   GIT_CONFIG_VALUE_0: HTTP/1.1
+2026-12-12T07:37:15.4198710Z ##[endgroup]
+2026-12-12T07:37:15.6671780Z With the provided path, there will be 5 files uploaded
+2026-12-12T07:37:15.6673370Z Artifact name is valid!
+2026-12-12T07:37:15.6673540Z Root directory input is valid!
+2026-12-12T07:37:16.2624680Z Uploading artifact: lean-verification-35a054a25d4131f2ed3050285c3b24d20b600444.zip
+2026-12-12T07:37:16.2686850Z Beginning upload of artifact content to blob storage
+2026-12-12T07:37:17.0341240Z Uploaded bytes 8335
+2026-12-12T07:37:17.2635680Z Finished uploading artifact content to blob storage!
+2026-12-12T07:37:17.2638120Z SHA256 digest of uploaded artifact is e344d0b5e3257087dfe773d67b939395c662e51af19867acfaff07eb25f909f0
+2026-12-12T07:37:17.2641820Z Finalizing artifact upload
+2026-12-12T07:37:17.9158910Z Artifact lean-verification-35a054a25d4131f2ed3050285c3b24d20b600444 successfully finalized. Artifact ID 16605512100
+2026-12-12T07:37:17.9162610Z Artifact lean-verification-35a054a25d4131f2ed3050285c3b24d20b600444 has been successfully uploaded! Final size is 8335 bytes. Artifact ID is 16605512100
+2026-12-12T07:37:17.9173240Z Artifact download URL: https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/48947780271/artifacts/16605512100
+2026-12-12T07:37:17.9470240Z Post job cleanup.
+2026-12-12T07:37:18.0339930Z [command]/usr/bin/git version
+2026-12-12T07:37:18.0494570Z git version 2.54.0 (Apple Git-157)
+2026-12-12T07:37:18.0508430Z Temporarily overriding HOME='/Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/_temp/9798fde0-76eb-4742-9593-ca0ca77c26cc' before making global git config changes
+2026-12-12T07:37:18.0509000Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T07:37:18.0510310Z [command]/usr/bin/git config --global --add safe.directory /Users/josefdemmel/actions-runner-admissible-euler-arm64/_work/admissible-euler-lean/admissible-euler-lean
+2026-12-12T07:37:18.0606300Z Removing SSH command configuration
+2026-12-12T07:37:18.0608940Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T07:37:18.0679220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T07:37:18.1351410Z Removing HTTP extra header
+2026-12-12T07:37:18.1353560Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T07:37:18.1425810Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T07:37:18.2022710Z Removing includeIf entries pointing to credentials config files
+2026-12-12T07:37:18.2024960Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T07:37:18.2093820Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T07:37:18.2740650Z Cleaning up orphan processes
+

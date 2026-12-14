@@ -1,0 +1,32 @@
+{
+  "commit": "51267a23ee89d4358fb55e7b04f29c5925dac0de",
+  "tree": "4b263b0e35a4291b000631387f15435f57ffa8a4",
+  "run_id": 49141396359,
+  "job_id": 151166928713,
+  "conclusion": "success",
+  "audit_targets": 863,
+  "audit_completed_utc": "2026-12-13T17:37:31Z",
+  "audit_completed_berlin": "2026-12-13T18:37:31+01:00",
+  "artifact_id": 16687214659,
+  "artifact_sha256": "f11733a3bcf5bb87f56c67f0fdbe1838692c09157e2f66c0626c2dc52212229f",
+  "artifact_download_sha256_verified": true,
+  "scope": "Lemma1 and Lemma2 complete under recorded source conventions; all prior836 retained. E84/G30 verified: actual jointly strongly continuous isometric torus translations preserving the solenoidal Hilbert space, and exact volume-preserving transport of the same adapted coordinate partition to Euclidean space-time, including the concrete source cylinder. Actual Bochner averaging and finite wave assembly remain next constructions. Lemmas3/4/5 and Theorem1 not complete.",
+  "files": {
+    "axioms.json": {
+      "bytes": 115064,
+      "sha256": "90838e5582825137e265b042b9661b93fe4ba0b1fc0def2e7482b6eba52066c1"
+    },
+    "axioms.txt": {
+      "bytes": 100790,
+      "sha256": "bfb0d216c9fb620f687697aef412fdaa7ed309c0c0a04e0e695e8003ab2b5cd6"
+    },
+    "commit.txt": {
+      "bytes": 41,
+      "sha256": "bb19bc70e853b65e1dfadb423e840ddab4d9b8b79a18f8fbf3c146a279112f1d"
+    },
+    "job.log": {
+      "bytes": 262588,
+      "sha256": "667c524b6c29f1eebe8c529cdbeb8e39d6dbe277dcbb1a2809afd4c8e8775df2"
+    }
+  }
+}

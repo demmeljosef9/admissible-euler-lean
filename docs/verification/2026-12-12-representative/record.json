@@ -1,0 +1,12 @@
+{
+  "commit": "28f9170dff729651c6ede440aa34d15ee5bb59ff",
+  "run_id": 48950277638,
+  "job_id": 150555577574,
+  "conclusion": "success",
+  "audit_targets": 448,
+  "artifact_id": 16606511607,
+  "artifact_sha256": "1100f616a75a4c806c9a609c87d1a9cd3c94ad376e2937b03a61fadd029fef26",
+  "log_bytes": 118019,
+  "log_sha256": "3b8ac125d4f9f72fafbbf7cff44c2fbebf01680f9a4ba47daa2a2a380e61ff22",
+  "scope": "Previous377 plus scalar primitives25, FourierSolenoidal13, SmoothSolenoidal7, EulerRepresentative3, PerturbationStep3, TorusPeriodization15, GlobalODE3, FiniteMeasureCompactness2. Final representative implication complete for a supplied converging subsolution sequence; no new numbered source lemma closed."
+}

@@ -1,0 +1,1385 @@
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 8915 file(s)
+Resolving dependencies
+Building Challenge
+⚠ [8931/8932] Built Challenge (15s)
+warning: Challenge.lean:24:8: declaration uses `sorry`
+warning: Challenge.lean:34:8: declaration uses `sorry`
+warning: Challenge.lean:46:8: declaration uses `sorry`
+warning: Challenge.lean:62:8: declaration uses `sorry`
+warning: Challenge.lean:72:8: declaration uses `sorry`
+warning: Challenge.lean:78:8: declaration uses `sorry`
+warning: Challenge.lean:88:8: declaration uses `sorry`
+warning: Challenge.lean:102:8: declaration uses `sorry`
+warning: Challenge.lean:206:8: declaration uses `sorry`
+Build completed successfully (8932 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, AdmissibleEuler.stress_cancellation, AdmissibleEuler.rank_one_perturbation_posDef, AdmissibleEuler.exists_positive_stress_perturbation, AdmissibleEuler.euclidean_torus_energy_formula, AdmissibleEuler.unit_perpendicular_exists, AdmissibleEuler.weak_energy_bound_all_times, AdmissibleEuler.torus_lift_derivative_independent, AdmissibleEuler.measure_defect_energy_bound_all_times, AdmissibleEuler.main_existence_specification, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam, AdmissibleEuler.SpatialVector, AdmissibleEuler.Torus, AdmissibleEuler.torusVolume, AdmissibleEuler.VelocityL2, AdmissibleEuler.torusProjection, AdmissibleEuler.torusRepresentative, AdmissibleEuler.spatialDerivative, AdmissibleEuler.HasUpperTimeCutoff, AdmissibleEuler.IsSmoothSpaceTime, AdmissibleEuler.timeDerivative, AdmissibleEuler.IsSmoothVectorTest, AdmissibleEuler.spatialDivergence, AdmissibleEuler.IsDivergenceFreeTest] from Challenge
+Building Solution
+✔ [8930/8936] Built AdmissibleEuler.TorusEnergy (4.3s)
+⚠ [8931/8936] Built AdmissibleEuler.PerpendicularDirection (9.0s)
+warning: AdmissibleEuler/PerpendicularDirection.lean:47:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [8932/8938] Built AdmissibleEuler.MatrixPerturbation (6.6s)
+✔ [8933/8940] Built AdmissibleEuler.TorusDerivative (2.7s)
+✔ [8934/8941] Built AdmissibleEuler.AllTimeBound (5.5s)
+✔ [8935/8942] Built AdmissibleEuler.TorusRegularity (2.9s)
+✔ [8936/8943] Built AdmissibleEuler.SpatialIntegrals (3.4s)
+✔ [8937/8943] Built AdmissibleEuler.EnergyBound (5.3s)
+✔ [8938/8944] Built AdmissibleEuler.SmoothTests (3.5s)
+⚠ [8939/8945] Built AdmissibleEuler.Solenoidal (4.0s)
+warning: AdmissibleEuler/Solenoidal.lean:107:9: Variable name `hψ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hψ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8940/8945] Built AdmissibleEuler.WeakPath (5.9s)
+✔ [8941/8946] Built AdmissibleEuler.MeasureEnergy (5.5s)
+⚠ [8942/8947] Built AdmissibleEuler.SolenoidalTopology (4.3s)
+warning: AdmissibleEuler/SolenoidalTopology.lean:64:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/SolenoidalTopology.lean:65:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8943/8948] Built AdmissibleEuler.QuadraticForm (14s)
+✔ [8944/8949] Built AdmissibleEuler.MeasurePairing (7.2s)
+⚠ [8945/8949] Built AdmissibleEuler.TestSupport (2.5s)
+warning: AdmissibleEuler/TestSupport.lean:34:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8946/8950] Built AdmissibleEuler.TensorContraction (2.3s)
+⚠ [8947/8951] Built AdmissibleEuler.TorusIntegration (2.8s)
+warning: AdmissibleEuler/TorusIntegration.lean:77:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integrableOn_fundamentalCube_lift`:
+  [NormedSpace ℝ E]
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TorusIntegration.lean:85:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integral_fundamentalCube_lift`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8948/8952] Built AdmissibleEuler.EulerTimeIntegrals (6.7s)
+✔ [8949/8955] Built AdmissibleEuler.MeasurePositivity (5.4s)
+✔ [8950/8956] Built AdmissibleEuler.WeakEuler (6.3s)
+⚠ [8951/8960] Built AdmissibleEuler.MeasureDensityPairing (4.9s)
+warning: AdmissibleEuler/MeasureDensityPairing.lean:67:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/MeasureDensityPairing.lean:68:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8952/8962] Built AdmissibleEuler.Subsolution (5.2s)
+✔ [8953/8964] Built AdmissibleEuler.MomentTimeIntegrals (7.6s)
+✔ [8954/8964] Built AdmissibleEuler.LocalizedPotential (9.4s)
+✔ [8955/8966] Built AdmissibleEuler.WeightedEnergy (6.7s)
+✔ [8956/8966] Built AdmissibleEuler.LocalizedStress (13s)
+✔ [8957/8966] Built AdmissibleEuler.ZeroDeficit (7.4s)
+✔ [8958/8966] Built AdmissibleEuler.WeightedSpace (6.1s)
+✔ [8959/8968] Built AdmissibleEuler.DefectEstimate (7.7s)
+⚠ [8960/8968] Built AdmissibleEuler.LpOperator (3.1s)
+warning: AdmissibleEuler/LpOperator.lean:38:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.action_coeFn_ae`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/LpOperator.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integrable`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/LpOperator.lean:91:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.LpOperator.linear_integral_eq_inner`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8961/8968] Built AdmissibleEuler.WeightedStability (6.6s)
+✔ [8962/8969] Built AdmissibleEuler.WeightedLocal (8.0s)
+✔ [8963/8970] Built AdmissibleEuler.GeometricIteration (6.5s)
+✔ [8964/8970] Built AdmissibleEuler.FourierTorus (6.9s)
+⚠ [8965/8971] Built AdmissibleEuler.TorusIntegrationByParts (7.0s)
+warning: AdmissibleEuler/TorusIntegrationByParts.lean:56:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: AdmissibleEuler/TorusIntegrationByParts.lean:150:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+✔ [8966/8971] Built AdmissibleEuler.LocalWeakStability (13s)
+✔ [8967/8973] Built AdmissibleEuler.WeightedConstraints (5.2s)
+⚠ [8968/8973] Built AdmissibleEuler.DenseWeakContinuity (4.9s)
+warning: AdmissibleEuler/DenseWeakContinuity.lean:117:8: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: AdmissibleEuler/DenseWeakContinuity.lean:120:17: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+✔ [8969/8975] Built AdmissibleEuler.WeakLimitEquation (6.3s)
+⚠ [8970/8975] Built AdmissibleEuler.WaveProfile (8.3s)
+warning: AdmissibleEuler/WaveProfile.lean:135:15: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phase, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AdmissibleEuler/WaveProfile.lean:226:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AdmissibleEuler/WaveProfile.lean:254:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8971/8976] Built AdmissibleEuler.WeakRepresentative (5.9s)
+warning: AdmissibleEuler/WeakRepresentative.lean:135:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8972/8977] Built AdmissibleEuler.ActivationTime (5.6s)
+✔ [8973/8977] Built AdmissibleEuler.SubsolutionBlend (11s)
+✔ [8974/8978] Built AdmissibleEuler.WaveBounds (8.4s)
+✔ [8975/8979] Built AdmissibleEuler.TemporalPrimitive (6.5s)
+⚠ [8976/8981] Built AdmissibleEuler.OscillatoryAveraging (8.3s)
+warning: AdmissibleEuler/OscillatoryAveraging.lean:50:33: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [WaveProfile.phase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AdmissibleEuler/OscillatoryAveraging.lean:106:35: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AdmissibleEuler/OscillatoryAveraging.lean:106:35: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [8977/8984] Built AdmissibleEuler.FourierSolenoidal (5.5s)
+warning: AdmissibleEuler/FourierSolenoidal.lean:105:12: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AdmissibleEuler/FourierSolenoidal.lean:107:12: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hji]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AdmissibleEuler/FourierSolenoidal.lean:253:19: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+⚠ [8978/8985] Built AdmissibleEuler.TimeSeparatedTests (7.3s)
+warning: AdmissibleEuler/TimeSeparatedTests.lean:122:41: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+⚠ [8979/8986] Built AdmissibleEuler.PerturbationStep (8.5s)
+warning: AdmissibleEuler/PerturbationStep.lean:91:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8980/8986] Built AdmissibleEuler.TorusPeriodization (13s)
+warning: AdmissibleEuler/TorusPeriodization.lean:107:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.TorusPeriodization.translated_support_locallyFinite`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TorusPeriodization.lean:145:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.TorusPeriodization.periodicSum_add_integerShift`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TorusPeriodization.lean:251:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+⚠ [8981/8986] Built AdmissibleEuler.SmoothSolenoidal (9.3s)
+warning: AdmissibleEuler/SmoothSolenoidal.lean:69:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+✔ [8982/8987] Built AdmissibleEuler.FixedTestPairings (6.9s)
+⚠ [8983/8988] Built AdmissibleEuler.GlobalODE (2.8s)
+warning: AdmissibleEuler/GlobalODE.lean:55:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.solutions_agree_on_overlap`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8984/8989] Built AdmissibleEuler.FiniteMeasureCompactness (2.6s)
+warning: AdmissibleEuler/FiniteMeasureCompactness.lean:115:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8985/8989] Built AdmissibleEuler.EnergyConservingODE (2.8s)
+warning: AdmissibleEuler/EnergyConservingODE.lean:39:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ODE.exists_norm_bound_of_compactSupport`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/EnergyConservingODE.lean:50:30: This simp argument is unused:
+  NNReal.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hz, norm_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8986/8990] Built AdmissibleEuler.EulerRepresentative (6.9s)
+⚠ [8987/8992] Built AdmissibleEuler.SpatialAdvection (3.4s)
+warning: AdmissibleEuler/SpatialAdvection.lean:51:13: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+✔ [8988/8993] Built AdmissibleEuler.MatrixMeasurePolarization (5.7s)
+⚠ [8989/8994] Built AdmissibleEuler.GalerkinSpaces (14s)
+warning: AdmissibleEuler/GalerkinSpaces.lean:92:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:110:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:147:41: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:211:48: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:213:47: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:217:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:219:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:219:57: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:234:44: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/GalerkinSpaces.lean:268:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [8990/8995] Built AdmissibleEuler.MatrixMeasureExtraction (6.0s)
+warning: AdmissibleEuler/MatrixMeasureExtraction.lean:79:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/MatrixMeasureExtraction.lean:81:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/MatrixMeasureExtraction.lean:85:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/MatrixMeasureExtraction.lean:87:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8991/8995] Built AdmissibleEuler.SpaceTimePeriodization (15s)
+warning: AdmissibleEuler/SpaceTimePeriodization.lean:42:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.slice_hasCompactSupport`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/SpaceTimePeriodization.lean:67:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SpaceTimePeriodization.lean:75:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SpaceTimePeriodization.lean:55:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.translated_support_locallyFinite`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/SpaceTimePeriodization.lean:83:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.periodicSum_eq_slice`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/SpaceTimePeriodization.lean:144:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.SpaceTimePeriodization.periodize_tsupport_subset`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8992/8997] Built AdmissibleEuler.ScalarCompactness (2.0s)
+warning: AdmissibleEuler/ScalarCompactness.lean:43:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8993/9001] Built AdmissibleEuler.HilbertPathLimit (8.7s)
+⚠ [8994/9002] Built AdmissibleEuler.GalerkinEvolution (41s)
+warning: AdmissibleEuler/GalerkinEvolution.lean:58:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8995/9002] Built AdmissibleEuler.PeriodizedWave (18s)
+warning: AdmissibleEuler/PeriodizedWave.lean:47:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.PeriodizedWave.periodize_map`:
+  [NormedSpace ℝ G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/PeriodizedWave.lean:83:8: automatically included section variable(s) unused in theorem `_private.AdmissibleEuler.PeriodizedWave.0.AdmissibleEuler.PeriodizedWave.periodicSum_map_fderiv`:
+  [NormedSpace ℝ G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/PeriodizedWave.lean:177:4: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [8996/9004] Built AdmissibleEuler.WeakQuadratic (8.2s)
+warning: AdmissibleEuler/WeakQuadratic.lean:80:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.WeakQuadratic.scalarAction_coeFn_ae`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8997/9008] Built AdmissibleEuler.FourierTestApproximation (16s)
+warning: AdmissibleEuler/FourierTestApproximation.lean:83:6: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+warning: AdmissibleEuler/FourierTestApproximation.lean:87:19: This simp argument is unused:
+  fourier_eval_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [torusPeak]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:164:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:237:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:267:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:539:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.FourierTestApproximation.timeDerivative_regularizedTest`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:562:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.FourierTestApproximation.spatialDerivative_regularizedTest`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:602:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:737:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/FourierTestApproximation.lean:741:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8998/9009] Built AdmissibleEuler.ChartVolume (7.8s)
+warning: AdmissibleEuler/ChartVolume.lean:52:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/ChartVolume.lean:65:8: automatically included section variable(s) unused in theorem `_private.AdmissibleEuler.ChartVolume.0.AdmissibleEuler.ChartVolume.integral_of_measurePreserving`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/ChartVolume.lean:78:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ChartVolume.integrable_coordinateToSpatial`:
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/ChartVolume.lean:92:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.ChartVolume.integrable_coordinateToSpaceTime`:
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/ChartVolume.lean:113:8: automatically included section variable(s) unused in theorem `_private.AdmissibleEuler.ChartVolume.0.AdmissibleEuler.ChartVolume.norm_sq_continuous`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/ChartVolume.lean:117:8: automatically included section variable(s) unused in theorem `_private.AdmissibleEuler.ChartVolume.0.AdmissibleEuler.ChartVolume.norm_sq_hasCompactSupport`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/ChartVolume.lean:225:2: Try this: intro p hp hzero
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+⚠ [8999/9011] Built AdmissibleEuler.GalerkinTrajectories (30s)
+warning: AdmissibleEuler/GalerkinTrajectories.lean:212:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9000/9011] Built AdmissibleEuler.PeriodizedWaveEstimates (5.5s)
+warning: AdmissibleEuler/PeriodizedWaveEstimates.lean:157:5: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9001/9011] Built AdmissibleEuler.WeakLpLimit (6.6s)
+warning: AdmissibleEuler/WeakLpLimit.lean:38:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.WeakPath.inner_toLp_left_eq_integral`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9002/9011] Built AdmissibleEuler.WeightedMomentTightness (7.3s)
+✔ [9003/9013] Built AdmissibleEuler.GalerkinVelocityLimit (5.8s)
+⚠ [9004/9013] Built AdmissibleEuler.PeriodizedWaveEnergy (10s)
+warning: AdmissibleEuler/PeriodizedWaveEnergy.lean:323:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz] at hk
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9005/9013] Built AdmissibleEuler.GalerkinTestFunctions (19s)
+warning: AdmissibleEuler/GalerkinTestFunctions.lean:192:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/GalerkinTestFunctions.lean:196:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/GalerkinTestFunctions.lean:370:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/GalerkinTestFunctions.lean:421:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9006/9013] Built AdmissibleEuler.VelocityMomentKernel (8.8s)
+✔ [9007/9015] Built AdmissibleEuler.GalerkinCommonLimit (5.6s)
+✔ [9008/9015] Built AdmissibleEuler.WeightedMomentMarginal (7.7s)
+✔ [9009/9016] Built AdmissibleEuler.PeriodizedStressEstimates (4.9s)
+⚠ [9010/9017] Built AdmissibleEuler.GalerkinMomentLowerBound (7.7s)
+warning: AdmissibleEuler/GalerkinMomentLowerBound.lean:93:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9011/9017] Built AdmissibleEuler.GalerkinWeakEquation (13s)
+✔ [9012/9018] Built AdmissibleEuler.RationalMeasurePositivity (4.7s)
+⚠ [9013/9019] Built AdmissibleEuler.MomentDisintegration (5.6s)
+warning: AdmissibleEuler/MomentDisintegration.lean:95:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/MomentDisintegration.lean:138:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/MomentDisintegration.lean:173:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/MomentDisintegration.lean:165:8: automatically included section variable(s) unused in theorem `_private.AdmissibleEuler.MomentDisintegration.0.AdmissibleEuler.finiteKernel_finsetSum`:
+  [StandardBorelSpace β]
+  [Nonempty β]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StandardBorelSpace β] [Nonempty β] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/MomentDisintegration.lean:187:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/MomentDisintegration.lean:188:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9014/9020] Built AdmissibleEuler.PolarizationCombination (7.2s)
+⚠ [9015/9020] Built AdmissibleEuler.GalerkinFullTestEquation (10s)
+warning: AdmissibleEuler/GalerkinFullTestEquation.lean:87:31: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+⚠ [9016/9020] Built AdmissibleEuler.KernelOrder (5.6s)
+warning: AdmissibleEuler/KernelOrder.lean:68:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9017/9021] Built AdmissibleEuler.MatrixMomentLimit (6.5s)
+warning: AdmissibleEuler/MatrixMomentLimit.lean:123:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/MatrixMomentLimit.lean:205:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9018/9022] Built AdmissibleEuler.VelocityQuadraticMeasure (4.8s)
+✔ [9019/9023] Built AdmissibleEuler.WeightedTimeTest (4.6s)
+⚠ [9020/9024] Built AdmissibleEuler.GalerkinMomentOrder (5.1s)
+warning: AdmissibleEuler/GalerkinMomentOrder.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9021/9025] Built AdmissibleEuler.WeightedKernelTest (4.8s)
+✔ [9022/9027] Built AdmissibleEuler.GalerkinLinearLimit (6.9s)
+⚠ [9023/9028] Built AdmissibleEuler.PolarizationKernelCombination (7.0s)
+warning: AdmissibleEuler/PolarizationKernelCombination.lean:47:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/PolarizationKernelCombination.lean:54:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/PolarizationKernelCombination.lean:79:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9024/9030] Built AdmissibleEuler.GalerkinNonlinearLimit (9.4s)
+⚠ [9025/9030] Built AdmissibleEuler.GalerkinDefectPositivity (5.8s)
+warning: AdmissibleEuler/GalerkinDefectPositivity.lean:60:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9026/9031] Built AdmissibleEuler.GalerkinLimitEquation (5.5s)
+⚠ [9027/9031] Built AdmissibleEuler.TimeTranslationTests (2.0s)
+warning: AdmissibleEuler/TimeTranslationTests.lean:45:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.HasUpperTimeCutoff.timeTranslate`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TimeTranslationTests.lean:115:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integrableOn_Ici_timeTranslate_iff`:
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TimeTranslationTests.lean:126:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integrableOn_Ici_timeSubtract_iff`:
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TimeTranslationTests.lean:137:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integral_Ici_timeTranslate`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TimeTranslationTests.lean:153:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integral_Ici_timeSubtract`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9028/9033] Built AdmissibleEuler.PeriodizedWavePositivity (7.8s)
+✔ [9029/9034] Built AdmissibleEuler.GalerkinSubsolution (5.1s)
+✔ [9030/9035] Built AdmissibleEuler.FrozenStressMargin (9.6s)
+⚠ [9031/9035] Built AdmissibleEuler.CutoffMass (6.4s)
+warning: AdmissibleEuler/CutoffMass.lean:90:4: Unused tactic linter: `change (1 : ℝ) ≤ ((n : ℝ) + 1) * f x - 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9032/9037] Built AdmissibleEuler.SmoothingKernel (3.9s)
+⚠ [9033/9038] Built AdmissibleEuler.AffineTimeChange (3.1s)
+warning: AdmissibleEuler/AffineTimeChange.lean:134:8: automatically included section variable(s) unused in theorem `_private.AdmissibleEuler.AffineTimeChange.0.AdmissibleEuler.integrableOn_Ici_affineTimeChange_of_integrable`:
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/AffineTimeChange.lean:159:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.integral_Ici_affineTimeChange`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9034/9039] Built AdmissibleEuler.SubsolutionRestart (9.6s)
+warning: AdmissibleEuler/SubsolutionRestart.lean:161:6: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:207:6: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:278:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:293:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:294:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:307:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:308:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:317:45: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:322:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:347:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:350:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:371:55: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:372:55: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:435:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:438:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:439:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:443:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:444:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:447:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:448:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:449:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:472:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:472:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:478:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/SubsolutionRestart.lean:487:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9035/9040] Built AdmissibleEuler.AdaptiveCuboids (2.7s)
+✔ [9036/9040] Built AdmissibleEuler.SubsolutionSlack (10s)
+⚠ [9037/9041] Built AdmissibleEuler.PeriodizationIntegral (13s)
+warning: AdmissibleEuler/PeriodizationIntegral.lean:48:24: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AdmissibleEuler/PeriodizationIntegral.lean:103:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.PeriodizationIntegral.periodicSum_continuous`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/PeriodizationIntegral.lean:130:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.PeriodizationIntegral.integrable_periodize`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/PeriodizationIntegral.lean:175:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+⚠ [9038/9042] Built AdmissibleEuler.TorusL2Translation (11s)
+warning: AdmissibleEuler/TorusL2Translation.lean:40:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9039/9043] Built AdmissibleEuler.SpaceTimeCoordinates (9.2s)
+⚠ [9040/9044] Built AdmissibleEuler.SmoothingKernelMoments (3.6s)
+warning: AdmissibleEuler/SmoothingKernelMoments.lean:83:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/SmoothingKernelMoments.lean:90:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9041/9045] Built AdmissibleEuler.PeriodizedWaveCrossTerm (10s)
+warning: AdmissibleEuler/PeriodizedWaveCrossTerm.lean:306:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz] at hk
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [9042/9048] Built AdmissibleEuler.VariableScaleVelocity (13s)
+⚠ [9043/9049] Built AdmissibleEuler.FiniteWaveAssembly (6.2s)
+warning: AdmissibleEuler/FiniteWaveAssembly.lean:147:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+warning: AdmissibleEuler/FiniteWaveAssembly.lean:181:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.FiniteWaveAssembly.velocity_pairwise_nonoverlap`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9044/9049] Built AdmissibleEuler.VariableScaleVelocityContinuity (13s)
+warning: AdmissibleEuler/VariableScaleVelocityContinuity.lean:81:9: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+✔ [9045/9049] Built AdmissibleEuler.ScaledSpatialKernel (8.4s)
+✔ [9046/9050] Built AdmissibleEuler.FiniteWaveGain (5.2s)
+✔ [9047/9051] Built AdmissibleEuler.FiniteWaveEquations (7.1s)
+✔ [9048/9052] Built AdmissibleEuler.FiniteWavePositivity (5.9s)
+⚠ [9049/9053] Built AdmissibleEuler.TorusCylinderIntegral (5.9s)
+warning: AdmissibleEuler/TorusCylinderIntegral.lean:98:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.TorusCylinderIntegral.integrableOn_cylinder_lift`:
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TorusCylinderIntegral.lean:105:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.TorusCylinderIntegral.integral_cylinder_lift`:
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/TorusCylinderIntegral.lean:137:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.TorusCylinderIntegral.continuousOn_cylinder_integrable`:
+  [NormedSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9050/9054] Built AdmissibleEuler.PartitionCutoffs (5.2s)
+⚠ [9051/9055] Built AdmissibleEuler.AdaptedSpectralPartition (5.5s)
+warning: AdmissibleEuler/AdaptedSpectralPartition.lean:111:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9052/9057] Built AdmissibleEuler.WaveNormBridge (4.9s)
+✔ [9053/9058] Built AdmissibleEuler.PartitionTraceMass (7.8s)
+⚠ [9054/9058] Built AdmissibleEuler.ScaledSpatialKernelContinuity (7.7s)
+warning: AdmissibleEuler/ScaledSpatialKernelContinuity.lean:68:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/ScaledSpatialKernelContinuity.lean:89:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/ScaledSpatialKernelContinuity.lean:100:4: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+⚠ [9055/9060] Built AdmissibleEuler.SmoothLinearWeakEquation (11s)
+warning: AdmissibleEuler/SmoothLinearWeakEquation.lean:187:41: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct, PeriodizedWave.matrixDivergence,
+    Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AdmissibleEuler/SmoothLinearWeakEquation.lean:347:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+warning: AdmissibleEuler/SmoothLinearWeakEquation.lean:349:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+⚠ [9056/9060] Built AdmissibleEuler.LocalOscillation (12s)
+warning: AdmissibleEuler/LocalOscillation.lean:78:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/LocalOscillation.lean:187:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9057/9061] Built AdmissibleEuler.MatrixDensityPositivity (5.7s)
+⚠ [9058/9063] Built AdmissibleEuler.BoundedEnergyTimeAverage (4.0s)
+warning: AdmissibleEuler/BoundedEnergyTimeAverage.lean:84:9: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AdmissibleEuler/BoundedEnergyTimeAverage.lean:173:31: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AdmissibleEuler/BoundedEnergyTimeAverage.lean:173:31: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AdmissibleEuler/BoundedEnergyTimeAverage.lean:205:59: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AdmissibleEuler/BoundedEnergyTimeAverage.lean:205:59: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9059/9064] Built AdmissibleEuler.VariableScaleVelocityJensen (7.9s)
+✔ [9060/9066] Built AdmissibleEuler.VariableScaleWeightedCross (6.0s)
+⚠ [9061/9066] Built AdmissibleEuler.WeightedPairing (5.0s)
+warning: AdmissibleEuler/WeightedPairing.lean:105:52: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AdmissibleEuler/WeightedPairing.lean:105:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [9062/9067] Built AdmissibleEuler.VariableScaleMoment (8.3s)
+warning: AdmissibleEuler/VariableScaleMoment.lean:172:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9063/9068] Built AdmissibleEuler.VariableScaleWeightedBound (9.4s)
+warning: AdmissibleEuler/VariableScaleWeightedBound.lean:252:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleWeightedBound.lean:263:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleWeightedBound.lean:264:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9064/9069] Built AdmissibleEuler.SmoothSubsolutionPerturbation (8.6s)
+✔ [9065/9069] Built AdmissibleEuler.VariableScaleWeightedConvergence (8.7s)
+⚠ [9066/9070] Built AdmissibleEuler.MovingAffineTests (6.7s)
+warning: AdmissibleEuler/MovingAffineTests.lean:154:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.MovingAffineTests.movingAffineTest_hasUpperTimeCutoff`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AdmissibleEuler/MovingAffineTests.lean:176:0: automatically included section variable(s) unused in theorem `AdmissibleEuler.MovingAffineTests.movingAffineTest_zero_of_le`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9067/9071] Built AdmissibleEuler.SpatialMomentRegularization (6.7s)
+✔ [9068/9074] Built AdmissibleEuler.SpatialKernelVelocity (35s)
+⚠ [9069/9076] Built AdmissibleEuler.WeightedSpatialKernel (8.7s)
+warning: AdmissibleEuler/WeightedSpatialKernel.lean:76:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/WeightedSpatialKernel.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/WeightedSpatialKernel.lean:113:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/WeightedSpatialKernel.lean:135:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [9070/9076] Built AdmissibleEuler.VariableScaleVelocityField (13s)
+warning: AdmissibleEuler/VariableScaleVelocityField.lean:86:9: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: AdmissibleEuler/VariableScaleVelocityField.lean:189:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9071/9076] Built AdmissibleEuler.SpatialVelocityCorrection (13s)
+✔ [9072/9077] Built AdmissibleEuler.WeightedSpatialKernelBound (5.8s)
+✔ [9073/9078] Built AdmissibleEuler.KernelCovariance (3.6s)
+⚠ [9074/9078] Built AdmissibleEuler.TraceNormalization (6.1s)
+warning: AdmissibleEuler/TraceNormalization.lean:46:8: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+⚠ [9075/9079] Built AdmissibleEuler.SpatialCovariance (6.5s)
+warning: AdmissibleEuler/SpatialCovariance.lean:255:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9076/9080] Built AdmissibleEuler.VariableScaleMomentTrace (12s)
+warning: AdmissibleEuler/VariableScaleMomentTrace.lean:139:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AdmissibleEuler/VariableScaleMomentTrace.lean:139:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AdmissibleEuler/VariableScaleMomentTrace.lean:130:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9077/9082] Built AdmissibleEuler.VariableScaleVelocityCorrection (14s)
+warning: AdmissibleEuler/VariableScaleVelocityCorrection.lean:102:9: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: AdmissibleEuler/VariableScaleVelocityCorrection.lean:206:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9078/9082] Built AdmissibleEuler.SpatialVelocityCorrectionAverage (36s)
+⚠ [9079/9084] Built AdmissibleEuler.VariableScaleCorrectedMoment (5.6s)
+warning: AdmissibleEuler/VariableScaleCorrectedMoment.lean:129:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9080/9085] Built AdmissibleEuler.MatrixAverageCovariance (5.8s)
+warning: AdmissibleEuler/MatrixAverageCovariance.lean:123:68: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9081/9086] Built AdmissibleEuler.MovingSubsolutionEquation (9.3s)
+warning: AdmissibleEuler/MovingSubsolutionEquation.lean:131:39: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [9082/9087] Built AdmissibleEuler.VariableScaleCovariance (8.8s)
+warning: AdmissibleEuler/VariableScaleCovariance.lean:352:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9083/9087] Built AdmissibleEuler.SmoothingPreparation (6.1s)
+⚠ [9084/9088] Built AdmissibleEuler.MovingWeakIntegrability (11s)
+warning: AdmissibleEuler/MovingWeakIntegrability.lean:350:15: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: AdmissibleEuler/MovingWeakIntegrability.lean:379:15: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+✔ [9085/9089] Built AdmissibleEuler.LocalizedWeightedPerturbation (8.8s)
+✔ [9086/9090] Built AdmissibleEuler.VariableScaleVelocityPairing (7.7s)
+⚠ [9087/9093] Built AdmissibleEuler.SpatialMomentTranslationPairing (10s)
+warning: AdmissibleEuler/SpatialMomentTranslationPairing.lean:178:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9088/9094] Built AdmissibleEuler.ContinuousMatrixPairing (5.8s)
+warning: AdmissibleEuler/ContinuousMatrixPairing.lean:80:4: This simp argument is unused:
+  ContinuousLinearMap.mul_apply'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [matrixDensityPairingCLM, sum_apply, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9089/9095] Built AdmissibleEuler.VariableScalePrincipalPairing (5.0s)
+warning: AdmissibleEuler/VariableScalePrincipalPairing.lean:111:28: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AdmissibleEuler/VariableScalePrincipalPairing.lean:111:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AdmissibleEuler/VariableScalePrincipalPairing.lean:103:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9090/9096] Built AdmissibleEuler.VariableScaleSubsolution (6.4s)
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:73:61: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:82:4: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:97:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:130:36: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:130:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:132:36: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:132:69: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:215:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:230:64: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:231:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:240:42: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:263:76: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/VariableScaleSubsolution.lean:267:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9091/9096] Built AdmissibleEuler.SpatialVelocityCorrectionPairing (8.3s)
+✔ [9092/9098] Built AdmissibleEuler.SmoothingDeficitInterval (7.8s)
+✔ [9093/9099] Built AdmissibleEuler.VariableScaleCorrectionPairing (6.2s)
+✔ [9094/9100] Built AdmissibleEuler.LocalPerturbationSuccessor (6.6s)
+✔ [9096/9104] Built AdmissibleEuler.SubsolutionSequence (5.5s)
+✔ [9097/9104] Built AdmissibleEuler.VariableScaleWeakEquation (5.3s)
+⚠ [9098/9104] Built AdmissibleEuler.Smoothing (3.8s)
+warning: AdmissibleEuler/Smoothing.lean:47:37: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/Smoothing.lean:55:8: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: AdmissibleEuler/Smoothing.lean:134:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: AdmissibleEuler/Smoothing.lean:160:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9099/9104] Built AdmissibleEuler.ConvexIntegrationStep (3.7s)
+✔ [9100/9104] Built AdmissibleEuler.AdmissibleExistence (3.0s)
+✔ [9101/9104] Built AdmissibleEuler.AdmissibleEnergyEquality (3.5s)
+✔ [9102/9104] Built AdmissibleEuler (2.0s)
+✔ [9103/9104] Built Solution (3.9s)
+Build completed successfully (9104 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, AdmissibleEuler.stress_cancellation, AdmissibleEuler.rank_one_perturbation_posDef, AdmissibleEuler.exists_positive_stress_perturbation, AdmissibleEuler.euclidean_torus_energy_formula, AdmissibleEuler.unit_perpendicular_exists, AdmissibleEuler.weak_energy_bound_all_times, AdmissibleEuler.torus_lift_derivative_independent, AdmissibleEuler.measure_defect_energy_bound_all_times, AdmissibleEuler.main_existence_specification, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam, AdmissibleEuler.SpatialVector, AdmissibleEuler.Torus, AdmissibleEuler.torusVolume, AdmissibleEuler.VelocityL2, AdmissibleEuler.torusProjection, AdmissibleEuler.torusRepresentative, AdmissibleEuler.spatialDerivative, AdmissibleEuler.HasUpperTimeCutoff, AdmissibleEuler.IsSmoothSpaceTime, AdmissibleEuler.timeDerivative, AdmissibleEuler.IsSmoothVectorTest, AdmissibleEuler.spatialDivergence, AdmissibleEuler.IsDivergenceFreeTest] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 72000 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,17 @@
+{
+  "repository": "demmeljosef9/admissible-euler-lean",
+  "commit": "0eb54e0216270a03e1b87a3f2562936b2fe587de",
+  "run_id": 49161681914,
+  "job_id": 151231813563,
+  "artifact_id": 16697101871,
+  "artifact_sha256": "e110eb10b5fb5766c70efabdfd5fdcc8bf6c7ee97c9a359d3307f836ecad2b2b",
+  "theorem_count": 9,
+  "definition_count": 13,
+  "accepted_kernels": [
+    "con-ron",
+    "nanoda",
+    "Lean default"
+  ],
+  "con_ron_accepted_declarations": 72000,
+  "result": "success"
+}
