@@ -9,6 +9,10 @@ the contribution and verification workflow.
 
 Develop the formalization of the supplied admissible Euler paper with eventual Palomar registration in view. The main theorem and its proof chain come first. Inventory the remaining mathematical claims as well, and record their coverage explicitly. Any proposed reduction of the target scope must be identified rather than silently adopted.
 
+Distinguish the paper's original results from introductory background when
+describing formalization coverage. Record any background result actually used
+by the Lean proofs as an external mathematical input.
+
 The final deliverable has three parts: checked Lean proofs; a reproducible repository snapshot prepared for Palomar; and a complete account of how that snapshot corresponds to the supplied LaTeX. Formal proof checking and mathematical correspondence are separate obligations.
 
 Palomar records a fixed public GitHub commit and subjects it to mechanical checks and automated review. Passing our checks establishes submission readiness, not guaranteed registration. Its review does not replace the author's mathematical comparison of the paper with Lean. [About Palomar](https://palomar-registry.org/about)

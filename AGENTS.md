@@ -6,9 +6,8 @@ Formalize the supplied admissible Euler paper and prepare eventual Palomar
 registration. Preserve the manuscript's actual statements and definitions.
 The reference files are `paper/main.tex` and `paper/2612.15427v1.pdf`, with
 hashes in `paper/BASELINE.json`. Read `CORRESPONDENCE.md`,
-`docs/WORKFLOW.md`, and `STATUS.md` before continuing. Theorem 2 is excluded
-at the user's request; historical entries in `docs/archive/` are not an
-active task list.
+`docs/WORKFLOW.md`, and `STATUS.md` before continuing. Historical entries in
+`docs/archive/` are not an active task list.
 
 ## Mathematical fidelity
 

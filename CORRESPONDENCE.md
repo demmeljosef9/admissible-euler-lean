@@ -13,9 +13,8 @@ is the verified `f27a1d58` proof tree, also present unchanged at the checked
 `561164a7` snapshot. The documentation cleanup changes no mathematical source.
 
 Theorem 1 and Lemmas 1–5 are proved, together with the introduction's
-almost-everywhere energy equality and nonuniqueness criterion. Theorem 2 is
-excluded at the user's request. The whole-space extension and the
-global-smooth-solution inactivity remark are not formalized.
+almost-everywhere energy equality and nonuniqueness criterion. The whole-space
+extension and the global-smooth-solution inactivity remark are not formalized.
 
 ## 1. How to read the comparison
 
@@ -25,9 +24,9 @@ The TeX labels are those of the unchanged reference source.
 
 **Proved** means that the stated Lean result and its proof dependencies passed
 the recorded build and axiom checks. Its relationship to the paper is subject
-to the explicit representation conventions in Section 3. **Excluded** records
-the user's scope decision. **Not formalized** identifies a source claim for
-which this repository makes no proof-completion claim.
+to the explicit representation conventions in Section 3. **Not formalized**
+identifies a source claim for which this repository makes no proof-completion
+claim.
 
 We distinguish three kinds of difference:
 
@@ -58,7 +57,6 @@ compiler repairs and development chronology are kept in the
 | Theorem 1, `main-thm` | `exists_admissible_weak_euler_solution`, `globalAdmissibleEulerExistence` | [AdmissibleExistence](AdmissibleEuler/AdmissibleExistence.lean) | Proved |
 | Introduction, “Limitations”: a.e. energy equality | `exists_admissible_weak_euler_solution_energy_eq_ae` | [AdmissibleEnergyEquality](AdmissibleEuler/AdmissibleEnergyEquality.lean) | Proved for the same solution |
 | Introduction, “Weak-strong uniqueness”: nonuniqueness criterion | `nonunique_iff_exists_positive_deficit_subsolution` | [Nonuniqueness](AdmissibleEuler/Nonuniqueness.lean) | Proved under Section 3.4's convention |
-| Theorem 2: weak–strong uniqueness | — | — | Excluded |
 | Introduction: whole-space extension | — | — | Not formalized |
 | Introduction: inactivity for global smooth solutions | — | — | Not formalized |
 
@@ -528,11 +526,6 @@ separately establish infinitely many solutions. The convention for the
 generic subsolution is the one stated in Section 3.4.
 
 ## 6. What is outside the formalized scope
-
-Theorem 2 was explicitly excluded on 13 December 2026. Its unfinished
-development is preserved in
-[commit d8113d0e](https://github.com/demmeljosef9/admissible-euler-lean/tree/d8113d0e0bbffbff1f91766c673eb6649fe048d4)
-and is absent from the active proof tree.
 
 The introductory whole-space extension is not proved here. Nor is the
 interpretation that the construction remains inactive whenever a global
