@@ -1,5 +1,7 @@
 # Current checkpoint
 
+Updated: 14 December 2026.
+
 ## Mathematical scope
 
 Theorem 1, Lemmas 1–5, the same-solution a.e. energy equality, and both
@@ -32,8 +34,10 @@ The latter is the current statement/proof comparison; entries in
 [docs/archive/](docs/archive/) retain their historical statuses and are not
 an active task list.
 
-Work remains on `codex/initial-formalization` in
-[draft PR #1](https://github.com/demmeljosef9/admissible-euler-lean/pull/1).
+`main` contains the completed requested scope and companion files, integrated
+through [PR #1](https://github.com/demmeljosef9/admissible-euler-lean/pull/1)
+at the user's request on 14 December 2026. Subsequent changes use development
+branches and pull requests.
 Human author review, release licensing and Palomar registration are later
 steps. Any future mathematical change requires an updated correspondence
 entry and its own Actions verification. Theorem 2 has no active task.

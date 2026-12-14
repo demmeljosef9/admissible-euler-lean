@@ -138,5 +138,6 @@ AI reviews compared statements and proof dependencies with the manuscript;
 human author review of the generated Lean is still pending. Details are in
 [formalization.yaml](formalization.yaml).
 
-The development PR remains draft. The project release licence is pending;
+The formalization and companion files are available on `main`.
+The project release licence is pending;
 third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

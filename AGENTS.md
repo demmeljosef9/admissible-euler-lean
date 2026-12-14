@@ -47,7 +47,9 @@ active task list.
 
 ## Integration
 
-- Work on a development branch and keep the setup PR draft until review.
+- The initial formalization is integrated on `main` at the user's request.
+- Use development branches for subsequent changes and keep new PRs draft
+  until review.
 - Prefer small complete mathematical results. Do not expand administrative
   machinery or add tests that merely repeat the implementation.
 - Root/integrator owns shared configuration and public statement wrappers;
