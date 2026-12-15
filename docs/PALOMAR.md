@@ -79,11 +79,12 @@ con-ron as the mandatory second checker;
 NanoDa also accepted, and no con-leche fallback was needed. Exact evidence is
 recorded in [docs/VERIFICATION.md](VERIFICATION.md).
 
-After the public release, dispatch
-[Official Palomar full preflight](../.github/workflows/palomar-preflight.yml)
-at the chosen commit. This runs the pinned official public-source verifier
-with its standard execution profile. The private preparation checks do not
-replace its source-provenance and sandbox verification.
+The [Official Palomar full preflight](../.github/workflows/palomar-preflight.yml)
+runs automatically when its workflow file changes on `main`. It also supports
+manual dispatch on a selected branch or tag. Each run checks the exact event
+commit with the pinned official public-source verifier and its standard
+execution profile. The private preparation checks do not replace its
+source-provenance and sandbox verification.
 
 Palomar's own submission review also runs on the public submitted commit.
 A successful preparation or preflight check is not a registry entry.
