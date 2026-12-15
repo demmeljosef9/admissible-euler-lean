@@ -46,7 +46,8 @@ specification placeholders, not gaps in the Solution dependency tree.
 
 Neither compilation nor the Comparator establishes correspondence with an
 informal manuscript by itself. Independent AI source reviews are recorded
-in the correspondence document; human author review remains pending.
+in the correspondence document. On 15 December 2026, Josef Demmel inspected
+the repository and Lean sources and confirmed that he was satisfied with them.
 
 ## Evidence integrity
 

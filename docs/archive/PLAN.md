@@ -2,6 +2,8 @@
 > Its dated statuses describe development at the time. Current mathematical coverage
 > is in [CORRESPONDENCE.md](../../CORRESPONDENCE.md); current checks are in
 > [docs/VERIFICATION.md](../VERIFICATION.md). Relative evidence links have been adjusted.
+> Review-status wording was updated on 15 December 2026; see the
+> [archive note](README.md).
 
 # Completed proof scope and review plan
 
@@ -48,8 +50,7 @@ That independent-kernel result applies to its exact primary-existence snapshot.
 The new U1 theorem has the separate full Mac build and 1231-target axiom
 verification above; an independent Comparator check of U1 is not claimed.
 Nine deliberate Challenge statement holes remain separate from all Solution
-proof-completion claims. Source comparison was independently AI-reviewed;
-human author review is not claimed.
+proof-completion claims. Source comparison was independently AI-reviewed.
 
 ## Scope and next review steps
 

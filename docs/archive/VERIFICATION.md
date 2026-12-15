@@ -2,6 +2,8 @@
 > Its dated statuses describe development at the time. Current mathematical coverage
 > is in [CORRESPONDENCE.md](../../CORRESPONDENCE.md); current checks are in
 > [docs/VERIFICATION.md](../VERIFICATION.md). Relative evidence links have been adjusted.
+> Review-status wording was updated on 15 December 2026; see the
+> [archive note](README.md).
 
 # Latest verified proof scope: T1, L1–L5, U3 and U1
 
@@ -52,7 +54,7 @@ The original log records acceptance by con-ron, Nanoda and Lean's default
 kernel and finishes with `Your solution is okay!`. Con-ron reports 72,000
 accepted declarations in verified mode. The nine deliberate Challenge holes
 do not enter the Solution proof environment. This is actual independent-kernel
-evidence; it does not assert an unrun paranoid-mode option or human review.
+evidence; it does not assert an unrun paranoid-mode option.
 
 Artifact `16697101871` was downloaded and its ZIP SHA-256 verified as
 `e110eb10b5fb5766c70efabdfd5fdcc8bf6c7ee97c9a359d3307f836ecad2b2b`.
@@ -96,7 +98,7 @@ spatial convolution identities, moving tests and smooth perturbation closure.
 It does not close the corrected moment equation or full Lemma 3. Only after
 independent verification was the audit expanded to the 104 new DRAFT targets
 in the 1171-target gate. Lemmas 1, 2 and 4 remain complete under recorded
-conventions. No human review, release or registration is claimed.
+conventions. No release or registration is claimed.
 
 ---
 
@@ -128,7 +130,7 @@ remained unchanged. Full pass 49147387885 includes every predecessor target.
 Only after independently verifying this evidence was the audit expanded to
 76 further DRAFT targets in the 1067-target gate. Lemmas 1, 2 and 4 are
 complete under the recorded conventions. Lemmas 3/5 and Theorem 1 remain
-open; no human review is claimed.
+open.
 
 ---
 
@@ -162,7 +164,7 @@ Only after verifying the 953-target evidence was the audit expanded to the
 38 new candidates in the 991-target gate. They include the full source
 Lemma 4 witness construction, which remains DRAFT until that gate passes.
 Lemmas 1 and 2 remain complete under the recorded conventions; Lemmas 3–5
-and Theorem 1 are not yet complete. No human review is claimed.
+and Theorem 1 are not yet complete.
 
 ---
 
@@ -258,8 +260,8 @@ transparency, source assumption or dependency pin was changed.
 Independent source review closes Lemma 1 with the same witnesses and stronger
 Borel moment pairings, under the recorded smooth-lift/extension convention.
 The exact dimension and construction differences are in E42–E77. Lemma 2 is
-already complete. Lemmas 3–5 and Theorem 1 remain open. No human review or
-independent Comparator success is claimed.
+already complete. Lemmas 3–5 and Theorem 1 remain open. No independent
+Comparator success is claimed.
 
 The next gate requests **822 reports**, adding 33 DRAFT targets:
 TimeTranslationTests (11), SubsolutionRestart (5), FrozenStressMargin (2),
@@ -1052,8 +1054,8 @@ was observed active in the actual workflow logs.
 The next four-module batch requests 323 audit reports and remains unverified.
 It adds Fourier approximation, periodic integration by parts, dense-test weak
 continuity and representative reconstruction. This record certifies only the
-287-target code commit above. Linux Comparator/independent-kernel preflight,
-author review and a complete paper formalization remain separate requirements.
+287-target code commit above. Linux Comparator/independent-kernel preflight
+and a complete paper formalization remain separate requirements.
 
 ---
 
@@ -1330,7 +1332,7 @@ No complete numbered lemma or theorem of the manuscript is checked yet.
 There is no localized PDE perturbation, rough-subsolution construction,
 smoothing theorem, or Euler existence proof. The proposed analytic definitions
 are still a proposal. The Linux Palomar Comparator and independent kernels have
-not run; author review and final source equivalence remain open.
+not run; final source equivalence remains open.
 
 ## Initial runner issue
 

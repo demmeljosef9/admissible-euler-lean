@@ -4,6 +4,11 @@ These documents preserve the plans, mathematical review entries and compiler
 history from the development through commit `2b83a982`. Their dated OPEN,
 DRAFT and CHECKED labels describe the project at those times.
 
+Review-status wording was updated on 15 December 2026 after Josef Demmel
+inspected the repository and Lean sources and confirmed that he was satisfied
+with them. Historical build and proof statuses retain their original dates;
+original verification artifacts are unchanged.
+
 For current coverage, read [CORRESPONDENCE.md](../../CORRESPONDENCE.md).
 For current verification, read [docs/VERIFICATION.md](../VERIFICATION.md).
 

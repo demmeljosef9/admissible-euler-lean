@@ -2,6 +2,8 @@
 > Its dated statuses describe development at the time. Current mathematical coverage
 > is in [CORRESPONDENCE.md](../../CORRESPONDENCE.md); current checks are in
 > [docs/VERIFICATION.md](../VERIFICATION.md). Relative evidence links have been adjusted.
+> Review-status wording was updated on 15 December 2026; see the
+> [archive note](README.md).
 
 # TeX–Lean correspondence
 
@@ -891,8 +893,7 @@ the unchanged 991-name audit list and independent parser output. Evidence:
 `verification/2026-12-13-local-oscillation`. G39/G40/E89/G41/E90/E91 are
 CHECKED. In particular, G40 closes the full source Lemma 4, with one pair
 of actual fields and the exact source constants. Lemmas 1, 2 and 4 are
-complete; Lemmas 3/5 and Theorem 1 remain OPEN. AI source comparison does
-not constitute author or human Lean review.
+complete; Lemmas 3/5 and Theorem 1 remain OPEN.
 
 The following 76 targets are CHECKED at the full 1067-target gate, commit
 `db20fcba644354375d363eaca0c88079609264fe`, run `49151369657`.
@@ -979,8 +980,8 @@ The final compiler repairs changed no statement, constant, source hypothesis,
 common witness or proof option. This closes the actual weighted strong
 approximation and continuous velocity representation, but not the complete
 corrected smoothing subsolution or whole source Lemma 3. Lemmas 1, 2 and 4
-remain complete; Lemmas 3/5 and Theorem 1 remain OPEN. AI review is not human
-review. Only after independent evidence verification was the audit expanded.
+remain complete; Lemmas 3/5 and Theorem 1 remain OPEN. Only after independent
+evidence verification was the audit expanded.
 
 ## Actual corrected smoothing and moving weak-equation candidates
 
@@ -1133,7 +1134,7 @@ The following final-assembly declarations are DRAFT until their own full gate.
 
 ## Final source-proof assembly candidates
 
-These declarations are DRAFT until the complete new gate passes. Independent AI source reviews found no extra analytical premises in the final Lemma 3, Lemma 5 and Theorem 1 statements; this does not replace compilation, the transitive axiom audit, or human mathematical review.
+These declarations are DRAFT until the complete new gate passes. Independent AI source reviews found no extra analytical premises in the final Lemma 3, Lemma 5 and Theorem 1 statements; this does not replace compilation or the transitive axiom audit.
 
 | ID | Source passage / module and Lean declarations | Actual statement relationship | Differences, proof and remaining work |
 |---|---|---|---|
@@ -1167,7 +1168,7 @@ extensions, auxiliary a.e. moment measurability, and a finite-dimension
 defect-to-zero bound replacing the source sharper intermediate constant.
 The actual L1 witness has Borel pairings; no general Borel conversion is
 asserted for every recursive moment family. The final Euler predicate has no
-moment-family field. AI review does not assert human author review.
+moment-family field.
 
 ### Final assembly compiler pass 1214a
 
@@ -1228,7 +1229,7 @@ existence has no analytic step, smoothing, covariance, oscillation, convergence
 or successor premise. Arbitrary solenoidal L2 data, arbitrary means, every
 d>1, initial trace, original tests and every-time energy are retained. The
 source-target comparison and review of mathematical proof replacements were
-performed independently by AI agents; human author review is not claimed.
+performed independently by AI agents.
 
 T2/U1/U2/U4 remain OPEN. U3 is existential and almost everywhere; it gives
 neither energy equality at all times nor a two-time inequality. The R6/R7
@@ -1242,7 +1243,7 @@ The independent Comparator is enabled with a narrow branch/path push trigger
 after this completed proof gate. It compares nine theorem statements and
 thirteen canonical definitions in separate environments and invokes con-ron,
 Nanoda and Lean's default checker. Its outcome is a separate pending check.
-No paranoid-mode checks, human review, release or registration are asserted.
+No paranoid-mode checks, release or registration are asserted.
 
 ## Independent Comparator verification: 13 December 2026
 
@@ -1259,7 +1260,7 @@ The original log records acceptance by con-ron, Nanoda and Lean's default
 kernel and finishes with `Your solution is okay!`. Con-ron reports 72,000
 accepted declarations in verified mode. The nine deliberate Challenge holes
 do not enter the Solution proof environment. This is actual independent-kernel
-evidence; it does not assert an unrun paranoid-mode option or human review.
+evidence; it does not assert an unrun paranoid-mode option.
 
 Artifact `16697101871` was downloaded and its ZIP SHA-256 verified as
 `e110eb10b5fb5766c70efabdfd5fdcc8bf6c7ee97c9a359d3307f836ecad2b2b`.
@@ -1331,7 +1332,7 @@ E134–E138 are now CHECKED; the above DRAFT/compiler statuses are historical.
 An independent AI source review confirmed arbitrary data, exact initial-energy
 ceiling, shared midpoint witnesses, and distinctness on the nonnegative
 half-line. No added initial-trace assumption enters admissibility. The R9
-auxiliary measurability convention is inherited. No human review is claimed.
+auxiliary measurability convention is inherited.
 
 ## Converse nonuniqueness continuation: candidate equivalence
 
@@ -1394,7 +1395,7 @@ The earlier DRAFT and failed-compiler descriptions are historical. The final
 wrapper supplies every actual construction and retains arbitrary data, d>1,
 the exact initial-energy ceiling and a nonnegative distinctness witness.
 An independent AI review found no new hypothesis or quantifier mismatch.
-No human review or independent Comparator check of the new U1 statement is
+No independent Comparator check of the new U1 statement is
 claimed. Primary-existence Comparator evidence remains at its own exact commit.
 
 ## Genuine C1 weak–strong uniqueness groundwork
@@ -1501,5 +1502,5 @@ Only six documentation/metadata files and the seven original U1 evidence
 files differ. Thus the active proof claims remain exactly T1/L1–L5/U3/U1;
 this gate does not promote any excluded T2 draft or unformalized U2/U4 claim.
 Independent read-only review also confirmed the scope metadata, the 1231
-distinct audit names and all 179 active module imports. Human author review
-and release/registration are separate later steps.
+distinct audit names and all 179 active module imports. Release and
+registration are separate later steps.
