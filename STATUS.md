@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: 14 December 2026.
+Updated: 15 December 2026.
 
 ## Mathematical scope
 
@@ -36,6 +36,7 @@ an active task list.
 through [PR #1](https://github.com/demmeljosef9/admissible-euler-lean/pull/1)
 at the user's request on 14 December 2026. Subsequent changes use development
 branches and pull requests.
-Human author review, release licensing and Palomar registration are later
-steps. Any future mathematical change requires an updated correspondence
-entry and its own Actions verification.
+On 15 December 2026, Josef Demmel inspected the repository and Lean sources
+and confirmed that he was satisfied with them. Release licensing and Palomar
+registration are later steps. Any future mathematical change requires an
+updated correspondence entry and its own Actions verification.

@@ -556,8 +556,9 @@ Exact commits, Actions runs and original evidence are listed in
 [docs/VERIFICATION.md](docs/VERIFICATION.md). Compilation and axiom checking
 certify the formal statements; their comparison with the paper is a separate
 mathematical review. This document was checked against the actual statements
-and main proof chains by independent AI reviews. Human author review remains
-pending.
+and main proof chains by independent AI reviews. On 15 December 2026, Josef
+Demmel inspected the repository and Lean sources and confirmed that he was
+satisfied with them.
 
 ### Presentation references
 

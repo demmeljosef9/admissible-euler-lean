@@ -49,7 +49,9 @@ status:
     Nine deliberate Challenge holes are separate from Solution proof completion.
     The whole-space and global-smooth-solution inactivity remarks are not formalized.
     The documentation cleanup changes no proof source, pins or manuscript bytes.
-    Human author review, release licensing and Palomar registration remain later steps.
+    Josef Demmel inspected the repository and Lean sources on 15 December 2026
+    and confirmed that he was satisfied with them. Release licensing and Palomar
+    registration remain later steps.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -68,8 +70,8 @@ automation:
     prompting_notes: Preserve the paper's claims, track every mathematical TeX–Lean difference, and target
       eventual Palomar registration.
   spend_usd: subscription-based; not tracked separately
-  notes: Human project direction by Josef Demmel. No human statement review of the generated Lean has
-    yet been recorded.
+  notes: Human project direction by Josef Demmel. On 15 December 2026, he inspected the repository and
+    Lean sources and confirmed that he was satisfied with them.
 fidelity:
   divergences: |-
     The paper is interpreted using the product quotient torus, Euclidean-valued
@@ -110,10 +112,13 @@ fidelity:
     solution, not all-time equality or a two-time inequality. No source-statement
     correction is proposed. See CORRESPONDENCE.md for exact modules and effects.
 review:
-  status: Independent AI source comparison; Theorem 1, Lemmas 1–5 and the two introductory claims proved
-    and axiom-audited; human author review pending
-  reviewers: []
+  status: Author review completed on 2026-12-15; independent AI source comparison; Theorem 1, Lemmas 1–5
+    and the two introductory claims proved and axiom-audited
+  reviewers:
+  - Josef Demmel
   notes: |-
+    On 15 December 2026, Josef Demmel inspected the repository and Lean sources
+    and confirmed that he was satisfied with them.
     All 1231 audited declarations use only propext, Classical.choice and Quot.sound.
     No custom axiom or sorryAx occurs in their proof dependencies. The readable
     CORRESPONDENCE.md was reviewed against the actual statements and main proof
