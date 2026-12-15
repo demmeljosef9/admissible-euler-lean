@@ -65,6 +65,23 @@ The standalone declaration `main_existence_specification` in
 energy conclusion. Its definitions and statement are compared against the
 separate Mathlib-only [Challenge.lean](Challenge.lean).
 
+The standalone declaration `nonuniqueness_specification` in
+[Solution.lean](Solution.lean) likewise exposes the nonuniqueness criterion.
+The predicates `AdmissiblePathSpecification` and `SubsolutionSpecification`
+display the weak equations, integrability, initial trace, weak continuity,
+energy ceiling and signed matrix-measure conditions explicitly. Their bodies
+are repeated in the Mathlib-only Challenge and included in Comparator's
+definition list. The corresponding Solution bridges,
+`admissiblePathSpecification_iff` and `subsolutionSpecification_iff`, identify
+them with the existing solution and subsolution structures. These wrappers
+use the already proved nonuniqueness theorem; no analytical premise is added.
+
+For this standalone criterion, paths have solenoidal values also at negative
+times, matching the library's real-time extensions of paths in $H$. Continuity,
+the PDE, moment conditions and energy conclusions concern $t\ge0$, and two
+solutions must differ at a nonnegative time. Negative-time values therefore
+cannot supply the nonuniqueness witness.
+
 ### Notation used below
 
 For a fixed initial datum $u_0\in H$, write
@@ -549,8 +566,13 @@ The earlier primary-existence snapshot also passed the official Comparator,
 including independent kernel checks. Its configured nine theorem targets
 and thirteen canonical definitions include the combined Theorem 1/a.e.-energy
 specification and supporting results. They do not include the later
-nonuniqueness equivalence. The Challenge's nine intentional statement holes
-are in its separate specification environment.
+nonuniqueness equivalence. The current submission configuration also selects
+the new standalone nonuniqueness theorem and its two explicit predicates:
+ten theorem targets and fifteen definitions in total. Its wrapper and two
+representation bridges are included in the expanded 1,234-target audit.
+Their Actions verification is recorded separately from the earlier evidence.
+The Challenge's ten intentional statement holes remain in its separate
+specification environment.
 
 Exact commits, Actions runs and original evidence are listed in
 [docs/VERIFICATION.md](docs/VERIFICATION.md). Compilation and axiom checking

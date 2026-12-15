@@ -10,11 +10,12 @@ open scoped BigOperators ContDiff
 /-!
 # Explicit admissible Euler specification
 
-The final statement specifies the full main existence conclusion together
-with the construction's almost-everywhere energy equality. The earlier
-statements specify supporting matrix, energy, derivative and measure facts.
+The statements specify the full main existence conclusion together with the
+construction's almost-everywhere energy equality, and the introductory
+nonuniqueness criterion. The earlier statements specify supporting matrix,
+energy, derivative and measure facts.
 
-Only mathlib is imported. The thirteen transparent definitions below give
+Only mathlib is imported. The fifteen transparent definitions below give
 the complete meanings of the PDE objects in the main statement, and their
 bodies are included in the separate definition comparison. Deliberate theorem
 holes are compared with the independently compiled Solution environment.
@@ -137,15 +138,20 @@ namespace AdmissibleEuler
 open MeasureTheory
 open scoped BigOperators ContDiff
 
+/-- Euclidean d-dimensional real velocity vectors, with their Euclidean norm. -/
 abbrev SpatialVector (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
+/-- The unit-period flat torus, as the product of d real circles modulo ℤ. -/
 abbrev Torus (d : ℕ) := Fin d → AddCircle (1 : ℝ)
 
+/-- Product Lebesgue volume on the unit-period torus, of total mass one. -/
 def torusVolume (d : ℕ) : Measure (Torus d) :=
   Measure.pi (fun _ : Fin d => (volume : Measure (AddCircle (1 : ℝ))))
 
+/-- Square-integrable Euclidean vector fields, identified up to a.e. equality. -/
 abbrev VelocityL2 (d : ℕ) := Lp (SpatialVector d) 2 (torusVolume d)
 
+/-- The additive quotient map reducing each Euclidean coordinate modulo one. -/
 def torusProjection (d : ℕ) : SpatialVector d →+ Torus d where
   toFun x := fun i ↦ (x i : AddCircle (1 : ℝ))
   map_zero' := by
@@ -155,6 +161,7 @@ def torusProjection (d : ℕ) : SpatialVector d →+ Torus d where
     funext i
     rfl
 
+/-- The coordinatewise representative of a torus point in the cube [0,1). -/
 def torusRepresentative {d : ℕ} (y : Torus d) : SpatialVector d :=
   WithLp.toLp 2 (fun i ↦ (AddCircle.equivIco (1 : ℝ) 0 (y i)).val)
 
@@ -162,6 +169,8 @@ section SpatialDerivativeDefinition
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The Fréchet derivative of the periodic Euclidean lift at the selected
+representative. The compared lift theorem proves representative independence. -/
 def spatialDerivative {d : ℕ} (φ : Torus d → F) (y : Torus d) :
     SpatialVector d →L[ℝ] F :=
   fderiv ℝ (fun x : SpatialVector d ↦ φ (torusProjection d x))
@@ -169,6 +178,8 @@ def spatialDerivative {d : ℕ} (φ : Torus d → F) (y : Torus d) :
 
 end SpatialDerivativeDefinition
 
+/-- The field vanishes at every time above a single positive bound; values
+near time zero are allowed and negative-time support is unrestricted. -/
 def HasUpperTimeCutoff {d : ℕ} {F : Type*} [Zero F]
     (φ : ℝ → Torus d → F) : Prop :=
   ∃ T : ℝ, 0 < T ∧ ∀ t, T ≤ t → ∀ y, φ t y = 0
@@ -177,21 +188,28 @@ section TimeDerivativeDefinitions
 
 variable {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- Joint C∞ regularity of the real-time, periodic Euclidean spatial lift. -/
 def IsSmoothSpaceTime (φ : ℝ → Torus d → F) : Prop :=
   ContDiff ℝ ∞
     (fun p : ℝ × SpatialVector d ↦ φ p.1 (torusProjection d p.2))
 
+/-- The ordinary derivative in real time, with the torus point fixed. -/
 def timeDerivative (φ : ℝ → Torus d → F) (t : ℝ) (y : Torus d) : F :=
   deriv (fun s : ℝ ↦ φ s y) t
 
 end TimeDerivativeDefinitions
 
+/-- A smooth vector test with bounded positive-time support; it may be
+nonzero at time zero and therefore detects the initial-data term. -/
 def IsSmoothVectorTest {d : ℕ} (φ : ℝ → Torus d → SpatialVector d) : Prop :=
   IsSmoothSpaceTime φ ∧ HasUpperTimeCutoff φ
 
+/-- The trace of the descended spatial derivative in the Euclidean basis. -/
 def spatialDivergence {d : ℕ} (v : Torus d → SpatialVector d) (y : Torus d) : ℝ :=
   ∑ i : Fin d, (spatialDerivative v y (EuclideanSpace.single i (1 : ℝ))) i
 
+/-- A smooth vector test whose spatial divergence vanishes at every
+nonnegative time and every torus point. -/
 def IsDivergenceFreeTest {d : ℕ} (φ : ℝ → Torus d → SpatialVector d) : Prop :=
   IsSmoothVectorTest φ ∧
     ∀ t : ℝ, 0 ≤ t → ∀ y : Torus d, spatialDivergence (φ t) y = 0
@@ -240,3 +258,90 @@ theorem AdmissibleEuler.main_existence_specification
       (∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
         (1 / 2 : ℝ) * ‖u t‖ ^ 2 = (1 / 2 : ℝ) * ‖u₀‖ ^ 2) := by
   sorry
+
+@[expose] public section
+
+noncomputable section
+
+namespace AdmissibleEuler
+
+/-- An admissible Euler path, stated directly in the ambient torus L² space.
+Every value is distributionally divergence-free; negative-time values are
+arbitrary solenoidal extensions. Initial trace, weak continuity, the genuine
+integrable Euler equation and the initial-energy bound concern nonnegative
+time. The initial trace and integrability are consequences of the source
+definition, retained here to make the standalone statement explicit. -/
+def AdmissiblePathSpecification {d : ℕ} (u₀ : VelocityL2 d)
+    (u : ℝ → VelocityL2 d) : Prop :=
+  (∀ t : ℝ, ∀ ψ : Torus d → ℝ,
+    ContDiff ℝ ∞ (fun x : SpatialVector d => ψ (torusProjection d x)) →
+    (∫ x : Torus d, spatialDerivative ψ x (u t x) ∂torusVolume d) = 0) ∧
+  u 0 = u₀ ∧
+  ContinuousOn (fun t => toWeakSpace ℝ (VelocityL2 d) (u t)) (Set.Ici (0 : ℝ)) ∧
+  (∀ φ : ℝ → Torus d → SpatialVector d, IsDivergenceFreeTest φ →
+    let F : ℝ → ℝ := fun t => ∫ x : Torus d,
+      inner ℝ (u t x) (timeDerivative φ t x) +
+        inner ℝ (u t x) (spatialDerivative (φ t) x (u t x)) ∂torusVolume d
+    IntegrableOn F (Set.Ici (0 : ℝ)) ∧
+      (∫ t in Set.Ici (0 : ℝ), F t) +
+        (∫ x : Torus d, inner ℝ (u₀ x) (φ 0 x) ∂torusVolume d) = 0) ∧
+  ∀ t : ℝ, 0 ≤ t → (1 / 2 : ℝ) * ‖u t‖ ^ 2 ≤ (1 / 2 : ℝ) * ‖u₀‖ ^ 2
+
+/-- A measure-valued subsolution with energy ceiling exactly the initial
+kinetic energy. Moment entries are genuine finite signed measures; positivity
+and the trace bound hold a.e. in nonnegative time. Weak measurability means
+a.e. measurability of every continuous-test pairing, as in the library's
+recorded Lebesgue convention. The displayed time integrability is derived
+from these source conditions. Negative-time velocity values are arbitrary
+solenoidal extensions, and the moment has no negative-time requirements. -/
+def SubsolutionSpecification {d : ℕ} (u₀ : VelocityL2 d)
+    (w : ℝ → VelocityL2 d)
+    (W : ℝ → Matrix (Fin d) (Fin d) (SignedMeasure (Torus d))) : Prop :=
+  (∀ t : ℝ, ∀ ψ : Torus d → ℝ,
+    ContDiff ℝ ∞ (fun x : SpatialVector d => ψ (torusProjection d x)) →
+    (∫ x : Torus d, spatialDerivative ψ x (w t x) ∂torusVolume d) = 0) ∧
+  w 0 = u₀ ∧
+  ContinuousOn (fun t => toWeakSpace ℝ (VelocityL2 d) (w t)) (Set.Ici (0 : ℝ)) ∧
+  (∀ t : ℝ, 0 ≤ t → ∀ i j : Fin d, W t i j = W t j i) ∧
+  (∀ (i j : Fin d) (f : C(Torus d, ℝ)),
+    AEMeasurable (fun t => ∫ᵛ x, f x ∂•(W t i j))
+      (volume.restrict (Set.Ici (0 : ℝ)))) ∧
+  (∀ φ : ℝ → Torus d → SpatialVector d, IsDivergenceFreeTest φ →
+    let F : ℝ → ℝ := fun t =>
+      (∫ x : Torus d, inner ℝ (w t x) (timeDerivative φ t x) ∂torusVolume d) +
+        ∑ i : Fin d, ∑ j : Fin d,
+          ∫ᵛ x, (spatialDerivative (φ t) x (EuclideanSpace.single j (1 : ℝ))) i
+            ∂•(W t i j)
+    IntegrableOn F (Set.Ici (0 : ℝ)) ∧
+      (∫ t in Set.Ici (0 : ℝ), F t) +
+        (∫ x : Torus d, inner ℝ (u₀ x) (φ 0 x) ∂torusVolume d) = 0) ∧
+  (∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+    ∀ s : Set (Torus d), MeasurableSet s →
+      Matrix.PosSemidef (fun i j =>
+        (W t i j - (torusVolume d).withDensityᵥ
+          (fun x => w t x i * w t x j)) s : Matrix (Fin d) (Fin d) ℝ)) ∧
+  ∀ᵐ t ∂volume.restrict (Set.Ici (0 : ℝ)),
+    (1 / 2 : ℝ) * (∑ i : Fin d, W t i i Set.univ) ≤ (1 / 2 : ℝ) * ‖u₀‖ ^ 2
+
+/-- The introductory nonuniqueness equivalence U1 for each fixed solenoidal
+datum in dimension greater than one. Two admissible paths differ as L²
+classes at a nonnegative time exactly when a subsolution with the same datum
+and initial-energy ceiling has strictly positive exponential energy deficit.
+This does not assert nonuniqueness for every datum. -/
+theorem nonuniqueness_specification
+    {d : ℕ} (hd : 1 < d) (u₀ : VelocityL2 d)
+    (hdiv₀ : ∀ ψ : Torus d → ℝ,
+      ContDiff ℝ ∞ (fun x : SpatialVector d => ψ (torusProjection d x)) →
+      (∫ x : Torus d, spatialDerivative ψ x (u₀ x) ∂torusVolume d) = 0) :
+    (∃ u v : ℝ → VelocityL2 d,
+      AdmissiblePathSpecification u₀ u ∧ AdmissiblePathSpecification u₀ v ∧
+        ∃ t : ℝ, 0 ≤ t ∧ u t ≠ v t) ↔
+    ∃ (w : ℝ → VelocityL2 d)
+      (W : ℝ → Matrix (Fin d) (Fin d) (SignedMeasure (Torus d))),
+      SubsolutionSpecification u₀ w W ∧
+        0 < ∫ t in Set.Ici (0 : ℝ),
+          Real.exp (-t) * ((1 / 2 : ℝ) * ‖u₀‖ ^ 2 - (1 / 2 : ℝ) * ‖w t‖ ^ 2) := by
+  sorry
+
+end AdmissibleEuler
+

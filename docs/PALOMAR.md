@@ -1,0 +1,71 @@
+# Palomar submission
+
+This document describes the release candidate and the fields for submitting
+its fixed Git commit. The mathematical comparison is in
+[CORRESPONDENCE.md](../CORRESPONDENCE.md).
+
+## Submission fields
+
+| Field | Value |
+|---|---|
+| Repository | `demmeljosef9/admissible-euler-lean` |
+| Commit | The full 40-character SHA of the final, verified release commit |
+| Project directory | Repository root; leave the optional field blank |
+| Comparator configuration | `comparator.json` |
+| Formalization metadata | `formalization.yaml` |
+| Maintainer relationship | Josef Demmel is a responsible maintainer of this formalization |
+| Existing Palomar ID | Leave blank for the first submission |
+
+The commit must be public and immutable. A branch name such as `main` does
+not identify the submitted snapshot. The submission form is at
+[submit.palomar-registry.org](https://submit.palomar-registry.org/).
+
+## Mathematical package
+
+The independent [Challenge](../Challenge.lean) specifies global admissible
+Euler existence for arbitrary divergence-free Euclidean L² data on the
+unit torus in every dimension greater than one, together with the
+same-solution almost-everywhere energy equality and the nonuniqueness
+criterion. Its supporting statements and definitions are listed in
+[comparator.json](../comparator.json). The independently compiled
+[Solution](../Solution.lean) proves those statements using the complete
+development.
+
+The source manuscript and all statement/proof differences remain available
+in the repository. The completed author review is recorded in
+[formalization.yaml](../formalization.yaml).
+
+## Release licence
+
+The proposed release uses the full [Apache-2.0 licence](../LICENSE) for the
+original formalization and project documentation. The reference manuscript
+retains its published CC-BY-4.0 licence; see
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+The release candidate is prepared in a private development branch so that
+the maintainer can approve the licence and public release before publication.
+Palomar registration is a separate action after submission and review.
+
+## Verification
+
+All Lean execution runs through GitHub Actions. The project keeps its
+verified Lean `v4.35.0-rc2` and Mathlib
+`065356127b1dc0016f66b7283ce0ce2c4055aa55` pins. Ordinary proof compilation,
+the separate Challenge build and the transitive axiom audit use
+[Lean proof checks](../.github/workflows/lean.yml).
+
+Submission preparation must validate the current metadata and licence,
+inspect all submitted Lean source files, compare every configured statement
+and definition, and replay the exported proofs with the supported independent
+checkers. Exact evidence is recorded in
+[docs/VERIFICATION.md](VERIFICATION.md).
+
+Palomar's own mechanical verification and editorial review run on the public
+submitted commit. A successful preparation check is not a registry entry.
+
+## Current requirements
+
+The preparation follows the official
+[submission guide](https://palomar-registry.org/how-to-submit),
+[submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md),
+and [verification implementation](https://github.com/PalomarRegistry/PalomarSubmission).

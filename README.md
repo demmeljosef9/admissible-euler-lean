@@ -49,7 +49,9 @@ The main declarations are
 [Solution.lean](Solution.lean) exposes the combined conclusion with
 solenoidality, the weak formulation, integrability and energy conclusions
 written explicitly. [Challenge.lean](Challenge.lean) supplies the independent
-Mathlib-only specification.
+Mathlib-only specification. It also includes the explicit nonuniqueness
+criterion `AdmissibleEuler.nonuniqueness_specification`, with transparent
+solution and subsolution predicates compared against their Solution bodies.
 
 ## Correspondence with the paper
 
@@ -100,13 +102,16 @@ The complete library and Solution build, the separate Challenge build, and
 all **1,231 explicit transitive axiom checks** passed in the
 [verified Mac run](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49171383223).
 The audited proofs depend only on `propext`, `Classical.choice` and `Quot.sound`.
-The proof development has no `sorry` or custom axiom. The nine intentional
+The proof development has no `sorry` or custom axiom. The ten intentional
 statement holes in [Challenge.lean](Challenge.lean) are checked separately.
 
 The primary-existence specification also passed the independent Comparator
 and bundled kernel checks at its recorded snapshot. That check covers the
 nine configured theorem targets and thirteen definitions; the later
-nonuniqueness theorem has its separate build and axiom evidence.
+nonuniqueness theorem has its separate build and axiom evidence. The current
+submission configuration adds its explicit standalone statement, bringing
+Comparator to ten theorem targets and fifteen definitions; the expanded
+audit includes 1,234 declarations.
 Exact commits, logs and reproduction instructions are in
 [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
@@ -121,6 +126,7 @@ Exact commits, logs and reproduction instructions are in
 | [paper/](paper/) | Unmodified reference manuscript and recorded hashes |
 | [docs/VERIFICATION.md](docs/VERIFICATION.md), [docs/verification/](docs/verification/) | Checked snapshots and original evidence |
 | [STATUS.md](STATUS.md) | Current development checkpoint |
+| [docs/PALOMAR.md](docs/PALOMAR.md) | Release candidate, submission fields and preparation checks |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md), [AGENTS.md](AGENTS.md) | Contribution and proof-fidelity requirements |
 | [docs/archive/](docs/archive/) | Historical plans and development records |
 
@@ -140,5 +146,6 @@ and confirmed that he was satisfied with them. Details are in
 [formalization.yaml](formalization.yaml).
 
 The formalization and companion files are available on `main`.
-The project release licence is pending;
+The proposed release uses [Apache-2.0](LICENSE) for the original formalization
+and project documentation. The reference manuscript retains CC-BY-4.0;
 third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

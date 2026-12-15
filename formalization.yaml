@@ -1,4 +1,4 @@
-version: v0.35
+version: v0.4
 project:
   name: Admissible Euler in Lean
   description: |-
@@ -8,7 +8,7 @@ project:
     records exact scope and proof differences.
   authors:
   - Josef Demmel
-  license: LicenseRef-Pending-Release-Decision
+  license: Apache-2.0
   responsible_maintainers:
   - Josef Demmel
 classification:
@@ -25,12 +25,12 @@ sources:
   - Josef Demmel
   - Emil Wiedemann
   id: arXiv:2612.15427v1
-  type: article
+  type: paper
   location: https://arxiv.org/abs/2612.15427v1
   relationship: formalizes
   note: Exact supplied TeX and PDF are recorded in paper/BASELINE.json. Theorem 1, Lemmas 1–5 and two
     introductory claims are formalized; the whole-space/inactivity remarks are not formalized.
-  license: unknown
+  license: CC-BY-4.0
 related_formalizations: []
 status:
   scope: |-
@@ -46,15 +46,23 @@ status:
     Comparator and kernel check at 0eb54e0216270a03e1b87a3f2562936b2fe587de,
     run 49161681914, covers the nine configured primary-existence/supporting
     theorem targets and thirteen definitions, not the later nonuniqueness theorem.
-    Nine deliberate Challenge holes are separate from Solution proof completion.
+    The release candidate adds the standalone nonuniqueness specification and
+    its two transparent predicates to Comparator: ten theorem targets and
+    fifteen definitions. The three new wrapper/bridge declarations are included
+    in the 1234-target audit; their new Actions verification is recorded separately.
+    Ten deliberate Challenge holes are separate from Solution proof completion.
     The whole-space and global-smooth-solution inactivity remarks are not formalized.
-    The documentation cleanup changes no proof source, pins or manuscript bytes.
+    The submission wrappers use the existing proved equivalence and representation
+    bridges. The mathematical library, dependency pins and manuscript are unchanged.
     Josef Demmel inspected the repository and Lean sources on 15 December 2026
-    and confirmed that he was satisfied with them. Release licensing and Palomar
-    registration remain later steps.
+    and confirmed that he was satisfied with them. Apache-2.0 is the proposed
+    release licence; public release and Palomar registration are separate steps.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
   - method: agent
@@ -62,11 +70,11 @@ automation:
     - GPT-6 Astra Pro
     framework: ChatGPT
     tool_setup: AI-assisted code generation and review; Lean compilation through GitHub Actions on the
-      user's Mac.
+      user's Mac and independent Linux verification runners.
     cost:
       wall_time: not tracked
       spend_usd: subscription-based; not tracked separately
-    hardware: Mac ARM64 runner; specifications not otherwise recorded
+      hardware: Mac ARM64 runner; specifications not otherwise recorded
     prompting_notes: Preserve the paper's claims, track every mathematical TeX–Lean difference, and target
       eventual Palomar registration.
   spend_usd: subscription-based; not tracked separately
@@ -195,4 +203,13 @@ alignment:
       and distinctness at a nonnegative time. Actual subsolutions and both solution iterations are constructed.
       The generic moment-measurability convention is explicit in CORRESPONDENCE.md Section 3.4; Section
       5.2 records the omitted proof.
+  - source: 'Introduction, U1: explicit standalone statement'
+    lean: AdmissibleEuler.nonuniqueness_specification
+    module: Solution
+    status: submission wrapper prepared for Actions compilation and Comparator verification
+    note: Ambient Euclidean L2 paths, exact initial trace and energy ceiling, genuine
+      integrable weak equations, actual signed matrix measures, and a nonnegative
+      time witnessing distinctness. The two transparent specification predicates
+      are included in definition comparison and bridged to the existing proved
+      solution and subsolution structures without new analytical assumptions.
 acknowledgements: Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md.

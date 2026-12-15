@@ -25,6 +25,20 @@ it changes no Lean source, dependency, proof-check script, workflow or manuscrip
 byte. See [docs/VERIFICATION.md](docs/VERIFICATION.md) for precise evidence and
 the distinction between the current proof audit and the earlier Comparator scope.
 
+## Palomar release candidate
+
+The submission package now exposes the proved nonuniqueness criterion in
+the independent Challenge as well as the main existence/a.e.-energy result.
+It selects ten theorems and fifteen transparent definitions. The two new
+representation bridges and final wrapper expand the axiom audit to 1,234
+targets; their fresh Actions checks are required before the candidate is
+described as verified. The mathematical library and dependency pins are
+unchanged.
+
+Metadata follows v0.4. The private release candidate proposes Apache-2.0
+for the formalization; the reference manuscript retains CC-BY-4.0. See
+[docs/PALOMAR.md](docs/PALOMAR.md) for the submission fields and release steps.
+
 ## Continuation
 
 Start with [README.md](README.md) and [CORRESPONDENCE.md](CORRESPONDENCE.md).
