@@ -1,53 +1,156 @@
-name: Palomar comparator
+name: Private Palomar readiness
 
 on:
   push:
-    branches: ['codex/initial-formalization']
+    branches: [main, 'codex/**']
     paths:
-      - '.github/workflows/comparator.yml'
-      - 'scripts/verify-comparator.sh'
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
       - 'comparator.json'
-      - 'Challenge.lean'
-      - 'Solution.lean'
+      - 'formalization.yaml'
+      - 'LICENSE*'
+      - 'paper/**'
+      - 'scripts/**'
+      - '.github/workflows/comparator.yml'
+      - '.github/workflows/palomar-preflight.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  PALOMAR_PIPELINE_COMMIT: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+  PYTHONDONTWRITEBYTECODE: '1'
+
 jobs:
-  comparator:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      LEAN_NUM_THREADS: '2'
+  readiness:
+    name: Metadata, license and source requirements
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          path: source
           persist-credentials: false
-      - run: python3 scripts/check_project.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PalomarRegistry/PalomarSubmission
+          ref: ${{ env.PALOMAR_PIPELINE_COMMIT }}
+          path: pipeline
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.11.18'
+      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b
+        with:
+          ruby-version: '3.3.12'
+          bundler-cache: true
+          working-directory: pipeline
+      - name: Install pinned verifier requirements
+        run: python -m pip install --disable-pip-version-check --require-hashes --no-deps -r pipeline/requirements.txt
+      - name: Check manuscript baseline and official preparation components
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verification-readiness
+          git -C source rev-parse HEAD > verification-readiness/commit.txt
+          python source/scripts/check_project.py
+          python source/scripts/palomar-private-checks.py readiness \
+            --pipeline "$GITHUB_WORKSPACE/pipeline" \
+            --output "$GITHUB_WORKSPACE/verification-readiness" \
+            2>&1 | tee verification-readiness/readiness.log
+      - name: Digest completed preparation evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path('verification-readiness')
+          if root.is_dir():
+              records = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}'
+                         for p in sorted(root.iterdir()) if p.is_file() and p.name != 'SHA256SUMS']
+              (root / 'SHA256SUMS').write_text('\n'.join(records) + '\n')
+          PY
+      - name: Save preparation evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: private-readiness-${{ github.sha }}
+          path: verification-readiness/
+          if-no-files-found: error
+          retention-days: 90
+
+  comparator:
+    name: Full Linux build, axiom audit and independent kernels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - name: Record shared execution deadline
+        run: echo "PALOMAR_JOB_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PalomarRegistry/PalomarSubmission
+          ref: ${{ env.PALOMAR_PIPELINE_COMMIT }}
+          path: pipeline
+          persist-credentials: false
+      - name: Record source and check manuscript baseline
+        run: |
+          mkdir -p verification-comparator
+          git -C source rev-parse HEAD > verification-comparator/commit.txt
+          python3 source/scripts/check_project.py
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.11.18'
+      - name: Install pinned verifier requirements
+        run: python -m pip install --disable-pip-version-check --require-hashes --no-deps -r pipeline/requirements.txt
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
+          lake-package-directory: source
           auto-config: false
           build: false
           test: false
           lint: false
           use-mathlib-cache: true
-      - name: Prepare disposable Linux sandbox
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq bubblewrap
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Compare statements and check exported proofs
+      - name: Install pinned sandbox
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p verification-comparator
-          git rev-parse HEAD > verification-comparator/commit.txt
-          bash scripts/verify-comparator.sh 2>&1 | tee verification-comparator/comparator.log
-      - name: Save independent verification evidence
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build libcap-dev pkg-config zstd
+          echo "PALOMAR_BWRAP=$(pipeline/scripts/install_bwrap.sh "$RUNNER_TEMP/bwrap-bin")" >> "$GITHUB_ENV"
+      - name: Build, audit and check protected exports
+        shell: bash
+        env:
+          PALOMAR_PIPELINE_DIR: ${{ github.workspace }}/pipeline
+          PALOMAR_OUTPUT: ${{ github.workspace }}/verification-comparator
+        run: |
+          set -euo pipefail
+          bash source/scripts/verify-comparator.sh 2>&1 | tee verification-comparator/run.log
+      - name: Digest completed verification evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path('verification-comparator')
+          if root.is_dir():
+              records = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}'
+                         for p in sorted(root.iterdir()) if p.is_file() and p.name != 'SHA256SUMS']
+              (root / 'SHA256SUMS').write_text('\n'.join(records) + '\n')
+          PY
+      - name: Save exact verification evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: comparator-verification-${{ github.sha }}
+          name: private-comparator-${{ github.sha }}
           path: verification-comparator/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 90

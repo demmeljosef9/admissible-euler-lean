@@ -1,0 +1,38 @@
+name: Official Palomar full preflight
+
+# This does not register or publish the project. Its public-source intake must
+# be run only after the user separately approves making the repository public.
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Exactly 12 lowercase letters or digits for the evidence artifact
+        required: true
+        type: string
+        default: preflight001
+
+permissions:
+  contents: read
+
+jobs:
+  private-repository:
+    if: ${{ github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Explain public-source requirement
+        run: |
+          echo 'The official full preflight is deferred while this repository is private.'
+          echo 'Use Private Palomar readiness for authenticated project checks.'
+          echo 'Publication and registry submission require separate user authorization.'
+
+  full-preflight:
+    if: ${{ !github.event.repository.private }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
