@@ -159,9 +159,7 @@ commit `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 
 The paper is by Josef Demmel and Emil Wiedemann. The Lean development was
 produced with AI assistance under Josef Demmel's project direction. Independent
-AI reviews compared statements and proof dependencies with the manuscript.
-On 15 December 2026, Josef Demmel inspected the repository and Lean sources
-and confirmed that he was satisfied with them. Details are in
+AI reviews compared statements and proof dependencies with the manuscript. Details are in
 [formalization.yaml](formalization.yaml).
 
 The original formalization and project documentation are licensed under
