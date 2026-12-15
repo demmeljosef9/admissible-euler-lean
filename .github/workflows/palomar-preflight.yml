@@ -21,9 +21,10 @@ jobs:
     steps:
       - name: Explain public-source requirement
         run: |
-          echo 'The official full preflight is deferred while this repository is private.'
+          echo 'Not run: the official full preflight requires public source.'
           echo 'Use Private Palomar readiness for authenticated project checks.'
           echo 'Publication and registry submission require separate user authorization.'
+          exit 1
 
   full-preflight:
     if: ${{ !github.event.repository.private }}

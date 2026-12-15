@@ -172,7 +172,10 @@ def comparator(v, args, report, output):
             lean_path = capture([str(bundled["lake"]), "env", "printenv", "LEAN_PATH"])
             paths = [(SOURCE / item).resolve() for item in lean_path.split(os.pathsep) if item]
             for path in paths:
-                if not path.is_dir() or not (path.is_relative_to(SOURCE) or path.is_relative_to(prefix)):
+                # Lake includes output directories for packages whose modules
+                # this target never imports. They need not exist yet; Lean
+                # simply continues searching the remaining entries.
+                if not (path.is_relative_to(SOURCE) or path.is_relative_to(prefix)):
                     raise RuntimeError(f"Unexpected Lean library path: {path}")
             environment["LEAN_PATH"] = os.pathsep.join(map(str, paths))
             stage(report, output, f"{role}-export")

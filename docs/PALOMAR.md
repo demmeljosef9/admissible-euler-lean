@@ -54,14 +54,23 @@ verified Lean `v4.35.0-rc2` and Mathlib
 the separate Challenge build and the transitive axiom audit use
 [Lean proof checks](../.github/workflows/lean.yml).
 
-Submission preparation must validate the current metadata and licence,
-inspect all submitted Lean source files, compare every configured statement
-and definition, and replay the exported proofs with the supported independent
-checkers. Exact evidence is recorded in
+The [private preparation workflow](../.github/workflows/comparator.yml)
+validates the current metadata and licence, inspects all submitted Lean source
+files, builds the full development and separate Challenge, audits 1,234
+declarations, compares ten theorem targets and fifteen definition targets,
+and replays the exported proofs with the supported independent checkers.
+It uses official verifier components at
+`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. Exact evidence is recorded in
 [docs/VERIFICATION.md](VERIFICATION.md).
 
-Palomar's own mechanical verification and editorial review run on the public
-submitted commit. A successful preparation check is not a registry entry.
+After the public release, dispatch
+[Official Palomar full preflight](../.github/workflows/palomar-preflight.yml)
+at the chosen commit. This runs the pinned official public-source verifier
+with its standard execution profile. The private preparation checks do not
+replace its source-provenance and sandbox verification.
+
+Palomar's own submission review also runs on the public submitted commit.
+A successful preparation or preflight check is not a registry entry.
 
 ## Current requirements
 
