@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "repository": "demmeljosef9/admissible-euler-lean",
+  "commit": "affcf7277fb0a9eba532d5f0e2eea88e08b0480b",
+  "run_id": 49504701375,
+  "run_attempt": 1,
+  "run_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375",
+  "workflow": ".github/workflows/comparator.yml",
+  "verification_kind": "private-project-preparation",
+  "pipeline_repository": "PalomarRegistry/PalomarSubmission",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "result": "success",
+  "completed_utc": "2026-12-15T09:36:14.984480Z",
+  "official_full_preflight": false,
+  "official_execution_profile": false,
+  "artifacts": [
+    {
+      "kind": "private-readiness",
+      "job_id": 152403759192,
+      "job_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375/job/152403759192",
+      "artifact_id": 16861367994,
+      "artifact_name": "private-readiness-affcf7277fb0a9eba532d5f0e2eea88e08b0480b",
+      "artifact_zip_sha256": "d7759c7323a21dbfa108d01cf7aea057c94c9ec6f0fa8ba10dccb35be25e7ee3",
+      "artifact_zip_size_bytes": 3203,
+      "extracted_directory": "readiness",
+      "report": "readiness/report.json",
+      "sha256_manifest": "readiness/SHA256SUMS",
+      "result": "pass",
+      "completed_utc": "2026-12-15T09:10:00.776714Z"
+    },
+    {
+      "kind": "private-comparator",
+      "job_id": 152403758764,
+      "job_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375/job/152403758764",
+      "artifact_id": 16864710077,
+      "artifact_name": "private-comparator-affcf7277fb0a9eba532d5f0e2eea88e08b0480b",
+      "artifact_zip_sha256": "c0557fa9af8f358843fbd961016b7f3e5b2f9a5839415cbf8c9a7ac64219caac",
+      "artifact_zip_size_bytes": 54168,
+      "extracted_directory": "comparator",
+      "report": "comparator/report.json",
+      "sha256_manifest": "comparator/SHA256SUMS",
+      "result": "pass",
+      "completed_utc": "2026-12-15T09:36:14.984480Z"
+    }
+  ],
+  "checks": {
+    "metadata_license_source": "pass",
+    "full_library_and_solution_build": "pass",
+    "separate_challenge_build": "pass",
+    "theorem_target_count": 10,
+    "definition_target_count": 15,
+    "axiom_report_count": 1234,
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axiom_json_sha256": "7b914ecea4533df1823eb64d762498969430c2051875997db9c40d20c8a6813e",
+    "positive_and_negative_controls": "pass",
+    "comparator": "pass",
+    "accepted_kernels": [
+      "Lean default",
+      "con-ron",
+      "nanoda"
+    ],
+    "con_ron": {
+      "accepted_declarations": 72057,
+      "mode": "--verified",
+      "checker_revision": {
+        "kind": "maintainer-pinned-release",
+        "source_toolchain": "leanprover/lean4:v4.35.0-rc2",
+        "release_tag": "v4.37.0-rc2",
+        "release_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+        "archive_sha256": "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6",
+        "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+        "archive_url": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst"
+      },
+      "outcome": "accepted"
+    },
+    "con_leche_project_fallback_used": false,
+    "nanoda": "accepted"
+  },
+  "warnings": [],
+  "integrity": {
+    "downloaded_zip_sha256_verified": true,
+    "all_inner_sha256_manifest_entries_verified": true,
+    "exact_source_commit_verified": true,
+    "axiom_log_reparsed_against_all_requested_targets": true,
+    "reparsed_axiom_json_matches_original": true,
+    "original_extracted_files_preserved_unchanged": true
+  },
+  "original_payloads": {
+    "readiness_directory": "readiness",
+    "comparator_directory": "comparator",
+    "raw_exports_retained": false,
+    "export_digests_and_sizes_recorded_in": "comparator/report.json"
+  },
+  "limitations": [
+    "Project Lake builds and caches; no canonical Challenge provenance audit",
+    "Private authenticated checkout; no public-source intake check",
+    "Project runner and budget; not the official full execution profile"
+  ]
+}

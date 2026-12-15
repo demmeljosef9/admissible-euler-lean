@@ -8,12 +8,15 @@ a different argument.
 
 The reference is [paper/main.tex](paper/main.tex), with the matching
 [PDF](paper/2612.15427v1.pdf); their exact hashes are in
-[paper/BASELINE.json](paper/BASELINE.json). The mathematical code reviewed here
-is the verified `f27a1d58` proof tree, also present unchanged at the checked
-`561164a7` snapshot. The documentation cleanup changes no mathematical source.
+[paper/BASELINE.json](paper/BASELINE.json). The current checked submission
+package is recorded in Section 7 and [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Its release packaging adds an explicit nonuniqueness specification and two
+proved representation bridges in Solution. The existing analytical definitions and proofs
+and the reference manuscript are unchanged.
 
-Theorem 1 and Lemmas 1–5 are proved, together with the introduction's
-almost-everywhere energy equality and nonuniqueness criterion. The whole-space
+Theorem 1 and Lemmas 1–5 are proved, together with the construction's
+almost-everywhere energy equality. The introduction's nonuniqueness remark is
+formalized as an additional result, separate from Theorem 1. The whole-space
 extension and the global-smooth-solution inactivity remark are not formalized.
 
 ## 1. How to read the comparison
@@ -56,7 +59,7 @@ compiler repairs and development chronology are kept in the
 | Lemma 5, `convex-integration-step` | `IsSubsolution.exists_perturbation_step` | [ConvexIntegrationStep](AdmissibleEuler/ConvexIntegrationStep.lean) | Proved; generalized energy ceiling |
 | Theorem 1, `main-thm` | `exists_admissible_weak_euler_solution`, `globalAdmissibleEulerExistence` | [AdmissibleExistence](AdmissibleEuler/AdmissibleExistence.lean) | Proved |
 | Introduction, “Limitations”: a.e. energy equality | `exists_admissible_weak_euler_solution_energy_eq_ae` | [AdmissibleEnergyEquality](AdmissibleEuler/AdmissibleEnergyEquality.lean) | Proved for the same solution |
-| Introduction, “Weak-strong uniqueness”: nonuniqueness criterion | `nonunique_iff_exists_positive_deficit_subsolution` | [Nonuniqueness](AdmissibleEuler/Nonuniqueness.lean) | Proved under Section 3.4's convention |
+| Introduction remark, “Weak-strong uniqueness”: additional nonuniqueness criterion | `nonunique_iff_exists_positive_deficit_subsolution` | [Nonuniqueness](AdmissibleEuler/Nonuniqueness.lean) | Proved under Section 3.4's convention |
 | Introduction: whole-space extension | — | — | Not formalized |
 | Introduction: inactivity for global smooth solutions | — | — | Not formalized |
 
@@ -64,6 +67,24 @@ The standalone declaration `main_existence_specification` in
 [Solution.lean](Solution.lean) combines Theorem 1 with the same-solution a.e.
 energy conclusion. Its definitions and statement are compared against the
 separate Mathlib-only [Challenge.lean](Challenge.lean).
+
+The standalone declaration `nonuniqueness_specification` in
+[Solution.lean](Solution.lean) exposes the introduction's nonuniqueness remark
+as a separate additional formalized result.
+The predicates `AdmissiblePathSpecification` and `SubsolutionSpecification`
+display the weak equations, integrability, initial trace, weak continuity,
+energy ceiling and signed matrix-measure conditions explicitly. Their bodies
+are repeated in the Mathlib-only Challenge and included in Comparator's
+definition list. The corresponding Solution bridges,
+`admissiblePathSpecification_iff` and `subsolutionSpecification_iff`, identify
+them with the existing solution and subsolution structures. These wrappers
+use the already proved nonuniqueness theorem; no analytical premise is added.
+
+For this standalone criterion, paths have solenoidal values also at negative
+times, matching the library's real-time extensions of paths in $H$. Continuity,
+the PDE, moment conditions and energy conclusions concern $t\ge0$, and two
+solutions must differ at a nonnegative time. Negative-time values therefore
+cannot supply the nonuniqueness witness.
 
 ### Notation used below
 
@@ -491,10 +512,11 @@ The result does not say that every admissible solution has this equality,
 that equality holds at each positive time, or that isolated energy drops
 actually occur. It proves no two-time or local energy inequality.
 
-### 5.2 Nonuniqueness and positive deficit
+### 5.2 Additional result: nonuniqueness and positive deficit
 
-The paper states the equivalence without a proof. The Lean development
-supplies that missing argument rather than correcting the claim.
+This is an unnumbered remark in the introduction, formalized here as an
+additional result separate from Theorem 1. The paper states the equivalence
+without a proof; the Lean development supplies that argument.
 
 For two admissible solutions with the same datum, the forward implication
 constructs their midpoint velocity and average tensor moment. The identity
@@ -539,18 +561,26 @@ paper, not additional theorems claimed by this repository.
 
 ## 7. Verification and review
 
-The full library/Solution, separate Challenge and all 1,231 explicit
-transitive axiom reports passed at
-`f27a1d58836307eb3a8d8c8f6628e4056b059528`, and the identical active proof
-tree passed again at `561164a7c89d38e8e748f3d0e33bcd455ca1dc08`.
+At `affcf7277fb0a9eba532d5f0e2eea88e08b0480b`, the full library/Solution
+build, separate Challenge build and all **1,234 explicit transitive axiom
+reports** passed in
+[Linux run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
 The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-The earlier primary-existence snapshot also passed the official Comparator,
-including independent kernel checks. Its configured nine theorem targets
-and thirteen canonical definitions include the combined Theorem 1/a.e.-energy
-specification and supporting results. They do not include the later
-nonuniqueness equivalence. The Challenge's nine intentional statement holes
-are in its separate specification environment.
+The same private preparation run compared **ten theorem targets and fifteen
+transparent definitions**. Its coverage includes both standalone specifications,
+the explicit admissible-path and subsolution predicates, and the supporting
+results selected in [comparator.json](comparator.json). The nonuniqueness
+wrapper and its two representation bridges are included in the axiom audit.
+The ten intentional Challenge holes belong to its separate specification
+environment.
+
+Lean's default kernel, con-ron and NanoDa accepted the exported proof.
+These checks use pinned official Palomar components; the full official
+public-source preflight and Palomar registration are separate release steps.
+Historical evidence retains its original scope: the earlier primary-existence
+Comparator checked nine theorem targets and thirteen definitions, and the
+earlier full proof audit checked 1,231 declarations.
 
 Exact commits, Actions runs and original evidence are listed in
 [docs/VERIFICATION.md](docs/VERIFICATION.md). Compilation and axiom checking

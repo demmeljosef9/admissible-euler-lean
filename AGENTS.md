@@ -55,5 +55,7 @@ hashes in `paper/BASELINE.json`. Read `CORRESPONDENCE.md`,
   delegate nonoverlapping proof files and reviews.
 - Keep STATUS concise, with actual tested commits/runs and next mathematical
   tasks. Do not describe uncompiled work as checked or promise background work.
-- Public release and Palomar submission are later steps. No registration is
-  authorized by the initial development request.
+- Josef Demmel approved the Apache-2.0 licence and public release on
+  15 December 2026. Integrate the release and run the official public-source
+  preflight under that authorization. Palomar submission and registration
+  remain separate later actions.

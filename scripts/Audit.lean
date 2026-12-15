@@ -1248,3 +1248,6 @@ import Solution
 #print axioms AdmissibleEuler.IsSubsolution.exists_admissible_pairing_close
 #print axioms AdmissibleEuler.exists_nonunique_admissible_solutions_of_positive_deficit
 #print axioms AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution
+#print axioms AdmissibleEuler.admissiblePathSpecification_iff
+#print axioms AdmissibleEuler.subsolutionSpecification_iff
+#print axioms AdmissibleEuler.nonuniqueness_specification

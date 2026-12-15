@@ -10,7 +10,8 @@
     "AdmissibleEuler.weak_energy_bound_all_times",
     "AdmissibleEuler.torus_lift_derivative_independent",
     "AdmissibleEuler.measure_defect_energy_bound_all_times",
-    "AdmissibleEuler.main_existence_specification"
+    "AdmissibleEuler.main_existence_specification",
+    "AdmissibleEuler.nonuniqueness_specification"
   ],
   "definition_names": [
     "AdmissibleEuler.SpatialVector",
@@ -25,7 +26,9 @@
     "AdmissibleEuler.timeDerivative",
     "AdmissibleEuler.IsSmoothVectorTest",
     "AdmissibleEuler.spatialDivergence",
-    "AdmissibleEuler.IsDivergenceFreeTest"
+    "AdmissibleEuler.IsDivergenceFreeTest",
+    "AdmissibleEuler.AdmissiblePathSpecification",
+    "AdmissibleEuler.SubsolutionSpecification"
   ],
   "permitted_axioms": [
     "propext",

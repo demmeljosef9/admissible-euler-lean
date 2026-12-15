@@ -1,0 +1,10 @@
+{
+  "source_commit": "b6e87c3ef1ba7aeab0ef1790b820d8f44b4ee316",
+  "run_id": 49500034322,
+  "job_id": 152387858627,
+  "artifact_id": 16858543635,
+  "artifact_zip_sha256": "485dda39929b4f5d03f9d5d68b501e41f3b9b980bd30c5184fad2a3511a6c6bc",
+  "artifact_name": "private-readiness-b6e87c3ef1ba7aeab0ef1790b820d8f44b4ee316",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "scope": "Official metadata, license and source preparation components on the private project checkout; not the official full public-source preflight."
+}
