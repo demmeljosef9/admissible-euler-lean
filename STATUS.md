@@ -13,44 +13,52 @@ remark are not formalized.
 
 ## Verification
 
-| Check | Exact snapshot | Result |
-|---|---|---|
-| Complete library/Solution, separate Challenge, 1,231 axiom reports | `561164a7c89d38e8e748f3d0e33bcd455ca1dc08` | [Run 49171383223: passed](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49171383223) |
-| Full nonuniqueness proof, original saved artifact | `f27a1d58836307eb3a8d8c8f6628e4056b059528` | [Run 49169305950: passed](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49169305950) |
-| Independent primary-existence Comparator and kernel checks | `0eb54e0216270a03e1b87a3f2562936b2fe587de` | [Run 49161681914: passed](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49161681914) |
+The release candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
+[Linux run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
 
-The proof source at the first two snapshots is identical. The documentation
-cleanup adds the readable comparison and archives obsolete plans and logs;
-it changes no Lean source, dependency, proof-check script, workflow or manuscript
-byte. See [docs/VERIFICATION.md](docs/VERIFICATION.md) for precise evidence and
-the distinction between the current proof audit and the earlier Comparator scope.
+| Check | Result |
+|---|---|
+| Metadata, root licence, submitted source and Comparator configuration | Passed |
+| Complete library/Solution and separate Challenge builds | Passed |
+| Explicit transitive axiom audit | 1,234 declarations; only `propext`, `Classical.choice`, `Quot.sound` |
+| Independent statement and definition comparison | Ten theorem targets and fifteen definitions accepted |
+| Exported proof | Accepted by Lean's default kernel, con-ron and NanoDa |
+
+Original reports, logs and checksums are in
+[the candidate evidence](docs/verification/2026-12-15-palomar-candidate/).
+[docs/VERIFICATION.md](docs/VERIFICATION.md) records exact jobs, artifacts,
+checker revisions and historical snapshots with their original scopes.
+
+The candidate adds the standalone nonuniqueness specification, two transparent
+predicates and two proved representation bridges. The existing main existence
+statement, mathematical library, dependency pins and reference manuscript are
+unchanged.
 
 ## Palomar release candidate
 
-The submission package now exposes the proved nonuniqueness criterion in
-the independent Challenge as well as the main existence/a.e.-energy result.
-It selects ten theorems and fifteen transparent definitions. The two new
-representation bridges and final wrapper expand the axiom audit to 1,234
-targets; their fresh Actions checks are required before the candidate is
-described as verified. The mathematical library and dependency pins are
-unchanged.
+The private candidate is prepared in
+[PR #4](https://github.com/demmeljosef9/admissible-euler-lean/pull/4).
+Metadata follows v0.4. The proposed licence is Apache-2.0 for the formalization;
+the reference manuscript retains CC-BY-4.0.
 
-Metadata follows v0.4. The private release candidate proposes Apache-2.0
-for the formalization; the reference manuscript retains CC-BY-4.0. See
-[docs/PALOMAR.md](docs/PALOMAR.md) for the submission fields and release steps.
+The checks above use pinned official Palomar components for private project
+preparation. Public release and the full official public-source preflight are
+the remaining release steps. No Palomar submission or registration has been
+made. See [docs/PALOMAR.md](docs/PALOMAR.md) for the exact submission fields.
 
-## Continuation
+## Review and continuation
 
-Start with [README.md](README.md) and [CORRESPONDENCE.md](CORRESPONDENCE.md).
-The latter is the current statement/proof comparison; entries in
-[docs/archive/](docs/archive/) retain their historical statuses and are not
-an active task list.
+On 15 December 2026, Josef Demmel inspected the repository and Lean sources
+and confirmed that he was satisfied with them. Independent AI source review
+also checked the new standalone nonuniqueness statement and representation
+bridges against the existing definitions and manuscript.
 
-`main` contains the completed requested scope and companion files, integrated
+The initial formalization and companion files were integrated on `main`
 through [PR #1](https://github.com/demmeljosef9/admissible-euler-lean/pull/1)
 at the user's request on 14 December 2026. Subsequent changes use development
-branches and pull requests.
-On 15 December 2026, Josef Demmel inspected the repository and Lean sources
-and confirmed that he was satisfied with them. Release licensing and Palomar
-registration are later steps. Any future mathematical change requires an
+branches and pull requests. Any future mathematical change requires an
 updated correspondence entry and its own Actions verification.
+
+Start with [README.md](README.md) and [CORRESPONDENCE.md](CORRESPONDENCE.md).
+Entries in [docs/archive/](docs/archive/) retain their historical statuses and
+are not an active task list.

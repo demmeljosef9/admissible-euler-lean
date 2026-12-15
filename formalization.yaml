@@ -39,24 +39,24 @@ status:
     conventions in CORRESPONDENCE.md. Arbitrary solenoidal Euclidean L2 data and
     means, every d>1, the prescribed initial trace and the every-time energy
     bound are retained. The final existence theorem has no unproved analytic
-    construction premise. The complete library/Solution, separate Challenge and
-    1231-target transitive axiom audit passed at f27a1d58836307eb3a8d8c8f6628e4056b059528
-    in Mac run 49169305950; the identical active proof tree passed again at
-    561164a7c89d38e8e748f3d0e33bcd455ca1dc08 in run 49171383223. The independent
-    Comparator and kernel check at 0eb54e0216270a03e1b87a3f2562936b2fe587de,
-    run 49161681914, covers the nine configured primary-existence/supporting
-    theorem targets and thirteen definitions, not the later nonuniqueness theorem.
-    The release candidate adds the standalone nonuniqueness specification and
-    its two transparent predicates to Comparator: ten theorem targets and
-    fifteen definitions. The three new wrapper/bridge declarations are included
-    in the 1234-target audit; their new Actions verification is recorded separately.
+    construction premise.
+    At affcf7277fb0a9eba532d5f0e2eea88e08b0480b, Linux run 49504701375 passed
+    the complete library/Solution build, separate Challenge build, 1234-target
+    transitive axiom audit, and comparison of ten theorem targets and fifteen
+    transparent definitions. The selected statements include the standalone
+    main existence/a.e.-energy result and nonuniqueness criterion. Lean's default
+    kernel, con-ron and NanoDa accepted the exported proof. These are private
+    preparation checks using pinned official Palomar components, not the full
+    official public-source preflight. Historical evidence retains its original
+    scope in docs/VERIFICATION.md.
     Ten deliberate Challenge holes are separate from Solution proof completion.
     The whole-space and global-smooth-solution inactivity remarks are not formalized.
     The submission wrappers use the existing proved equivalence and representation
     bridges. The mathematical library, dependency pins and manuscript are unchanged.
     Josef Demmel inspected the repository and Lean sources on 15 December 2026
     and confirmed that he was satisfied with them. Apache-2.0 is the proposed
-    release licence; public release and Palomar registration are separate steps.
+    release licence; public release, official public-source preflight and
+    Palomar submission/registration remain separate steps.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -74,7 +74,7 @@ automation:
     cost:
       wall_time: not tracked
       spend_usd: subscription-based; not tracked separately
-      hardware: Mac ARM64 runner; specifications not otherwise recorded
+      hardware: Mac ARM64 and GitHub-hosted Linux runners; detailed specifications not tracked
     prompting_notes: Preserve the paper's claims, track every mathematical TeX–Lean difference, and target
       eventual Palomar registration.
   spend_usd: subscription-based; not tracked separately
@@ -127,13 +127,18 @@ review:
   notes: |-
     On 15 December 2026, Josef Demmel inspected the repository and Lean sources
     and confirmed that he was satisfied with them.
-    All 1231 audited declarations use only propext, Classical.choice and Quot.sound.
-    No custom axiom or sorryAx occurs in their proof dependencies. The readable
-    CORRESPONDENCE.md was reviewed against the actual statements and main proof
-    chains by independent AI reviewers; definitions, common witnesses, constants,
-    source-time distinctness and verification coverage were checked. The independent
-    Comparator result applies only to its recorded primary-existence snapshot.
-    Historical compiler entries and superseded plans are archived under docs/archive/.
+    All 1234 audited declarations in the current release candidate use only
+    propext, Classical.choice and Quot.sound. No custom axiom or sorryAx occurs
+    in their proof dependencies. The readable CORRESPONDENCE.md was reviewed
+    against the actual statements and main proof chains by independent AI
+    reviewers; definitions, common witnesses, constants, source-time distinctness
+    and verification coverage were checked. Independent AI source review also
+    checked the subsequent standalone nonuniqueness wrapper and both representation
+    bridges against the existing definitions and manuscript. The current
+    Comparator covers ten theorem targets and fifteen definitions, including
+    both standalone specifications; historical evidence retains its earlier
+    scope in docs/VERIFICATION.md. Superseded plans remain under docs/archive/.
+
 alignment:
   namespace: AdmissibleEuler
   statements:
@@ -169,11 +174,12 @@ alignment:
   - source: 'Theorem 1 and U3: explicit standalone statement'
     lean: AdmissibleEuler.main_existence_specification
     module: Solution
-    status: compiled and axiom-audited at f717bdf1cb9f4120224603fbbd564d4500a03600, run 49160854068
+    status: compiled, axiom-audited and independently compared at
+      affcf7277fb0a9eba532d5f0e2eea88e08b0480b, Linux run 49504701375
     note: Explicit ambient Euclidean L2 datum, distributional divergence, weak continuity, original equation
-      with genuine integrability, initial equality, all-time energy and a.e. equality. Nine theorems and
-      thirteen definitions passed official Comparator at 0eb54e0216270a03e1b87a3f2562936b2fe587de, run
-      49161681914, including con-ron, Nanoda and Lean default kernel replay.
+      with genuine integrability, initial equality, all-time energy and a.e. equality. The current
+      Comparator accepts ten theorem targets and fifteen definitions; Lean's default kernel, con-ron
+      and NanoDa accept the exported proof. The main existence declaration is unchanged.
   - source: 'Lemma 4, local-oscillations: full construction'
     lean: AdmissibleEuler.exists_local_oscillation
     module: AdmissibleEuler.LocalOscillation
@@ -206,10 +212,13 @@ alignment:
   - source: 'Introduction, U1: explicit standalone statement'
     lean: AdmissibleEuler.nonuniqueness_specification
     module: Solution
-    status: submission wrapper prepared for Actions compilation and Comparator verification
+    status: compiled, axiom-audited and independently compared at
+      affcf7277fb0a9eba532d5f0e2eea88e08b0480b, Linux run 49504701375
     note: Ambient Euclidean L2 paths, exact initial trace and energy ceiling, genuine
       integrable weak equations, actual signed matrix measures, and a nonnegative
       time witnessing distinctness. The two transparent specification predicates
       are included in definition comparison and bridged to the existing proved
       solution and subsolution structures without new analytical assumptions.
+      The standalone theorem and its two equivalence bridges are included in the
+      1234-target audit; both predicates are included in definition comparison.
 acknowledgements: Lean, mathlib, and PalomarTemplate. See THIRD_PARTY_NOTICES.md.

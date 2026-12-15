@@ -8,9 +8,11 @@ a different argument.
 
 The reference is [paper/main.tex](paper/main.tex), with the matching
 [PDF](paper/2612.15427v1.pdf); their exact hashes are in
-[paper/BASELINE.json](paper/BASELINE.json). The mathematical code reviewed here
-is the verified `f27a1d58` proof tree, also present unchanged at the checked
-`561164a7` snapshot. The documentation cleanup changes no mathematical source.
+[paper/BASELINE.json](paper/BASELINE.json). The current checked submission
+package is recorded in Section 7 and [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Its release packaging adds an explicit nonuniqueness specification and two
+proved representation bridges in Solution. The existing analytical development
+and reference manuscript are unchanged.
 
 Theorem 1 and Lemmas 1–5 are proved, together with the introduction's
 almost-everywhere energy equality and nonuniqueness criterion. The whole-space
@@ -556,23 +558,26 @@ paper, not additional theorems claimed by this repository.
 
 ## 7. Verification and review
 
-The full library/Solution, separate Challenge and all 1,231 explicit
-transitive axiom reports passed at
-`f27a1d58836307eb3a8d8c8f6628e4056b059528`, and the identical active proof
-tree passed again at `561164a7c89d38e8e748f3d0e33bcd455ca1dc08`.
+At `affcf7277fb0a9eba532d5f0e2eea88e08b0480b`, the full library/Solution
+build, separate Challenge build and all **1,234 explicit transitive axiom
+reports** passed in
+[Linux run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
 The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-The earlier primary-existence snapshot also passed the official Comparator,
-including independent kernel checks. Its configured nine theorem targets
-and thirteen canonical definitions include the combined Theorem 1/a.e.-energy
-specification and supporting results. They do not include the later
-nonuniqueness equivalence. The current submission configuration also selects
-the new standalone nonuniqueness theorem and its two explicit predicates:
-ten theorem targets and fifteen definitions in total. Its wrapper and two
-representation bridges are included in the expanded 1,234-target audit.
-Their Actions verification is recorded separately from the earlier evidence.
-The Challenge's ten intentional statement holes remain in its separate
-specification environment.
+The same private preparation run compared **ten theorem targets and fifteen
+transparent definitions**. Its coverage includes both standalone specifications,
+the explicit admissible-path and subsolution predicates, and the supporting
+results selected in [comparator.json](comparator.json). The nonuniqueness
+wrapper and its two representation bridges are included in the axiom audit.
+The ten intentional Challenge holes belong to its separate specification
+environment.
+
+Lean's default kernel, con-ron and NanoDa accepted the exported proof.
+These checks use pinned official Palomar components; the full official
+public-source preflight and Palomar registration are separate release steps.
+Historical evidence retains its original scope: the earlier primary-existence
+Comparator checked nine theorem targets and thirteen definitions, and the
+earlier full proof audit checked 1,231 declarations.
 
 Exact commits, Actions runs and original evidence are listed in
 [docs/VERIFICATION.md](docs/VERIFICATION.md). Compilation and axiom checking

@@ -98,22 +98,23 @@ the two-time energy inequality.
 
 ## Verification
 
-The complete library and Solution build, the separate Challenge build, and
-all **1,231 explicit transitive axiom checks** passed in the
-[verified Mac run](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49171383223).
+The release candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
+the complete library/Solution build, separate Challenge build and all
+**1,234 explicit transitive axiom checks** in
+[Linux run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
 The audited proofs depend only on `propext`, `Classical.choice` and `Quot.sound`.
-The proof development has no `sorry` or custom axiom. The ten intentional
-statement holes in [Challenge.lean](Challenge.lean) are checked separately.
+The proof development has no `sorry` or custom axiom.
 
-The primary-existence specification also passed the independent Comparator
-and bundled kernel checks at its recorded snapshot. That check covers the
-nine configured theorem targets and thirteen definitions; the later
-nonuniqueness theorem has its separate build and axiom evidence. The current
-submission configuration adds its explicit standalone statement, bringing
-Comparator to ten theorem targets and fifteen definitions; the expanded
-audit includes 1,234 declarations.
-Exact commits, logs and reproduction instructions are in
-[docs/VERIFICATION.md](docs/VERIFICATION.md).
+Comparator accepted **ten theorem targets and fifteen transparent definitions**,
+including the standalone main existence/a.e.-energy statement and the
+nonuniqueness criterion. Lean's default kernel, con-ron and NanoDa accepted
+the exported proof. The ten intentional Challenge statement holes remain
+separate from the proved Solution environment.
+
+These are private project preparation checks using pinned official Palomar
+components. The full official public-source preflight is a separate release
+step. Exact commits, original evidence and historical verification scopes are
+recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## Repository guide
 
@@ -145,7 +146,8 @@ On 15 December 2026, Josef Demmel inspected the repository and Lean sources
 and confirmed that he was satisfied with them. Details are in
 [formalization.yaml](formalization.yaml).
 
-The formalization and companion files are available on `main`.
-The proposed release uses [Apache-2.0](LICENSE) for the original formalization
-and project documentation. The reference manuscript retains CC-BY-4.0;
-third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The private release candidate proposes [Apache-2.0](LICENSE) for the original
+formalization and project documentation. The reference manuscript retains
+CC-BY-4.0; third-party attributions are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Submission fields and the
+remaining public-release steps are in [docs/PALOMAR.md](docs/PALOMAR.md).

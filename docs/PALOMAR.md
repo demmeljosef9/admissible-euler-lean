@@ -4,6 +4,14 @@ This document describes the release candidate and the fields for submitting
 its fixed Git commit. The mathematical comparison is in
 [CORRESPONDENCE.md](../CORRESPONDENCE.md).
 
+The private candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
+[preparation run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
+Its full builds, 1,234-target axiom audit, ten-theorem/fifteen-definition
+comparison and Lean/con-ron/NanoDa checks passed. Original evidence is in
+[the candidate verification record](verification/2026-12-15-palomar-candidate/).
+Public release under the proposed licence and the official public-source
+preflight remain to be completed before submission.
+
 ## Submission fields
 
 | Field | Value |
@@ -60,8 +68,9 @@ files, builds the full development and separate Challenge, audits 1,234
 declarations, compares ten theorem targets and fifteen definition targets,
 and replays the exported proofs with the supported independent checkers.
 It uses official verifier components at
-`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. Exact evidence is recorded in
-[docs/VERIFICATION.md](VERIFICATION.md).
+`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. The successful candidate run used con-ron as the mandatory second checker;
+NanoDa also accepted, and no con-leche fallback was needed. Exact evidence is
+recorded in [docs/VERIFICATION.md](VERIFICATION.md).
 
 After the public release, dispatch
 [Official Palomar full preflight](../.github/workflows/palomar-preflight.yml)

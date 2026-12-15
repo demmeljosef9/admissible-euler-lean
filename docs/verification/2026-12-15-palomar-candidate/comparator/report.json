@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "kind": "private-comparator",
+  "status": "pass",
+  "official_full_preflight": false,
+  "official_execution_profile": false,
+  "started_at": "2026-12-15T09:13:12.920151+00:00",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "warnings": [],
+  "limitations": [
+    "Project Lake builds and caches; no canonical Challenge provenance audit",
+    "Private authenticated checkout; no public-source intake check",
+    "Project runner and budget; not the official full execution profile"
+  ],
+  "run_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375",
+  "run_attempt": "1",
+  "updated_at": "2026-12-15T09:36:14.997581+00:00",
+  "source": {
+    "repository": "demmeljosef9/admissible-euler-lean",
+    "commit": "affcf7277fb0a9eba532d5f0e2eea88e08b0480b"
+  },
+  "policy_sha256": {
+    "toolchains.json": "fd40347e4b586e7c42233b35f11efb006d25033b9a7ded9565719edf7aa98354",
+    "checker-revisions.json": "ccd3015ee4ca6cf6b84b7a913e0be4c3136beeac4d395a9ebb44e0fc525f5589",
+    "verification-profile.json": "94fcd7906a1b6c076c0036d742e1c5add8625e49bb474818ec8924576dbf0caa"
+  },
+  "input_sha256": {
+    "lean-toolchain": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
+    "lake-manifest.json": "93b1fe2b548058ecf1b560f4642f93d4497b56b635f9acc1683f3997b5b2b9dc",
+    "comparator.json": "b54cfd8bb1c075f58b0b49503b2c25c5a240c6c9d14bb0b9615a8750d5f60090"
+  },
+  "execution_budget_seconds": 9900,
+  "effective_memory_bytes": 8317911040,
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "comparator": {
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "AdmissibleEuler.stress_cancellation",
+      "AdmissibleEuler.rank_one_perturbation_posDef",
+      "AdmissibleEuler.exists_positive_stress_perturbation",
+      "AdmissibleEuler.euclidean_torus_energy_formula",
+      "AdmissibleEuler.unit_perpendicular_exists",
+      "AdmissibleEuler.weak_energy_bound_all_times",
+      "AdmissibleEuler.torus_lift_derivative_independent",
+      "AdmissibleEuler.measure_defect_energy_bound_all_times",
+      "AdmissibleEuler.main_existence_specification",
+      "AdmissibleEuler.nonuniqueness_specification"
+    ],
+    "definition_names": [
+      "AdmissibleEuler.SpatialVector",
+      "AdmissibleEuler.Torus",
+      "AdmissibleEuler.torusVolume",
+      "AdmissibleEuler.VelocityL2",
+      "AdmissibleEuler.torusProjection",
+      "AdmissibleEuler.torusRepresentative",
+      "AdmissibleEuler.spatialDerivative",
+      "AdmissibleEuler.HasUpperTimeCutoff",
+      "AdmissibleEuler.IsSmoothSpaceTime",
+      "AdmissibleEuler.timeDerivative",
+      "AdmissibleEuler.IsSmoothVectorTest",
+      "AdmissibleEuler.spatialDivergence",
+      "AdmissibleEuler.IsDivergenceFreeTest",
+      "AdmissibleEuler.AdmissiblePathSpecification",
+      "AdmissibleEuler.SubsolutionSpecification"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "comparator_sha256": "b54cfd8bb1c075f58b0b49503b2c25c5a240c6c9d14bb0b9615a8750d5f60090",
+  "tool_digests": {
+    "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+    "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+    "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+    "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+    "bwrap": "55cc9850f2e37783706f091802dcf4a383de85b2aacad1d47882b0e0b6531482"
+  },
+  "export_targets": [
+    "Quot",
+    "Quot.mk",
+    "Quot.lift",
+    "Quot.ind",
+    "AdmissibleEuler.stress_cancellation",
+    "AdmissibleEuler.rank_one_perturbation_posDef",
+    "AdmissibleEuler.exists_positive_stress_perturbation",
+    "AdmissibleEuler.euclidean_torus_energy_formula",
+    "AdmissibleEuler.unit_perpendicular_exists",
+    "AdmissibleEuler.weak_energy_bound_all_times",
+    "AdmissibleEuler.torus_lift_derivative_independent",
+    "AdmissibleEuler.measure_defect_energy_bound_all_times",
+    "AdmissibleEuler.main_existence_specification",
+    "AdmissibleEuler.nonuniqueness_specification",
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Nat.add",
+    "Nat.sub",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.gcd",
+    "Nat.div",
+    "Nat.mod",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.land",
+    "Nat.lor",
+    "Nat.xor",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "String.ofList",
+    "Char.ofNat",
+    "List",
+    "eagerReduce",
+    "Nat",
+    "String",
+    "String.mk",
+    "Char",
+    "optParam",
+    "autoParam",
+    "semiOutParam",
+    "outParam",
+    "AdmissibleEuler.SpatialVector",
+    "AdmissibleEuler.Torus",
+    "AdmissibleEuler.torusVolume",
+    "AdmissibleEuler.VelocityL2",
+    "AdmissibleEuler.torusProjection",
+    "AdmissibleEuler.torusRepresentative",
+    "AdmissibleEuler.spatialDerivative",
+    "AdmissibleEuler.HasUpperTimeCutoff",
+    "AdmissibleEuler.IsSmoothSpaceTime",
+    "AdmissibleEuler.timeDerivative",
+    "AdmissibleEuler.IsSmoothVectorTest",
+    "AdmissibleEuler.spatialDivergence",
+    "AdmissibleEuler.IsDivergenceFreeTest",
+    "AdmissibleEuler.AdmissiblePathSpecification",
+    "AdmissibleEuler.SubsolutionSpecification"
+  ],
+  "stage": "complete",
+  "checker_revisions": {
+    "con-ron": {
+      "kind": "maintainer-pinned-release",
+      "source_toolchain": "leanprover/lean4:v4.35.0-rc2",
+      "release_tag": "v4.37.0-rc2",
+      "release_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "archive_sha256": "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6",
+      "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "archive_url": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst"
+    },
+    "con-leche": {
+      "kind": "maintainer-pinned-release",
+      "source_toolchain": "leanprover/lean4:v4.35.0-rc2",
+      "release_tag": "v4.37.0-rc2",
+      "release_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "archive_sha256": "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6",
+      "binary_sha256": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06",
+      "archive_url": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst"
+    }
+  },
+  "positive_and_negative_controls": "pass",
+  "challenge_export": {
+    "sha256": "8dc238bef4000dc1e22f43864c48793b301da73f3da7c850428d4a5612583ca0",
+    "bytes": 194590433
+  },
+  "solution_export": {
+    "sha256": "4387f870c51f1130ce2feceb097a2a060b40b0fba711384ffc71e3fa81d09497",
+    "bytes": 614154053
+  },
+  "axiom_audit": {
+    "count": 1234,
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "7b914ecea4533df1823eb64d762498969430c2051875997db9c40d20c8a6813e"
+  },
+  "accepted_kernels": [
+    "Lean default",
+    "con-ron",
+    "nanoda"
+  ],
+  "kernel_attempts": [
+    {
+      "name": "con-ron",
+      "status": "accepted",
+      "reason": "complete",
+      "exit_code": 0,
+      "detail": "con-ron: accepted 72057 declarations (--verified)",
+      "argv": [
+        "/tmp/admissible-private-checks-q7_1kpkc/checkers/con-ron",
+        "--jobs=2",
+        "--verified"
+      ],
+      "budget_seconds": 3600
+    },
+    {
+      "name": "nanoda",
+      "status": "accepted",
+      "reason": "complete",
+      "exit_code": 0,
+      "detail": "",
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+      ],
+      "budget_seconds": 1800
+    }
+  ],
+  "finished_at": "2026-12-15T09:36:14.984480+00:00",
+  "log_sha256": {
+    "axiom-check.log": "88dbd1378174d685aca336482b00b7e8eb78b9cac42097e86abb4b77733f65c8",
+    "axioms.log": "b80b7d801a770a5ef1ebbd7e46ca2cfc07be6d4aed8ceaa6047a19f105a0b786",
+    "challenge-build.log": "1167f8aadb4937a798117380447b27a56efb864ab0feb62620d34d6e1c2de508",
+    "challenge-export.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comparator.log": "9dfa91fca272597c45087b1a789ddcfdd3580af81273cae6515ce3894a1f06cb",
+    "solution-build.log": "e93303e8c12e7b57e63496ce3e674fd087f7c7b48da6fee7274406b1b874dd82",
+    "solution-export.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

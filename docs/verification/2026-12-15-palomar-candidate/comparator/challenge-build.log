@@ -1,0 +1,12 @@
+⚠ [8931/8932] Built Challenge (13s)
+warning: Challenge.lean:25:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:63:8: declaration uses `sorry`
+warning: Challenge.lean:73:8: declaration uses `sorry`
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:89:8: declaration uses `sorry`
+warning: Challenge.lean:103:8: declaration uses `sorry`
+warning: Challenge.lean:224:8: declaration uses `sorry`
+warning: Challenge.lean:331:8: declaration uses `sorry`
+Build completed successfully (8932 jobs).
