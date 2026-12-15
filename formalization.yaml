@@ -2,10 +2,8 @@ version: v0.4
 project:
   name: Admissible Euler in Lean
   description: |-
-    Lean proof of Theorem 1, global admissible weak Euler existence on the
-    unit torus, through the complete Lemmas 1–5 construction, with the
-    same-solution a.e. energy equality. The introduction's nonuniqueness
-    remark is formalized as an additional result, separate from Theorem 1.
+    Lean proof of Theorem 1, global admissible weak Euler existence on the torus. 
+    The introduction's nonuniqueness remark is formalized as an additional result, separate from Theorem 1.
     CORRESPONDENCE.md records exact scope and proof differences.
   authors:
   - Josef Demmel
