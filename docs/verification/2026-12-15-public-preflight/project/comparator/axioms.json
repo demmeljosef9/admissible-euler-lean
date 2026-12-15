@@ -1,0 +1,6179 @@
+{
+  "allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": {
+    "AdmissibleEuler.stress_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rank_one_perturbation_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_positive_stress_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.outer_self_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.symmPart_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.momentIncrement_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.reynoldsStress_frozen_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.trace_outer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.trace_outer_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.trace_reynoldsStress_perturbation_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.outer_self_mulVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.quadratic_outer_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.eigenvector_quadratic_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.rankOne_sub_half_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.rankOne_sub_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.reynoldsStress_perturbation_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.exists_unit_eigenvector_trace_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixPerturbation.exists_reynoldsStress_perturbation_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVolume_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVolume_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_integrable_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_eq_integral_sum_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PerpendicularDirection.exists_unit_perpendicular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PerpendicularDirection.antisymmOuter_transpose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PerpendicularDirection.outer_mulVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PerpendicularDirection.antisymmOuter_mulVec_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AllTimeBound.le_of_ae_le_of_lowerSemicontinuousOn_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AllTimeBound.energy_lowerSemicontinuousOn_of_pairings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AllTimeBound.pairings_continuousOn_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AllTimeBound.energy_le_of_ae_le_of_weak_continuousOn_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_le_of_ae_le_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_integral_le_of_ae_le_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.euclidean_torus_energy_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.unit_perpendicular_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weak_energy_bound_all_times": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusProjection_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusProjection_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusProjection_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fderiv_eq_of_translate_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.liftedFDeriv_eq_of_projection_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torus_lift_derivative_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusProjection_isOpenQuotientMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spaceTimeProjection_isOpenQuotientMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuous_of_contDiff_torusLift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_norm_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_norm_bounded_on_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_component_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_component_mul_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_eq_withDensity_of_aeEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_trace_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_le_of_posSemidef_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_le_all_times_of_measure_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.measure_defect_energy_bound_all_times": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSmoothSpaceTime.contDiff_space": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSmoothSpaceTime.contDiff_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSmoothSpaceTime.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSmoothSpaceTime.norm_bounded_on_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeDerivative_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeDerivative_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeDerivative_norm_bounded_on_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.HasUpperTimeCutoff.spatialDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.HasUpperTimeCutoff.timeDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDivergence_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.bumpVectorTest_isDivergenceFreeTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.bumpVectorTest_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousField_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousFieldL2_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_continuous_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.inner_continuousFieldL2_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_operator_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_continuous_of_aeEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_operator_of_aeEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scalarTestGradient_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scalarTestGradient_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.divergenceTest_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.divergenceTestFunctional_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.mem_solenoidalSubspace_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidalSubspace_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidalL2_completeSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidal_weak_continuousOn_inclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.norm_bounded_of_weak_continuousOn_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.norm_bounded_on_Icc_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.measurable_energy_sub_restrict_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.measurable_restrict_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.stronglyMeasurable_restrict_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.aestronglyMeasurable_restrict_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidalProjection_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidal_weak_continuousOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityL2_secondCountableTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidalL2_secondCountableTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.operatorFieldL2_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.operatorFieldL2_apply_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.operatorFieldL2_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.quadraticIntegral_eq_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.quadraticIntegral_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.quadraticIntegral_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.quadraticIntegral_aestronglyMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.quadraticIntegral_integrableOn_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_operator_time_integrableOn_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_operator_time_integrableOn_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasure_variation_isFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousTest_signedMeasure_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasurePairing_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasurePairing_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasurePairing_add_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_add_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.operatorTestField_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsWeaklyMeasurableMoment.matrixMeasurePairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_continuous_time_integrableOn_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_inner_continuous_time_integrableOn_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.euler_linear_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.euler_quadratic_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.euler_weakForm_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.euler_initial_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.hasUpperTimeCutoff_iff_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.isSmoothVectorTest_iff_smooth_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.inner_operator_eq_tensor_contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusCoordinateProjection_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fundamentalCube_measurableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusCoordinateProjection_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integrableOn_fundamentalCube_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_fundamentalCube_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_eq_integral_fundamentalCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_quadratic_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_isPosSemidefMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.isPosSemidefMeasure_of_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.posSemidef_entry_abs_le_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.posSemidefMeasure_entry_abs_le_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.posSemidefMeasure_trace_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.posSemidefMeasure_trace_variation_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.posSemidefMeasure_entry_variation_le_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.posSemidefMeasure_entry_variation_real_le_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.posSemidefMeasure_eq_zero_of_trace_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weakEuler_spatial_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weakEuler_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weakEulerResidual_congr_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.isWeakEulerSolution_congr_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.kineticEnergy_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeWeight_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_timeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedKineticEnergy_integrable_of_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_integrable_of_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_eq_sub_weightedKineticEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_nonneg_of_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedNormSq_eq_two_mul_weightedKineticEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousTest_mul_density_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasurePairing_toSignedMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasurePairing_withDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_velocityMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.aemeasurable_clm_apply_of_stronglyMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsWeaklyMeasurableMoment.matrixMeasurePairing_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasurePairing_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_time_integrableOn_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_time_integrableOn_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_testField_time_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.moment_spatialDerivative_time_aemeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.moment_spatialDerivative_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.moment_time_integrable_of_posSemidef_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.moment_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.weakForm_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedTimeVolume_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedTimeVolume_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedTimeVolume_ae_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocityL2_completeSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.memLp_weightedTimeVolume_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedNormSq_integrable_of_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.memLp_weightedTimeVolume_of_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPathL2_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPathL2_coeFn_ae_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocityL2_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPathL2_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPathL2_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPathL2_sub_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.moment_eq_velocityMoment_of_energy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.moment_eq_velocityMoment_ae_of_energyDeficit_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.subsolutionResidual_eq_weakEulerResidual_of_moment_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.isWeakEulerSolution_of_energyDeficit_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.isAdmissibleWeakEulerSolution_of_energyDeficit_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.iterationRate_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.deficit_le_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.sqrt_deficit_le_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.deficit_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_limit_of_deficit_contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.subsolution_sequence_weighted_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.directionalDerivative_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.directionalDerivative_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.directionalDerivative_commute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.divergence_smul_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.divergence_const_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.divergence_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.antisymmetricPotential_eq_matrix_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.antisymmetricPotential_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.antisymmetricPotential_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.directionalDerivative_antisymmetricPotential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.directional_antisymmetricPotential_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.potential_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.potential_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedPotential.velocity_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.restrict_Icc_le_exp_smul_weightedTimeVolume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.aestronglyMeasurable_Ici_of_weighted_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.memLp_Icc_of_weighted_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.norm_sq_integrableOn_Icc_of_weighted_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_norm_sq_Icc_le_exp_mul_weightedNormSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedToLocalL2_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedToLocalL2_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedToLocalL2_norm_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedToLocalL2_sub_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedToLocalL2_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_sub_norm_sq_Icc_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedL2_limit_mem_closed_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedL2_limit_mem_closed_ae_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.isClosed_solenoidal_energy_sublevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.weightedVelocity_coeFn_ae_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.weightedVelocity_constraints_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.subsolution_weighted_limit_constraints_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_norm_le_of_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.trace_velocityDefect_le_two_mul_energy_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_velocityDefect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.momentDefect_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.momentDefectTimeError_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_momentDefectTimeError_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.subsolution_momentDefectTimeError_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.directionalDerivative_spatial_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.directionalDerivative_time_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.spatialDivergence_eq_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.potential_eq_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.potential_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.potential_spatialDivergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.directionalDerivative_potential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.directional_potential_spatialDivergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.materialDerivative_eq_partial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.symmetricTensor_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.matrixDivergence_symmetricTensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.matrixDivergence_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.stress_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.stress_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedStress.potential_stress_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocityL2_integrable_weighted_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocityL2_integrable_weighted_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedKineticEnergy_eq_half_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_weighted_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_weightedPathL2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_weighted_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_weighted_sub_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_weighted_eq_zero_of_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weighted_norm_sq_eq_of_zero_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.action_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.quadratic_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.quadratic_integral_eq_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.quadratic_integral_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.quadratic_integral_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.linear_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.linear_integral_eq_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LpOperator.linear_integral_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuous_memLp_top_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.local_linear_test_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.local_quadratic_test_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.local_linear_test_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.local_quadratic_test_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weighted_linear_test_integrableOn_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weighted_quadratic_test_integrableOn_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weighted_linear_test_continuous_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weighted_quadratic_test_continuous_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_Ici_eq_Icc_of_upper_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weakEulerResidual_eq_ambient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ambientEulerResidual_congr_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ambientEulerResidual_weighted_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ambientEuler_time_integrable_weighted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.residual_eq_ambient_add_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.weightedResidual_add_defect_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.subsolution_weighted_limit_weakEquation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.unitCircle_volume_eq_haar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVolume_eq_fourierProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierLp_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierCoefficient_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.hasSum_torusFourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierPolynomial_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierPolynomial_toLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierPolynomial_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierMode_contDiff_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierPolynomial_contDiff_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityComplexCoordinate_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.realFourierCoordinate_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.sum_realFourierCoordinate_velocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierPolynomial_contDiff_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierPolynomial_toLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierCoefficient_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierApproximation_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierApproximation_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuous_torus_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torus_integral_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torus_translate_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_spatialDerivative_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_mul_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatial_integral_integrationByParts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_apply_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_component_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatial_integral_gradient_eq_neg_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smooth_divergenceFree_mem_solenoidal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.pairings_continuous_of_dense_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.weak_continuous_of_pairings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.weak_continuous_of_dense_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.weak_continuousOn_of_dense_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.eq_on_Ici_of_continuousOn_of_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.eq_of_inner_eq_on_dense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.exists_weakly_continuous_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.exists_weakly_continuous_representative_with_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_cos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_sin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.phase_eq_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.phase_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_phase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.phase_material": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.material_cos_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.phase_spatial_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.phase_spatial_perpendicular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.scalarSource_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_scalarSource": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.directionalDerivative_scalarSource_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.material_scalarSource": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.potential_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveProfile.velocity_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveBounds.norm_le_uniformNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveBounds.uniformNorm_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveBounds.directionalDerivative_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveBounds.potential_remainder_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveBounds.potential_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveBounds.velocity_remainder_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveBounds.materialPotential_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_positive_time_with_small_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_activationTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_compact_interval_integral_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_convexBlend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.reynoldsDefect_convexBlend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsPosSemidefMeasure.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsPosSemidefMeasure.smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.convexBlend_defect_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.halfTrace_convexBlend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.halfTrace_convexBlend_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_convexBlend_le_of_defects": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.signedMeasurePairing_smul_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasurePairing_smul_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsWeaklyMeasurableMoment.convexBlend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.linearSpatialPairing_smul_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.residual_convexBlend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.convexBlend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.phaseLinear_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.frequency_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.frequency_norm_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.frequency_tendsto_cocompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.integrable_weight_mul_cos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.tendsto_integral_weight_mul_cos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.integrable_weight_mul_cos_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.integral_weight_mul_cos_sq_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.tendsto_integral_weight_mul_cos_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.tendsto_integral_weight_mul_cos_volume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.tendsto_integral_weight_mul_cos_sq_volume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.OscillatoryAveraging.spaceTime_volume_isAddHaarMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.primitive_absolutelyContinuousOnInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.primitive_continuousOn_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.locallyIntegrableOn_Ioi_of_intervalIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.upperCutoff_function_and_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.integrableOn_mul_of_upperCutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.weakForm_integrableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.primitive_weakForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.exists_smooth_upperCutoff_antiderivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.ae_eq_primitive_of_halfLineWeak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TemporalPrimitive.primitive_abs_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_const_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDivergence_const_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeSeparated_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeSeparated_hasUpperTimeCutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeDerivative_timeSeparated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeSeparated_isDivergenceFreeTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ambientEulerResidual_timeSeparated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ambientEuler_equation_timeSeparated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fixed_linear_pairing_intervalIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fixed_quadratic_pairing_intervalIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.quadratic_pairing_norm_le_two_mul_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fixed_quadratic_pairing_bound_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.eulerPairingPrimitive_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedEuler_pairing_eq_primitive_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.eulerPairingPrimitive_abs_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusFourierMode_lift_eq_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_torusFourierMode_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_torusFourierMode_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_comp_continuousLinearMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_spatialDerivative_complex_eq_zero_of_solenoidal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierCoefficient_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidal_velocityFourierCoefficient_transverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_finsetSum_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_torusFourierPolynomial_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierPolynomial_component": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierPolynomial_divergence_free_of_transverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierPolynomial_divergence_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierApproximation_mem_solenoidal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_add_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDivergence_add_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousFieldL2_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousFieldL2_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.mem_smoothSolenoidalSubmodule_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothSolenoidalL2_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothSolenoidalSubmodule_dense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedEuler_exists_admissible_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsAdmissibleWeakEulerSolution.weightedPathL2_eq_of_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.subsolution_weighted_limit_admissible_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_weighted_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.energyDeficit_weighted_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weighted_perturbation_step_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.integerShift_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.torusProjection_integerShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.torusProjection_eq_iff_exists_integerShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.translated_support_locallyFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.periodicSum_hasFiniteSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.periodicSum_add_integerShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.periodicSum_eq_of_projection_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.periodicSum_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.periodize_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.periodize_lift_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.periodize_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.fderiv_periodicSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.spatialDerivative_periodize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.spatialDivergence_periodize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusPeriodization.spatialDivergence_periodize_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ODE.exists_solution_Ioo_of_bounded_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ODE.solutions_agree_on_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ODE.exists_global_solution_of_bounded_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.isTightMeasureSet_normalize_of_mass_lowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_subsequence_tendsto_finiteMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ODE.exists_norm_bound_of_compactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ODE.exists_lipschitzWith_of_contDiff_compactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ODE.norm_sq_constant_of_orthogonal_field": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ODE.exists_global_solution_of_energy_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialAdvection_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_norm_sq_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_inner_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_spatialAdvection_skew": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_spatialAdvection_energy_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousFieldL2_quadratic_energy_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.inner_continuousFieldL2_spatialAdvection_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityFourierPolynomial_congr_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fourierCoefficientField_contDiff_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fourierCoefficientField_divergence_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.fourierSynthesis_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.finiteFourierSubspace_le_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.finiteFourierSubspace_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidalFourierApproximation_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.solenoidalFourierApproximation_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.zero_mem_galerkinFrequencyBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinFrequencyBox_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.neg_mem_galerkinFrequencyBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_mem_galerkinFrequencyBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinFrequencyBox_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinSubspace_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinSubspace_le_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjection_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjection_eq_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.norm_galerkinProjection_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjection_bestApproximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjection_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_galerkinProjection_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.transverseFourierCoefficients_finiteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.finiteFourierSubspace_finiteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinSubspace_finiteDimensional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinRepresentative_contDiff_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinRepresentative_divergence_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinRepresentative_toLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinRepresentative_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.inner_galerkinAmbientProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinAdvection_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.inner_galerkinAdvection_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVectorField_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.inner_galerkinVectorField_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.inner_galerkinVectorField_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinInitial_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_scalar_pairing_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_global_galerkin_evolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixQuadraticSignedMeasure_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixQuadraticSignedMeasure_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixQuadraticFiniteMeasure_toSignedMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixQuadraticFiniteMeasure_real_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixMeasure_polarization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixQuadraticFiniteMeasure_basis_mass_le_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixQuadraticFiniteMeasure_pair_mass_le_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_subsequence_pairDirection_of_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_common_subsequence_tendsto_finiteMeasures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixPolarizationMeasures_mass_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_common_subsequence_matrixPolarization_of_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.slice_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.translated_support_locallyFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodicSum_eq_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodicSum_hasFiniteSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodicSum_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_eq_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_tsupport_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_tsupport_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_hasUpperTimeCutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.fderiv_periodicSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.directionalDerivative_periodicSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.timeDerivative_periodize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.spatialDerivative_periodize_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.spatialDivergence_periodize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.spatialDivergence_periodize_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.periodize_projection_eq_of_support_in_chart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.norm_periodize_projection_eq_of_support_in_chart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimePeriodization.integral_norm_sq_periodize_eq_fundamentalCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.isCompact_closure_range_of_equicontinuous_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.exists_common_subsequence_scalar_trajectories": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.exists_common_subsequence_lipschitz_trajectories": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinTrajectory_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinTrajectory_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinTrajectory_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVelocity_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVelocity_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVelocity_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVelocity_energy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVelocity_energy_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVelocity_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinField_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinField_toLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinField_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinPairing_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinTestSubmodule_dense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjectedTest_contDiff_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjectedTest_toLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjectedTest_eq_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinProjectedTest_derivative_uniformly_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinPairing_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinPairing_uniform_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinDenseTests_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinDenseTests_denseRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.exists_vector_of_bounded_pairing_limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.pairings_tendstoUniformlyOn_of_dense_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.weak_tendsto_of_pairings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.exists_weakly_continuous_limit_of_scalar_limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.exists_common_subsequence_weakly_continuous_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.initial_value_of_pairing_limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_galerkin_velocity_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocity_directional_square_integral_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalMeasure_cylinder_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectional_square_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalMeasure_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalFiniteMeasure_mass_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedTimeVolume_compl_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalMeasure_tail_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalMeasures_isTight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_common_subsequence_weightedDirectionalMeasures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_common_subsequence_weightedPolarizationMeasures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_common_subsequence_galerkinMoments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_common_galerkin_velocity_and_moment_limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.periodize_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.matrixSeminormedAddCommGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.periodize_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.periodize_const_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.periodize_smul_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.matrixDivergence_periodize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.potential_tsupport_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.potential_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.velocity_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.materialDerivative_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_tsupport_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.velocity_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.velocity_hasCompactSupport_torus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_hasCompactSupport_torus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.velocity_spatialDivergence_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.linear_momentum_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.velocity_tsupport_subset_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_tsupport_subset_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.integral_periodize_scalar_spatialDerivative_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.integral_periodize_vector_spatialDerivative_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.integral_periodize_potential_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.integral_periodize_materialPotential_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.velocity_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_integral_trace_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.norm_sq_lowerSemicontinuous_of_pairings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.norm_sq_lowerSemicontinuous_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.norm_sq_map_lowerSemicontinuous_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.scalarAction_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.scalarAction_square_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.scalarAction_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.weightedDirectionOperator_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.weighted_directional_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.weightedDirectionalL2_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakQuadratic.weighted_directional_integral_lowerSemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.inner_toLp_left_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.weak_toLp_tendsto_of_pairing_limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.weak_toLp_tendsto_of_pointwise_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinVelocity_weighted_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_weighted_weak_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.torusPeak_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.torusPeak_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.torusPeak_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.torusPeak_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.torusPeak_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.peakMass_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.peakKernel_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.peakKernel_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.peakKernel_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.peakKernel_finite_fourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.peakKernel_average_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.peakKernel_convolution_tendstoUniformly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spaceTimeDerivative_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spaceTimeDerivative_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_hasUpperTimeCutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_isSmoothVectorTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spaceTimeDerivative_time_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spaceTimeDerivative_spatial_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spaceTimeDerivative_regularizedTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.timeDerivative_regularizedTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spatialDerivative_regularizedTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_tendstoUniformlyOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.timeDerivative_regularizedTest_tendstoUniformlyOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spatialDerivative_regularizedTest_tendstoUniformlyOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.spatialDivergence_regularizedTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_isDivergenceFreeTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.regularizedTest_finite_fourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FourierTestApproximation.exists_finite_fourier_solenoidal_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.finiteMeasure_le_of_weak_limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedTraceMeasure_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedTraceMeasure_cylinder_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalMeasure_le_weightedTrace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPolarizationMeasure_le_four_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinTraceMoment_marginal_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationLimit_trace_marginal_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationLimit_le_four_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationLimit_time_marginal_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.cappedRnDeriv_eq_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.withDensity_cappedRnDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rebasedTraceKernel_isFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rebasedTraceKernel_disintegrates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rebasedTraceKernel_mass_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rebasedDirectionalKernel_isFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rebasedDirectionalKernel_disintegrates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rebasedDirectionalKernel_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.rebasedDirectionalKernel_sum_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationLimit_disintegration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalMeasure_double": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitMatrixMoment_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitMatrixMoment_pairing_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitMatrixMoment_weaklyMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationLimit_pair_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitPolarizationKernel_pair_diagonal_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitMatrixMoment_diagonal_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitMatrixMoment_trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.coordinateToSpatial_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.coordinateToSpaceTime_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.integrable_coordinateToSpatial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.integral_coordinateToSpatial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.integrable_coordinateToSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.integral_coordinateToSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.weighted_norm_sq_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.weighted_periodized_norm_sq_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.integral_norm_sq_periodize_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.integral_weighted_norm_sq_periodize_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.tendsto_integral_weighted_scalarWave_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ChartVolume.eventually_scalarWave_energy_ge_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEstimates.representative_mem_spatialChart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEstimates.euclideanVelocity_tsupport_subset_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEstimates.velocity_projection_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEstimates.leadingVelocity_projection_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEstimates.velocity_remainder_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEstimates.leadingVelocity_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEstimates.velocity_energy_error_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.cutoffImage_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.cutoffWeight_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.leadingVelocity_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.leadingVelocity_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.leadingVelocity_tsupport_subset_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.velocity_weighted_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.leadingVelocity_weighted_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.weighted_error_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.integral_weighted_error_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.weightedEnergy_error_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.weightedEnergy_eq_iterated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.weightedEnergy_leading_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.tendsto_weightedEnergy_leading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.tendsto_weightedEnergy_velocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.eventually_weightedEnergy_velocity_ge_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.weightedEnergy_velocity_eq_integral_on_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveEnergy.eventually_velocity_energy_on_time_ge_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeVectorField_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothTestL2_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothTestDerivativeL2_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothTestL2_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothTestL2_fourierCoefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_galerkin_index_regularizedTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.projectedSmoothTest_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.projectedSmoothTest_coe_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.projectedSmoothTest_representative_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.projectedSmoothTest_derivative_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_regularizedTest_galerkin_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousToLp_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_galerkin_continuousRepresentative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.selectedGalerkinRepresentative_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinAdvectionField_add_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinAdvectionField_smul_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinAdvectionField_add_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinAdvectionField_smul_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinSpaceContinuousAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.indicatorDirectionalL2_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityDirectionalMeasure_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityDirectionalMeasure_apply_eq_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityDirectionalMeasure_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityDirectionalKernel_mass_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityDirectionalKernel_isFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.finiteMeasure_le_of_forall_lintegral_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.finiteKernel_ae_le_of_compProd_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_testPairing_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_weakEulerResidual_eq_zero_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_galerkin_cutoff_regularized_weakEquation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWave.stress_sub_symmetricTensor_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedStressEstimates.symmetricTensor_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedStressEstimates.materialPotential_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedStressEstimates.stress_remainder_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityDirectionalMeasure_lintegral_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_velocityDirectional_lintegral_le_liminf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.isPosSemidefMeasure_of_rational_quadratic_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ae_isPosSemidefMeasure_of_rational_quadratic_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationCoefficient_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarization_square_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedDirectionalMeasure_polarization_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinDirectionalMoment_polarization_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationPositiveCombination_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.polarizationNegativeCombination_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkinPolarizationCombinations_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_weakEulerResidual_sub_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_weakEulerResidual_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixQuadraticSignedMeasure_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityDirectionalMeasure_real_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_boundedContinuous_weighted_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_weightedTimeVolume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integrable_weightedTimeVolume_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_velocityDirectional_compProd_add_negative_le_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_initial_pairing_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_timeDerivative_pairing_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_weightedKernel_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integrable_weightedKernel_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitPolarizationPositiveKernel_isFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitPolarizationNegativeKernel_isFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitPolarizationPositiveKernel_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitPolarizationNegativeKernel_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitPolarizationCombinations_disintegrate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitPolarizationKernel_quadratic_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_limitMatrixMoment_positive_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.limitMatrixMoment_spatialDerivative_time_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_nonlinear_pairing_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_weakEulerResidual_tendsto_subsolutionResidual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.galerkin_limitMatrixMoment_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_subsolution_initial_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_subsolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWavePositivity.posDef_uniform_quadratic_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWavePositivity.reynoldsRemainder_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWavePositivity.reynoldsRemainder_quadratic_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWavePositivity.reynoldsRemainder_quadratic_le_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWavePositivity.exists_frequency_reynolds_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWavePositivity.leadingVelocity_eq_smul_of_cutoff_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWavePositivity.exists_frequency_reynolds_posDef_of_amplitude_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_subsolution_measurable_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSmoothSpaceTime.timeTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.HasUpperTimeCutoff.timeTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.timeDerivative_timeTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSmoothVectorTest.timeTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsDivergenceFreeTest.timeTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.measurePreserving_timeTranslate_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.measurePreserving_timeSubtract_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integrableOn_Ici_timeTranslate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integrableOn_Ici_timeSubtract_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_Ici_timeTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_Ici_timeSubtract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.testPairing_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.testPairing_weakForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.prefix_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.splice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_spliced_restart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FrozenStressMargin.eventually_quarter_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FrozenStressMargin.eventually_quarter_margin_and_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.CutoffMass.exists_contDiff_cutoff_half_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.CutoffMass.exists_exp_weighted_cutoff_half_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_spatial_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_tsupport_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_tsupport_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_source_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.weightedVelocity_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocity_convexBlend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocity_convexBlend_sub_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_traceSlack_blend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.hasDerivAt_affineTimeChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.affineTimeChange_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.affineTimeChange_preimage_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.map_affineTimeChange_volume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.map_affineTimeChange_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.quasiMeasurePreserving_affineTimeChange_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.ae_affineTimeChange_Ici_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integrableOn_Ici_affineTimeChange_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.integral_Ici_affineTimeChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AdaptiveCuboids.box_openCell_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AdaptiveCuboids.open_cells_disjoint_ae_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AdaptiveCuboids.exists_adapted_tagged_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizationIntegral.integrable_periodize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizationIntegral.integral_periodize_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.measurePreserving_torusTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_isometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_torusVelocityTranslation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_spatial_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.contDiff_torusLift_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialDerivative_torusTranslate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_mem_solenoidal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusVelocityTranslation_mem_solenoidal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.coe_torusSolenoidalTranslation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.torusSolenoidalTranslation_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.coordinateEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.coordinateEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.coordinateEquiv_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.coordinateEquiv_symm_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.openCell_properties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.open_cells_disjoint_ae_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.exists_adapted_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.closedCell_cylinderBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpaceTimeCoordinates.openCell_cylinderBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_slice_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_slice_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_firstMoment_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_firstMoment_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_quadratic_slice_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_quadratic_slice_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_quadratic_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernel_quadratic_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySample_stronglyMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_variableScaleVelocity_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityIntegrand_eq_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_source_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_eq_source_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_at_activation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.velocity_weightedCross_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.weightedCrossPairing_leading_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.tendsto_weightedCrossPairing_leading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.weightedCrossPairing_error_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.tendsto_weightedCrossPairing_velocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.velocity_weightedCross_integrable_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.tendsto_weightedCrossPairing_velocity_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizedWaveCrossTerm.weightedCrossPairing_velocity_eq_integral_on_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.velocity_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.stress_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.velocity_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.stress_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.stress_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.stress_integral_trace_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.velocity_pairwise_nonoverlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.velocity_norm_sq_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.velocity_weighted_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.weightedEnergy_velocity_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.velocity_spatialDivergence_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveAssembly.linear_momentum_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveGain.weightedCrossPairing_velocity_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveGain.tendsto_weightedCrossPairing_velocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveGain.tendsto_weightedEnergy_velocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveGain.eventually_weightedEnergy_velocity_ge_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWaveGain.eventually_energy_gain_and_cross_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_inner_continuous_param": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_weak_continuous_param": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_weak_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_tendsto_activation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_zero_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_tendsto_zero_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_splice_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_tsupport_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedSpatialKernel_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedSpatialKernel_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedSpatialKernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedSpatialKernel_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedSpatialKernel_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.euclideanStress_tsupport_subset_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.stress_projection_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.fields_zero_off_cutoff_at_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.fields_eq_single_of_mem_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.fields_zero_off_all_cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.fields_tsupport_subset_cutoff_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.fields_tsupport_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.reynolds_posDef_of_one_wave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.FiniteWavePositivity.exists_frequency_reynolds_posDef_of_amplitude_margins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.coordinateProjection_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.spatialProjection_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.cylinderProjection_measurePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.integrableOn_cylinder_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.integral_cylinder_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.integral_cylinder_lift_iterated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.continuousOn_cylinder_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TorusCylinderIntegral.continuousOn_closedCell_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PartitionCutoffs.exists_cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.AdaptedSpectralPartition.exists_adapted_spectral_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveNormBridge.smoothTestL2_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveNormBridge.weightedEnergy_eq_integral_on_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveNormBridge.weightedEnergy_eq_weightedNormSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WaveNormBridge.weightedCrossPairing_eq_integral_on_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PartitionTraceMass.weighted_traceIntegral_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PartitionTraceMass.cutoffMass_ge_traceIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PartitionTraceMass.cutoffMass_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_local_oscillation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.scaledSpatialKernel_positiveRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedSpatialKernel_positiveRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_positiveRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernelMap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernelMap_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedSpatialKernel_signedIntegral_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.matrixSeminormedAddCommGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.matrixDensity_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.matrixDensity_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.matrixDensity_weaklyMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.integral_matrix_contraction_eq_neg_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.matrixDensity_spatialDerivative_eq_neg_divergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.velocityPath_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.velocityPath_zero_of_notMem_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.testPairing_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.weakForm_terms_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothLinearWeakEquation.subsolutionResidual_zero_initial_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.matrixDensity_quadratic_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.matrixDensity_isPosSemidefMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.matrixDensity_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.matrixDensity_trace_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.matrixDensity_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.velocityMoment_eq_matrixDensity_of_aeEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.reynolds_defect_eq_matrixDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.reynolds_defect_isPosSemidefMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.continuousField_reynolds_defect_isPosSemidefMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixDensityPositivity.reynolds_defect_trace_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernelVolume_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernelVolume_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingKernelVolume_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySample_integrable_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySample_sq_integrable_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_norm_sq_le_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_norm_sq_le_source_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.BoundedEnergyTimeAverage.integrable_exp_mul_affineTimeChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.BoundedEnergyTimeAverage.integral_changeVariables": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.BoundedEnergyTimeAverage.integral_le_convex_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.BoundedEnergyTimeAverage.integral_le_sharp_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.BoundedEnergyTimeAverage.integral_le_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_weighted_tail_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_weighted_tail_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_splice_weightedNormSq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_zero_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_variableScaleVelocitySplice_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_weightedCross_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_weightedCross_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_weightedCross_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocityL2_integrable_weighted_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedVelocityL2_inner_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weighted_inner_integrable_of_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPathL2_inner_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedPathL2_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedNormSq_sub_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_weightedNormSq_sub_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySplice_weightedL2_distance_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_variableScaleVelocitySplice_weighted_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentTimeWeight_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentTimeWeight_eq_zero_of_time_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentIntegrand_aemeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentEntry_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.moment_entry_variation_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleMomentIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScalePrincipalMoment_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothSubsolutionPerturbation.residual_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SmoothSubsolutionPerturbation.isSubsolution_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizationIntegral.periodicSum_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizationIntegral.periodize_continuous_of_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizationIntegral.integrable_periodize_of_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PeriodizationIntegral.integral_periodize_eq_of_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialKernelVelocityTestL2_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialKernelVelocity_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialKernelVelocity_continuous_of_weak_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialKernelVelocityMap_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialKernelVelocity_coordinate_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialTranslationIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialTranslationAverage_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialTranslationAverage_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialKernelVelocityL2_eq_translationAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialTranslationAverage_coeFn_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.movingAffineTest_isSmoothSpaceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.spatialDerivative_movingAffineTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.hasDerivAt_movingAffineTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.timeDerivative_movingAffineTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.movingAffineTest_hasUpperTimeCutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.movingAffineTest_zero_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.movingAffineTest_initial_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.timeDerivative_movingAffineTest_eq_advection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.spatialDivergence_movingAffineTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.movingAffineTest_isSmoothVectorTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingAffineTests.movingAffineTest_isDivergenceFreeTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.signedKernelPairing_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.signedKernelPairing_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.smoothedMatrix_positiveRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.smoothedMatrix_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.smoothedMatrix_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.smoothedMatrix_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.smoothedMatrix_trace_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentRegularization.smoothedMatrix_trace_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocitySpatialMap_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityFieldIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityFieldMap_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityField_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityField_eq_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.continuousFieldL2_variableScaleVelocityField": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocity_coeFn_eq_field_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityField_source_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialKernel_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialKernel_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialKernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialKernel_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialKernel_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialKernel_positiveRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedWeightedSpatialKernel_positiveRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedWeightedSpatialKernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedWeightedSpatialKernel_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedWeightedSpatialKernel_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_positiveRadius_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_antisymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_center_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_integral_center_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernelMap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernelMap_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialKernel_norm_le_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.periodizedWeightedSpatialKernel_norm_le_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_norm_le_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.translatedWeightedSpatialKernel_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrectionTestL2_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_continuous_of_weak_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_coordinate_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_coordinate_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_coordinate_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_trace_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_trace_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialTranslationIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.weightedSpatialTranslationAverage_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_eq_translationAverage_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.traceDiscrepancy_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.normalizedMoment_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.normalizedMoment_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.trace_normalizedMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.half_trace_integral_normalizedMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.isotropicDensity_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.isotropicDensity_spatialDerivative_pairing_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.normalizedMoment_reynolds_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.TraceNormalization.scalar_gap_of_small_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.KernelCovariance.integrated_covariance_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialCovariance.spatialKernelVelocity_inner_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialCovariance.smoothedVelocityMoment_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialCovariance.spatialVelocityCorrection_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialCovariance.velocity_covariance_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialCovariance.moment_covariance_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentEntry_source_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentIntegrand_prod_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentEntry_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentEntry_mass_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleMomentEntry_source_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScalePrincipalMoment_trace_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScalePrincipalMoment_trace_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScalePrincipalMoment_trace_source_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScalePrincipalMoment_trace_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrectionSpatialMap_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrectionIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrectionMap_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_joint_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_eq_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_source_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_prod_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_coordinate_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_coordinate_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_trace_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleVelocityCorrection_trace_integral_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleCorrectedMoment_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleCorrectedMoment_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleCorrectedMoment_trace_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleCorrectedMoment_discrepancy_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleNormalizedMoment_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleNormalizedMoment_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleNormalizedMoment_half_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleNormalizedMoment_posDef_of_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixAverageCovariance.integral_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixAverageCovariance.quadratic_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixAverageCovariance.quadratic_matrixAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixAverageCovariance.matrixAverage_isHermitian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixAverageCovariance.directional_average_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MatrixAverageCovariance.matrixAverage_reynolds_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingTimeKernelVolume_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingTimeKernelVolume_integrable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingTimeKernelVolume_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingTimeKernelVolume_integral_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleCorrectedMoment_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleNormalizedMoment_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingSubsolutionEquation.symmetricDriftDensity_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingSubsolutionEquation.symmetricDriftDensity_pairing_solenoidal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingSubsolutionEquation.linearSpatialPairing_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingSubsolutionEquation.movingWeakIntegrand_eq_scaled_pullback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingSubsolutionEquation.movingWeakEquation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingSubsolutionEquation.movingWeakEquation_zero_of_vanishing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingWeakIntegrability.quasiMeasurePreserving_sourceTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingWeakIntegrability.movingTerms_integrable_kernel_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingWeakIntegrability.movingWeakIntegrand_integrable_kernel_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingWeakIntegrability.movingWeakIntegrand_integral_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.MovingWeakIntegrability.movingWeakEquation_kernel_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_traceSlack_smoothing_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedWeightedPerturbation.smoothTestL2_memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedWeightedPerturbation.weightedOscillation_norm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedWeightedPerturbation.weightedOscillation_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedWeightedPerturbation.weightedVelocity_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalizedWeightedPerturbation.reynolds_trace_integral_eq_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentTranslationPairing.scalarTranslationIntegrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentTranslationPairing.kernelTest_integral_eq_spatialTranslation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentTranslationPairing.smoothedMatrix_translation_pairing_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.SpatialMomentTranslationPairing.matrixDensity_smoothedMatrix_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleVelocity_linear_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixDensityPairingCLM_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixDensity_pairing_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.symmetricDriftDensity_pairing_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.spatialVelocityCorrection_translation_pairing_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.matrixDensity_spatialVelocityCorrection_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleVelocityCorrection_pairing_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScalePrincipalMoment_pairing_time_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentSplice_eq_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.variableScaleMomentSplice_eq_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleMomentSplice_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleMomentSplice_weaklyMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleMomentSplice_tail_half_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleMomentSplice_trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleMomentSplice_positive_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleVelocitySplice_initial_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleSplice_test_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.variableScaleSplice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.hasVariableScaleTailEquation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.energyDeficit_sub_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.smoothingTolerance_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.smoothing_estimates_of_weighted_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_deficit_interval_of_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_deficit_interval_of_weighted_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_smoothing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.LocalPerturbationSuccessor.exists_successor_of_smoothing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_subsolution_sequence_of_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_admissible_solution_of_subsolution_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_perturbation_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_admissible_weak_euler_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.globalAdmissibleEulerExistence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsAdmissibleWeakEulerSolution.energy_eq_ae_of_zero_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_admissible_weak_euler_solution_energy_eq_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.main_existence_specification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.WeakPath.eq_on_Ici_of_weak_continuousOn_of_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsAdmissibleWeakEulerSolution.initial_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.velocityMoment_weaklyMeasurable_of_weak_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsAdmissibleWeakEulerSolution.isSubsolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.kineticEnergy_midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.eq_on_nonnegative_of_midpoint_deficit_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsAdmissibleWeakEulerSolution.midpoint_positive_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_positive_deficit_subsolution_of_nonunique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_smoothing_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_local_oscillation_pairing_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.PairingPerturbation.exists_successor_of_smoothing_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_perturbation_step_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_admissible_solution_pairing_close_of_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_pairing_separated_subsolutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.IsSubsolution.exists_admissible_pairing_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.exists_nonunique_admissible_solutions_of_positive_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.admissiblePathSpecification_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.subsolutionSpecification_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AdmissibleEuler.nonuniqueness_specification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

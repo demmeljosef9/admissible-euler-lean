@@ -1,0 +1,202 @@
+﻿2026-12-15T10:22:07.7530362Z Current runner version: '2.338.2'
+2026-12-15T10:22:07.7559595Z ##[group]Runner Image Provisioner
+2026-12-15T10:22:07.7560498Z Hosted Compute Agent
+2026-12-15T10:22:07.7561137Z Version: 20261111.635
+2026-12-15T10:22:07.7561749Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T10:22:07.7562858Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T10:22:07.7563653Z Worker ID: {deefc37d-4e9a-43a7-8ca1-08958af6c942}
+2026-12-15T10:22:07.7564428Z Region: northcentralus
+2026-12-15T10:22:07.7565053Z Cloud: Azure
+2026-12-15T10:22:07.7565574Z ##[endgroup]
+2026-12-15T10:22:07.7567121Z ##[group]Operating System
+2026-12-15T10:22:07.7567878Z Ubuntu
+2026-12-15T10:22:07.7568431Z 24.04.5
+2026-12-15T10:22:07.7569323Z LTS
+2026-12-15T10:22:07.7569967Z ##[endgroup]
+2026-12-15T10:22:07.7570525Z ##[group]Runner Image
+2026-12-15T10:22:07.7571176Z Image: ubuntu-24.04
+2026-12-15T10:22:07.7571723Z Version: 20261129.29.1
+2026-12-15T10:22:07.7573121Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T10:22:07.7574616Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T10:22:07.7575582Z ##[endgroup]
+2026-12-15T10:22:07.7576626Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T10:22:07.7579129Z Contents: read
+2026-12-15T10:22:07.7579753Z Metadata: read
+2026-12-15T10:22:07.7580312Z ##[endgroup]
+2026-12-15T10:22:07.7583589Z Secret source: Actions
+2026-12-15T10:22:07.7584618Z Cache mode: write
+2026-12-15T10:22:07.7585621Z Prepare workflow directory
+2026-12-15T10:22:07.7927118Z Prepare all required actions
+2026-12-15T10:22:07.8001098Z Getting action download info
+2026-12-15T10:22:08.1077950Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-15T10:22:08.3303556Z Uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+2026-12-15T10:22:08.3308508Z ##[group] Inputs
+2026-12-15T10:22:08.3309169Z   repository: demmeljosef9/admissible-euler-lean
+2026-12-15T10:22:08.3309993Z   commit: b1340832cff179ed0e2c52313873816d6e89a0c8
+2026-12-15T10:22:08.3310776Z   pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+2026-12-15T10:22:08.3312008Z   request_id: preflight001
+2026-12-15T10:22:08.3313069Z   mode: full
+2026-12-15T10:22:08.3313605Z   execution_profile: palomar-standard-v1
+2026-12-15T10:22:08.3314270Z   execution_attempt: 
+2026-12-15T10:22:08.3315289Z   options: {"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
+2026-12-15T10:22:08.3316417Z   source_url: 
+2026-12-15T10:22:08.3316923Z   source_sha256: 
+2026-12-15T10:22:08.3317431Z   tombstone_url: 
+2026-12-15T10:22:08.3317969Z ##[endgroup]
+2026-12-15T10:22:08.3318527Z Complete job name: full-preflight / profile
+2026-12-15T10:22:08.4131275Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-15T10:22:08.4132305Z with:
+2026-12-15T10:22:08.4133237Z   repository: PalomarRegistry/PalomarSubmission
+2026-12-15T10:22:08.4133972Z   ref: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+2026-12-15T10:22:08.4134665Z   persist-credentials: false
+2026-12-15T10:22:08.4138545Z   token: ***
+2026-12-15T10:22:08.4139060Z   ssh-strict: true
+2026-12-15T10:22:08.4139601Z   ssh-user: git
+2026-12-15T10:22:08.4140096Z   clean: true
+2026-12-15T10:22:08.4140619Z   sparse-checkout-cone-mode: true
+2026-12-15T10:22:08.4141224Z   fetch-depth: 1
+2026-12-15T10:22:08.4141749Z   fetch-tags: false
+2026-12-15T10:22:08.4142321Z   show-progress: true
+2026-12-15T10:22:08.4142982Z   lfs: false
+2026-12-15T10:22:08.4143486Z   submodules: false
+2026-12-15T10:22:08.4144024Z   set-safe-directory: true
+2026-12-15T10:22:08.4144633Z   allow-unsafe-pr-checkout: false
+2026-12-15T10:22:08.4145473Z ##[endgroup]
+2026-12-15T10:22:08.6833745Z Syncing repository: PalomarRegistry/PalomarSubmission
+2026-12-15T10:22:08.6837489Z ##[group]Getting Git version info
+2026-12-15T10:22:08.6839092Z Working directory is '/home/runner/work/admissible-euler-lean/admissible-euler-lean'
+2026-12-15T10:22:08.6841881Z [command]/usr/bin/git version
+2026-12-15T10:22:08.6928754Z git version 2.56.1
+2026-12-15T10:22:08.6950781Z ##[endgroup]
+2026-12-15T10:22:08.6962759Z Temporarily overriding HOME='/home/runner/work/_temp/422c0da9-f429-4a1a-9d69-24a91b8d0f0e' before making global git config changes
+2026-12-15T10:22:08.6965274Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T10:22:08.6971454Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/admissible-euler-lean/admissible-euler-lean
+2026-12-15T10:22:08.7020918Z Deleting the contents of '/home/runner/work/admissible-euler-lean/admissible-euler-lean'
+2026-12-15T10:22:08.7025228Z ##[group]Determining repository object format
+2026-12-15T10:22:08.7027254Z ##[endgroup]
+2026-12-15T10:22:08.7028769Z ##[group]Initializing the repository
+2026-12-15T10:22:08.7033094Z [command]/usr/bin/git init /home/runner/work/admissible-euler-lean/admissible-euler-lean
+2026-12-15T10:22:08.7156330Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T10:22:08.7157975Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T10:22:08.7160207Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T10:22:08.7161623Z hint: call:
+2026-12-15T10:22:08.7162611Z hint:
+2026-12-15T10:22:08.7163705Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T10:22:08.7164858Z hint:
+2026-12-15T10:22:08.7166072Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T10:22:08.7167715Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T10:22:08.7169077Z hint:
+2026-12-15T10:22:08.7169878Z hint: 	git branch -m <name>
+2026-12-15T10:22:08.7171982Z hint:
+2026-12-15T10:22:08.7174024Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T10:22:08.7176823Z Initialized empty Git repository in /home/runner/work/admissible-euler-lean/admissible-euler-lean/.git/
+2026-12-15T10:22:08.7204766Z [command]/usr/bin/git remote add origin https://github.com/PalomarRegistry/PalomarSubmission
+2026-12-15T10:22:08.7254261Z ##[endgroup]
+2026-12-15T10:22:08.7255593Z ##[group]Disabling automatic garbage collection
+2026-12-15T10:22:08.7258359Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T10:22:08.7307066Z ##[endgroup]
+2026-12-15T10:22:08.7308900Z ##[group]Setting up auth
+2026-12-15T10:22:08.7310473Z Removing SSH command configuration
+2026-12-15T10:22:08.7314887Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T10:22:08.7358846Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T10:22:08.7718174Z Removing HTTP extra header
+2026-12-15T10:22:08.7722183Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T10:22:08.7760020Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T10:22:08.8003941Z Removing includeIf entries pointing to credentials config files
+2026-12-15T10:22:08.8018932Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T10:22:08.8054723Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T10:22:08.8267947Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T10:22:08.8314936Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git.path /home/runner/work/_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:08.8353970Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:08.8390135Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:08.8431518Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:08.8469109Z ##[endgroup]
+2026-12-15T10:22:08.8470268Z ##[group]Fetching the repository
+2026-12-15T10:22:08.8477489Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+2026-12-15T10:22:09.2330001Z From https://github.com/PalomarRegistry/PalomarSubmission
+2026-12-15T10:22:09.2333015Z  * branch            e54accd4d2753bddebc7a485cad6f6ca73ec6df5 -> FETCH_HEAD
+2026-12-15T10:22:09.2339785Z [command]/usr/bin/git rev-parse --verify --quiet e54accd4d2753bddebc7a485cad6f6ca73ec6df5^{object}
+2026-12-15T10:22:09.2370732Z e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+2026-12-15T10:22:09.2375533Z ##[endgroup]
+2026-12-15T10:22:09.2377111Z ##[group]Determining the checkout info
+2026-12-15T10:22:09.2379173Z ##[endgroup]
+2026-12-15T10:22:09.2380632Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T10:22:09.2448534Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T10:22:09.2487472Z ##[group]Checking out the ref
+2026-12-15T10:22:09.2491045Z [command]/usr/bin/git checkout --progress --force e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+2026-12-15T10:22:09.2708737Z Note: switching to 'e54accd4d2753bddebc7a485cad6f6ca73ec6df5'.
+2026-12-15T10:22:09.2710354Z 
+2026-12-15T10:22:09.2711566Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T10:22:09.2714453Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T10:22:09.2717103Z state without impacting any branches by switching back to a branch.
+2026-12-15T10:22:09.2718425Z 
+2026-12-15T10:22:09.2719398Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T10:22:09.2721833Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T10:22:09.2723690Z 
+2026-12-15T10:22:09.2724562Z   git switch -c <new-branch-name>
+2026-12-15T10:22:09.2725799Z 
+2026-12-15T10:22:09.2726350Z Or undo this operation with:
+2026-12-15T10:22:09.2727195Z 
+2026-12-15T10:22:09.2727681Z   git switch -
+2026-12-15T10:22:09.2728360Z 
+2026-12-15T10:22:09.2729664Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T10:22:09.2731055Z 
+2026-12-15T10:22:09.2732556Z HEAD is now at e54accd feat: make con-ron the mandatory second kernel with con-leche fallback (#231)
+2026-12-15T10:22:09.2737881Z ##[endgroup]
+2026-12-15T10:22:09.2766816Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T10:22:09.2796896Z e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+2026-12-15T10:22:09.2805543Z ##[group]Removing auth
+2026-12-15T10:22:09.2807189Z Removing SSH command configuration
+2026-12-15T10:22:09.2810064Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T10:22:09.2842037Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T10:22:09.3042844Z Removing HTTP extra header
+2026-12-15T10:22:09.3045742Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T10:22:09.3083043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T10:22:09.3278718Z Removing includeIf entries pointing to credentials config files
+2026-12-15T10:22:09.3282304Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T10:22:09.3313093Z includeif.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git.path
+2026-12-15T10:22:09.3317444Z includeif.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path
+2026-12-15T10:22:09.3320403Z includeif.gitdir:/github/workspace/.git.path
+2026-12-15T10:22:09.3322233Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T10:22:09.3327302Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git.path
+2026-12-15T10:22:09.3362927Z /home/runner/work/_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:09.3375190Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ba7a0752\-9f9f\-4031\-a50e\-581ce0d8049c\.config
+2026-12-15T10:22:09.3421637Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path
+2026-12-15T10:22:09.3445471Z /home/runner/work/_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:09.3455031Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/admissible-euler-lean/admissible-euler-lean/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ba7a0752\-9f9f\-4031\-a50e\-581ce0d8049c\.config
+2026-12-15T10:22:09.3491548Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-15T10:22:09.3517928Z /github/runner_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:09.3530945Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ba7a0752\-9f9f\-4031\-a50e\-581ce0d8049c\.config
+2026-12-15T10:22:09.3570369Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T10:22:09.3594438Z /github/runner_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config
+2026-12-15T10:22:09.3602598Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ba7a0752\-9f9f\-4031\-a50e\-581ce0d8049c\.config
+2026-12-15T10:22:09.3640412Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T10:22:09.3839535Z Removing credentials config '/home/runner/work/_temp/git-credentials-ba7a0752-9f9f-4031-a50e-581ce0d8049c.config'
+2026-12-15T10:22:09.3848707Z ##[endgroup]
+2026-12-15T10:22:09.4143049Z ##[group]Run python3 scripts/verification_profile.py --resolve
+2026-12-15T10:22:09.4145079Z [36;1mpython3 scripts/verification_profile.py --resolve[0m
+2026-12-15T10:22:09.4180627Z shell: /usr/bin/bash -e {0}
+2026-12-15T10:22:09.4181947Z env:
+2026-12-15T10:22:09.4183464Z   PALOMAR_EXECUTION_PROFILE: palomar-standard-v1
+2026-12-15T10:22:09.4185027Z ##[endgroup]
+2026-12-15T10:22:09.4987668Z Post job cleanup.
+2026-12-15T10:22:09.5899919Z [command]/usr/bin/git version
+2026-12-15T10:22:09.5944710Z git version 2.56.1
+2026-12-15T10:22:09.5980482Z Temporarily overriding HOME='/home/runner/work/_temp/accc1673-4966-4748-abbe-9c1da3f0391c' before making global git config changes
+2026-12-15T10:22:09.5984704Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T10:22:09.5993570Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/admissible-euler-lean/admissible-euler-lean
+2026-12-15T10:22:09.6028981Z Removing SSH command configuration
+2026-12-15T10:22:09.6035135Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T10:22:09.6078841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T10:22:09.6325890Z Removing HTTP extra header
+2026-12-15T10:22:09.6330346Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T10:22:09.6387063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T10:22:09.6696332Z Removing includeIf entries pointing to credentials config files
+2026-12-15T10:22:09.6700055Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T10:22:09.6752105Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T10:22:09.7252710Z Evaluate and set job outputs
+2026-12-15T10:22:09.7264678Z Set output 'labels'
+2026-12-15T10:22:09.7267811Z Set output 'provider'
+2026-12-15T10:22:09.7269922Z Set output 'timeout'
+2026-12-15T10:22:09.7271546Z Set output 'budget'
+2026-12-15T10:22:09.7273767Z Cleaning up orphan processes

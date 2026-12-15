@@ -1,0 +1,119 @@
+{
+  "repository": "demmeljosef9/admissible-euler-lean",
+  "source_commit": "b1340832cff179ed0e2c52313873816d6e89a0c8",
+  "run_id": 49517712540,
+  "run_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540",
+  "run_conclusion": "success",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "scope": {
+    "theorem_targets": 10,
+    "definition_targets": 15,
+    "axiom_audit_declarations": 1234
+  },
+  "artifacts": [
+    {
+      "kind": "readiness",
+      "artifact_id": 16868310388,
+      "artifact_name": "private-readiness-b1340832cff179ed0e2c52313873816d6e89a0c8",
+      "size_in_bytes": 3204,
+      "digest": "sha256:c8503acfe5c8a023a401ce441db004646a71475b726d7b5116a2b126a2886905",
+      "job_id": 152448671438,
+      "run_id": 49517712540,
+      "source_commit": "b1340832cff179ed0e2c52313873816d6e89a0c8",
+      "repository": "demmeljosef9/admissible-euler-lean",
+      "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+      "zip_file": "readiness.zip",
+      "zip_sha256_verified": "c8503acfe5c8a023a401ce441db004646a71475b726d7b5116a2b126a2886905",
+      "zip_size_verified": 3204,
+      "extracted_directory": "readiness",
+      "manifest_entries_verified": 3,
+      "payload_files_preserved": 4,
+      "report_sha256": "099a990a175f1c8968dbd1ca7b5121a711bcaf92e95f3e0b41d2cd9c1c927b42",
+      "report_status": "pass",
+      "report_finished_at": "2026-12-15T10:22:27.009556+00:00",
+      "theorem_targets": 10,
+      "definition_targets": 15,
+      "official_full_preflight": false,
+      "official_execution_profile": false
+    },
+    {
+      "kind": "comparator",
+      "artifact_id": 16869381384,
+      "artifact_name": "private-comparator-b1340832cff179ed0e2c52313873816d6e89a0c8",
+      "size_in_bytes": 53984,
+      "digest": "sha256:a6456475268da046eb3f676f3f606393ccefca0788312c9ee1325e6b2c501f36",
+      "job_id": 152448670821,
+      "run_id": 49517712540,
+      "run_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540",
+      "run_conclusion": "success",
+      "source_commit": "b1340832cff179ed0e2c52313873816d6e89a0c8",
+      "repository": "demmeljosef9/admissible-euler-lean",
+      "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+      "zip_file": "comparator.zip",
+      "zip_sha256_verified": "a6456475268da046eb3f676f3f606393ccefca0788312c9ee1325e6b2c501f36",
+      "zip_size_verified": 53984,
+      "extracted_directory": "comparator",
+      "manifest_entries_verified": 12,
+      "payload_files_preserved": 13,
+      "report_sha256": "6687c28bf16bc9a5af7c02aca4d7e0840393fd6149ddf1f7555cd721e4701ec2",
+      "report_status": "pass",
+      "report_finished_at": "2026-12-15T10:35:41.003743+00:00",
+      "theorem_targets": 10,
+      "definition_targets": 15,
+      "axiom_audit": {
+        "declarations": 1234,
+        "allowed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "raw_log_reparsed_matches_original_json": true,
+        "target_source": "scripts/Audit.lean from current local repository",
+        "target_source_sha256": "7ca8257d87952a5aeb6916f9dd87addf63cd19aad20f90b4c7387c19ad2cde65",
+        "parser_source": "scripts/check_axioms.py (same extraction rules applied read-only)",
+        "parser_source_sha256": "dfeebecf4a9eec462dcd96e775ec716a39c196c4cae6e1132b21cb7982be12ed",
+        "axioms_log_sha256": "b80b7d801a770a5ef1ebbd7e46ca2cfc07be6d4aed8ceaa6047a19f105a0b786",
+        "axioms_json_sha256": "7b914ecea4533df1823eb64d762498969430c2051875997db9c40d20c8a6813e"
+      },
+      "positive_and_negative_controls": "pass",
+      "accepted_kernels": [
+        "Lean default",
+        "con-ron",
+        "nanoda"
+      ],
+      "kernel_attempts": [
+        {
+          "name": "con-ron",
+          "status": "accepted",
+          "reason": "complete",
+          "exit_code": 0,
+          "detail": "con-ron: accepted 72057 declarations (--verified)",
+          "argv": [
+            "/tmp/admissible-private-checks-7do0__t5/checkers/con-ron",
+            "--jobs=2",
+            "--verified"
+          ],
+          "budget_seconds": 3600
+        },
+        {
+          "name": "nanoda",
+          "status": "accepted",
+          "reason": "complete",
+          "exit_code": 0,
+          "detail": "",
+          "argv": [
+            "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+          ],
+          "budget_seconds": 1800
+        }
+      ],
+      "warnings": [],
+      "official_full_preflight": false,
+      "official_execution_profile": false,
+      "note": "Project preparation adapter evidence from the public source commit; distinct from the official full-preflight report."
+    }
+  ],
+  "original_payloads_unmodified": true,
+  "official_full_preflight": false,
+  "note": "These two project preparation artifacts are separate from official run 49517713329."
+}

@@ -15,8 +15,12 @@ remark are not formalized.
 
 ## Verification
 
-The release candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
-[Linux run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
+The public submission snapshot at
+`b1340832cff179ed0e2c52313873816d6e89a0c8` passed
+[official full preflight 49517713329](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517713329).
+The same commit passed
+[project preparation run 49517712540](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540),
+which supplies the detailed build, audit and kernel results below.
 
 | Check | Result |
 |---|---|
@@ -27,26 +31,24 @@ The release candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
 | Exported proof | Accepted by Lean's default kernel, con-ron and NanoDa |
 
 Original reports, logs and checksums are in
-[the candidate evidence](docs/verification/2026-12-15-palomar-candidate/).
+[the public preflight evidence](docs/verification/2026-12-15-public-preflight/),
+with the official report and project preparation payloads kept separately.
 [docs/VERIFICATION.md](docs/VERIFICATION.md) records exact jobs, artifacts,
 checker revisions and historical snapshots with their original scopes.
 
-The candidate adds the standalone nonuniqueness specification, two transparent
-predicates and two proved representation bridges. The existing main existence
-statement, analytical definitions and proofs, dependency pins and reference
-manuscript are unchanged.
+## Palomar submission readiness
 
-## Palomar release candidate
-
-The release package is tracked in
+The repository is public, and the checked snapshot is ready for submission.
+The release package was integrated through
 [PR #4](https://github.com/demmeljosef9/admissible-euler-lean/pull/4).
 Metadata follows v0.4. The formalization is licensed under Apache-2.0;
 the reference manuscript retains CC-BY-4.0. Josef Demmel approved the
 Apache-2.0 licence and public release on 15 December 2026.
 
-The checks above use pinned official Palomar components for private project
-preparation. The full official public-source preflight is the final release
-check. No Palomar submission or registration has been made.
+Submission uses the exact checked commit
+`b1340832cff179ed0e2c52313873816d6e89a0c8`, even when `main` contains newer
+documentation or archived evidence. No Palomar submission or registration
+has been made.
 See [docs/PALOMAR.md](docs/PALOMAR.md) for the exact submission fields.
 
 ## Review and continuation
