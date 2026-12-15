@@ -24,7 +24,7 @@ divergence-free fields. For every $u_0\in H$, there is
 $u\in C_w([0,\infty);H)$ with $u(0)=u_0$ satisfying
 
 $$
-\int_0^\infty\!\int_{\mathbb T^d}
+\int_0^\infty \int_{\mathbb T^d}
 u\cdot\partial_t\varphi+(u\otimes u):\nabla\varphi\,dx\,dt
 +\int_{\mathbb T^d}u_0\cdot\varphi(0)\,dx=0
 $$
