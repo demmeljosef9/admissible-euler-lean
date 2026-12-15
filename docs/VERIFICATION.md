@@ -60,12 +60,13 @@ candidate-build confinement or standard execution profile. Both reports
 explicitly record `official_full_preflight: false` and
 `official_execution_profile: false`.
 
-The dispatch-only
-[official full preflight](../.github/workflows/palomar-preflight.yml) calls
-the pinned Palomar workflow for the public release. Josef Demmel approved
-Apache-2.0 and public release on 15 December 2026. Release and submission
-steps are described in [PALOMAR.md](PALOMAR.md). No Palomar submission or
-registration is claimed by this evidence.
+The [official full preflight](../.github/workflows/palomar-preflight.yml) calls
+the pinned Palomar workflow for the public release. It runs automatically
+when its workflow file changes on `main` and also supports manual dispatch;
+each run checks its exact event commit. Josef Demmel approved Apache-2.0 and
+public release on 15 December 2026. Release and submission steps are described
+in [PALOMAR.md](PALOMAR.md). No Palomar submission or registration is claimed
+by this evidence.
 
 The ordinary [Lean proof checks workflow](../.github/workflows/lean.yml)
 also checks manuscript hashes, builds the full library and Solution, builds
