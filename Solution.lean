@@ -8,10 +8,12 @@ open MeasureTheory Filter
 open scoped BigOperators ContDiff
 
 /-!
-# Main existence theorem and supporting specifications
+# Main existence, additional nonuniqueness result, and supporting specifications
 
 This module is compiled independently of Challenge. Its exported theorems have
-the same names and types as the statements in Challenge.
+the same names and types as the statements in Challenge. The nonuniqueness
+criterion formalizes an introductory remark as an additional result, separate
+from Theorem 1.
 -/
 
 /-- Equation `reynoldscorr`, proved by the pointwise matrix calculation. -/

@@ -11,11 +11,12 @@ The reference is [paper/main.tex](paper/main.tex), with the matching
 [paper/BASELINE.json](paper/BASELINE.json). The current checked submission
 package is recorded in Section 7 and [docs/VERIFICATION.md](docs/VERIFICATION.md).
 Its release packaging adds an explicit nonuniqueness specification and two
-proved representation bridges in Solution. The existing analytical development
-and reference manuscript are unchanged.
+proved representation bridges in Solution. The existing analytical definitions and proofs
+and the reference manuscript are unchanged.
 
-Theorem 1 and Lemmas 1–5 are proved, together with the introduction's
-almost-everywhere energy equality and nonuniqueness criterion. The whole-space
+Theorem 1 and Lemmas 1–5 are proved, together with the construction's
+almost-everywhere energy equality. The introduction's nonuniqueness remark is
+formalized as an additional result, separate from Theorem 1. The whole-space
 extension and the global-smooth-solution inactivity remark are not formalized.
 
 ## 1. How to read the comparison
@@ -58,7 +59,7 @@ compiler repairs and development chronology are kept in the
 | Lemma 5, `convex-integration-step` | `IsSubsolution.exists_perturbation_step` | [ConvexIntegrationStep](AdmissibleEuler/ConvexIntegrationStep.lean) | Proved; generalized energy ceiling |
 | Theorem 1, `main-thm` | `exists_admissible_weak_euler_solution`, `globalAdmissibleEulerExistence` | [AdmissibleExistence](AdmissibleEuler/AdmissibleExistence.lean) | Proved |
 | Introduction, “Limitations”: a.e. energy equality | `exists_admissible_weak_euler_solution_energy_eq_ae` | [AdmissibleEnergyEquality](AdmissibleEuler/AdmissibleEnergyEquality.lean) | Proved for the same solution |
-| Introduction, “Weak-strong uniqueness”: nonuniqueness criterion | `nonunique_iff_exists_positive_deficit_subsolution` | [Nonuniqueness](AdmissibleEuler/Nonuniqueness.lean) | Proved under Section 3.4's convention |
+| Introduction remark, “Weak-strong uniqueness”: additional nonuniqueness criterion | `nonunique_iff_exists_positive_deficit_subsolution` | [Nonuniqueness](AdmissibleEuler/Nonuniqueness.lean) | Proved under Section 3.4's convention |
 | Introduction: whole-space extension | — | — | Not formalized |
 | Introduction: inactivity for global smooth solutions | — | — | Not formalized |
 
@@ -68,7 +69,8 @@ energy conclusion. Its definitions and statement are compared against the
 separate Mathlib-only [Challenge.lean](Challenge.lean).
 
 The standalone declaration `nonuniqueness_specification` in
-[Solution.lean](Solution.lean) likewise exposes the nonuniqueness criterion.
+[Solution.lean](Solution.lean) exposes the introduction's nonuniqueness remark
+as a separate additional formalized result.
 The predicates `AdmissiblePathSpecification` and `SubsolutionSpecification`
 display the weak equations, integrability, initial trace, weak continuity,
 energy ceiling and signed matrix-measure conditions explicitly. Their bodies
@@ -510,10 +512,11 @@ The result does not say that every admissible solution has this equality,
 that equality holds at each positive time, or that isolated energy drops
 actually occur. It proves no two-time or local energy inequality.
 
-### 5.2 Nonuniqueness and positive deficit
+### 5.2 Additional result: nonuniqueness and positive deficit
 
-The paper states the equivalence without a proof. The Lean development
-supplies that missing argument rather than correcting the claim.
+This is an unnumbered remark in the introduction, formalized here as an
+additional result separate from Theorem 1. The paper states the equivalence
+without a proof; the Lean development supplies that argument.
 
 For two admissible solutions with the same datum, the forward implication
 constructs their midpoint velocity and average tensor moment. The identity

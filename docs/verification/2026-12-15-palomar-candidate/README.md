@@ -36,7 +36,7 @@ and matched the metadata. The [proof report](comparator/report.json) records:
   `propext`, `Classical.choice` and `Quot.sound`.
 - Comparator accepted **ten theorem targets and fifteen definitions**,
   including the standalone main existence/a.e.-energy result and
-  nonuniqueness criterion with its two explicit predicates.
+  separate additional nonuniqueness result with its two explicit predicates.
 - Positive and negative controls passed.
 - Lean's default kernel, con-ron and NanoDa accepted; the warnings list is empty.
 - Con-ron accepted **72,057 declarations** with `--verified`. No con-leche

@@ -6,17 +6,18 @@ A Lean 4 formalization of the main theorem and its proof in
 > Solutions for the Incompressible Euler Equations*,
 > [arXiv:2612.15427v1](https://arxiv.org/abs/2612.15427v1).
 
-The development proves global admissible existence on the torus, the complete
-construction in Lemmas 1–5, and two further claims from the introduction:
-almost-everywhere energy equality and the nonuniqueness criterion. It is built
-on Lean and Mathlib, with fixed dependency versions.
+The development proves Theorem 1, global admissible existence on the torus,
+through the complete construction in Lemmas 1–5. It also proves the
+construction's almost-everywhere energy equality. As an additional formalized
+result, it proves the introduction's nonuniqueness criterion. The development
+uses Lean and Mathlib with fixed dependency versions.
 
 **[Paper–Lean correspondence and proof differences](CORRESPONDENCE.md)**
 gives the precise scope, the declaration for each result, and the changes in
 representation and proof. The reference [PDF](paper/2612.15427v1.pdf) and
 [TeX source](paper/main.tex) are included.
 
-## The main theorem
+## Theorem 1: global admissible existence
 
 Let $d>1$, let $\mathbb T^d=(\mathbb R/\mathbb Z)^d$, and let
 $H\subset L^2(\mathbb T^d;\mathbb R^d)$ be the space of distributionally
@@ -37,7 +38,8 @@ E[u(t)]\le E[u_0]\quad(t\ge0),
 \qquad E[v]:=\frac12\int_{\mathbb T^d}|v|^2\,dx.
 $$
 
-The same solution satisfies $E[u(t)]=E[u_0]$ for almost every $t\ge0$.
+The construction also yields $E[u(t)]=E[u_0]$ for almost every $t\ge0$
+for the same solution.
 The datum may have any mean. The theorem does not impose additional spatial
 regularity on $u_0$.
 
@@ -49,9 +51,22 @@ The main declarations are
 [Solution.lean](Solution.lean) exposes the combined conclusion with
 solenoidality, the weak formulation, integrability and energy conclusions
 written explicitly. [Challenge.lean](Challenge.lean) supplies the independent
-Mathlib-only specification. It also includes the explicit nonuniqueness
-criterion `AdmissibleEuler.nonuniqueness_specification`, with transparent
-solution and subsolution predicates compared against their Solution bodies.
+Mathlib-only specification.
+
+## Additional result: the introductory nonuniqueness criterion
+
+The project also formalizes the introduction's nonuniqueness remark as an
+**additional result, separate from Theorem 1**. For fixed initial data, two
+distinct admissible solutions exist if and only if a subsolution with the same
+datum and initial-energy ceiling has positive weighted deficit. Distinctness
+is witnessed at a nonnegative time. The forward proof uses the solutions'
+midpoint; the converse preserves a separating smooth test pairing through
+two iterations.
+
+This additional result is exposed as
+`AdmissibleEuler.nonuniqueness_specification` in [Solution.lean](Solution.lean)
+and [Challenge.lean](Challenge.lean), with transparent solution and subsolution
+predicates included in the independent definition comparison.
 
 ## Correspondence with the paper
 
@@ -66,13 +81,7 @@ Lean names below are relative to the `AdmissibleEuler` namespace.
 | Lemma 5: quantitative iteration step | `IsSubsolution.exists_perturbation_step` | [ConvexIntegrationStep](AdmissibleEuler/ConvexIntegrationStep.lean) |
 | Theorem 1: global admissible existence | `exists_admissible_weak_euler_solution` | [AdmissibleExistence](AdmissibleEuler/AdmissibleExistence.lean) |
 | Introduction: a.e. energy equality | `exists_admissible_weak_euler_solution_energy_eq_ae` | [AdmissibleEnergyEquality](AdmissibleEuler/AdmissibleEnergyEquality.lean) |
-| Introduction: nonuniqueness criterion | `nonunique_iff_exists_positive_deficit_subsolution` | [Nonuniqueness](AdmissibleEuler/Nonuniqueness.lean) |
-
-For fixed initial data, the last theorem proves that two distinct admissible
-solutions exist if and only if a subsolution with the same datum and initial
-energy ceiling has positive weighted deficit. The forward proof uses their
-midpoint. The converse preserves a separating smooth test pairing through
-two iterations.
+| Introduction remark: additional nonuniqueness criterion | `nonunique_iff_exists_positive_deficit_subsolution` | [Nonuniqueness](AdmissibleEuler/Nonuniqueness.lean) |
 
 ## Scope and differences
 
@@ -107,7 +116,7 @@ The proof development has no `sorry` or custom axiom.
 
 Comparator accepted **ten theorem targets and fifteen transparent definitions**,
 including the standalone main existence/a.e.-energy statement and the
-nonuniqueness criterion. Lean's default kernel, con-ron and NanoDa accepted
+separate additional nonuniqueness result. Lean's default kernel, con-ron and NanoDa accepted
 the exported proof. The ten intentional Challenge statement holes remain
 separate from the proved Solution environment.
 
@@ -146,8 +155,8 @@ On 15 December 2026, Josef Demmel inspected the repository and Lean sources
 and confirmed that he was satisfied with them. Details are in
 [formalization.yaml](formalization.yaml).
 
-The private release candidate proposes [Apache-2.0](LICENSE) for the original
-formalization and project documentation. The reference manuscript retains
-CC-BY-4.0; third-party attributions are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Submission fields and the
-remaining public-release steps are in [docs/PALOMAR.md](docs/PALOMAR.md).
+The original formalization and project documentation are licensed under
+[Apache-2.0](LICENSE). The reference manuscript retains CC-BY-4.0;
+third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Submission fields and release instructions are in
+[docs/PALOMAR.md](docs/PALOMAR.md).

@@ -28,8 +28,8 @@ fallback was not needed for the project export. NanoDa, which the pinned
 verifier treats as advisory, also accepted.
 
 The current [Comparator configuration](../comparator.json) includes the
-standalone main existence/a.e.-energy statement and the nonuniqueness
-criterion. Its fifteen compared definitions include
+standalone main existence/a.e.-energy statement and the separate additional
+nonuniqueness result from the introduction. Its fifteen compared definitions include
 `AdmissiblePathSpecification` and `SubsolutionSpecification`. The new
 nonuniqueness wrapper and both representation bridges are included in the
 1,234-target audit. Every audited declaration uses only `propext`,
@@ -62,9 +62,8 @@ explicitly record `official_full_preflight: false` and
 
 The dispatch-only
 [official full preflight](../.github/workflows/palomar-preflight.yml) calls
-the pinned Palomar workflow after an approved public release. The candidate's
-Apache-2.0 licence is proposed for that release; licence detection is a
-mechanical check, not a record of publication approval. Release and submission
+the pinned Palomar workflow for the public release. Josef Demmel approved
+Apache-2.0 and public release on 15 December 2026. Release and submission
 steps are described in [PALOMAR.md](PALOMAR.md). No Palomar submission or
 registration is claimed by this evidence.
 
@@ -102,8 +101,8 @@ The earlier documentation reorganization preserved the proof files,
 checking scripts, workflows, dependency pins and manuscript at that
 checkpoint. The subsequent release preparation added the standalone
 nonuniqueness package, expanded audit and Linux preparation workflow.
-The analytical library, existing main existence statement, dependency pins
-and manuscript remain unchanged.
+The analytical definitions and proofs, existing main existence statement,
+dependency pins and manuscript remain unchanged.
 
 ## Evidence integrity
 

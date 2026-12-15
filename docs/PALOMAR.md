@@ -9,8 +9,9 @@ The private candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
 Its full builds, 1,234-target axiom audit, ten-theorem/fifteen-definition
 comparison and Lean/con-ron/NanoDa checks passed. Original evidence is in
 [the candidate verification record](verification/2026-12-15-palomar-candidate/).
-Public release under the proposed licence and the official public-source
-preflight remain to be completed before submission.
+Josef Demmel approved the Apache-2.0 licence and public release on
+15 December 2026. The official public-source preflight is the final release
+check before submission.
 
 ## Submission fields
 
@@ -30,14 +31,19 @@ not identify the submitted snapshot. The submission form is at
 
 ## Mathematical package
 
-The independent [Challenge](../Challenge.lean) specifies global admissible
-Euler existence for arbitrary divergence-free Euclidean L² data on the
-unit torus in every dimension greater than one, together with the
-same-solution almost-everywhere energy equality and the nonuniqueness
-criterion. Its supporting statements and definitions are listed in
-[comparator.json](../comparator.json). The independently compiled
-[Solution](../Solution.lean) proves those statements using the complete
-development.
+The independent [Challenge](../Challenge.lean) contains two separate
+standalone statements:
+
+- `main_existence_specification` expresses Theorem 1 for arbitrary
+  divergence-free Euclidean L² data on the unit torus in every dimension
+  greater than one, together with the construction's same-solution
+  almost-everywhere energy equality.
+- `nonuniqueness_specification` formalizes the introduction's nonuniqueness
+  remark as an additional result, separate from Theorem 1.
+
+Both statements, their defining predicates and the supporting targets are
+listed in [comparator.json](../comparator.json). The independently compiled
+[Solution](../Solution.lean) proves them using the complete development.
 
 The source manuscript and all statement/proof differences remain available
 in the repository. The completed author review is recorded in
@@ -45,14 +51,14 @@ in the repository. The completed author review is recorded in
 
 ## Release licence
 
-The proposed release uses the full [Apache-2.0 licence](../LICENSE) for the
+The release uses the full [Apache-2.0 licence](../LICENSE) for the
 original formalization and project documentation. The reference manuscript
 retains its published CC-BY-4.0 licence; see
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-The release candidate is prepared in a private development branch so that
-the maintainer can approve the licence and public release before publication.
-Palomar registration is a separate action after submission and review.
+The maintainer approved this licence and public release on 15 December 2026.
+Palomar submission and registration are separate actions after the release
+checks.
 
 ## Verification
 
@@ -68,7 +74,8 @@ files, builds the full development and separate Challenge, audits 1,234
 declarations, compares ten theorem targets and fifteen definition targets,
 and replays the exported proofs with the supported independent checkers.
 It uses official verifier components at
-`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. The successful candidate run used con-ron as the mandatory second checker;
+`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. The successful candidate run used
+con-ron as the mandatory second checker;
 NanoDa also accepted, and no con-leche fallback was needed. Exact evidence is
 recorded in [docs/VERIFICATION.md](VERIFICATION.md).
 

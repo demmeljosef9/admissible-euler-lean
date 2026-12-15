@@ -4,9 +4,11 @@ Updated: 15 December 2026.
 
 ## Mathematical scope
 
-Theorem 1, Lemmas 1–5, the same-solution a.e. energy equality, and both
-directions of the nonuniqueness criterion are proved and axiom-audited under
-the explicit conventions in [CORRESPONDENCE.md](CORRESPONDENCE.md).
+Theorem 1, Lemmas 1–5 and the construction's same-solution a.e. energy
+equality are proved and axiom-audited. The introduction's nonuniqueness remark
+is also proved in both directions as an additional formalized result,
+separate from Theorem 1. The explicit conventions are recorded in
+[CORRESPONDENCE.md](CORRESPONDENCE.md).
 
 The informal whole-space extension and global-smooth-solution inactivity
 remark are not formalized.
@@ -31,20 +33,21 @@ checker revisions and historical snapshots with their original scopes.
 
 The candidate adds the standalone nonuniqueness specification, two transparent
 predicates and two proved representation bridges. The existing main existence
-statement, mathematical library, dependency pins and reference manuscript are
-unchanged.
+statement, analytical definitions and proofs, dependency pins and reference
+manuscript are unchanged.
 
 ## Palomar release candidate
 
-The private candidate is prepared in
+The release package is tracked in
 [PR #4](https://github.com/demmeljosef9/admissible-euler-lean/pull/4).
-Metadata follows v0.4. The proposed licence is Apache-2.0 for the formalization;
-the reference manuscript retains CC-BY-4.0.
+Metadata follows v0.4. The formalization is licensed under Apache-2.0;
+the reference manuscript retains CC-BY-4.0. Josef Demmel approved the
+Apache-2.0 licence and public release on 15 December 2026.
 
 The checks above use pinned official Palomar components for private project
-preparation. Public release and the full official public-source preflight are
-the remaining release steps. No Palomar submission or registration has been
-made. See [docs/PALOMAR.md](docs/PALOMAR.md) for the exact submission fields.
+preparation. The full official public-source preflight is the final release
+check. No Palomar submission or registration has been made.
+See [docs/PALOMAR.md](docs/PALOMAR.md) for the exact submission fields.
 
 ## Review and continuation
 

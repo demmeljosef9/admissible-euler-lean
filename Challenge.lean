@@ -10,13 +10,14 @@ open scoped BigOperators ContDiff
 /-!
 # Explicit admissible Euler specification
 
-The statements specify the full main existence conclusion together with the
-construction's almost-everywhere energy equality, and the introductory
-nonuniqueness criterion. The earlier statements specify supporting matrix,
-energy, derivative and measure facts.
+The main existence specification combines Theorem 1 with the construction's
+almost-everywhere energy equality. A separate statement formalizes the
+introduction's nonuniqueness remark as an additional result, separate from
+Theorem 1. The earlier statements specify supporting matrix, energy,
+derivative and measure facts.
 
 Only mathlib is imported. The fifteen transparent definitions below give
-the complete meanings of the PDE objects in the main statement, and their
+the complete meanings of the PDE objects in the two standalone statements; their
 bodies are included in the separate definition comparison. Deliberate theorem
 holes are compared with the independently compiled Solution environment.
 -/

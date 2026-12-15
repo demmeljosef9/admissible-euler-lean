@@ -2,10 +2,11 @@ version: v0.4
 project:
   name: Admissible Euler in Lean
   description: |-
-    Lean proof of global admissible weak Euler existence on the unit torus,
-    including the complete Lemmas 1–5 construction, same-solution a.e. energy
-    equality, and the introductory nonuniqueness criterion. CORRESPONDENCE.md
-    records exact scope and proof differences.
+    Lean proof of Theorem 1, global admissible weak Euler existence on the
+    unit torus, through the complete Lemmas 1–5 construction, with the
+    same-solution a.e. energy equality. The introduction's nonuniqueness
+    remark is formalized as an additional result, separate from Theorem 1.
+    CORRESPONDENCE.md records exact scope and proof differences.
   authors:
   - Josef Demmel
   license: Apache-2.0
@@ -34,9 +35,10 @@ sources:
 related_formalizations: []
 status:
   scope: |-
-    Theorem 1, Lemmas 1–5, same-solution a.e. energy equality and both directions
-    of the nonuniqueness criterion are proved under the explicit test and moment
-    conventions in CORRESPONDENCE.md. Arbitrary solenoidal Euclidean L2 data and
+    Theorem 1, Lemmas 1–5 and the construction's same-solution a.e. energy
+    equality are proved. The introduction's nonuniqueness remark is formalized
+    in both directions as an additional result, separate from Theorem 1.
+    The explicit test and moment conventions are recorded in CORRESPONDENCE.md. Arbitrary solenoidal Euclidean L2 data and
     means, every d>1, the prescribed initial trace and the every-time energy
     bound are retained. The final existence theorem has no unproved analytic
     construction premise.
@@ -52,11 +54,12 @@ status:
     Ten deliberate Challenge holes are separate from Solution proof completion.
     The whole-space and global-smooth-solution inactivity remarks are not formalized.
     The submission wrappers use the existing proved equivalence and representation
-    bridges. The mathematical library, dependency pins and manuscript are unchanged.
-    Josef Demmel inspected the repository and Lean sources on 15 December 2026
-    and confirmed that he was satisfied with them. Apache-2.0 is the proposed
-    release licence; public release, official public-source preflight and
-    Palomar submission/registration remain separate steps.
+    bridges. The analytical definitions and proofs, dependency pins and
+    manuscript are unchanged. Josef Demmel inspected the repository and Lean
+    sources on 15 December 2026 and confirmed that he was satisfied with them.
+    He subsequently approved the Apache-2.0 licence and public release on the
+    same date. The official public-source preflight is the final release check;
+    Palomar submission and registration remain separate steps.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -201,7 +204,7 @@ alignment:
     note: Same actual path and source energy ceiling, singular moments allowed, all t≥0 including zero.
       Generalizes to every natural dimension. A relative-neighborhood argument replaces the source sequence/liminf
       step; actual energy-integral and weak-H-inclusion bridges are proved.
-  - source: 'Introduction weak–strong uniqueness discussion, U1: nonuniqueness criterion'
+  - source: 'Introduction remark (U1): additional nonuniqueness criterion'
     lean: AdmissibleEuler.nonunique_iff_exists_positive_deficit_subsolution
     module: AdmissibleEuler.Nonuniqueness
     status: complete and AI source-reviewed at f27a1d58836307eb3a8d8c8f6628e4056b059528, run 49169305950
@@ -209,7 +212,7 @@ alignment:
       and distinctness at a nonnegative time. Actual subsolutions and both solution iterations are constructed.
       The generic moment-measurability convention is explicit in CORRESPONDENCE.md Section 3.4; Section
       5.2 records the omitted proof.
-  - source: 'Introduction, U1: explicit standalone statement'
+  - source: 'Introduction remark (U1): standalone statement of the additional result'
     lean: AdmissibleEuler.nonuniqueness_specification
     module: Solution
     status: compiled, axiom-audited and independently compared at
