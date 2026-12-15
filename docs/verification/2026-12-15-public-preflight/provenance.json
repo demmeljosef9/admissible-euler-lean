@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "derived-repository-evidence-index",
+  "repository": "demmeljosef9/admissible-euler-lean",
+  "source_commit": "b1340832cff179ed0e2c52313873816d6e89a0c8",
+  "source_tree": "a96c830186dec5f4cb5bc7bc9421751f917bf467",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "submission_files_at_checked_commit": {
+    "Challenge.lean": {
+      "sha256": "9752595ce7c9d1f871a07016b1ff3cbfc74aecb94013605e154ae02a6badf1e9",
+      "bytes": 16511
+    },
+    "Solution.lean": {
+      "sha256": "e5024c8509df20b07c81bba03743546db8c0ed2c2308aa7eca62b30b4a120a94",
+      "bytes": 18684
+    },
+    "comparator.json": {
+      "sha256": "b54cfd8bb1c075f58b0b49503b2c25c5a240c6c9d14bb0b9615a8750d5f60090",
+      "bytes": 1343
+    },
+    "lean-toolchain": {
+      "sha256": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
+      "bytes": 29
+    },
+    "lakefile.toml": {
+      "sha256": "191884bdd7ed7dc06b8591f325fe13f3409ca0bae256fe6dcf195ada79f3257c",
+      "bytes": 392
+    },
+    "lake-manifest.json": {
+      "sha256": "93b1fe2b548058ecf1b560f4642f93d4497b56b635f9acc1683f3997b5b2b9dc",
+      "bytes": 3553
+    },
+    "formalization.yaml": {
+      "sha256": "e4d2543e31dc040fbfd1f5ae88710c998171f434238a02cbfdfa0987487b5dec",
+      "bytes": 14089
+    }
+  },
+  "official": {
+    "run_id": 49517713329,
+    "run_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517713329",
+    "profile_job_id": 152448673885,
+    "verify_job_id": 152448755122,
+    "run_conclusion": "success",
+    "artifact_id": 16869335957,
+    "artifact_name": "mechanical-report-preflight001",
+    "zip_path": "official/mechanical-report-preflight001.zip",
+    "zip_sha256": "70fee40c75e1577bddb2b958172a2af107744bfcf69723e1b18c2255734e8f42",
+    "zip_bytes": 9627,
+    "report_path": "official/mechanical-report.json",
+    "report_sha256": "2b81aadea726fb6acd4f08b7751b0c4bf184ee491ac17f76dc9d3f7aca40f273",
+    "status": "pass",
+    "stage": "complete",
+    "checked_at": "2026-12-15T10:39:53Z",
+    "execution_profile": "palomar-standard-v1",
+    "profile_sha256": "94fcd7906a1b6c076c0036d742e1c5add8625e49bb474818ec8924576dbf0caa",
+    "challenge_trust_level": "high",
+    "untrusted_sources": [],
+    "theorems": 10,
+    "definitions": 15,
+    "errors": [],
+    "warnings": [
+      "configured Challenge source exceeds the preferred 32 KiB / 300-line review surface"
+    ],
+    "report_upload": "success",
+    "final_workflow_gate": "success",
+    "validation_path": "official/derived/evidence-validation.json"
+  },
+  "project": {
+    "run_id": 49517712540,
+    "run_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540",
+    "run_conclusion": "success",
+    "scope": {
+      "theorem_targets": 10,
+      "definition_targets": 15,
+      "axiom_audit_declarations": 1234
+    },
+    "provenance_path": "project/provenance.json",
+    "official_full_preflight": false
+  },
+  "preservation": {
+    "original_zip_archives": true,
+    "original_artifact_members_unchanged": true,
+    "original_job_log_text_preserved": true,
+    "github_api_metadata_saved": true,
+    "all_original_artifact_digests_verified": true,
+    "all_original_inner_manifests_verified": true,
+    "raw_proof_export_payloads_retained": false,
+    "derived_records_separate": true
+  },
+  "submission_or_registration_performed": false,
+  "note": "This index and accompanying documentation were added after the checked source commit. Submit the exact source_commit above. GitHub API snapshots and repository validation summaries are separate from the unchanged official artifact member."
+}

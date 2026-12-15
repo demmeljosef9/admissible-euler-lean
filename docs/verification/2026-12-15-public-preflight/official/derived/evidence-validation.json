@@ -1,0 +1,240 @@
+{
+  "description": "Derived verification of original GitHub evidence; not the official report itself",
+  "source": {
+    "bytes": 13671316,
+    "commit": "b1340832cff179ed0e2c52313873816d6e89a0c8",
+    "repository": "demmeljosef9/admissible-euler-lean",
+    "repository_url": "https://github.com/demmeljosef9/admissible-euler-lean",
+    "tree_url": "https://github.com/demmeljosef9/admissible-euler-lean/tree/b1340832cff179ed0e2c52313873816d6e89a0c8"
+  },
+  "workflow_run": {
+    "id": 49517713329,
+    "url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517713329",
+    "head_sha": "b1340832cff179ed0e2c52313873816d6e89a0c8",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "updated_at": "2026-12-15T10:40:03Z"
+  },
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "artifact": {
+    "id": 16869335957,
+    "node_id": "MDg6QXJ0aWZhY3QxNjg2OTMzNTk1Nw==",
+    "name": "mechanical-report-preflight001",
+    "size_in_bytes": 9627,
+    "url": "https://api.github.com/repos/demmeljosef9/admissible-euler-lean/actions/artifacts/16869335957",
+    "archive_download_url": "https://api.github.com/repos/demmeljosef9/admissible-euler-lean/actions/artifacts/16869335957/zip",
+    "expired": false,
+    "digest": "sha256:70fee40c75e1577bddb2b958172a2af107744bfcf69723e1b18c2255734e8f42",
+    "created_at": "2026-12-15T10:39:55Z",
+    "updated_at": "2026-12-15T10:39:55Z",
+    "expires_at": "2027-03-15T10:22:03Z",
+    "workflow_run": {
+      "id": 49517713329,
+      "repository_id": 1492707807,
+      "head_repository_id": 1492707807,
+      "head_branch": "main",
+      "head_sha": "b1340832cff179ed0e2c52313873816d6e89a0c8"
+    }
+  },
+  "checks": {
+    "archive_digest_matches_github": true,
+    "archive_size_matches_github": true,
+    "extracted_report_equals_archive_member": true,
+    "schema_version_2": true,
+    "status_pass_stage_complete": true,
+    "exact_source_commit": true,
+    "exact_pipeline_commit": true,
+    "protected_config_utf8_sha256_matches": true,
+    "official_final_gate_success": true,
+    "public_repository": true
+  },
+  "report": {
+    "schema_version": 2,
+    "status": "pass",
+    "stage": "complete",
+    "errors": [],
+    "warnings": [
+      "configured Challenge source exceeds the preferred 32 KiB / 300-line review surface"
+    ],
+    "protected_config_sha256": "63d69a214b4b0adf7297da62dc969c22a8c807c18715471505eb607899747828",
+    "challenge": {
+      "bytes": 16511,
+      "canonical_olean_sha256": "746821e3f60fa20979fc210b7acfbe9a46b1980031f3979436ac5501bf24b0b9",
+      "dependencies": [
+        {
+          "provenance": "allowlisted",
+          "repository": "leanprover-community/mathlib4"
+        }
+      ],
+      "direct_imports": [
+        "Mathlib"
+      ],
+      "lines": 348,
+      "module": "Challenge",
+      "path": "Challenge.lean",
+      "sha256": "9752595ce7c9d1f871a07016b1ff3cbfc74aecb94013605e154ae02a6badf1e9",
+      "transitive_source_count": 2,
+      "trust_level": "high",
+      "untrusted_sources": []
+    },
+    "theorem_count": 10,
+    "definition_count": 15,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "kernel_attempts": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "budget_seconds": 3600,
+        "detail": "con-ron: accepted 72057 declarations (--verified)",
+        "exit_code": 0,
+        "name": "con-ron",
+        "reason": "complete",
+        "status": "accepted"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "budget_seconds": 1800,
+        "detail": "",
+        "exit_code": 0,
+        "name": "nanoda",
+        "reason": "complete",
+        "status": "accepted"
+      }
+    ],
+    "execution_profile": "palomar-standard-v1",
+    "verification_profile": {
+      "id": "palomar-standard-v1",
+      "limits": {
+        "execution_budget_seconds": 19800,
+        "file_size_max_bytes": 1099511627776,
+        "job_timeout_minutes": 350,
+        "memory_high_percent": 95,
+        "memory_max_percent": 98,
+        "minimum_host_memory_bytes": 15032385536,
+        "minimum_workspace_free_bytes": 21474836480,
+        "open_files_max": 1048576,
+        "tasks_max": 32768
+      },
+      "observed_host": {
+        "architecture": "x86_64",
+        "effective_cpus": 4.0,
+        "memory_bytes": 16760320000,
+        "memory_high_bytes": 15922304000,
+        "memory_max_bytes": 16425113600,
+        "workspace_free_bytes": 116146556928
+      },
+      "runner": {
+        "architecture": "x86_64",
+        "label": "ubuntu-24.04",
+        "provider": "github-hosted"
+      },
+      "sha256": "94fcd7906a1b6c076c0036d742e1c5add8625e49bb474818ec8924576dbf0caa",
+      "trusted_tools": {
+        "bwrap_source_tag": "v0.12.0",
+        "toolchain_floor": "v4.35.0-rc2"
+      }
+    },
+    "source_requirements": {
+      "files_checked": 183,
+      "header_parser": "lean --deps-json",
+      "maximum_lines": 10000,
+      "module_required": true,
+      "schema_version": 1
+    },
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "mathlib_toolchain": [
+      {
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "toolchain": "leanprover/lean4:v4.35.0-rc2"
+      }
+    ]
+  },
+  "verify_job": {
+    "id": 152448755122,
+    "status": "completed",
+    "conclusion": "success",
+    "required_steps": [
+      {
+        "name": "Run lake comparator and challenge provenance audit",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-15T10:24:40Z",
+        "completed_at": "2026-12-15T10:39:54Z"
+      },
+      {
+        "name": "Upload bounded mechanical report",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-15T10:39:54Z",
+        "completed_at": "2026-12-15T10:39:55Z"
+      },
+      {
+        "name": "Fail the run when verification did not pass",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26,
+        "started_at": "2026-12-15T10:39:55Z",
+        "completed_at": "2026-12-15T10:39:55Z"
+      }
+    ]
+  },
+  "original_files": {
+    "github-artifacts.json": {
+      "bytes": 756,
+      "sha256": "c9d9c9a667f94d9fd764e14659fc5c3773ffe401e08077c7b234fc3b751013e2"
+    },
+    "github-jobs.json": {
+      "bytes": 9008,
+      "sha256": "44fb1774fc0f7454b4ad7623fd7b57045491f40e83032430a47c64f2fe4f14d1"
+    },
+    "github-run.json": {
+      "bytes": 13874,
+      "sha256": "7f7acfba5ebac847f5eff5cdefb597a0241d6f2d90591f080f39d17e0f71dd5a"
+    },
+    "mechanical-report-preflight001.zip": {
+      "bytes": 9627,
+      "sha256": "70fee40c75e1577bddb2b958172a2af107744bfcf69723e1b18c2255734e8f42"
+    },
+    "mechanical-report.json": {
+      "bytes": 86504,
+      "sha256": "2b81aadea726fb6acd4f08b7751b0c4bf184ee491ac17f76dc9d3f7aca40f273"
+    },
+    "profile-job.log": {
+      "bytes": 17851,
+      "sha256": "204d7abcc1b2841dcbabb6757a8fd058216333075367fe51f97037230226fac4"
+    },
+    "verify-job.log": {
+      "bytes": 88621,
+      "sha256": "aa337c80e05197163786cbb21a7ef84096dd288b857f18f863ecb9163bfd1691"
+    }
+  }
+}

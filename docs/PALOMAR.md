@@ -1,32 +1,34 @@
 # Palomar submission
 
-This document describes the release candidate and the fields for submitting
-its fixed Git commit. The mathematical comparison is in
-[CORRESPONDENCE.md](../CORRESPONDENCE.md).
+The public submission snapshot is ready at
+`b1340832cff179ed0e2c52313873816d6e89a0c8`. It passed
+[official full preflight 49517713329](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517713329)
+and [project preparation run 49517712540](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540)
+at that same commit. The project run confirms the full builds, 1,234-target
+axiom audit, ten-theorem/fifteen-definition comparison and
+Lean/con-ron/NanoDa checks. The original reports and logs are preserved in
+[the public preflight evidence](verification/2026-12-15-public-preflight/).
 
-The private candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
-[preparation run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
-Its full builds, 1,234-target axiom audit, ten-theorem/fifteen-definition
-comparison and Lean/con-ron/NanoDa checks passed. Original evidence is in
-[the candidate verification record](verification/2026-12-15-palomar-candidate/).
 Josef Demmel approved the Apache-2.0 licence and public release on
-15 December 2026. The official public-source preflight is the final release
-check before submission.
+15 December 2026. No Palomar submission or registration has been made.
+This document gives the fields for submitting the checked snapshot; the
+mathematical comparison is in [CORRESPONDENCE.md](../CORRESPONDENCE.md).
 
 ## Submission fields
 
 | Field | Value |
 |---|---|
 | Repository | `demmeljosef9/admissible-euler-lean` |
-| Commit | The full 40-character SHA of the final, verified release commit |
+| Commit | `b1340832cff179ed0e2c52313873816d6e89a0c8` |
 | Project directory | Repository root; leave the optional field blank |
 | Comparator configuration | `comparator.json` |
 | Formalization metadata | `formalization.yaml` |
 | Maintainer relationship | Josef Demmel is a responsible maintainer of this formalization |
 | Existing Palomar ID | Leave blank for the first submission |
 
-The commit must be public and immutable. A branch name such as `main` does
-not identify the submitted snapshot. The submission form is at
+Use this exact public commit even when `main` contains newer documentation
+or archived evidence. A branch name such as `main` does not identify the
+submitted snapshot. The submission form is at
 [submit.palomar-registry.org](https://submit.palomar-registry.org/).
 
 ## Mathematical package
@@ -57,8 +59,8 @@ retains its published CC-BY-4.0 licence; see
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 The maintainer approved this licence and public release on 15 December 2026.
-Palomar submission and registration are separate actions after the release
-checks.
+The release checks have passed; Palomar submission and registration remain
+separate actions.
 
 ## Verification
 
@@ -68,23 +70,29 @@ verified Lean `v4.35.0-rc2` and Mathlib
 the separate Challenge build and the transitive axiom audit use
 [Lean proof checks](../.github/workflows/lean.yml).
 
-The [private preparation workflow](../.github/workflows/comparator.yml)
+The [project preparation workflow](../.github/workflows/comparator.yml)
 validates the current metadata and licence, inspects all submitted Lean source
 files, builds the full development and separate Challenge, audits 1,234
 declarations, compares ten theorem targets and fifteen definition targets,
 and replays the exported proofs with the supported independent checkers.
 It uses official verifier components at
-`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. The successful candidate run used
-con-ron as the mandatory second checker;
-NanoDa also accepted, and no con-leche fallback was needed. Exact evidence is
-recorded in [docs/VERIFICATION.md](VERIFICATION.md).
+`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. At the selected public commit,
+the successful project run used con-ron as the mandatory second checker;
+NanoDa also accepted, and no con-leche fallback was needed. Its original
+payloads are in [project preparation evidence](verification/2026-12-15-public-preflight/project/).
 
 The [Official Palomar full preflight](../.github/workflows/palomar-preflight.yml)
 runs automatically when its workflow file changes on `main`. It also supports
 manual dispatch on a selected branch or tag. Each run checks the exact event
 commit with the pinned official public-source verifier and its standard
-execution profile. The private preparation checks do not replace its
-source-provenance and sandbox verification.
+execution profile. The successful official run above includes its
+source-provenance and sandbox verification. Its unchanged
+[mechanical report](verification/2026-12-15-public-preflight/official/mechanical-report.json)
+is retained separately from the project preparation evidence.
+
+[docs/VERIFICATION.md](VERIFICATION.md) records the exact runs and artifacts.
+The earlier private candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b`
+remains documented in [its historical evidence](verification/2026-12-15-palomar-candidate/).
 
 Palomar's own submission review also runs on the public submitted commit.
 A successful preparation or preflight check is not a registry entry.

@@ -42,15 +42,19 @@ status:
     means, every d>1, the prescribed initial trace and the every-time energy
     bound are retained. The final existence theorem has no unproved analytic
     construction premise.
-    At affcf7277fb0a9eba532d5f0e2eea88e08b0480b, Linux run 49504701375 passed
+    At b1340832cff179ed0e2c52313873816d6e89a0c8, Linux run 49517712540 passed
     the complete library/Solution build, separate Challenge build, 1234-target
     transitive axiom audit, and comparison of ten theorem targets and fifteen
     transparent definitions. The selected statements include the standalone
     main existence/a.e.-energy result and nonuniqueness criterion. Lean's default
-    kernel, con-ron and NanoDa accepted the exported proof. These are private
-    preparation checks using pinned official Palomar components, not the full
-    official public-source preflight. Historical evidence retains its original
-    scope in docs/VERIFICATION.md.
+    kernel, con-ron and NanoDa accepted the exported proof. The same public
+    snapshot passed official full-preflight run 49517713329 under
+    palomar-standard-v1, with high-trust canonical Challenge provenance,
+    no untrusted sources, isolated proof checking and no errors. Its sole
+    advisory concerns the preferred Challenge length; the hard limits pass.
+    Original official and project evidence, with their distinct scopes,
+    is preserved in docs/verification/2026-12-15-public-preflight/.
+    Historical evidence retains its original scope in docs/VERIFICATION.md.
     Ten deliberate Challenge holes are separate from Solution proof completion.
     The whole-space and global-smooth-solution inactivity remarks are not formalized.
     The submission wrappers use the existing proved equivalence and representation
@@ -58,8 +62,8 @@ status:
     manuscript are unchanged. Josef Demmel inspected the repository and Lean
     sources on 15 December 2026 and confirmed that he was satisfied with them.
     He subsequently approved the Apache-2.0 licence and public release on the
-    same date. The official public-source preflight is the final release check;
-    Palomar submission and registration remain separate steps.
+    same date. The repository is ready for Palomar submission using the exact
+    verified snapshot above. Submission and registration remain separate steps.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -130,7 +134,7 @@ review:
   notes: |-
     On 15 December 2026, Josef Demmel inspected the repository and Lean sources
     and confirmed that he was satisfied with them.
-    All 1234 audited declarations in the current release candidate use only
+    All 1234 audited declarations in the verified public snapshot use only
     propext, Classical.choice and Quot.sound. No custom axiom or sorryAx occurs
     in their proof dependencies. The readable CORRESPONDENCE.md was reviewed
     against the actual statements and main proof chains by independent AI
@@ -178,7 +182,8 @@ alignment:
     lean: AdmissibleEuler.main_existence_specification
     module: Solution
     status: compiled, axiom-audited and independently compared at
-      affcf7277fb0a9eba532d5f0e2eea88e08b0480b, Linux run 49504701375
+      b1340832cff179ed0e2c52313873816d6e89a0c8, Linux run 49517712540;
+      official full preflight 49517713329 passed
     note: Explicit ambient Euclidean L2 datum, distributional divergence, weak continuity, original equation
       with genuine integrability, initial equality, all-time energy and a.e. equality. The current
       Comparator accepts ten theorem targets and fifteen definitions; Lean's default kernel, con-ron
@@ -216,7 +221,8 @@ alignment:
     lean: AdmissibleEuler.nonuniqueness_specification
     module: Solution
     status: compiled, axiom-audited and independently compared at
-      affcf7277fb0a9eba532d5f0e2eea88e08b0480b, Linux run 49504701375
+      b1340832cff179ed0e2c52313873816d6e89a0c8, Linux run 49517712540;
+      official full preflight 49517713329 passed
     note: Ambient Euclidean L2 paths, exact initial trace and energy ceiling, genuine
       integrable weak equations, actual signed matrix measures, and a nonnegative
       time witnessing distinctness. The two transparent specification predicates

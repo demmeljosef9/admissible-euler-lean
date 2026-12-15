@@ -107,10 +107,16 @@ the two-time energy inequality.
 
 ## Verification
 
-The release candidate at `affcf7277fb0a9eba532d5f0e2eea88e08b0480b` passed
-the complete library/Solution build, separate Challenge build and all
-**1,234 explicit transitive axiom checks** in
-[Linux run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
+The public submission snapshot
+`b1340832cff179ed0e2c52313873816d6e89a0c8` passed the
+[official Palomar full preflight](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517713329)
+under `palomar-standard-v1`. The official report records high-trust Challenge
+provenance, no untrusted dependencies, successful isolated proof checking
+and no errors.
+
+The same commit passed the complete library/Solution build, separate
+Challenge build and all **1,234 explicit transitive axiom checks** in
+[project verification run 49517712540](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540).
 The audited proofs depend only on `propext`, `Classical.choice` and `Quot.sound`.
 The proof development has no `sorry` or custom axiom.
 
@@ -120,10 +126,13 @@ separate additional nonuniqueness result. Lean's default kernel, con-ron and Nan
 the exported proof. The ten intentional Challenge statement holes remain
 separate from the proved Solution environment.
 
-These are private project preparation checks using pinned official Palomar
-components. The full official public-source preflight is a separate release
-step. Exact commits, original evidence and historical verification scopes are
-recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Original reports, logs and checked archive digests are preserved in
+[the public verification record](docs/verification/2026-12-15-public-preflight/).
+[docs/VERIFICATION.md](docs/VERIFICATION.md) distinguishes the official
+preflight from the project audit and records the one nonblocking Challenge
+length advisory. The repository is ready for submission using the exact
+verified SHA in [docs/PALOMAR.md](docs/PALOMAR.md); preflight success is not
+a Palomar registry entry.
 
 ## Repository guide
 
@@ -136,7 +145,7 @@ recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 | [paper/](paper/) | Unmodified reference manuscript and recorded hashes |
 | [docs/VERIFICATION.md](docs/VERIFICATION.md), [docs/verification/](docs/verification/) | Checked snapshots and original evidence |
 | [STATUS.md](STATUS.md) | Current development checkpoint |
-| [docs/PALOMAR.md](docs/PALOMAR.md) | Release candidate, submission fields and preparation checks |
+| [docs/PALOMAR.md](docs/PALOMAR.md) | Verified submission commit, fields and release checks |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md), [AGENTS.md](AGENTS.md) | Contribution and proof-fidelity requirements |
 | [docs/archive/](docs/archive/) | Historical plans and development records |
 

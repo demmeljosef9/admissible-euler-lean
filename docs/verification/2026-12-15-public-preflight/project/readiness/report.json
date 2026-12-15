@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "kind": "private-readiness",
+  "status": "pass",
+  "official_full_preflight": false,
+  "official_execution_profile": false,
+  "started_at": "2026-12-15T10:22:26.476249+00:00",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "warnings": [],
+  "limitations": [
+    "Project Lake builds and caches; no canonical Challenge provenance audit",
+    "Private authenticated checkout; no public-source intake check",
+    "Project runner and budget; not the official full execution profile"
+  ],
+  "run_url": "https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540",
+  "run_attempt": "1",
+  "updated_at": "2026-12-15T10:22:27.009724+00:00",
+  "source": {
+    "repository": "demmeljosef9/admissible-euler-lean",
+    "commit": "b1340832cff179ed0e2c52313873816d6e89a0c8"
+  },
+  "policy_sha256": {
+    "toolchains.json": "fd40347e4b586e7c42233b35f11efb006d25033b9a7ded9565719edf7aa98354",
+    "checker-revisions.json": "ccd3015ee4ca6cf6b84b7a913e0be4c3136beeac4d395a9ebb44e0fc525f5589",
+    "verification-profile.json": "94fcd7906a1b6c076c0036d742e1c5add8625e49bb474818ec8924576dbf0caa"
+  },
+  "input_sha256": {
+    "lean-toolchain": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
+    "lake-manifest.json": "93b1fe2b548058ecf1b560f4642f93d4497b56b635f9acc1683f3997b5b2b9dc",
+    "comparator.json": "b54cfd8bb1c075f58b0b49503b2c25c5a240c6c9d14bb0b9615a8750d5f60090"
+  },
+  "stage": "complete",
+  "metadata": {
+    "sha256": "e4d2543e31dc040fbfd1f5ae88710c998171f434238a02cbfdfa0987487b5dec",
+    "provenance": {
+      "result_origin": "source-based",
+      "repository_role": "substantive-development",
+      "responsible_maintainers": [
+        {
+          "name": "Josef Demmel"
+        }
+      ],
+      "mathematical_sources": [
+        {
+          "title": "Global existence of admissible weak solutions for the incompressible Euler equations",
+          "authors": [
+            {
+              "name": "Josef Demmel"
+            },
+            {
+              "name": "Emil Wiedemann"
+            }
+          ],
+          "relationship": "formalizes",
+          "identifier": "arXiv:2612.15427v1",
+          "location": "https://arxiv.org/abs/2612.15427v1",
+          "note": "Exact supplied TeX and PDF are recorded in paper/BASELINE.json. Theorem 1, Lemmas 1\u20135 and two introductory claims are formalized; the whole-space/inactivity remarks are not formalized.",
+          "license": "CC-BY-4.0",
+          "type": "paper"
+        }
+      ],
+      "related_formalizations": []
+    }
+  },
+  "orcid_records": {
+    "schema_version": 1,
+    "checked_at": "2026-12-15T10:22:26Z",
+    "registry": "https://orcid.org",
+    "records": []
+  },
+  "license": {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "declared_spdx": "Apache-2.0",
+    "detected_spdx": "Apache-2.0"
+  },
+  "source_bytes": 13671316,
+  "source_requirements": {
+    "schema_version": 1,
+    "module_required": true,
+    "maximum_lines": 10000,
+    "files_checked": 183
+  },
+  "comparator": {
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "AdmissibleEuler.stress_cancellation",
+      "AdmissibleEuler.rank_one_perturbation_posDef",
+      "AdmissibleEuler.exists_positive_stress_perturbation",
+      "AdmissibleEuler.euclidean_torus_energy_formula",
+      "AdmissibleEuler.unit_perpendicular_exists",
+      "AdmissibleEuler.weak_energy_bound_all_times",
+      "AdmissibleEuler.torus_lift_derivative_independent",
+      "AdmissibleEuler.measure_defect_energy_bound_all_times",
+      "AdmissibleEuler.main_existence_specification",
+      "AdmissibleEuler.nonuniqueness_specification"
+    ],
+    "definition_names": [
+      "AdmissibleEuler.SpatialVector",
+      "AdmissibleEuler.Torus",
+      "AdmissibleEuler.torusVolume",
+      "AdmissibleEuler.VelocityL2",
+      "AdmissibleEuler.torusProjection",
+      "AdmissibleEuler.torusRepresentative",
+      "AdmissibleEuler.spatialDerivative",
+      "AdmissibleEuler.HasUpperTimeCutoff",
+      "AdmissibleEuler.IsSmoothSpaceTime",
+      "AdmissibleEuler.timeDerivative",
+      "AdmissibleEuler.IsSmoothVectorTest",
+      "AdmissibleEuler.spatialDivergence",
+      "AdmissibleEuler.IsDivergenceFreeTest",
+      "AdmissibleEuler.AdmissiblePathSpecification",
+      "AdmissibleEuler.SubsolutionSpecification"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "challenge_size": {
+    "bytes": 16511,
+    "lines": 348
+  },
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "manifest_name": "mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+    },
+    {
+      "name": "plausible",
+      "manifest_name": "plausible",
+      "repository": "leanprover-community/plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+    },
+    {
+      "name": "LeanSearchClient",
+      "manifest_name": "LeanSearchClient",
+      "repository": "leanprover-community/LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+    },
+    {
+      "name": "importGraph",
+      "manifest_name": "importGraph",
+      "repository": "leanprover-community/import-graph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+    },
+    {
+      "name": "proofwidgets",
+      "manifest_name": "proofwidgets",
+      "repository": "leanprover-community/ProofWidgets4",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+    },
+    {
+      "name": "aesop",
+      "manifest_name": "aesop",
+      "repository": "leanprover-community/aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+    },
+    {
+      "name": "Qq",
+      "manifest_name": "Qq",
+      "repository": "leanprover-community/quote4",
+      "url": "https://github.com/leanprover-community/quote4",
+      "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+    },
+    {
+      "name": "batteries",
+      "manifest_name": "batteries",
+      "repository": "leanprover-community/batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+    },
+    {
+      "name": "Cli",
+      "manifest_name": "Cli",
+      "repository": "leanprover/lean4-cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "finished_at": "2026-12-15T10:22:27.009556+00:00",
+  "log_sha256": {}
+}

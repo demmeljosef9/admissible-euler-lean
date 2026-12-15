@@ -561,13 +561,13 @@ paper, not additional theorems claimed by this repository.
 
 ## 7. Verification and review
 
-At `affcf7277fb0a9eba532d5f0e2eea88e08b0480b`, the full library/Solution
+At `b1340832cff179ed0e2c52313873816d6e89a0c8`, the full library/Solution
 build, separate Challenge build and all **1,234 explicit transitive axiom
 reports** passed in
-[Linux run 49504701375](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49504701375).
+[project verification run 49517712540](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517712540).
 The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-The same private preparation run compared **ten theorem targets and fifteen
+The same project verification run compared **ten theorem targets and fifteen
 transparent definitions**. Its coverage includes both standalone specifications,
 the explicit admissible-path and subsolution predicates, and the supporting
 results selected in [comparator.json](comparator.json). The nonuniqueness
@@ -576,8 +576,11 @@ The ten intentional Challenge holes belong to its separate specification
 environment.
 
 Lean's default kernel, con-ron and NanoDa accepted the exported proof.
-These checks use pinned official Palomar components; the full official
-public-source preflight and Palomar registration are separate release steps.
+The same public commit also passed the
+[official full preflight](https://github.com/demmeljosef9/admissible-euler-lean/actions/runs/49517713329)
+under `palomar-standard-v1`, including canonical Challenge provenance and
+the isolated build and proof checks. Palomar submission and registration
+remain separate actions.
 Historical evidence retains its original scope: the earlier primary-existence
 Comparator checked nine theorem targets and thirteen definitions, and the
 earlier full proof audit checked 1,231 declarations.
